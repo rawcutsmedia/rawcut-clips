@@ -1,0 +1,25 @@
+{
+ "title": "McDonald's vs Burger King vs Wendy's: Who wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "battle",
+ "matchup": "fast-food-three",
+ "category": "food",
+ "sides": [
+  "McDonald's",
+  "Burger King",
+  "Wendy's"
+ ],
+ "winner": "Wendy's",
+ "round": 1,
+ "series": {
+  "Wendy's": 1
+ },
+ "seed": 487152325,
+ "duration": 27.68,
+ "winner_at": 24.88,
+ "topic_tag": "#fastfood",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

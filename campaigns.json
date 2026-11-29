@@ -1,0 +1,422 @@
+{
+  "_how_to_use": "Each clip in queue/ must name a campaign key from this file (in its .json sidecar, field 'campaign'). Clips with no valid, active campaign are NOT posted. Add one entry per Whop/Vyro campaign you join. 'organic' is only for content you own or have explicit permission to post.",
+  "campaigns": {
+    "organic": {
+      "active": true,
+      "name": "Organic (no paid campaign)",
+      "paid": false,
+      "platforms": [
+        "tiktok",
+        "youtube",
+        "instagram"
+      ],
+      "required_text": [],
+      "voiceover_allowed": true,
+      "notes": "Only for content you own or have explicit permission to post. No #ad."
+    },
+    "example-whop-campaign": {
+      "active": false,
+      "name": "Example: Whop campaign name",
+      "paid": true,
+      "submit_where": "Whop Content Rewards dashboard",
+      "rate_per_1k": 1.0,
+      "platforms": [
+        "tiktok",
+        "youtube",
+        "instagram"
+      ],
+      "required_text": [
+        "#ad"
+      ],
+      "required_mentions": [],
+      "min_seconds": 8,
+      "max_seconds": 59,
+      "voiceover_allowed": false,
+      "notes": "Copy the campaign's rules here (required sound, tags, banned edits). Set active to true once you've joined."
+    },
+    "boxabl": {
+      "active": false,
+      "name": "Boxabl Official Clipping (Clip Farm, Whop Content Rewards)",
+      "paid": true,
+      "submit_where": "contentrewards.com -> Boxabl Official Clipping -> Submit clip",
+      "rate_per_1k": 0.5,
+      "min_payout_per_post": 1.0,
+      "max_payout_per_post": 500.0,
+      "platforms": [
+        "tiktok",
+        "youtube",
+        "instagram"
+      ],
+      "required_text": [
+        "#ad"
+      ],
+      "required_mentions": [
+        "@boxabl"
+      ],
+      "min_seconds": 12,
+      "max_seconds": 59,
+      "voiceover_allowed": true,
+      "caption_rules": [
+        "Tag @boxabl in every caption (TikTok, Instagram, YouTube).",
+        "Caption must be about Boxabl: the Casita, foldable homes, or the factory.",
+        "Spell the brand BOXABL correctly (all caps is fine).",
+        "Positive tone toward Boxabl, its product and featured talent.",
+        "Never mention Boxabl stock, shares, investing in Boxabl, or any ticker symbol.",
+        "No engagement bait, no politics or controversy."
+      ],
+      "clip_rules": [
+        "Only Boxabl-approved footage (sources.json). Never use clips of Kanye.",
+        "Show the whole Boxabl home at some point, not only close-up details.",
+        "Brand must be clear: the on-screen hook title must contain the word BOXABL (or Boxabl must be said in the clip).",
+        "Hook in the first 2 seconds; bold captions for muted viewing (ClipKit adds these).",
+        "Real edits only (captions, cuts, hooks) - never a raw rip. Vary moments; never repeat the same moment.",
+        "Positive moments only: the unfolding, the space, the price/value wow, the factory scale, celebrity reactions.",
+        "No other brands' watermarks; avoid moments dominated by another brand's logo or sponsor read."
+      ],
+      "payment_notes": "Pays only if at least 40% of the clip's audience is US/UK/CA/AUS. 'Share audience demographics' is required when submitting. Up to $500 per clip.",
+      "notes": "Optional: Boxabl affiliate program at boxabl.com/affiliate.",
+      "caption_fixes": "boxable=BOXABL,boxal=BOXABL,boxbool=BOXABL,box ball=BOXABL,box bable=BOXABL,box book=BOXABL,box school=BOXABL,bucks will=BOXABL,box full=BOXABL,box flexible=BOXABL,cita=Casita,casino=Casita,galliano=Galiano,box w=BOXABL,ca=Casita,boxall=BOXABL",
+      "hashtags": {
+        "always": [
+          "#ad",
+          "#boxabl"
+        ],
+        "core": [
+          "#tinyhouse",
+          "#tinyhome",
+          "#tinyliving",
+          "#tinyhousemovement",
+          "#adu"
+        ],
+        "by_topic": {
+          "home tour / inside the Casita": [
+            "#hometour",
+            "#tinyhousedesign"
+          ],
+          "price / value / affordability": [
+            "#affordablehousing",
+            "#realestate"
+          ],
+          "factory / how it's built": [
+            "#factorytour",
+            "#howitsmade"
+          ],
+          "folding / unfolding / shipping": [
+            "#prefabhome",
+            "#modularhome"
+          ],
+          "Elon Musk moments": [
+            "#elonmusk"
+          ],
+          "housing crisis / big vision": [
+            "#housingcrisis"
+          ],
+          "design / finishes / kitchen / bathroom": [
+            "#homedesign",
+            "#interiordesign"
+          ]
+        },
+        "youtube_only": [
+          "#shorts"
+        ],
+        "avoid": [
+          "#fyp",
+          "#foryou",
+          "#viral",
+          "#boxable"
+        ],
+        "researched": "2026-10-19"
+      }
+    },
+    "scary-stories": {
+      "active": false,
+      "name": "Scary stories (original, AI-narrated, Minecraft parkour background)",
+      "paid": false,
+      "platforms": [
+        "tiktok",
+        "youtube",
+        "instagram"
+      ],
+      "required_text": [],
+      "required_mentions": [],
+      "min_seconds": 45,
+      "max_seconds": 170,
+      "voiceover_allowed": false,
+      "caption_rules": [
+        "Line 1 hooks with the story's scariest unanswered question or the wrong detail from the title. Never spoil the ending.",
+        "It's fiction: never say 'true story', 'this really happened', or that it came from Reddit or a real person.",
+        "End the caption with the clip's gameplay credit exactly as given in `credit` (e.g. 'Gameplay: Orbital - No Copyright Gameplay').",
+        "No gore words, no real people, brands or real tragedies."
+      ],
+      "hashtags": {
+        "always": [
+          "#scarystories"
+        ],
+        "core": [
+          "#horrorstory",
+          "#creepy",
+          "#horrortok",
+          "#scary",
+          "#creepypasta",
+          "#storytime"
+        ],
+        "by_topic": {
+          "ghost, haunting, presence": [
+            "#paranormal",
+            "#ghoststory"
+          ],
+          "neighbors, strangers, home, devices": [
+            "#creepyencounters"
+          ],
+          "woods, camping, roads": [
+            "#horrorstories"
+          ],
+          "night shift, rules, jobs": [
+            "#nightshift"
+          ],
+          "gameplay background": [
+            "#minecraftparkour"
+          ]
+        },
+        "youtube_only": [
+          "#shorts"
+        ],
+        "avoid": [
+          "#fyp",
+          "#foryou",
+          "#viral",
+          "#truestory",
+          "#reddit",
+          "#redditstories"
+        ],
+        "researched": "2026-10-28"
+      },
+      "notes": "Fully automated: the nightly factory writes original stories (tools/STORY_PROMPT.txt) and renders them with tools/story_maker.py. Not a paid campaign: income comes from TikTok Creator Rewards / YouTube Partner Program once the accounts qualify.",
+      "paused": true,
+      "paused_note": "Paused 2026-11-17 by the user to focus on the Clix GTA VI campaign (@mediarawcut should look like a GTA/Clix clip page, and Reach bans AI content). Finished story videos stay in queue/. Set active true and paused false to resume."
+    },
+    "gta6-template": {
+      "active": false,
+      "name": "TEMPLATE: GTA VI streamer campaign (copy to gta6-<streamer>, fill in from the campaign page)",
+      "kind": "stream",
+      "paid": true,
+      "streamer": "Streamer display name",
+      "twitch": "twitch_login_name",
+      "campaign_url": "https://contentrewards.com/c/campaigns/...",
+      "submit_where": "contentrewards.com -> the campaign -> Submit (within the campaign's time limit after posting)",
+      "rate_per_1k": 1.0,
+      "min_payout_per_post": null,
+      "max_payout_per_post": null,
+      "platforms": [
+        "tiktok"
+      ],
+      "required_text": [
+        "#ad"
+      ],
+      "required_mentions": [],
+      "min_seconds": 8,
+      "max_seconds": 60,
+      "voiceover_allowed": false,
+      "facecam": null,
+      "disclosure_badge": "",
+      "game_filter": "Grand Theft Auto VI",
+      "caption_rules": [
+        "Tag the streamer's handle and say where they stream (e.g. 'live on Twitch').",
+        "No story spoilers in the hook or the first second.",
+        "Copy any other caption rule from the campaign page here."
+      ],
+      "clip_rules": [
+        "Only this streamer's own stream clips (the brief is the permission).",
+        "Only GTA VI gameplay moments unless the brief allows other content.",
+        "Reject clips that are mostly in-game radio music, menus, loading screens or other creators' content.",
+        "Copy any other clip rule from the campaign page here (length, layout, banned edits)."
+      ],
+      "hashtags": {
+        "always": [
+          "#ad",
+          "#gta6"
+        ],
+        "core": [
+          "#gtavi",
+          "#gta",
+          "#gaming",
+          "#twitch",
+          "#streamer",
+          "#gtaclips"
+        ],
+        "by_topic": {
+          "funny / fail": [
+            "#gamingfunny"
+          ],
+          "chase / police": [
+            "#gta6gameplay"
+          ],
+          "reaction": [
+            "#twitchclips"
+          ]
+        },
+        "youtube_only": [
+          "#shorts"
+        ],
+        "avoid": [
+          "#fyp",
+          "#foryou",
+          "#viral",
+          "#gta6leak",
+          "#gta6free"
+        ],
+        "researched": "2026-11-16"
+      },
+      "notes": "Delete fields you don't need. 'twitch' is the channel login the PC downloader uses. 'facecam' is X,Y,W,H in the source video (set by the GTA clip job the first time it sees the stream layout)."
+    },
+    "gta6-clix": {
+      "active": false,
+      "name": "Clix GTA VI Marathon Pool ($5,000, Reach on Content Rewards)",
+      "kind": "stream",
+      "paid": true,
+      "streamer": "Clix",
+      "twitch": "clix",
+      "campaign_url": "https://contentrewards.com/c/campaigns/985dc674-c75e-44fc-ac87-1b1506324389",
+      "submit_where": "contentrewards.com -> the campaign -> Submit (within the campaign's time limit after posting)",
+      "rate_per_1k": null,
+      "min_payout_per_post": null,
+      "max_payout_per_post": null,
+      "platforms": [
+        "tiktok"
+      ],
+      "required_text": [
+        "#ad",
+        "#Clix"
+      ],
+      "required_mentions": [],
+      "min_seconds": 10,
+      "max_seconds": 45,
+      "voiceover_allowed": false,
+      "facecam": [
+        2,
+        2,
+        316,
+        176
+      ],
+      "disclosure_badge": "",
+      "game_filter": "Grand Theft Auto VI",
+      "caption_rules": [
+        "The on-screen hook AND the caption must both say 'Clix' by name.",
+        "The caption must include #Clix (and #ad for the paid disclosure).",
+        "English only, US-friendly wording, no slang from outside the US/UK/CA/AU/NZ. Tag a US location only if the clip is about one.",
+        "Never portray Clix negatively, never 'hate farm' or invent a negative story about him.",
+        "No GTA VI story spoilers in the hook or first second.",
+        "Caption = #ad + one short GTA 6 > GTA 5 hot take (8 words or fewer) naming Clix, then the hashtags. The debate is about the games only; never about Clix, other creators or any group of people."
+      ],
+      "clip_rules": [
+        "Only footage from Clix's GTA VI marathon (began Nov 18, 2026): his stream, videos or clips.",
+        "Clix must be the primary focus of the clip (his webcam, voice or reaction carries it).",
+        "No AI-generated content of any kind: no AI voiceover, AI images or AI-made video. These clips are real stream footage plus captions only. Set isAiGenerated false. ONE STRIKE BANS THE ACCOUNT FROM EVERY REACH CAMPAIGN.",
+        "No logos or watermarks added. No on-screen #AD badge (disclosure goes in the caption).",
+        "Never post the same clip twice, never collab-post, never anything that could look like boosting views.",
+        "Never submit a scary-story video to this campaign."
+      ],
+      "hashtags": {
+        "always": [
+          "#ad",
+          "#Clix",
+          "#gta6"
+        ],
+        "core": [
+          "#gtavi",
+          "#gta6gameplay",
+          "#gamingclips",
+          "#twitchclips"
+        ],
+        "by_topic": {
+          "funny / fail / glitch": [
+            "#gamingfunny"
+          ],
+          "chase / police / crash / action": [
+            "#gamingmoments"
+          ],
+          "reaction / rage / hype": [
+            "#streamer"
+          ]
+        },
+        "youtube_only": [
+          "#shorts"
+        ],
+        "avoid": [
+          "#fyp",
+          "#foryou",
+          "#viral",
+          "#gta6leak",
+          "#gta6free",
+          "#gta6leaks"
+        ],
+        "how_to_use": "5 tags: all of always + 1 core (rotate) + 1 by_topic. Keep #Clix capitalised exactly; others lowercase.",
+        "researched": "2026-11-17"
+      },
+      "notes": "User joined 2026-11-17 and chose to post on the main @mediarawcut TikTok (scary-stories account). Reach may reject clips from an account in a different niche; accepted risk. Whop must have @mediarawcut connected (Settings -> Connected Accounts) for payouts.",
+      "rules_url": "https://reachclipping.com/ClixGTA",
+      "pay": "pool: $5,000 split by each clipper's share of approved views; a clipper needs at least 400,000 approved views in total to count; paid when the campaign ends",
+      "joined": "2026-11-17",
+      "ends": "when Clix's GTA VI marathon ends",
+      "submit_platforms_allowed": [
+        "tiktok",
+        "instagram",
+        "youtube",
+        "x"
+      ],
+      "submit_within_minutes": 30,
+      "min_total_views_to_count": 400000,
+      "facecam_note": "GTA marathon layout (seen 2026-11-19): webcam top-left, 1280x720 source. Earlier desk layout was [6,198,316,173]. Crop only the camera image, never overlays or logos.",
+      "paused_note": "Paused 2026-11-27: the account switched to simulation battles (the laptop-based clipping job kept stalling and clips got 44-91 views). Set active true to resume."
+    },
+    "sim-battles": {
+      "active": true,
+      "kind": "sim",
+      "name": "Simulation battles & races (original, code-generated, no AI voice)",
+      "paid": false,
+      "platforms": [
+        "tiktok",
+        "youtube"
+      ],
+      "required_text": [],
+      "required_mentions": [],
+      "min_seconds": 12,
+      "max_seconds": 50,
+      "voiceover_allowed": false,
+      "caption_rules": [
+        "Line 1: a short take that makes people pick a side, 8 words or fewer, naming the sides (e.g. 'GTA 6 fans, this one's for you', 'Pineapple on pizza... the balls have spoken?'). A question is fine; begging for comments is not.",
+        "Never reveal who wins in the caption or title.",
+        "Friendly rivalry only: no insults, nothing about politics, religion, ethnic groups, wars or real individual people.",
+        "Say nothing false: the winner is decided by the physics, so never claim it's rigged, 'scientific' or predicted."
+      ],
+      "hashtags": {
+        "always": [
+          "#simulation"
+        ],
+        "core": [
+          "#satisfying",
+          "#ballsimulation",
+          "#oddlysatisfying",
+          "#physics",
+          "#ballbattle"
+        ],
+        "by_topic": {
+          "from the clip's sidecar": [
+            "use the sidecar's topic_tag (e.g. #gta6, #nfl, #countryballs)"
+          ]
+        },
+        "youtube_only": [
+          "#shorts"
+        ],
+        "avoid": [
+          "#fyp",
+          "#foryou",
+          "#viral",
+          "#ad"
+        ],
+        "researched": "2026-11-27"
+      },
+      "notes": "Fully automated in the cloud: tools/sim_maker.py renders original physics simulations with synthesized sound from sims/matchups.json. Winners are random (physics + seed). Income later from TikTok Creator Rewards / YouTube Partner Program once the account qualifies (Creator Rewards needs videos over 1 minute, so these short loops are for growth)."
+    }
+  }
+}

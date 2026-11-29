@@ -1,0 +1,24 @@
+{
+ "title": "Nike vs Adidas: Who wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "escape",
+ "matchup": "nike-vs-adidas",
+ "category": "lifestyle",
+ "sides": [
+  "Nike",
+  "Adidas"
+ ],
+ "winner": "Adidas",
+ "round": 1,
+ "series": {
+  "Adidas": 1
+ },
+ "seed": 992492845,
+ "duration": 21.48,
+ "winner_at": 18.68,
+ "topic_tag": "#sneakers",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

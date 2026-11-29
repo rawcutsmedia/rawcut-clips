@@ -1,0 +1,25 @@
+{
+ "title": "Fortnite vs Minecraft vs Roblox: Which game wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "escape",
+ "matchup": "fortnite-minecraft-roblox",
+ "category": "gaming",
+ "sides": [
+  "Fortnite",
+  "Minecraft",
+  "Roblox"
+ ],
+ "winner": "Roblox",
+ "round": 1,
+ "series": {
+  "Roblox": 1
+ },
+ "seed": 913660558,
+ "duration": 18.82,
+ "winner_at": 16.02,
+ "topic_tag": "#gaming",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

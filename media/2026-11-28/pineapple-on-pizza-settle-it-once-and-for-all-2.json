@@ -1,0 +1,28 @@
+{
+  "title": "Pineapple on Pizza: Settle it once and for all",
+  "campaign": "sim-battles",
+  "kind": "sim",
+  "format": "escape",
+  "matchup": "pineapple-pizza",
+  "category": "food",
+  "sides": [
+    "YES",
+    "NO"
+  ],
+  "winner": "NO",
+  "round": 1,
+  "series": {
+    "NO": 1
+  },
+  "seed": 667231590,
+  "duration": 18.03,
+  "winner_at": 15.23,
+  "topic_tag": "#foodtok",
+  "ai_generated": false,
+  "credit": null,
+  "transcript": "",
+  "media_path": "media/2026-11-28/pineapple-on-pizza-settle-it-once-and-for-all-2.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-11-28/pineapple-on-pizza-settle-it-once-and-for-all-2.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-11-28T08:12:45-05:00"
+}

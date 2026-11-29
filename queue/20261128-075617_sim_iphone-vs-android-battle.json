@@ -1,0 +1,24 @@
+{
+ "title": "iPhone vs Android: Settle it",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "battle",
+ "matchup": "iphone-vs-android",
+ "category": "tech",
+ "sides": [
+  "iPhone",
+  "Android"
+ ],
+ "winner": "iPhone",
+ "round": 1,
+ "series": {
+  "iPhone": 1
+ },
+ "seed": 423021599,
+ "duration": 26.63,
+ "winner_at": 23.83,
+ "topic_tag": "#iphone",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

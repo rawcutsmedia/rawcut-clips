@@ -1,0 +1,24 @@
+{
+ "title": "Cats vs Dogs: Who wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "escape",
+ "matchup": "cats-vs-dogs",
+ "category": "lifestyle",
+ "sides": [
+  "Cats",
+  "Dogs"
+ ],
+ "winner": "Cats",
+ "round": 1,
+ "series": {
+  "Cats": 1
+ },
+ "seed": 534110465,
+ "duration": 16.98,
+ "winner_at": 14.18,
+ "topic_tag": "#catsvsdogs",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}
