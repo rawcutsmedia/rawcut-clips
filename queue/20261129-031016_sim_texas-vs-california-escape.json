@@ -1,0 +1,24 @@
+{
+ "title": "Texas vs California: Which state wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "escape",
+ "matchup": "texas-vs-california",
+ "category": "countries",
+ "sides": [
+  "Texas",
+  "California"
+ ],
+ "winner": "California",
+ "round": 1,
+ "series": {
+  "California": 1
+ },
+ "seed": 111751143,
+ "duration": 17.05,
+ "winner_at": 14.25,
+ "topic_tag": "#usa",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

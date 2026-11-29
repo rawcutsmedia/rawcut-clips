@@ -88,5 +88,35 @@
   "wins": {
    "Roblox": 1
   }
+ },
+ "real-vs-fake-tree": {
+  "rounds": 1,
+  "wins": {
+   "Fake Tree": 1
+  }
+ },
+ "cowboys-vs-eagles": {
+  "rounds": 1,
+  "wins": {
+   "Eagles": 1
+  }
+ },
+ "marvel-vs-dc": {
+  "rounds": 1,
+  "wins": {
+   "DC": 1
+  }
+ },
+ "texas-vs-california": {
+  "rounds": 1,
+  "wins": {
+   "California": 1
+  }
+ },
+ "chiefs-vs-bills": {
+  "rounds": 1,
+  "wins": {
+   "Bills": 1
+  }
  }
 }

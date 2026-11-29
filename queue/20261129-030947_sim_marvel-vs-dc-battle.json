@@ -1,0 +1,24 @@
+{
+ "title": "Marvel vs DC: Who wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "battle",
+ "matchup": "marvel-vs-dc",
+ "category": "lifestyle",
+ "sides": [
+  "Marvel",
+  "DC"
+ ],
+ "winner": "DC",
+ "round": 1,
+ "series": {
+  "DC": 1
+ },
+ "seed": 626106620,
+ "duration": 25.72,
+ "winner_at": 22.92,
+ "topic_tag": "#marvel",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

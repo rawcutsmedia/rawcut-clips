@@ -112,8 +112,7 @@
      "name": "Ohio State",
      "color": "#bb0000"
     }
-   ],
-   "priority": 3
+   ]
   },
   {
    "id": "alabama-vs-auburn",
@@ -130,8 +129,7 @@
      "name": "Auburn",
      "color": "#f26522"
     }
-   ],
-   "priority": 2
+   ]
   },
   {
    "id": "cowboys-vs-eagles",
@@ -582,6 +580,24 @@
      "color": "#3d7cff"
     }
    ]
+  },
+  {
+   "id": "real-vs-fake-tree",
+   "title": "Real Tree vs Fake Tree",
+   "question": "Which Christmas tree wins?",
+   "category": "lifestyle",
+   "tag": "#christmas",
+   "sides": [
+    {
+     "name": "Real Tree",
+     "color": "#2e8b3a"
+    },
+    {
+     "name": "Fake Tree",
+     "color": "#c0c0c0"
+    }
+   ],
+   "priority": 2
   }
  ]
 }
