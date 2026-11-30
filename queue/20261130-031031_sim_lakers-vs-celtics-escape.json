@@ -1,0 +1,24 @@
+{
+ "title": "Lakers vs Celtics: Who wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "escape",
+ "matchup": "lakers-vs-celtics",
+ "category": "sports",
+ "sides": [
+  "Lakers",
+  "Celtics"
+ ],
+ "winner": "Lakers",
+ "round": 1,
+ "series": {
+  "Lakers": 1
+ },
+ "seed": 49439670,
+ "duration": 17.07,
+ "winner_at": 14.27,
+ "topic_tag": "#nba",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

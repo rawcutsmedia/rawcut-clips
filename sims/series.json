@@ -118,5 +118,35 @@
   "wins": {
    "Bills": 1
   }
+ },
+ "europe-four": {
+  "rounds": 1,
+  "wins": {
+   "France": 1
+  }
+ },
+ "pc-vs-console": {
+  "rounds": 1,
+  "wins": {
+   "PC": 1
+  }
+ },
+ "man-utd-vs-man-city": {
+  "rounds": 1,
+  "wins": {
+   "Man City": 1
+  }
+ },
+ "england-vs-france": {
+  "rounds": 1,
+  "wins": {
+   "France": 1
+  }
+ },
+ "lakers-vs-celtics": {
+  "rounds": 1,
+  "wins": {
+   "Lakers": 1
+  }
  }
 }

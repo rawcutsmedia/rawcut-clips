@@ -1,0 +1,24 @@
+{
+ "title": "Man United vs Man City: Who wins the derby?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "escape",
+ "matchup": "man-utd-vs-man-city",
+ "category": "sports",
+ "sides": [
+  "Man United",
+  "Man City"
+ ],
+ "winner": "Man City",
+ "round": 1,
+ "series": {
+  "Man City": 1
+ },
+ "seed": 631694624,
+ "duration": 18.47,
+ "winner_at": 15.67,
+ "topic_tag": "#football",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}
