@@ -509,11 +509,7 @@ def render_race(sim, meta, out_mp4, wav):
         g0 = int((cam // 160) * 160)
         for gy in range(g0, int(cam + H) + 160, 160):
             pygame.draw.line(surf, (26, 26, 46), (WALL_L, sy(gy)), (WALL_R, sy(gy)), 1)
-        # stage labels
-        for ly, name in course["labels"]:
-            if -80 < sy(ly) < H:
-                blit_lbl = txt.render(name, 40, color=(70, 70, 110), outline=0)
-                surf.blit(blit_lbl, (WALL_L + 24, sy(ly) + 6))
+        # (stage names stay in course["labels"] for logs only; viewers never see them)
         # events -> effects
         for typ, d in ev_by_f.get(f, []):
             if typ in ("peg", "bump", "ramp", "spin", "slide") and len(ripples) < 50:
