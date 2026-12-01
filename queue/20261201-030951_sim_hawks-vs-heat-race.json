@@ -1,0 +1,26 @@
+{
+ "title": "Hawks vs Heat: Who wins tonight?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "hawks-vs-heat-2026-12-01",
+ "category": "sports",
+ "sides": [
+  "Hawks",
+  "Heat"
+ ],
+ "winner": "Hawks",
+ "round": 1,
+ "series": {
+  "Hawks": 1
+ },
+ "seed": 599349520,
+ "duration": 24.78,
+ "winner_at": 22.18,
+ "topic_tag": "#nba",
+ "post_on": "2026-12-01",
+ "kickoff": "19:30",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

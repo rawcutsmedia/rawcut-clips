@@ -1,0 +1,26 @@
+{
+ "title": "Chiefs vs Rams: Who wins Thursday night?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "chiefs-vs-rams-2026-12-03",
+ "category": "sports",
+ "sides": [
+  "Chiefs",
+  "Rams"
+ ],
+ "winner": "Rams",
+ "round": 1,
+ "series": {
+  "Rams": 1
+ },
+ "seed": 870778320,
+ "duration": 21.72,
+ "winner_at": 19.12,
+ "topic_tag": "#nfl",
+ "post_on": "2026-12-03",
+ "kickoff": "20:15",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

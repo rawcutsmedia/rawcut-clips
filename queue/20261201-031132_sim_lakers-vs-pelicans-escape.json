@@ -1,0 +1,26 @@
+{
+ "title": "Lakers vs Pelicans: Who wins tonight?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "escape",
+ "matchup": "lakers-vs-pelicans-2026-12-02",
+ "category": "sports",
+ "sides": [
+  "Lakers",
+  "Pelicans"
+ ],
+ "winner": "Pelicans",
+ "round": 1,
+ "series": {
+  "Pelicans": 1
+ },
+ "seed": 153138514,
+ "duration": 11.82,
+ "winner_at": 9.62,
+ "topic_tag": "#nba",
+ "post_on": "2026-12-02",
+ "kickoff": "20:00",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

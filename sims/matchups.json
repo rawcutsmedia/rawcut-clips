@@ -1262,6 +1262,166 @@
      "skin": "stripe:#9d4dff,#36e2ff"
     }
    ]
+  },
+  {
+   "id": "duke-vs-florida-2026-12-01",
+   "title": "Duke vs Florida",
+   "question": "Who wins tonight?",
+   "category": "sports",
+   "tag": "#collegebasketball",
+   "event_date": "2026-12-01",
+   "kickoff": "21:30",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Duke",
+     "color": "#003087"
+    },
+    {
+     "name": "Florida",
+     "color": "#fa4616"
+    }
+   ]
+  },
+  {
+   "id": "knicks-vs-bulls-2026-12-01",
+   "title": "Knicks vs Bulls",
+   "question": "Who wins tonight?",
+   "category": "sports",
+   "tag": "#nba",
+   "event_date": "2026-12-01",
+   "kickoff": "20:00",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Knicks",
+     "color": "#006bb6"
+    },
+    {
+     "name": "Bulls",
+     "color": "#ce1141"
+    }
+   ]
+  },
+  {
+   "id": "hawks-vs-heat-2026-12-01",
+   "title": "Hawks vs Heat",
+   "question": "Who wins tonight?",
+   "category": "sports",
+   "tag": "#nba",
+   "event_date": "2026-12-01",
+   "kickoff": "19:30",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Hawks",
+     "color": "#e03a3e"
+    },
+    {
+     "name": "Heat",
+     "color": "#98002e"
+    }
+   ]
+  },
+  {
+   "id": "kentucky-vs-virginia-2026-12-02",
+   "title": "Kentucky vs Virginia",
+   "question": "Who wins tonight?",
+   "category": "sports",
+   "tag": "#collegebasketball",
+   "event_date": "2026-12-02",
+   "kickoff": "19:15",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Kentucky",
+     "color": "#0033a0"
+    },
+    {
+     "name": "Virginia",
+     "color": "#f84c1e"
+    }
+   ]
+  },
+  {
+   "id": "lakers-vs-pelicans-2026-12-02",
+   "title": "Lakers vs Pelicans",
+   "question": "Who wins tonight?",
+   "category": "sports",
+   "tag": "#nba",
+   "event_date": "2026-12-02",
+   "kickoff": "20:00",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Lakers",
+     "color": "#552583"
+    },
+    {
+     "name": "Pelicans",
+     "color": "#85714d"
+    }
+   ]
+  },
+  {
+   "id": "knicks-vs-bucks-2026-12-02",
+   "title": "Knicks vs Bucks",
+   "question": "Who wins tonight?",
+   "category": "sports",
+   "tag": "#nba",
+   "event_date": "2026-12-02",
+   "kickoff": "20:00",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Knicks",
+     "color": "#006bb6"
+    },
+    {
+     "name": "Bucks",
+     "color": "#00471b"
+    }
+   ]
+  },
+  {
+   "id": "nuggets-vs-76ers-2026-12-02",
+   "title": "Nuggets vs 76ers",
+   "question": "Who wins tonight?",
+   "category": "sports",
+   "tag": "#nba",
+   "event_date": "2026-12-02",
+   "kickoff": "19:00",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Nuggets",
+     "color": "#fec524"
+    },
+    {
+     "name": "76ers",
+     "color": "#006bb6"
+    }
+   ]
+  },
+  {
+   "id": "cavaliers-vs-bulls-2026-12-03",
+   "title": "Cavaliers vs Bulls",
+   "question": "Who wins tonight?",
+   "category": "sports",
+   "tag": "#nba",
+   "event_date": "2026-12-03",
+   "kickoff": "20:00",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Cavaliers",
+     "color": "#860038"
+    },
+    {
+     "name": "Bulls",
+     "color": "#ce1141"
+    }
+   ]
   }
  ]
 }

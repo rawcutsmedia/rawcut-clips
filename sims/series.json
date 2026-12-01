@@ -154,5 +154,59 @@
   "wins": {
    "Knicks": 1
   }
+ },
+ "hawks-vs-heat-2026-12-01": {
+  "rounds": 1,
+  "wins": {
+   "Hawks": 1
+  }
+ },
+ "knicks-vs-bulls-2026-12-01": {
+  "rounds": 1,
+  "wins": {
+   "Bulls": 1
+  }
+ },
+ "duke-vs-florida-2026-12-01": {
+  "rounds": 1,
+  "wins": {
+   "Duke": 1
+  }
+ },
+ "nuggets-vs-76ers-2026-12-02": {
+  "rounds": 1,
+  "wins": {
+   "Nuggets": 1
+  }
+ },
+ "kentucky-vs-virginia-2026-12-02": {
+  "rounds": 1,
+  "wins": {
+   "Kentucky": 1
+  }
+ },
+ "lakers-vs-pelicans-2026-12-02": {
+  "rounds": 1,
+  "wins": {
+   "Pelicans": 1
+  }
+ },
+ "knicks-vs-bucks-2026-12-02": {
+  "rounds": 1,
+  "wins": {
+   "Knicks": 1
+  }
+ },
+ "cavaliers-vs-bulls-2026-12-03": {
+  "rounds": 1,
+  "wins": {
+   "Cavaliers": 1
+  }
+ },
+ "chiefs-vs-rams-2026-12-03": {
+  "rounds": 1,
+  "wins": {
+   "Rams": 1
+  }
  }
 }
