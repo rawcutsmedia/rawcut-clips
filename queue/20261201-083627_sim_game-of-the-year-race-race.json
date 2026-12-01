@@ -1,0 +1,30 @@
+{
+ "title": "Game of the Year Race: Who should win GOTY?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "goty-2026",
+ "category": "gaming",
+ "sides": [
+  "GTA VI",
+  "007 First Light",
+  "Control Resonant",
+  "Phantom Blade Zero",
+  "RE Requiem",
+  "Ocarina of Time"
+ ],
+ "winner": "GTA VI",
+ "round": 1,
+ "series": {
+  "GTA VI": 1
+ },
+ "seed": 977833654,
+ "duration": 24.8,
+ "winner_at": 22.2,
+ "topic_tag": "#thegameawards",
+ "post_on": null,
+ "kickoff": null,
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

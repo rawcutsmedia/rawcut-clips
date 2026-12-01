@@ -489,6 +489,7 @@ def render_race(sim, meta, out_mp4, wav):
     question = txt.render(meta["question"].upper(), 56, color=(255, 214, 64), outline=5)
     mode = "FIRST BALL HOME WINS IT FOR ITS TEAM" if team else "FIRST ACROSS THE FINISH WINS"
     subline = txt.fit(f"{mode}  ·  ROUND {meta['round']}", 960, 34, color=(200, 200, 215), outline=3)
+    note_img = txt.render(meta["note"].upper(), 30, color=(170, 170, 190), outline=3) if meta.get("note") else None
     parts, ripples, floats, trails = [], [], [], [[] for _ in roster]
     cam = 0.0
     ff = SM.ffmpeg_exe()
@@ -609,6 +610,8 @@ def render_race(sim, meta, out_mp4, wav):
         blit_center(surf, title, W / 2, 140)
         blit_center(surf, question, W / 2, 232)
         blit_center(surf, subline, W / 2, 290)
+        if note_img is not None:
+            blit_center(surf, note_img, W / 2, H - 470)
         xs = [190, 540, 890]
         for place, k in enumerate(st["order"][:3]):
             name = sides[roster[k]]["name"]

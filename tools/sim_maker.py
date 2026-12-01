@@ -729,7 +729,8 @@ def matchups(include_past=False):
     """Active matchups. Game-day ones (with 'event_date') drop out once their day has passed."""
     today = today_local()
     return {m["id"]: m for m in load_json(SIMS / "matchups.json", {"matchups": []})["matchups"]
-            if m.get("active", True) and (include_past or m.get("event_date", "9999") >= today)}
+            if m.get("active", True) and (include_past or (m.get("event_date", "9999") >= today
+                                                            and m.get("until", "9999") >= today))}
 
 
 def log_rows():
@@ -779,8 +780,16 @@ def pick_next(rows, count, rng):
 
 def pick_sides(m, seed):
     """A 'pool' matchup draws `pick` sides at random from its pool for each video."""
+    rng = random.Random(seed)
+    if m.get("pool") and m.get("pick_by_group"):
+        groups = {}
+        for x in m["pool"]:
+            groups.setdefault(x.get("group", ""), []).append(x)
+        picked = [x for g in sorted(groups) for x in rng.sample(groups[g], min(m["pick_by_group"], len(groups[g])))]
+        rng.shuffle(picked)
+        return picked
     if m.get("pool"):
-        return random.Random(seed).sample(m["pool"], min(m.get("pick", 8), len(m["pool"])))
+        return rng.sample(m["pool"], min(m.get("pick", 8), len(m["pool"])))
     return m["sides"]
 
 
@@ -803,7 +812,8 @@ def make(m, fmt, out_dir, seed=None, use_series=True):
         lead = max(wins.items(), key=lambda kv: kv[1])
         series_line = f"MOST WINS: {lead[0]} ({lead[1]})".upper() if rnd > 1 else ""
     meta = {"title": m["title"], "question": m.get("question", "Who wins?"), "sides": sides,
-            "round": rnd, "series_line": series_line if rnd > 1 or len(sides) == 2 else ""}
+            "round": rnd, "series_line": series_line if rnd > 1 or len(sides) == 2 else "",
+            "note": m.get("note", "")}
     cfg = load_config()
     now = datetime.now(ZoneInfo(cfg.get("timezone", "America/New_York")))
     out_dir = Path(out_dir)
@@ -860,7 +870,7 @@ def rerender(video):
         lead = max(wins.items(), key=lambda kv: kv[1])
         series_line = f"MOST WINS: {lead[0]} ({lead[1]})".upper() if side["round"] > 1 else ""
     meta = {"title": m["title"], "question": m.get("question", "Who wins?"), "sides": sides,
-            "round": side["round"], "series_line": series_line}
+            "round": side["round"], "series_line": series_line, "note": m.get("note", "")}
     tmp = mp4.with_name(mp4.stem + ".new.mp4")
     with tempfile.TemporaryDirectory() as td:
         wav = Path(td) / "a.wav"

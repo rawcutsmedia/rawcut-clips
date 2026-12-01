@@ -48,9 +48,9 @@
   }
  },
  "gta6-vs-gta5": {
-  "rounds": 1,
+  "rounds": 2,
   "wins": {
-   "GTA 6": 1
+   "GTA 6": 2
   }
  },
  "alabama-vs-auburn": {
@@ -207,6 +207,36 @@
   "rounds": 1,
   "wins": {
    "Rams": 1
+  }
+ },
+ "2028-race": {
+  "rounds": 1,
+  "wins": {
+   "Trump Jr.": 1
+  }
+ },
+ "dems-vs-reps": {
+  "rounds": 1,
+  "wins": {
+   "Democrats": 1
+  }
+ },
+ "avengers-vs-dune": {
+  "rounds": 1,
+  "wins": {
+   "Dune": 1
+  }
+ },
+ "goty-2026": {
+  "rounds": 1,
+  "wins": {
+   "GTA VI": 1
+  }
+ },
+ "ai-race": {
+  "rounds": 1,
+  "wins": {
+   "Meta AI": 1
   }
  }
 }

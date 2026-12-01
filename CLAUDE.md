@@ -1,10 +1,11 @@
 # Rawcut Media: automated posting (instructions for Claude)
 
 This repo runs the Rawcut Media accounts. Since Nov 27, 2026 the content is **original
-physics-simulation battles and races** (campaign `sim-battles`): rival sides as balls (GTA 6 vs
-GTA 5, sports rivalries, foods, friendly country rivalries) fighting or racing in code-drawn arenas
-with synthesized sound, made by `tools/sim_maker.py` entirely in the cloud. Viewers pick a side and
-the physics decides. Earlier formats (scary stories, Clix GTA clips) are paused. Scheduled Claude
+physics-simulation battles and races** (campaign `sim-battles`), made by `tools/sim_maker.py`
+entirely in the cloud. Since Dec 1, 2026 (the user's call) the sides are only **current,
+attention-grabbing topics**: today's big games, politicians in the news (balanced, see the Never
+list), big releases and awards, the week's viral debates. Countries and generic matchups are retired.
+Viewers pick a side and the physics decides. Earlier formats (scary stories, Clix GTA clips) are paused. Scheduled Claude
 runs (the "clip factory job", the "morning job" and the "evening job") follow this file exactly. They run unattended: don't ask questions, make the safe
 choice, and report what you did in the final message and the email.
 
@@ -44,9 +45,13 @@ Goal: keep at least `factory.min_queue_days` × `clips_per_day` videos in `queue
    campaign to make videos for."
 
 S1. Set up: `pip install -q pygame-ce numpy imageio-ffmpeg pymunk`.
-S2. Learn first: read the `## Simulations` section of `insights.md`. **Game-day videos are what
+S2. Learn first: read the `## Simulations` section of `insights.md`. **Current topics are what
     get views** (Nov 28: the two posted on game day got 1,741 and 461 views; evergreen matchups got
-    0–281). Every run, web-search the biggest games of the next 3 days (NFL, college football and
+    0–281). Every run, also web-search what's in the news this week and keep 4–6 non-game topical
+    matchups active in `sims/matchups.json` (with an `until` date): politicians making headlines
+    (a balanced pack, never just one party), big releases and premieres, awards shows, viral
+    debates, big tech news. Retire ones whose moment has passed. Verify every fact on a news page.
+    Also web-search the biggest games of the next 3 days (NFL, college football and
     basketball, NBA, big soccer matches; also big game launches and holidays) and add each one not
     yet in `sims/matchups.json` as a game-day matchup: `event_date` (YYYY-MM-DD, local),
     `kickoff` (HH:MM, local), team names and colors, `tag` (e.g. `#nfl`), `priority` 3, following
@@ -184,7 +189,9 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
   of 8 words or fewer that names the sides and invites a pick, then the hashtags. Alternate two
   styles and record which one in the features: `question` ("GTA 6 or GTA 5, who's your pick?") and
   `take` ("Pineapple on pizza is about to be settled 🍍"). Game-day sims name the game and when
-  ("Chiefs or Rams tonight, who's your pick? 🏈"). Never reveal the winner, never claim the
+  ("Chiefs or Rams tonight, who's your pick? 🏈"). Political sims stay neutral and playful
+  ("8 names, one finish line. Who's your pick? 🏁"), never "who will win" an election, never a
+  dig at a person or party. Never reveal the winner, never claim the
   result is rigged, predicted or "scientific", and keep it a friendly rivalry (campaign
   `caption_rules`). Hashtags: `#simulation`, 1–2 rotated `core` tags, and the sidecar's `topic_tag`
   (e.g. `#gta6`, `#nfl`, `#countryballs`); YouTube adds `#shorts` last. YouTube title:
@@ -421,7 +428,13 @@ each link on Content Rewards within 30 minutes. Runs unattended; the user does n
 - Never delete or move files on the user's computer.
 - Never post a GTA clip for a streamer without an active `gta6-*` campaign for that streamer.
 - Never choose, re-roll or edit a simulation to get a particular winner, and never say a result was
-  rigged or predicted. Simulation matchups stay friendly rivalries: no wars or real conflicts,
-  politics, religion, ethnic groups or real individual people.
+  rigged or predicted.
+- Real people in simulations (politicians, celebrities, streamers, athletes; the user's call, Dec 1):
+  names and colours only, never photos, likenesses or logos; race or escape formats only, never a
+  battle where they damage each other; no insults, fake quotes or claims about them. Political
+  matchups are balanced (equal numbers per party via `pick_by_group`), carry the on-screen note "Just
+  for fun · random physics", and are never framed as a poll, a prediction, or anything about how,
+  when or whether to vote. Never wars, attacks, tragedies, religion, ethnic groups or private
+  individuals.
 - Never submit a story video (AI-narrated) to a streamer campaign, and never add AI voice or AI
   visuals to a stream clip: campaigns like Reach ban accounts for AI content.

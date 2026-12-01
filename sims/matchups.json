@@ -1,5 +1,5 @@
 {
- "_how_to_use": "Matchups for tools/sim_maker.py. Keep them friendly rivalries people love to argue about: games, teams, foods, brands, seasons, friendly country/state rivalries. Never real wars or conflicts, politics, religion, ethnic groups, or real individual people. Names only (no logos). 'priority' puts a matchup first while it's topical; 'tag' is the by_topic hashtag; 'formats' limits it to battle and/or escape. Game-day matchups carry 'event_date' (YYYY-MM-DD, local) and 'kickoff' (HH:MM, local): one video per event, posted on that day about 2 hours before kickoff; after the event they're skipped automatically. Race packs ('formats': ['race']) draw 'pick' sides from a 'pool' per video. Any side may carry a 'skin': a flag or team pattern for race balls (v:/h:/hw:/v2:/hc: stripes, nordic:, disc:, cross:, stripe:main,band, half:, or usa/uk/brazil/canada/mexico/argentina/india/swiss).",
+ "_how_to_use": "Matchups for tools/sim_maker.py. Since Dec 1, 2026 (the user's call) only CURRENT and attention-grabbing topics: today's big games (event_date/kickoff), politicians in the news, big releases and awards, viral debates of the week. Generic evergreen ones (countries, foods, seasons, brands) are retired (active: false). Topical ones carry 'until' (YYYY-MM-DD) and drop out after it. Real people (politicians, celebrities, streamers, athletes): names and colours only, no photos or logos; formats ['race'] or ['race','escape'], never 'battle'; never insults or fake quotes. Political packs: equal numbers from each party via 'group' + 'pick_by_group', and 'note': 'Just for fun \u00b7 random physics'. Never wars, attacks, tragedies, religion, ethnic groups or private individuals. 'priority' 2-3 puts a matchup first while it's hot. Game-day matchups: one video per event, posted on event_date ~2 h before kickoff. Pools: 'pool' + 'pick'. Skins: 'skin' = flag or team pattern for race balls (stripe:main,band etc.).",
  "matchups": [
   {
    "id": "gta6-vs-gta5",
@@ -17,7 +17,12 @@
      "color": "#3fae4a"
     }
    ],
-   "priority": 3
+   "priority": 3,
+   "formats": [
+    "race",
+    "battle",
+    "escape"
+   ]
   },
   {
    "id": "ps-xbox-nintendo",
@@ -39,7 +44,8 @@
      "color": "#e60012"
     }
    ],
-   "priority": 2
+   "priority": 2,
+   "active": false
   },
   {
    "id": "fortnite-minecraft-roblox",
@@ -61,7 +67,8 @@
      "color": "#e2231a"
     }
    ],
-   "priority": 1
+   "priority": 1,
+   "active": false
   },
   {
    "id": "cod-vs-battlefield",
@@ -78,7 +85,8 @@
      "name": "Battlefield",
      "color": "#1f6feb"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "pc-vs-console",
@@ -95,7 +103,8 @@
      "name": "Console",
      "color": "#ff3d3d"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "michigan-vs-ohio-state",
@@ -112,7 +121,8 @@
      "name": "Ohio State",
      "color": "#bb0000"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "alabama-vs-auburn",
@@ -129,7 +139,8 @@
      "name": "Auburn",
      "color": "#f26522"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "cowboys-vs-eagles",
@@ -146,7 +157,8 @@
      "name": "Eagles",
      "color": "#0b8f87"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "chiefs-vs-bills",
@@ -163,7 +175,8 @@
      "name": "Bills",
      "color": "#2850c8"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "packers-vs-bears",
@@ -180,7 +193,8 @@
      "name": "Bears",
      "color": "#c83803"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "lakers-vs-celtics",
@@ -197,7 +211,8 @@
      "name": "Celtics",
      "color": "#00a04a"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "yankees-vs-red-sox",
@@ -214,7 +229,8 @@
      "name": "Red Sox",
      "color": "#bd3039"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "real-madrid-vs-barcelona",
@@ -231,7 +247,8 @@
      "name": "Barcelona",
      "color": "#a50044"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "man-utd-vs-man-city",
@@ -248,7 +265,8 @@
      "name": "Man City",
      "color": "#6cabdd"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "usa-canada-mexico",
@@ -273,7 +291,8 @@
      "skin": "mexico"
     }
    ],
-   "priority": 1
+   "priority": 1,
+   "active": false
   },
   {
    "id": "brazil-vs-argentina",
@@ -292,7 +311,8 @@
      "color": "#75aadb",
      "skin": "argentina"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "england-vs-france",
@@ -311,7 +331,8 @@
      "color": "#2b50c8",
      "skin": "v:#0055a4,#ffffff,#ef4135"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "europe-four",
@@ -340,7 +361,8 @@
      "color": "#dd0000",
      "skin": "h:#000000,#dd0000,#ffce00"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "australia-vs-new-zealand",
@@ -357,7 +379,8 @@
      "name": "New Zealand",
      "color": "#e6e6e6"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "texas-vs-california",
@@ -374,7 +397,8 @@
      "name": "California",
      "color": "#f2b705"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "florida-vs-california",
@@ -391,7 +415,8 @@
      "name": "California",
      "color": "#f2b705"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "pineapple-pizza",
@@ -409,7 +434,8 @@
      "color": "#ff4d4d"
     }
    ],
-   "priority": 2
+   "priority": 2,
+   "active": false
   },
   {
    "id": "pizza-burger-tacos",
@@ -430,7 +456,8 @@
      "name": "Tacos",
      "color": "#ffd23f"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "coke-vs-pepsi",
@@ -447,7 +474,8 @@
      "name": "Pepsi",
      "color": "#2457c5"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "fast-food-three",
@@ -468,7 +496,8 @@
      "name": "Wendy's",
      "color": "#e2203d"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "cats-vs-dogs",
@@ -486,7 +515,8 @@
      "color": "#b07a4a"
     }
    ],
-   "priority": 1
+   "priority": 1,
+   "active": false
   },
   {
    "id": "iphone-vs-android",
@@ -504,7 +534,8 @@
      "color": "#3ddc84"
     }
    ],
-   "priority": 1
+   "priority": 1,
+   "active": false
   },
   {
    "id": "marvel-vs-dc",
@@ -521,7 +552,8 @@
      "name": "DC",
      "color": "#0476f2"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "christmas-vs-halloween",
@@ -539,7 +571,8 @@
      "color": "#ff7518"
     }
    ],
-   "priority": 1
+   "priority": 1,
+   "active": false
   },
   {
    "id": "summer-vs-winter",
@@ -556,7 +589,8 @@
      "name": "Winter",
      "color": "#8ecae6"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "cereal-or-milk-first",
@@ -573,7 +607,8 @@
      "name": "Milk",
      "color": "#f1f1f1"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "nike-vs-adidas",
@@ -590,7 +625,8 @@
      "name": "Adidas",
      "color": "#3d7cff"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "real-vs-fake-tree",
@@ -608,7 +644,8 @@
      "color": "#c0c0c0"
     }
    ],
-   "priority": 2
+   "priority": 2,
+   "active": false
   },
   {
    "id": "panthers-vs-buccaneers-2026-11-30",
@@ -949,7 +986,8 @@
      "color": "#009b3a",
      "skin": "brazil"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "nfl-race",
@@ -1035,7 +1073,8 @@
      "color": "#00338d",
      "skin": "stripe:#00338d,#c60c30"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "nba-race",
@@ -1110,7 +1149,8 @@
      "color": "#007a33",
      "skin": "stripe:#007a33,#ffffff"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "fast-food-race",
@@ -1185,7 +1225,8 @@
      "color": "#d62300",
      "skin": "stripe:#d62300,#f5ebdc"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "video-game-race",
@@ -1261,7 +1302,8 @@
      "color": "#9d4dff",
      "skin": "stripe:#9d4dff,#36e2ff"
     }
-   ]
+   ],
+   "active": false
   },
   {
    "id": "duke-vs-florida-2026-12-01",
@@ -1420,6 +1462,224 @@
     {
      "name": "Bulls",
      "color": "#ce1141"
+    }
+   ]
+  },
+  {
+   "id": "2028-race",
+   "title": "2028 Ball Race",
+   "question": "Who's your pick?",
+   "category": "politics",
+   "tag": "#politics",
+   "formats": [
+    "race"
+   ],
+   "note": "Just for fun \u00b7 random physics",
+   "priority": 3,
+   "pick_by_group": 4,
+   "pool": [
+    {
+     "name": "Harris",
+     "color": "#1a5fb4",
+     "skin": "stripe:#1a5fb4,#ffffff",
+     "group": "D"
+    },
+    {
+     "name": "Newsom",
+     "color": "#3584e4",
+     "skin": "stripe:#3584e4,#ffffff",
+     "group": "D"
+    },
+    {
+     "name": "AOC",
+     "color": "#2a6fdb",
+     "skin": "stripe:#2a6fdb,#ffffff",
+     "group": "D"
+    },
+    {
+     "name": "Buttigieg",
+     "color": "#62a0ea",
+     "skin": "stripe:#62a0ea,#ffffff",
+     "group": "D"
+    },
+    {
+     "name": "Ossoff",
+     "color": "#1c71d8",
+     "skin": "stripe:#1c71d8,#ffffff",
+     "group": "D"
+    },
+    {
+     "name": "Vance",
+     "color": "#c01c28",
+     "skin": "stripe:#c01c28,#ffffff",
+     "group": "R"
+    },
+    {
+     "name": "Rubio",
+     "color": "#e01b24",
+     "skin": "stripe:#e01b24,#ffffff",
+     "group": "R"
+    },
+    {
+     "name": "DeSantis",
+     "color": "#a51d2d",
+     "skin": "stripe:#a51d2d,#ffffff",
+     "group": "R"
+    },
+    {
+     "name": "Trump Jr.",
+     "color": "#f66151",
+     "skin": "stripe:#f66151,#ffffff",
+     "group": "R"
+    }
+   ],
+   "source": "Emerson poll Nov 14-16, 2026; NYT/Siena Oct 12-19, 2026 (via 2028tracker.com, Yahoo News)"
+  },
+  {
+   "id": "dems-vs-reps",
+   "title": "Democrats vs Republicans",
+   "question": "Which side wins?",
+   "category": "politics",
+   "tag": "#politics",
+   "formats": [
+    "race"
+   ],
+   "note": "Just for fun \u00b7 random physics",
+   "priority": 2,
+   "sides": [
+    {
+     "name": "Democrats",
+     "color": "#1a5fb4",
+     "skin": "stripe:#1a5fb4,#ffffff"
+    },
+    {
+     "name": "Republicans",
+     "color": "#c01c28",
+     "skin": "stripe:#c01c28,#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "avengers-vs-dune",
+   "title": "Avengers: Doomsday vs Dune 3",
+   "question": "Who wins Dunesday?",
+   "category": "movies",
+   "tag": "#dunesday",
+   "formats": [
+    "race",
+    "battle"
+   ],
+   "priority": 3,
+   "until": "2026-12-19",
+   "sides": [
+    {
+     "name": "Avengers",
+     "color": "#c8102e",
+     "skin": "stripe:#c8102e,#ffd23f"
+    },
+    {
+     "name": "Dune",
+     "color": "#d4a056",
+     "skin": "stripe:#d4a056,#3b2a1a"
+    }
+   ],
+   "source": "Both open Dec 18, 2026 (AOL/Cosmopolitan)"
+  },
+  {
+   "id": "goty-2026",
+   "title": "Game of the Year Race",
+   "question": "Who should win GOTY?",
+   "category": "gaming",
+   "tag": "#thegameawards",
+   "formats": [
+    "race"
+   ],
+   "priority": 3,
+   "until": "2026-12-10",
+   "sides": [
+    {
+     "name": "GTA VI",
+     "color": "#ff4fa3",
+     "skin": "stripe:#ff4fa3,#36e2ff"
+    },
+    {
+     "name": "007 First Light",
+     "color": "#1f1f1f",
+     "skin": "stripe:#1f1f1f,#d4af37"
+    },
+    {
+     "name": "Control Resonant",
+     "color": "#b00020",
+     "skin": "stripe:#b00020,#f2f2f2"
+    },
+    {
+     "name": "Phantom Blade Zero",
+     "color": "#4b4b4b",
+     "skin": "stripe:#4b4b4b,#e03c31"
+    },
+    {
+     "name": "RE Requiem",
+     "color": "#6a0dad",
+     "skin": "stripe:#6a0dad,#c0c0c0"
+    },
+    {
+     "name": "Ocarina of Time",
+     "color": "#2e8b57",
+     "skin": "stripe:#2e8b57,#d4af37"
+    }
+   ],
+   "source": "The Game Awards 2026 GOTY nominees; show Dec 10 (Inven Global)"
+  },
+  {
+   "id": "ai-race",
+   "title": "AI Chatbot Race",
+   "question": "Which AI wins?",
+   "category": "tech",
+   "tag": "#ai",
+   "formats": [
+    "race"
+   ],
+   "priority": 2,
+   "sides": [
+    {
+     "name": "ChatGPT",
+     "color": "#10a37f",
+     "skin": "stripe:#10a37f,#ffffff"
+    },
+    {
+     "name": "Claude",
+     "color": "#d97757",
+     "skin": "stripe:#d97757,#f5efe6"
+    },
+    {
+     "name": "Gemini",
+     "color": "#4285f4",
+     "skin": "stripe:#4285f4,#a142f4"
+    },
+    {
+     "name": "Grok",
+     "color": "#1a1a1a",
+     "skin": "stripe:#1a1a1a,#ffffff"
+    },
+    {
+     "name": "Meta AI",
+     "color": "#0866ff",
+     "skin": "stripe:#0866ff,#ffffff"
+    },
+    {
+     "name": "Copilot",
+     "color": "#7fba00",
+     "skin": "stripe:#7fba00,#00a4ef"
+    },
+    {
+     "name": "DeepSeek",
+     "color": "#4d6bfe",
+     "skin": "stripe:#4d6bfe,#ffffff"
+    },
+    {
+     "name": "Perplexity",
+     "color": "#20808d",
+     "skin": "stripe:#20808d,#ffffff"
     }
    ]
   }

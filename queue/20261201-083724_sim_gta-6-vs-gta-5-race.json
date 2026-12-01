@@ -1,0 +1,26 @@
+{
+ "title": "GTA 6 vs GTA 5: Which GTA wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "gta6-vs-gta5",
+ "category": "gaming",
+ "sides": [
+  "GTA 6",
+  "GTA 5"
+ ],
+ "winner": "GTA 6",
+ "round": 2,
+ "series": {
+  "GTA 6": 2
+ },
+ "seed": 382523291,
+ "duration": 26.37,
+ "winner_at": 23.77,
+ "topic_tag": "#gta6",
+ "post_on": null,
+ "kickoff": null,
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}
