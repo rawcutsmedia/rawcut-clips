@@ -1,5 +1,5 @@
 {
- "_how_to_use": "Matchups for tools/sim_maker.py. Keep them friendly rivalries people love to argue about: games, teams, foods, brands, seasons, friendly country/state rivalries. Never real wars or conflicts, politics, religion, ethnic groups, or real individual people. Names only (no logos). 'priority' puts a matchup first while it's topical; 'tag' is the by_topic hashtag; 'formats' limits it to battle and/or escape.",
+ "_how_to_use": "Matchups for tools/sim_maker.py. Keep them friendly rivalries people love to argue about: games, teams, foods, brands, seasons, friendly country/state rivalries. Never real wars or conflicts, politics, religion, ethnic groups, or real individual people. Names only (no logos). 'priority' puts a matchup first while it's topical; 'tag' is the by_topic hashtag; 'formats' limits it to battle and/or escape. Game-day matchups carry 'event_date' (YYYY-MM-DD, local) and 'kickoff' (HH:MM, local): one video per event, posted on that day about 2 hours before kickoff; after the event they're skipped automatically.",
  "matchups": [
   {
    "id": "gta6-vs-gta5",
@@ -598,6 +598,206 @@
     }
    ],
    "priority": 2
+  },
+  {
+   "id": "panthers-vs-buccaneers-2026-11-30",
+   "title": "Panthers vs Buccaneers",
+   "question": "Who wins tonight?",
+   "category": "sports",
+   "tag": "#nfl",
+   "event_date": "2026-11-30",
+   "kickoff": "20:15",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Panthers",
+     "color": "#0085ca"
+    },
+    {
+     "name": "Buccaneers",
+     "color": "#d50a0a"
+    }
+   ]
+  },
+  {
+   "id": "chiefs-vs-rams-2026-12-03",
+   "title": "Chiefs vs Rams",
+   "question": "Who wins Thursday night?",
+   "category": "sports",
+   "tag": "#nfl",
+   "event_date": "2026-12-03",
+   "kickoff": "20:15",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Chiefs",
+     "color": "#e31837"
+    },
+    {
+     "name": "Rams",
+     "color": "#2a5cc4"
+    }
+   ]
+  },
+  {
+   "id": "texas-tech-vs-utah-2026-12-04",
+   "title": "Texas Tech vs Utah",
+   "question": "Who wins the Big 12?",
+   "category": "sports",
+   "tag": "#collegefootball",
+   "event_date": "2026-12-04",
+   "kickoff": "20:00",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Texas Tech",
+     "color": "#cc0000"
+    },
+    {
+     "name": "Utah",
+     "color": "#f2f2f2"
+    }
+   ]
+  },
+  {
+   "id": "texas-vs-georgia-2026-12-05",
+   "title": "Texas vs Georgia",
+   "question": "Who wins the SEC?",
+   "category": "sports",
+   "tag": "#collegefootball",
+   "event_date": "2026-12-05",
+   "kickoff": "16:00",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Texas",
+     "color": "#bf5700"
+    },
+    {
+     "name": "Georgia",
+     "color": "#ba0c2f"
+    }
+   ]
+  },
+  {
+   "id": "ucla-vs-indiana-2026-12-05",
+   "title": "UCLA vs Indiana",
+   "question": "Who wins the Big Ten?",
+   "category": "sports",
+   "tag": "#collegefootball",
+   "event_date": "2026-12-05",
+   "kickoff": "20:00",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "UCLA",
+     "color": "#2d68c4"
+    },
+    {
+     "name": "Indiana",
+     "color": "#990000"
+    }
+   ]
+  },
+  {
+   "id": "wake-forest-vs-miami-2026-12-05",
+   "title": "Wake Forest vs Miami",
+   "question": "Who wins the ACC?",
+   "category": "sports",
+   "tag": "#collegefootball",
+   "event_date": "2026-12-05",
+   "kickoff": "12:00",
+   "priority": 2,
+   "sides": [
+    {
+     "name": "Wake Forest",
+     "color": "#9e7e38"
+    },
+    {
+     "name": "Miami",
+     "color": "#f47321"
+    }
+   ]
+  },
+  {
+   "id": "bills-vs-patriots-2026-12-06",
+   "title": "Bills vs Patriots",
+   "question": "Who wins Sunday?",
+   "category": "sports",
+   "tag": "#nfl",
+   "event_date": "2026-12-06",
+   "kickoff": "16:25",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Bills",
+     "color": "#2850c8"
+    },
+    {
+     "name": "Patriots",
+     "color": "#c60c30"
+    }
+   ]
+  },
+  {
+   "id": "eagles-vs-cardinals-2026-12-06",
+   "title": "Eagles vs Cardinals",
+   "question": "Who wins Sunday?",
+   "category": "sports",
+   "tag": "#nfl",
+   "event_date": "2026-12-06",
+   "kickoff": "16:05",
+   "priority": 2,
+   "sides": [
+    {
+     "name": "Eagles",
+     "color": "#0b8f87"
+    },
+    {
+     "name": "Cardinals",
+     "color": "#97233f"
+    }
+   ]
+  },
+  {
+   "id": "texans-vs-steelers-2026-12-06",
+   "title": "Texans vs Steelers",
+   "question": "Who wins Sunday night?",
+   "category": "sports",
+   "tag": "#nfl",
+   "event_date": "2026-12-06",
+   "kickoff": "20:20",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Texans",
+     "color": "#2a4f9e"
+    },
+    {
+     "name": "Steelers",
+     "color": "#ffb612"
+    }
+   ]
+  },
+  {
+   "id": "cowboys-vs-seahawks-2026-12-07",
+   "title": "Cowboys vs Seahawks",
+   "question": "Who wins Monday night?",
+   "category": "sports",
+   "tag": "#nfl",
+   "event_date": "2026-12-07",
+   "kickoff": "20:15",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Cowboys",
+     "color": "#2a5cc4"
+    },
+    {
+     "name": "Seahawks",
+     "color": "#69be28"
+    }
+   ]
   }
  ]
 }

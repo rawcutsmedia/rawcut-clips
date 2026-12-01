@@ -53,8 +53,8 @@ SR = 44100
 BG_TOP, BG_BOT = (20, 20, 38), (6, 6, 12)
 FONT = str(ROOT / "fonts" / "Anton-Regular.ttf")
 SIMS = ROOT / "sims"
-WIN_HOLD = 2.8               # seconds of winner card at the end
-LEN_RANGE = (14.0, 42.0)     # keep videos short: completion and rewatches drive reach
+WIN_HOLD = 2.2               # seconds of winner card at the end
+LEN_RANGE = (9.0, 17.0)      # winner by ~12-15 s: our viewers leave at ~9 s (Nov 30 data), so keep it short
 
 
 # ---------------------------------------------------------------- helpers
@@ -122,8 +122,8 @@ def collide_pairs(balls, f, cool, events, damage_mult=None):
             if damage_mult is None:
                 events.append((f, "tap", {"x": px, "y": py, "v": an - bn}))
                 continue
-            dmg_b = round(max(3.0, ua) * 0.45 * damage_mult)
-            dmg_a = round(max(3.0, ub) * 0.45 * damage_mult)
+            dmg_b = round(max(3.0, ua) * 0.7 * damage_mult)
+            dmg_a = round(max(3.0, ub) * 0.7 * damage_mult)
             a.hp -= dmg_a
             b.hp -= dmg_b
             events.append((f, "hit", {"x": px, "y": py, "v": an - bn, "i": a.i, "j": b.i,
@@ -146,9 +146,9 @@ def sim_battle(sides, rng, max_s=LEN_RANGE[1] + WIN_HOLD):
     f, end_f, winner = 0, None, None
     while True:
         t = f / FPS
-        mult = 1.0 if t < 22 else 1.6 if t < 32 else 2.6
-        if t > 26:
-            R = max(300.0, R - 0.3)
+        mult = 1.0 if t < 10 else 1.8 if t < 16 else 3.0
+        if t > 12:
+            R = max(300.0, R - 0.5)
         for _ in range(SUB):
             for b in balls:
                 if b.alive:
@@ -203,7 +203,7 @@ def sim_battle(sides, rng, max_s=LEN_RANGE[1] + WIN_HOLD):
 
 
 def sim_escape(sides, rng, max_s=LEN_RANGE[1] + WIN_HOLD):
-    n_rings = rng.choice([3, 4, 4])
+    n_rings = rng.choice([2, 3, 3])
     R_in, R_out = 170.0, 470.0
     radii = [R_in + (R_out - R_in) * k / (n_rings - 1) for k in range(n_rings)]
     spacing = (R_out - R_in) / (n_rings - 1)
@@ -229,8 +229,8 @@ def sim_escape(sides, rng, max_s=LEN_RANGE[1] + WIN_HOLD):
         t = f / FPS
         for ring in rings:
             ring["theta"] += ring["omega"]
-            if t > 22:
-                ring["half"] = min(1.15, ring["half"] + 0.0035)
+            if t > 9:
+                ring["half"] = min(1.25, ring["half"] + 0.006)
         for _ in range(SUB):
             for b in balls:
                 if not b.alive:
@@ -316,7 +316,7 @@ def simulate(fmt, sides, seed):
         secs = out["win_frame"] / FPS
         beats = [f / FPS for f, typ, _ in out["events"] if typ in ("hit", "ring") and f < out["win_frame"]]
         gaps = [b - a for a, b in zip([0.0] + beats, beats + [secs])]
-        paced = bool(beats) and beats[0] <= (3.5 if fmt == "battle" else 6.0) and max(gaps) <= (6.0 if fmt == "battle" else 9.0)
+        paced = bool(beats) and beats[0] <= (2.0 if fmt == "battle" else 4.5) and max(gaps) <= (4.0 if fmt == "battle" else 6.0)
         if paced and LEN_RANGE[0] <= secs <= LEN_RANGE[1]:
             out["seed"] = seed + k * 7919
             return out
@@ -577,7 +577,7 @@ def render(sim, meta, out_mp4, wav):
         # --- arena
         if fmt == "battle":
             R = st["arena"]
-            danger = f / FPS > 22
+            danger = f / FPS > 10
             acc = (255, 80, 90) if danger else (150, 160, 255)
             if danger:
                 acc = mix(acc, (255, 220, 220), 0.35 * (0.5 + 0.5 * math.sin(f / 5)))
@@ -671,10 +671,10 @@ def render(sim, meta, out_mp4, wav):
             if win_img is None:
                 name = txt.fit(sides[winner]["name"].upper(), 960, 170, color=colors[winner]
                                if lum(colors[winner]) > 60 else (255, 255, 255), outline=8)
-                wins = txt.render("WINS!", 140, outline=8)
+                wins = txt.render("WINNER", 100, color=(255, 214, 64), outline=7)
                 win_img = (name, wins)
             sc = min(1.0, 0.55 + k / 14 * 0.45)
-            for img, yy in ((win_img[0], 880), (win_img[1], 1060)):
+            for img, yy in ((win_img[1], 830), (win_img[0], 990)):
                 im = pygame.transform.smoothscale(img, (int(img.get_width() * sc), int(img.get_height() * sc)))
                 blit_center(surf, im, W / 2, yy)
             draw_ball(surf, txt, W / 2, 1290 + 12 * math.sin(k / 7), 95, colors[winner],
@@ -709,9 +709,15 @@ def load_json(p, default):
         return default
 
 
-def matchups():
+def today_local():
+    return datetime.now(ZoneInfo(load_config().get("timezone", "America/New_York"))).date().isoformat()
+
+
+def matchups(include_past=False):
+    """Active matchups. Game-day ones (with 'event_date') drop out once their day has passed."""
+    today = today_local()
     return {m["id"]: m for m in load_json(SIMS / "matchups.json", {"matchups": []})["matchups"]
-            if m.get("active", True)}
+            if m.get("active", True) and (include_past or m.get("event_date", "9999") >= today)}
 
 
 def log_rows():
@@ -723,7 +729,15 @@ def log_rows():
 
 def pick_next(rows, count, rng):
     """Least recently used matchups first, no category twice in a row, formats alternating."""
+    from datetime import date, timedelta
     ms = list(matchups().values())
+    made = {r["matchup"] for r in rows}
+    soon = (date.fromisoformat(today_local()) + timedelta(days=2)).isoformat()
+    # games in the next 2 days come first: one video per game, earliest kickoff first
+    events = sorted([m for m in ms if m.get("event_date") and m["event_date"] <= soon and m["id"] not in made],
+                    key=lambda m: (m["event_date"], m.get("kickoff", "")))
+    later = [m for m in ms if m.get("event_date")]
+    ms = [m for m in ms if not m.get("event_date")]
     last_used = {}
     for i, r in enumerate(rows):
         last_used[r["matchup"]] = i
@@ -731,6 +745,11 @@ def pick_next(rows, count, rng):
     ms.sort(key=lambda m: (last_used.get(m["id"], -1 - m.get("priority", 0)),))
     picks, last_cat = [], rows[-1]["category"] if rows else None
     last_fmt = rows[-1]["format"] if rows else rng.choice(["battle", "escape"])
+    for m in events[:count]:
+        fmts = m.get("formats") or ["battle", "escape"]
+        fmt = next((f for f in fmts if f != last_fmt), fmts[0])
+        picks.append((m, fmt))
+        last_fmt = fmt
     pool = ms[:]
     while len(picks) < count and pool:
         m = next((m for m in pool if m.get("category") != last_cat), pool[0])
@@ -778,7 +797,8 @@ def make(m, fmt, out_dir, seed=None, use_series=True):
             "matchup": m["id"], "category": m.get("category"), "sides": [x["name"] for x in sides],
             "winner": win_name, "round": rnd, "series": wins, "seed": sim["seed"],
             "duration": dur, "winner_at": round(sim["win_frame"] / FPS, 2),
-            "topic_tag": m.get("tag"), "ai_generated": False, "credit": None, "transcript": ""}
+            "topic_tag": m.get("tag"), "post_on": m.get("event_date"), "kickoff": m.get("kickoff"),
+            "ai_generated": False, "credit": None, "transcript": ""}
     mp4.with_suffix(".json").write_text(json.dumps(side, indent=1), encoding="utf-8")
     if use_series:   # --no-series is a test render: no series score, no log entry
         series[m["id"]] = s
@@ -798,7 +818,7 @@ def rerender(video):
     the series score and the log are not touched."""
     mp4 = Path(video)
     side = json.loads(mp4.with_suffix(".json").read_text(encoding="utf-8"))
-    m = matchups()[side["matchup"]]
+    m = matchups(include_past=True)[side["matchup"]]
     sides = m["sides"]
     rng = random.Random(side["seed"])
     sim = (sim_battle if side["format"] == "battle" else sim_escape)(sides, rng)
@@ -852,7 +872,7 @@ def main():
                   f"last={last.get(mid, '-')}")
         return
     if a.cmd == "make":
-        ms = matchups()
+        ms = matchups(include_past=True)
         if a.matchup not in ms:
             sys.exit(f"unknown matchup {a.matchup}; see: python tools/sim_maker.py list")
         m = ms[a.matchup]
