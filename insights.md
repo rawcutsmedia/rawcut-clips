@@ -1,18 +1,17 @@
 # What's working (updated by the evening job; each section daily once there's data)
 
 ## Simulations (sim-battles on @mediarawcut, started Nov 27, 2026)
-- First 10 TikTok posts (Nov 28-29, measured Nov 30): game-day sports won by far. Michigan vs
-  Ohio State on game day 1,741 views (avg watch 15.9 s, 51 likes); Alabama vs Auburn on Iron Bowl
-  day 461. Evergreen matchups 1-281 (median ~155): Summer vs Winter 281, PlayStation/Xbox/Nintendo
-  181, USA/Canada/Mexico 164, Nike vs Adidas 156, Australia vs NZ 155, pineapple pizza 117, GTA 6 vs
-  GTA 5 27, Coke vs Pepsi 1. Viewers leave at ~9 s on average, before the winner showed (15-33 s).
-- Rules (Nov 30):
-  1. Game-day videos first: 3-5 a day for the biggest games, posted ~2 hours before kickoff.
-  2. Winner by ~10-15 s (sim_maker now does this), then the WINNER card, so most viewers see it.
-  3. Evergreen matchups only fill the empty slots; retire ones under 50 views after 2 tries.
-  4. Run series (Round 2, 3...) on matchups that do well, so people follow for the rematch.
-  5. Nov 30: obstacle-course ball races added (about half of videos). Compare format race vs
-     battle vs escape once each has 5+ measured posts, and shift the mix toward the winner.
+- 14 measured posts (Dec 1): avg 235 views, but 2 game-day posts avg 1,101 vs 12 evergreen avg 90.
+  Sports 734 avg (3 posts), countries 160, lifestyle 109, gaming 69, food 59. Battle 423 avg (median
+  181, 6 posts) vs escape 93 (median 117, 8 posts); no race posts measured yet. 26-35 s videos 632
+  avg (3) vs 16-25 s 126 (11). 07:00 posts 506 avg (4), 18:00 312 (2), 12:00 0 (2). Question
+  captions 314 (9) vs take 91 (5). Weak: GTA 6 vs GTA 5 14 (2), Coke vs Pepsi 1, Nike vs Adidas 78 (2).
+- Rules (Dec 1):
+  1. Game-day videos first, 3-5 a day, posted ~2 h before kickoff; they are the only proven winner.
+  2. Make fewer escape videos; favour battles and races, and keep videos 26-35 s.
+  3. Use question captions by default; post evergreen at 07:00 and 18:00 rather than midday.
+  4. Retire GTA 6 vs GTA 5 and Coke vs Pepsi; try one new rivalry in college/pro sports.
+  5. Compare race vs battle once races have 5+ measured posts. YouTube shows 0 views so far.
 
 ## GTA clips (paused Nov 27, 2026; Clix GTA VI marathon on @mediarawcut, started Nov 18, 2026)
 - Night 1 (Nov 18, only 2 clips, so an early signal): ~46 views each; viewers left after ~5 seconds
