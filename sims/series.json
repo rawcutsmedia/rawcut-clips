@@ -89,40 +89,34 @@
    "Roblox": 1
   }
  },
+ "panthers-vs-buccaneers-2026-11-30": {
+  "rounds": 1,
+  "wins": {
+   "Buccaneers": 1
+  }
+ },
  "real-vs-fake-tree": {
   "rounds": 1,
   "wins": {
-   "Fake Tree": 1
+   "Real Tree": 1
   }
  },
- "cowboys-vs-eagles": {
+ "yankees-vs-red-sox": {
   "rounds": 1,
   "wins": {
-   "Eagles": 1
+   "Yankees": 1
   }
  },
- "marvel-vs-dc": {
-  "rounds": 1,
-  "wins": {
-   "DC": 1
-  }
- },
- "texas-vs-california": {
+ "florida-vs-california": {
   "rounds": 1,
   "wins": {
    "California": 1
   }
  },
- "chiefs-vs-bills": {
+ "man-utd-vs-man-city": {
   "rounds": 1,
   "wins": {
-   "Bills": 1
-  }
- },
- "europe-four": {
-  "rounds": 1,
-  "wins": {
-   "France": 1
+   "Man United": 1
   }
  },
  "pc-vs-console": {
@@ -131,28 +125,34 @@
    "PC": 1
   }
  },
- "man-utd-vs-man-city": {
+ "cowboys-vs-eagles": {
   "rounds": 1,
   "wins": {
-   "Man City": 1
+   "Cowboys": 1
   }
  },
- "england-vs-france": {
+ "europe-four": {
   "rounds": 1,
   "wins": {
-   "France": 1
+   "Italy": 1
   }
  },
- "lakers-vs-celtics": {
+ "real-madrid-vs-barcelona": {
   "rounds": 1,
   "wins": {
-   "Lakers": 1
+   "Real Madrid": 1
   }
  },
- "panthers-vs-buccaneers-2026-11-30": {
+ "texas-vs-california": {
   "rounds": 1,
   "wins": {
-   "Buccaneers": 1
+   "California": 1
+  }
+ },
+ "pizza-burger-tacos": {
+  "rounds": 1,
+  "wins": {
+   "Burger": 1
   }
  }
 }

@@ -1,15 +1,15 @@
 # What's working (updated by the evening job; each section daily once there's data)
 
 ## Simulations (sim-battles on @mediarawcut, started Nov 27, 2026)
-- No data of our own yet. Why this format (research, Nov 27): coded ball simulations are among the
-  few faceless formats still breaking out: @bbounce3000 (ball escapes) 52.7K followers, recent
-  videos ~7.8M views and ~69K shares each; @realsimball 45K followers from 47 videos. It's
-  hit-driven: one account with 220 videos has 547 followers, so concept and polish matter.
-- What we got before: stories ~190 views (viewers left at 8-18 s), Clix clips 44-91 views.
-- Starting rules until our numbers say otherwise:
-  1. Action from frame 1, short (15-35 s), the winner card at the end so the loop restarts.
-  2. Rivalries people argue about (GTA 6 vs GTA 5, rivalry games, pineapple pizza) over neutral ones.
-  3. Ride the week's news: topical matchups get priority (S2 in the factory job).
+- First 10 TikTok posts (Nov 28-29, measured Nov 30): game-day sports won by far. Michigan vs
+  Ohio State on game day 1,741 views (avg watch 15.9 s, 51 likes); Alabama vs Auburn on Iron Bowl
+  day 461. Evergreen matchups 1-281 (median ~155): Summer vs Winter 281, PlayStation/Xbox/Nintendo
+  181, USA/Canada/Mexico 164, Nike vs Adidas 156, Australia vs NZ 155, pineapple pizza 117, GTA 6 vs
+  GTA 5 27, Coke vs Pepsi 1. Viewers leave at ~9 s on average, before the winner showed (15-33 s).
+- Rules (Nov 30):
+  1. Game-day videos first: 3-5 a day for the biggest games, posted ~2 hours before kickoff.
+  2. Winner by ~10-15 s (sim_maker now does this), then the WINNER card, so most viewers see it.
+  3. Evergreen matchups only fill the empty slots; retire ones under 50 views after 2 tries.
   4. Run series (Round 2, 3...) on matchups that do well, so people follow for the rematch.
 
 ## GTA clips (paused Nov 27, 2026; Clix GTA VI marathon on @mediarawcut, started Nov 18, 2026)

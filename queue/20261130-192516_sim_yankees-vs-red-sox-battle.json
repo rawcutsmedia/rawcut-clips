@@ -1,0 +1,26 @@
+{
+ "title": "Yankees vs Red Sox: Who wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "battle",
+ "matchup": "yankees-vs-red-sox",
+ "category": "sports",
+ "sides": [
+  "Yankees",
+  "Red Sox"
+ ],
+ "winner": "Yankees",
+ "round": 1,
+ "series": {
+  "Yankees": 1
+ },
+ "seed": 714513529,
+ "duration": 15.35,
+ "winner_at": 13.15,
+ "topic_tag": "#mlb",
+ "post_on": null,
+ "kickoff": null,
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

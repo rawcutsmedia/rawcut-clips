@@ -2,7 +2,7 @@
  "title": "PC vs Console: Settle it",
  "campaign": "sim-battles",
  "kind": "sim",
- "format": "battle",
+ "format": "escape",
  "matchup": "pc-vs-console",
  "category": "gaming",
  "sides": [
@@ -14,10 +14,12 @@
  "series": {
   "PC": 1
  },
- "seed": 429707477,
- "duration": 31.88,
- "winner_at": 29.08,
+ "seed": 953728403,
+ "duration": 14.68,
+ "winner_at": 12.48,
  "topic_tag": "#gaming",
+ "post_on": null,
+ "kickoff": null,
  "ai_generated": false,
  "credit": null,
  "transcript": ""

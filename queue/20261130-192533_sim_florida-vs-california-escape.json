@@ -1,0 +1,26 @@
+{
+ "title": "Florida vs California: Which state wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "escape",
+ "matchup": "florida-vs-california",
+ "category": "countries",
+ "sides": [
+  "Florida",
+  "California"
+ ],
+ "winner": "California",
+ "round": 1,
+ "series": {
+  "California": 1
+ },
+ "seed": 962969766,
+ "duration": 12.17,
+ "winner_at": 9.97,
+ "topic_tag": "#usa",
+ "post_on": null,
+ "kickoff": null,
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

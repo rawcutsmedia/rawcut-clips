@@ -2,22 +2,24 @@
  "title": "Real Tree vs Fake Tree: Which Christmas tree wins?",
  "campaign": "sim-battles",
  "kind": "sim",
- "format": "battle",
+ "format": "escape",
  "matchup": "real-vs-fake-tree",
  "category": "lifestyle",
  "sides": [
   "Real Tree",
   "Fake Tree"
  ],
- "winner": "Fake Tree",
+ "winner": "Real Tree",
  "round": 1,
  "series": {
-  "Fake Tree": 1
+  "Real Tree": 1
  },
- "seed": 989792444,
- "duration": 25.73,
- "winner_at": 22.93,
+ "seed": 330747557,
+ "duration": 13.32,
+ "winner_at": 11.12,
  "topic_tag": "#christmas",
+ "post_on": null,
+ "kickoff": null,
  "ai_generated": false,
  "credit": null,
  "transcript": ""

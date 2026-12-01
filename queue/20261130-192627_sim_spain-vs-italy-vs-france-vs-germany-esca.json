@@ -11,15 +11,17 @@
   "France",
   "Germany"
  ],
- "winner": "France",
+ "winner": "Italy",
  "round": 1,
  "series": {
-  "France": 1
+  "Italy": 1
  },
- "seed": 670007984,
- "duration": 17.32,
- "winner_at": 14.52,
+ "seed": 965247643,
+ "duration": 13.17,
+ "winner_at": 10.97,
  "topic_tag": "#countryballs",
+ "post_on": null,
+ "kickoff": null,
  "ai_generated": false,
  "credit": null,
  "transcript": ""

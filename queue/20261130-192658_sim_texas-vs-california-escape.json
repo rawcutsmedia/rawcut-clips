@@ -14,10 +14,12 @@
  "series": {
   "California": 1
  },
- "seed": 111751143,
- "duration": 17.05,
- "winner_at": 14.25,
+ "seed": 686371980,
+ "duration": 16.0,
+ "winner_at": 13.8,
  "topic_tag": "#usa",
+ "post_on": null,
+ "kickoff": null,
  "ai_generated": false,
  "credit": null,
  "transcript": ""

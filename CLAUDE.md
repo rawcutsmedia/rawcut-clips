@@ -36,19 +36,25 @@ choice, and report what you did in the final message and the email.
 ## Clip factory job (make the videos)
 Goal: keep at least `factory.min_queue_days` × `clips_per_day` videos in `queue/` (3 × 5 = 15).
 1. `git pull --rebase origin main`, then `python scripts/ledger.py summary`. need = target −
-   `queue_clips`, at most `factory.max_clips_per_run`. If need is 0, stop and say "Queue is full".
+   `queue_clips`, at most `factory.max_clips_per_run`. If need is 0, still do S2 and make the
+   game-day videos for the next 2 days (S3 with `--count` = the number of new games); only if there
+   are none, stop and say "Queue is full".
 2. If `sim-battles` is active, make simulations (steps S1–S5). Otherwise, if `scary-stories` is
    active and not paused, follow "Story factory" below. If neither, stop and say "No active
    campaign to make videos for."
 
 S1. Set up: `pip install -q pygame-ce numpy imageio-ffmpeg`.
-S2. Learn first: read the `## Simulations` section of `insights.md`. When something big is
-    happening this week (a big game launch, rivalry games, a final, a holiday), add 1–3 topical
-    matchups to `sims/matchups.json` following its `_how_to_use` rules, with `priority` 2–3 so they
-    come up first, and drop the `priority` of ones that are no longer topical. Check facts with a
-    quick web search before adding a sports or news matchup (who actually plays this week).
-S3. Make them: `python tools/sim_maker.py auto --count <need>` (about 30 s each; it takes the least
-    recently used matchups and alternates battle/escape and categories). When insights say a format
+S2. Learn first: read the `## Simulations` section of `insights.md`. **Game-day videos are what
+    get views** (Nov 28: the two posted on game day got 1,741 and 461 views; evergreen matchups got
+    0–281). Every run, web-search the biggest games of the next 3 days (NFL, college football and
+    basketball, NBA, big soccer matches; also big game launches and holidays) and add each one not
+    yet in `sims/matchups.json` as a game-day matchup: `event_date` (YYYY-MM-DD, local),
+    `kickoff` (HH:MM, local), team names and colors, `tag` (e.g. `#nfl`), `priority` 3, following
+    its `_how_to_use` rules. Only add games a schedule page confirms (who plays, the date, the time).
+    Aim for 3–5 games a day when the schedule has them; prefer the most-watched ones.
+S3. Make them: `python tools/sim_maker.py auto --count <need>` (about 30 s each). It makes one video
+    for each game in the next 2 days first, then the least recently used evergreen matchups,
+    alternating battle/escape and categories. When insights say a format
     or category wins, make up to half of them on purpose with
     `python tools/sim_maker.py make --matchup <id> --format <battle|escape>`.
     Never choose, re-roll or edit a seed to get a particular winner: the physics decides.
@@ -97,6 +103,12 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
      is missing, or the campaign isn't `active`, **don't post it**. Leave it in the queue and list it
      as "needs a campaign" in your summary.
    - Respect the campaign's `platforms`, `min_seconds` and `max_seconds`.
+   - **Game-day sims first.** A sim whose sidecar `post_on` is today goes out about 2 hours before
+     its `kickoff` (a custom `dueAt`, not a slot; if that's under 15 minutes from now, 15 minutes
+     from now). Leave sims whose `post_on` is later in the queue: they wait for their day. Move sims
+     whose `post_on` has passed to `queue_paused/` with their `.json` (an old game is no use). Fill
+     the remaining slots with evergreen sims (no `post_on`), oldest first, and keep every TikTok post
+     at least 45 minutes from the next. YouTube's 2 a day go to the day's game-day videos first.
 5. Voiceover: only when `config.voiceover.enabled` is true **and** the campaign's `voiceover_allowed`
    is true. Write a spoken hook of 12 words or fewer that teases the clip without spoiling it.
    (Story videos already have narration; their campaign doesn't allow an extra voiceover.)
@@ -128,7 +140,8 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
     --status <scheduled|draft|error> [--error "..."]`.
     For simulation videos also add, from the sidecar, `--features '{"format": "<battle|escape>",
     "category": "<category>", "matchup": "<matchup>", "sides": <number of sides>, "seconds":
-    <duration>, "post_time": "<HH:MM>", "caption_style": "<question|take>"}'` so the evening job can
+    <duration>, "post_time": "<HH:MM>", "caption_style": "<question|take>", "game_day": <true if
+    the sidecar has post_on, else false>}'` so the evening job can
     learn what wins.
 12. `git add -A && git commit -m "Log posts <date>" && git push origin HEAD:main`.
 13. Final message: what was scheduled (platform, time, title), anything skipped and why, and how
@@ -166,7 +179,8 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
 - Simulation videos (`kind: "sim"`): short and made for picking a side. TikTok caption = one line
   of 8 words or fewer that names the sides and invites a pick, then the hashtags. Alternate two
   styles and record which one in the features: `question` ("GTA 6 or GTA 5, who's your pick?") and
-  `take` ("Pineapple on pizza is about to be settled 🍍"). Never reveal the winner, never claim the
+  `take` ("Pineapple on pizza is about to be settled 🍍"). Game-day sims name the game and when
+  ("Chiefs or Rams tonight, who's your pick? 🏈"). Never reveal the winner, never claim the
   result is rigged, predicted or "scientific", and keep it a friendly rivalry (campaign
   `caption_rules`). Hashtags: `#simulation`, 1–2 rotated `core` tags, and the sidecar's `topic_tag`
   (e.g. `#gta6`, `#nfl`, `#countryballs`); YouTube adds `#shorts` last. YouTube title:

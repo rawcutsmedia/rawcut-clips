@@ -2,22 +2,24 @@
  "title": "Cowboys vs Eagles: Who wins?",
  "campaign": "sim-battles",
  "kind": "sim",
- "format": "escape",
+ "format": "battle",
  "matchup": "cowboys-vs-eagles",
  "category": "sports",
  "sides": [
   "Cowboys",
   "Eagles"
  ],
- "winner": "Eagles",
+ "winner": "Cowboys",
  "round": 1,
  "series": {
-  "Eagles": 1
+  "Cowboys": 1
  },
- "seed": 472251043,
- "duration": 22.17,
- "winner_at": 19.37,
+ "seed": 267389886,
+ "duration": 13.15,
+ "winner_at": 10.95,
  "topic_tag": "#nfl",
+ "post_on": null,
+ "kickoff": null,
  "ai_generated": false,
  "credit": null,
  "transcript": ""
