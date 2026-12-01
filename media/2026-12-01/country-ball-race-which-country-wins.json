@@ -1,0 +1,36 @@
+{
+  "title": "Country Ball Race: Which country wins?",
+  "campaign": "sim-battles",
+  "kind": "sim",
+  "format": "race",
+  "matchup": "country-race",
+  "category": "countries",
+  "sides": [
+    "Nigeria",
+    "Denmark",
+    "Netherlands",
+    "Italy",
+    "Belgium",
+    "France",
+    "Poland",
+    "Sweden"
+  ],
+  "winner": "France",
+  "round": 1,
+  "series": {
+    "France": 1
+  },
+  "seed": 245539541,
+  "duration": 19.27,
+  "winner_at": 16.67,
+  "topic_tag": "#countryballs",
+  "post_on": null,
+  "kickoff": null,
+  "ai_generated": false,
+  "credit": null,
+  "transcript": "",
+  "media_path": "media/2026-12-01/country-ball-race-which-country-wins.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-12-01/country-ball-race-which-country-wins.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-12-01T06:09:23-05:00"
+}

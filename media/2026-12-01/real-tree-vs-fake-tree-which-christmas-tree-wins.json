@@ -1,0 +1,30 @@
+{
+  "title": "Real Tree vs Fake Tree: Which Christmas tree wins?",
+  "campaign": "sim-battles",
+  "kind": "sim",
+  "format": "escape",
+  "matchup": "real-vs-fake-tree",
+  "category": "lifestyle",
+  "sides": [
+    "Real Tree",
+    "Fake Tree"
+  ],
+  "winner": "Real Tree",
+  "round": 1,
+  "series": {
+    "Real Tree": 1
+  },
+  "seed": 330747557,
+  "duration": 13.32,
+  "winner_at": 11.12,
+  "topic_tag": "#christmas",
+  "post_on": null,
+  "kickoff": null,
+  "ai_generated": false,
+  "credit": null,
+  "transcript": "",
+  "media_path": "media/2026-12-01/real-tree-vs-fake-tree-which-christmas-tree-wins.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-12-01/real-tree-vs-fake-tree-which-christmas-tree-wins.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-12-01T06:09:24-05:00"
+}
