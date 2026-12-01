@@ -386,7 +386,7 @@
       "caption_rules": [
         "Line 1: a short take that makes people pick a side, 8 words or fewer, naming the sides (e.g. 'GTA 6 fans, this one's for you', 'Pineapple on pizza... the balls have spoken?'). A question is fine; begging for comments is not.",
         "Never reveal who wins in the caption or title.",
-        "Friendly rivalry only: no insults, nothing about politics, religion, ethnic groups, wars or real individual people.",
+        "Current topics only. Real people: names only, no insults or fake quotes; political ones balanced and never framed as a poll or prediction. Never wars, tragedies, religion or ethnic groups.",
         "Say nothing false: the winner is decided by the physics, so never claim it's rigged, 'scientific' or predicted."
       ],
       "hashtags": {
@@ -402,7 +402,7 @@
         ],
         "by_topic": {
           "from the clip's sidecar": [
-            "use the sidecar's topic_tag (e.g. #gta6, #nfl, #countryballs)"
+            "use the sidecar's topic_tag (e.g. #gta6, #nfl, #politics, #dunesday)"
           ]
         },
         "youtube_only": [
