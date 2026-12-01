@@ -1,5 +1,5 @@
 {
- "_how_to_use": "Matchups for tools/sim_maker.py. Keep them friendly rivalries people love to argue about: games, teams, foods, brands, seasons, friendly country/state rivalries. Never real wars or conflicts, politics, religion, ethnic groups, or real individual people. Names only (no logos). 'priority' puts a matchup first while it's topical; 'tag' is the by_topic hashtag; 'formats' limits it to battle and/or escape. Game-day matchups carry 'event_date' (YYYY-MM-DD, local) and 'kickoff' (HH:MM, local): one video per event, posted on that day about 2 hours before kickoff; after the event they're skipped automatically.",
+ "_how_to_use": "Matchups for tools/sim_maker.py. Keep them friendly rivalries people love to argue about: games, teams, foods, brands, seasons, friendly country/state rivalries. Never real wars or conflicts, politics, religion, ethnic groups, or real individual people. Names only (no logos). 'priority' puts a matchup first while it's topical; 'tag' is the by_topic hashtag; 'formats' limits it to battle and/or escape. Game-day matchups carry 'event_date' (YYYY-MM-DD, local) and 'kickoff' (HH:MM, local): one video per event, posted on that day about 2 hours before kickoff; after the event they're skipped automatically. Race packs ('formats': ['race']) draw 'pick' sides from a 'pool' per video. Any side may carry a 'skin': a flag or team pattern for race balls (v:/h:/hw:/v2:/hc: stripes, nordic:, disc:, cross:, stripe:main,band, half:, or usa/uk/brazil/canada/mexico/argentina/india/swiss).",
  "matchups": [
   {
    "id": "gta6-vs-gta5",
@@ -259,15 +259,18 @@
    "sides": [
     {
      "name": "USA",
-     "color": "#3c5bbf"
+     "color": "#3c5bbf",
+     "skin": "usa"
     },
     {
      "name": "Canada",
-     "color": "#d80621"
+     "color": "#d80621",
+     "skin": "canada"
     },
     {
      "name": "Mexico",
-     "color": "#1a9a55"
+     "color": "#1a9a55",
+     "skin": "mexico"
     }
    ],
    "priority": 1
@@ -281,11 +284,13 @@
    "sides": [
     {
      "name": "Brazil",
-     "color": "#ffdf00"
+     "color": "#ffdf00",
+     "skin": "brazil"
     },
     {
      "name": "Argentina",
-     "color": "#75aadb"
+     "color": "#75aadb",
+     "skin": "argentina"
     }
    ]
   },
@@ -298,11 +303,13 @@
    "sides": [
     {
      "name": "England",
-     "color": "#f2f2f2"
+     "color": "#f2f2f2",
+     "skin": "cross:#ffffff,#c8102e"
     },
     {
      "name": "France",
-     "color": "#2b50c8"
+     "color": "#2b50c8",
+     "skin": "v:#0055a4,#ffffff,#ef4135"
     }
    ]
   },
@@ -315,19 +322,23 @@
    "sides": [
     {
      "name": "Spain",
-     "color": "#e8b100"
+     "color": "#e8b100",
+     "skin": "hw:#aa151b,#f1bf00,#aa151b"
     },
     {
      "name": "Italy",
-     "color": "#009246"
+     "color": "#009246",
+     "skin": "v:#009246,#ffffff,#ce2b37"
     },
     {
      "name": "France",
-     "color": "#2b50c8"
+     "color": "#2b50c8",
+     "skin": "v:#0055a4,#ffffff,#ef4135"
     },
     {
      "name": "Germany",
-     "color": "#dd0000"
+     "color": "#dd0000",
+     "skin": "h:#000000,#dd0000,#ffce00"
     }
    ]
   },
@@ -796,6 +807,459 @@
     {
      "name": "Seahawks",
      "color": "#69be28"
+    }
+   ]
+  },
+  {
+   "id": "country-race",
+   "title": "Country Ball Race",
+   "question": "Which country wins?",
+   "category": "countries",
+   "tag": "#countryballs",
+   "formats": [
+    "race"
+   ],
+   "pool": [
+    {
+     "name": "USA",
+     "color": "#3c3b6e",
+     "skin": "usa"
+    },
+    {
+     "name": "Brazil",
+     "color": "#009b3a",
+     "skin": "brazil"
+    },
+    {
+     "name": "Japan",
+     "color": "#bc002d",
+     "skin": "disc:#ffffff,#bc002d"
+    },
+    {
+     "name": "Germany",
+     "color": "#dd0000",
+     "skin": "h:#000000,#dd0000,#ffce00"
+    },
+    {
+     "name": "France",
+     "color": "#0055a4",
+     "skin": "v:#0055a4,#ffffff,#ef4135"
+    },
+    {
+     "name": "Italy",
+     "color": "#009246",
+     "skin": "v:#009246,#ffffff,#ce2b37"
+    },
+    {
+     "name": "Mexico",
+     "color": "#006847",
+     "skin": "mexico"
+    },
+    {
+     "name": "Canada",
+     "color": "#d80621",
+     "skin": "canada"
+    },
+    {
+     "name": "UK",
+     "color": "#012169",
+     "skin": "uk"
+    },
+    {
+     "name": "Spain",
+     "color": "#aa151b",
+     "skin": "hw:#aa151b,#f1bf00,#aa151b"
+    },
+    {
+     "name": "Argentina",
+     "color": "#74acdf",
+     "skin": "argentina"
+    },
+    {
+     "name": "Sweden",
+     "color": "#006aa7",
+     "skin": "nordic:#006aa7,#fecc00"
+    },
+    {
+     "name": "Netherlands",
+     "color": "#ae1c28",
+     "skin": "h:#ae1c28,#ffffff,#21468b"
+    },
+    {
+     "name": "Ireland",
+     "color": "#169b62",
+     "skin": "v:#169b62,#ffffff,#ff883e"
+    },
+    {
+     "name": "Nigeria",
+     "color": "#008751",
+     "skin": "v:#008751,#ffffff,#008751"
+    },
+    {
+     "name": "India",
+     "color": "#ff9933",
+     "skin": "india"
+    },
+    {
+     "name": "Portugal",
+     "color": "#006600",
+     "skin": "v2:#006600,#ff0000"
+    },
+    {
+     "name": "Norway",
+     "color": "#ba0c2f",
+     "skin": "nordic:#ba0c2f,#ffffff,#00205b"
+    },
+    {
+     "name": "Switzerland",
+     "color": "#d52b1e",
+     "skin": "swiss"
+    },
+    {
+     "name": "Belgium",
+     "color": "#fdda24",
+     "skin": "v:#000000,#fdda24,#ef3340"
+    },
+    {
+     "name": "Colombia",
+     "color": "#fcd116",
+     "skin": "hc:#fcd116,#003893,#ce1126"
+    },
+    {
+     "name": "Denmark",
+     "color": "#c8102e",
+     "skin": "nordic:#c8102e,#ffffff"
+    },
+    {
+     "name": "Poland",
+     "color": "#dc143c",
+     "skin": "h:#ffffff,#dc143c"
+    }
+   ],
+   "pick": 8,
+   "priority": 2,
+   "sides": [
+    {
+     "name": "USA",
+     "color": "#3c3b6e",
+     "skin": "usa"
+    },
+    {
+     "name": "Brazil",
+     "color": "#009b3a",
+     "skin": "brazil"
+    }
+   ]
+  },
+  {
+   "id": "nfl-race",
+   "title": "NFL Ball Race",
+   "question": "Which team wins?",
+   "category": "sports",
+   "tag": "#nfl",
+   "formats": [
+    "race"
+   ],
+   "pool": [
+    {
+     "name": "Chiefs",
+     "color": "#e31837",
+     "skin": "stripe:#e31837,#ffb81c"
+    },
+    {
+     "name": "Bills",
+     "color": "#00338d",
+     "skin": "stripe:#00338d,#c60c30"
+    },
+    {
+     "name": "Eagles",
+     "color": "#004c54",
+     "skin": "stripe:#004c54,#a5acaf"
+    },
+    {
+     "name": "Cowboys",
+     "color": "#2a5cc4",
+     "skin": "stripe:#2a5cc4,#c0c6cc"
+    },
+    {
+     "name": "Packers",
+     "color": "#203731",
+     "skin": "stripe:#203731,#ffb612"
+    },
+    {
+     "name": "49ers",
+     "color": "#aa0000",
+     "skin": "stripe:#aa0000,#b3995d"
+    },
+    {
+     "name": "Lions",
+     "color": "#0076b6",
+     "skin": "stripe:#0076b6,#b0b7bc"
+    },
+    {
+     "name": "Ravens",
+     "color": "#241773",
+     "skin": "stripe:#241773,#9e7c0c"
+    },
+    {
+     "name": "Steelers",
+     "color": "#1a1a1a",
+     "skin": "stripe:#1a1a1a,#ffb612"
+    },
+    {
+     "name": "Dolphins",
+     "color": "#008e97",
+     "skin": "stripe:#008e97,#fc4c02"
+    },
+    {
+     "name": "Bears",
+     "color": "#0b162a",
+     "skin": "stripe:#0b162a,#c83803"
+    },
+    {
+     "name": "Seahawks",
+     "color": "#002244",
+     "skin": "stripe:#002244,#69be28"
+    }
+   ],
+   "pick": 8,
+   "priority": 2,
+   "sides": [
+    {
+     "name": "Chiefs",
+     "color": "#e31837",
+     "skin": "stripe:#e31837,#ffb81c"
+    },
+    {
+     "name": "Bills",
+     "color": "#00338d",
+     "skin": "stripe:#00338d,#c60c30"
+    }
+   ]
+  },
+  {
+   "id": "nba-race",
+   "title": "NBA Ball Race",
+   "question": "Which team wins?",
+   "category": "sports",
+   "tag": "#nba",
+   "formats": [
+    "race"
+   ],
+   "pool": [
+    {
+     "name": "Lakers",
+     "color": "#552583",
+     "skin": "stripe:#552583,#fdb927"
+    },
+    {
+     "name": "Celtics",
+     "color": "#007a33",
+     "skin": "stripe:#007a33,#ffffff"
+    },
+    {
+     "name": "Warriors",
+     "color": "#1d428a",
+     "skin": "stripe:#1d428a,#ffc72c"
+    },
+    {
+     "name": "Knicks",
+     "color": "#006bb6",
+     "skin": "stripe:#006bb6,#f58426"
+    },
+    {
+     "name": "Bulls",
+     "color": "#ce1141",
+     "skin": "stripe:#ce1141,#1a1a1a"
+    },
+    {
+     "name": "Heat",
+     "color": "#98002e",
+     "skin": "stripe:#98002e,#f9a01b"
+    },
+    {
+     "name": "Mavericks",
+     "color": "#00538c",
+     "skin": "stripe:#00538c,#b8c4ca"
+    },
+    {
+     "name": "Nuggets",
+     "color": "#0e2240",
+     "skin": "stripe:#0e2240,#fec524"
+    },
+    {
+     "name": "Bucks",
+     "color": "#00471b",
+     "skin": "stripe:#00471b,#eee1c6"
+    },
+    {
+     "name": "Thunder",
+     "color": "#007ac1",
+     "skin": "stripe:#007ac1,#ef3b24"
+    }
+   ],
+   "pick": 8,
+   "sides": [
+    {
+     "name": "Lakers",
+     "color": "#552583",
+     "skin": "stripe:#552583,#fdb927"
+    },
+    {
+     "name": "Celtics",
+     "color": "#007a33",
+     "skin": "stripe:#007a33,#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "fast-food-race",
+   "title": "Fast Food Race",
+   "question": "Which one wins?",
+   "category": "food",
+   "tag": "#fastfood",
+   "formats": [
+    "race"
+   ],
+   "pool": [
+    {
+     "name": "McDonald's",
+     "color": "#da291c",
+     "skin": "stripe:#da291c,#ffc72c"
+    },
+    {
+     "name": "Burger King",
+     "color": "#d62300",
+     "skin": "stripe:#d62300,#f5ebdc"
+    },
+    {
+     "name": "Wendy's",
+     "color": "#e2203d",
+     "skin": "stripe:#e2203d,#ffffff"
+    },
+    {
+     "name": "Taco Bell",
+     "color": "#702082",
+     "skin": "stripe:#702082,#ffd100"
+    },
+    {
+     "name": "Chick-fil-A",
+     "color": "#dd0031",
+     "skin": "stripe:#dd0031,#ffffff"
+    },
+    {
+     "name": "KFC",
+     "color": "#a3080c",
+     "skin": "stripe:#a3080c,#ffffff"
+    },
+    {
+     "name": "Popeyes",
+     "color": "#f26522",
+     "skin": "stripe:#f26522,#ffffff"
+    },
+    {
+     "name": "Subway",
+     "color": "#008c15",
+     "skin": "stripe:#008c15,#ffc600"
+    },
+    {
+     "name": "Five Guys",
+     "color": "#e21937",
+     "skin": "stripe:#e21937,#ffffff"
+    },
+    {
+     "name": "Chipotle",
+     "color": "#441500",
+     "skin": "stripe:#441500,#a81612"
+    }
+   ],
+   "pick": 8,
+   "sides": [
+    {
+     "name": "McDonald's",
+     "color": "#da291c",
+     "skin": "stripe:#da291c,#ffc72c"
+    },
+    {
+     "name": "Burger King",
+     "color": "#d62300",
+     "skin": "stripe:#d62300,#f5ebdc"
+    }
+   ]
+  },
+  {
+   "id": "video-game-race",
+   "title": "Video Game Race",
+   "question": "Which game wins?",
+   "category": "gaming",
+   "tag": "#gaming",
+   "formats": [
+    "race"
+   ],
+   "pool": [
+    {
+     "name": "GTA 6",
+     "color": "#ff4fa3",
+     "skin": "stripe:#ff4fa3,#36e2ff"
+    },
+    {
+     "name": "Fortnite",
+     "color": "#9d4dff",
+     "skin": "stripe:#9d4dff,#36e2ff"
+    },
+    {
+     "name": "Minecraft",
+     "color": "#62b53a",
+     "skin": "stripe:#62b53a,#8b5a2b"
+    },
+    {
+     "name": "Roblox",
+     "color": "#e2231a",
+     "skin": "stripe:#e2231a,#ffffff"
+    },
+    {
+     "name": "COD",
+     "color": "#2b2b2b",
+     "skin": "stripe:#2b2b2b,#f28c28"
+    },
+    {
+     "name": "Rocket League",
+     "color": "#2b6cff",
+     "skin": "stripe:#2b6cff,#ff7a00"
+    },
+    {
+     "name": "Valorant",
+     "color": "#ff4655",
+     "skin": "stripe:#ff4655,#1f2731"
+    },
+    {
+     "name": "Pokemon",
+     "color": "#ffcb05",
+     "skin": "stripe:#ffcb05,#3d7dca"
+    },
+    {
+     "name": "Zelda",
+     "color": "#2e8b57",
+     "skin": "stripe:#2e8b57,#d4af37"
+    },
+    {
+     "name": "Mario Kart",
+     "color": "#e52521",
+     "skin": "stripe:#e52521,#fbd000"
+    }
+   ],
+   "pick": 8,
+   "priority": 1,
+   "sides": [
+    {
+     "name": "GTA 6",
+     "color": "#ff4fa3",
+     "skin": "stripe:#ff4fa3,#36e2ff"
+    },
+    {
+     "name": "Fortnite",
+     "color": "#9d4dff",
+     "skin": "stripe:#9d4dff,#36e2ff"
     }
    ]
   }

@@ -107,12 +107,6 @@
    "Yankees": 1
   }
  },
- "florida-vs-california": {
-  "rounds": 1,
-  "wins": {
-   "California": 1
-  }
- },
  "man-utd-vs-man-city": {
   "rounds": 1,
   "wins": {
@@ -125,34 +119,40 @@
    "PC": 1
   }
  },
- "cowboys-vs-eagles": {
-  "rounds": 1,
-  "wins": {
-   "Cowboys": 1
-  }
- },
- "europe-four": {
-  "rounds": 1,
-  "wins": {
-   "Italy": 1
-  }
- },
  "real-madrid-vs-barcelona": {
   "rounds": 1,
   "wins": {
    "Real Madrid": 1
   }
  },
- "texas-vs-california": {
+ "country-race": {
   "rounds": 1,
   "wins": {
-   "California": 1
+   "France": 1
   }
  },
- "pizza-burger-tacos": {
+ "nfl-race": {
   "rounds": 1,
   "wins": {
-   "Burger": 1
+   "Dolphins": 1
+  }
+ },
+ "video-game-race": {
+  "rounds": 1,
+  "wins": {
+   "Zelda": 1
+  }
+ },
+ "fast-food-race": {
+  "rounds": 1,
+  "wins": {
+   "Five Guys": 1
+  }
+ },
+ "nba-race": {
+  "rounds": 1,
+  "wins": {
+   "Knicks": 1
   }
  }
 }

@@ -43,7 +43,7 @@ Goal: keep at least `factory.min_queue_days` × `clips_per_day` videos in `queue
    active and not paused, follow "Story factory" below. If neither, stop and say "No active
    campaign to make videos for."
 
-S1. Set up: `pip install -q pygame-ce numpy imageio-ffmpeg`.
+S1. Set up: `pip install -q pygame-ce numpy imageio-ffmpeg pymunk`.
 S2. Learn first: read the `## Simulations` section of `insights.md`. **Game-day videos are what
     get views** (Nov 28: the two posted on game day got 1,741 and 461 views; evergreen matchups got
     0–281). Every run, web-search the biggest games of the next 3 days (NFL, college football and
@@ -54,9 +54,13 @@ S2. Learn first: read the `## Simulations` section of `insights.md`. **Game-day 
     Aim for 3–5 games a day when the schedule has them; prefer the most-watched ones.
 S3. Make them: `python tools/sim_maker.py auto --count <need>` (about 30 s each). It makes one video
     for each game in the next 2 days first, then the least recently used evergreen matchups,
-    alternating battle/escape and categories. When insights say a format
+    alternating categories. Formats cycle race, battle, race, escape, so about half are
+    **obstacle-course ball races** (`tools/race_sim.py`, the user's pick on Nov 30: a pack of flag or
+    team-colour balls through pegs, ramps, spinners, funnels, bumpers and sliders, first across the
+    finish wins; 2-3 sides become team races with several balls each). Race packs (`country-race`,
+    `nfl-race`, `nba-race`, `fast-food-race`, `video-game-race`) draw 8 sides from a pool each time. When insights say a format
     or category wins, make up to half of them on purpose with
-    `python tools/sim_maker.py make --matchup <id> --format <battle|escape>`.
+    `python tools/sim_maker.py make --matchup <id> --format <race|battle|escape>`.
     Never choose, re-roll or edit a seed to get a particular winner: the physics decides.
 S4. Quality check every new video: frames at 1 s, at half of the sidecar's `winner_at`, and at
     `winner_at` + 1.5 s (`-ss <t> -i <video> -frames:v 1 <png>` with the imageio ffmpeg), and look
@@ -138,7 +142,7 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
     `python scripts/ledger.py add --platform <p> --post-id <id> --due-at <dueAt> --media <media_path>
     --campaign <key> --title "<title>" --tags "<the hashtags used, space-separated>"
     --status <scheduled|draft|error> [--error "..."]`.
-    For simulation videos also add, from the sidecar, `--features '{"format": "<battle|escape>",
+    For simulation videos also add, from the sidecar, `--features '{"format": "<race|battle|escape>",
     "category": "<category>", "matchup": "<matchup>", "sides": <number of sides>, "seconds":
     <duration>, "post_time": "<HH:MM>", "caption_style": "<question|take>", "game_day": <true if
     the sidecar has post_on, else false>}'` so the evening job can
@@ -184,8 +188,9 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
   result is rigged, predicted or "scientific", and keep it a friendly rivalry (campaign
   `caption_rules`). Hashtags: `#simulation`, 1–2 rotated `core` tags, and the sidecar's `topic_tag`
   (e.g. `#gta6`, `#nfl`, `#countryballs`); YouTube adds `#shorts` last. YouTube title:
-  "<sidecar title> | Ball Battle" for battles or "<sidecar title> | Escape Race" for escapes (90
-  characters max, no hashtags). `isAiGenerated` is false: the videos are drawn by code from
+  "<sidecar title> | Ball Battle" for battles, "<sidecar title> | Escape Race" for escapes, or
+  "<sidecar title> | Marble Race" for races (90 characters max, no hashtags). Race captions name the
+  pack ("Which country takes it? 🏁", "8 NFL teams, one finish line"). `isAiGenerated` is false: the videos are drawn by code from
   physics, with no AI imagery or voice. No credit line.
 - GTA stream clips: short and a little controversial, to get people arguing in the comments (the
   user's call, Nov 20). Start the caption with `#ad` (the disclosure must come first), then ONE

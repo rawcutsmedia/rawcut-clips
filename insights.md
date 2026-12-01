@@ -11,6 +11,8 @@
   2. Winner by ~10-15 s (sim_maker now does this), then the WINNER card, so most viewers see it.
   3. Evergreen matchups only fill the empty slots; retire ones under 50 views after 2 tries.
   4. Run series (Round 2, 3...) on matchups that do well, so people follow for the rematch.
+  5. Nov 30: obstacle-course ball races added (about half of videos). Compare format race vs
+     battle vs escape once each has 5+ measured posts, and shift the mix toward the winner.
 
 ## GTA clips (paused Nov 27, 2026; Clix GTA VI marathon on @mediarawcut, started Nov 18, 2026)
 - Night 1 (Nov 18, only 2 clips, so an early signal): ~46 views each; viewers left after ~5 seconds

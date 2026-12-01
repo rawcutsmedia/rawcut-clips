@@ -1,0 +1,32 @@
+{
+ "title": "Fast Food Race: Which one wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "fast-food-race",
+ "category": "food",
+ "sides": [
+  "Subway",
+  "Chipotle",
+  "Wendy's",
+  "KFC",
+  "Taco Bell",
+  "Five Guys",
+  "Chick-fil-A",
+  "McDonald's"
+ ],
+ "winner": "Five Guys",
+ "round": 1,
+ "series": {
+  "Five Guys": 1
+ },
+ "seed": 442256984,
+ "duration": 22.98,
+ "winner_at": 20.38,
+ "topic_tag": "#fastfood",
+ "post_on": null,
+ "kickoff": null,
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

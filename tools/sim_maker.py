@@ -13,7 +13,10 @@ Formats
   battle  "Last ball standing": balls bounce in a round arena; a hit takes HP off the ball that
           was hit, more for a harder hit. After ~22 s hits get stronger and the arena shrinks.
   escape  "First to escape wins": balls fall through nested spinning rings with one gap each;
-          the first ball out of the outer ring wins. After ~22 s the gaps slowly widen.
+          the first ball out of the outer ring wins. After ~9 s the gaps slowly widen.
+  race    Obstacle-course ball race (tools/race_sim.py): a pack of flag or team-colour balls drops
+          through pegs, ramps, spinners, funnels, bumpers and sliders; first across the finish wins.
+          2-3 sides become a team race (several balls each). About half of all videos.
 
 The winner is decided by the physics and a random seed. Nothing is chosen in advance, and seeds
 are only re-rolled to keep the video length in range (the result is never looked at).
@@ -305,6 +308,9 @@ def sim_escape(sides, rng, max_s=LEN_RANGE[1] + WIN_HOLD):
 
 
 def simulate(fmt, sides, seed):
+    if fmt == "race":
+        import race_sim
+        return race_sim.simulate_race(sides, seed)
     """Re-roll the seed (up to 60 times) until the video length and pacing are in range (first
     hit or ring within a few seconds, no long lull). Only length and pacing are checked, never
     who won, so every side keeps a fair chance."""
@@ -380,6 +386,9 @@ def scale_freq(root, step):
 
 
 def make_audio(sim, wav_path, seed):
+    if sim["format"] == "race":
+        import race_sim
+        return race_sim.race_audio(sim, wav_path, seed)
     rng = np.random.default_rng(seed)
     n_frames = len(sim["frames"])
     buf = np.zeros(int(n_frames / FPS * SR) + SR, np.float32)
@@ -507,6 +516,9 @@ def draw_ball(surf, txt, x, y, r, color, label, sub=None, scale=1.0, flash=0.0):
 
 
 def render(sim, meta, out_mp4, wav):
+    if sim["format"] == "race":
+        import race_sim
+        return race_sim.render_race(sim, meta, out_mp4, wav)
     pygame.init()
     txt = Text()
     surf = pygame.Surface((W, H))
@@ -745,25 +757,36 @@ def pick_next(rows, count, rng):
     ms.sort(key=lambda m: (last_used.get(m["id"], -1 - m.get("priority", 0)),))
     picks, last_cat = [], rows[-1]["category"] if rows else None
     last_fmt = rows[-1]["format"] if rows else rng.choice(["battle", "escape"])
+    cycle = ["race", "battle", "race", "escape"]     # obstacle races about half the time
+
+    def choose(m):
+        fmts = m.get("formats") or ["race", "battle", "escape"]
+        want = cycle[(len(rows) + len(picks)) % len(cycle)]
+        return want if want in fmts else next((f for f in fmts if f != last_fmt), fmts[0])
     for m in events[:count]:
-        fmts = m.get("formats") or ["battle", "escape"]
-        fmt = next((f for f in fmts if f != last_fmt), fmts[0])
+        fmt = choose(m)
         picks.append((m, fmt))
         last_fmt = fmt
     pool = ms[:]
     while len(picks) < count and pool:
         m = next((m for m in pool if m.get("category") != last_cat), pool[0])
         pool.remove(m)
-        fmts = m.get("formats") or ["battle", "escape"]
-        fmt = next((f for f in fmts if f != last_fmt), fmts[0])
+        fmt = choose(m)
         picks.append((m, fmt))
         last_cat, last_fmt = m.get("category"), fmt
     return picks
 
 
+def pick_sides(m, seed):
+    """A 'pool' matchup draws `pick` sides at random from its pool for each video."""
+    if m.get("pool"):
+        return random.Random(seed).sample(m["pool"], min(m.get("pick", 8), len(m["pool"])))
+    return m["sides"]
+
+
 def make(m, fmt, out_dir, seed=None, use_series=True):
-    sides = m["sides"]
     seed = seed if seed is not None else random.SystemRandom().randrange(1, 10 ** 9)
+    sides = pick_sides(m, seed)
     series = load_json(SIMS / "series.json", {})
     s = series.get(m["id"], {"rounds": 0, "wins": {}})
     rnd = s["rounds"] + 1
@@ -819,9 +842,13 @@ def rerender(video):
     mp4 = Path(video)
     side = json.loads(mp4.with_suffix(".json").read_text(encoding="utf-8"))
     m = matchups(include_past=True)[side["matchup"]]
-    sides = m["sides"]
-    rng = random.Random(side["seed"])
-    sim = (sim_battle if side["format"] == "battle" else sim_escape)(sides, rng)
+    by_name = {x["name"]: x for x in (m.get("pool") or m["sides"])}
+    sides = [by_name[n] for n in side["sides"]]
+    if side["format"] == "race":
+        import race_sim
+        sim = race_sim.replay_race(sides, side["seed"])
+    else:
+        sim = (sim_battle if side["format"] == "battle" else sim_escape)(sides, random.Random(side["seed"]))
     if sim is None or sides[sim["winner"]]["name"] != side["winner"]:
         raise RuntimeError("re-simulation did not reproduce the original result; not re-rendering")
     sim["seed"] = side["seed"]
@@ -848,7 +875,7 @@ def main():
     sp = ap.add_subparsers(dest="cmd", required=True)
     a1 = sp.add_parser("make")
     a1.add_argument("--matchup", required=True)
-    a1.add_argument("--format", choices=["battle", "escape"])
+    a1.add_argument("--format", choices=["battle", "escape", "race"])
     a1.add_argument("--seed", type=int)
     a1.add_argument("--out", default=str(ROOT / "queue"))
     a1.add_argument("--no-series", action="store_true")
@@ -876,7 +903,7 @@ def main():
         if a.matchup not in ms:
             sys.exit(f"unknown matchup {a.matchup}; see: python tools/sim_maker.py list")
         m = ms[a.matchup]
-        fmt = a.format or (m.get("formats") or ["battle"])[0]
+        fmt = a.format or (m.get("formats") or ["race"])[0]
         print(json.dumps(make(m, fmt, a.out, a.seed, not a.no_series)))
         return
     picks = pick_next(log_rows(), a.count, random.Random())
