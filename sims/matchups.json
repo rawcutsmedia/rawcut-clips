@@ -22,7 +22,8 @@
     "race",
     "battle",
     "escape"
-   ]
+   ],
+   "active": false
   },
   {
    "id": "ps-xbox-nintendo",

@@ -12,6 +12,8 @@
   3. Use question captions by default; post evergreen at 07:00 and 18:00 rather than midday.
   4. Retire GTA 6 vs GTA 5 and Coke vs Pepsi; try one new rivalry in college/pro sports.
   5. Compare race vs battle once races have 5+ measured posts. YouTube shows 0 views so far.
+  6. Dec 1 (user): only current topics from now on (game days, politicians in the news, big
+     releases, awards, viral debates). Countries and generic matchups retired.
 
 ## GTA clips (paused Nov 27, 2026; Clix GTA VI marathon on @mediarawcut, started Nov 18, 2026)
 - Night 1 (Nov 18, only 2 clips, so an early signal): ~46 views each; viewers left after ~5 seconds
