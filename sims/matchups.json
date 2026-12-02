@@ -1,5 +1,5 @@
 {
- "_how_to_use": "Matchups for tools/sim_maker.py. Since Dec 1, 2026 (the user's call) only CURRENT and attention-grabbing topics: today's big games (event_date/kickoff), politicians in the news, big releases and awards, viral debates of the week. Generic evergreen ones (countries, foods, seasons, brands) are retired (active: false). Topical ones carry 'until' (YYYY-MM-DD) and drop out after it. Real people (politicians, celebrities, streamers, athletes): names and colours only, no photos or logos; formats ['race'] or ['race','escape'], never 'battle'; never insults or fake quotes. Political packs: equal numbers from each party via 'group' + 'pick_by_group', and 'note': 'Just for fun \u00b7 random physics'. Never wars, attacks, tragedies, religion, ethnic groups or private individuals. 'priority' 2-3 puts a matchup first while it's hot. Game-day matchups: one video per event, posted on event_date ~2 h before kickoff. Pools: 'pool' + 'pick'. Skins: 'skin' = flag or team pattern for race balls (stripe:main,band etc.).",
+ "_how_to_use": "Matchups for tools/sim_maker.py. Since Dec 1, 2026 (the user's call) only CURRENT and attention-grabbing topics: today's big games (event_date/kickoff), politicians in the news, big releases and awards, viral debates of the week. Generic evergreen ones (countries, foods, seasons, brands) are retired (active: false). Topical ones carry 'until' (YYYY-MM-DD) and drop out after it. Real people (politicians, celebrities, streamers, athletes): names and colours only, no photos or logos; formats ['race'] or ['race','escape'], never 'battle'; never insults or fake quotes. Political packs: equal numbers from each party via 'group' + 'pick_by_group', and 'note': 'Just for fun · random physics'. Never wars, attacks, tragedies, religion, ethnic groups or private individuals. 'priority' 2-3 puts a matchup first while it's hot. Game-day matchups: one video per event, posted on event_date ~2 h before kickoff. Pools: 'pool' + 'pick'. Skins: 'skin' = flag or team pattern for race balls (stripe:main,band etc.).",
  "matchups": [
   {
    "id": "gta6-vs-gta5",
@@ -1467,6 +1467,26 @@
    ]
   },
   {
+   "id": "wizards-vs-heat-2026-12-03",
+   "title": "Wizards vs Heat",
+   "question": "Who wins tonight?",
+   "category": "sports",
+   "tag": "#nba",
+   "event_date": "2026-12-03",
+   "kickoff": "19:30",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Wizards",
+     "color": "#002b5c"
+    },
+    {
+     "name": "Heat",
+     "color": "#98002e"
+    }
+   ]
+  },
+  {
    "id": "2028-race",
    "title": "2028 Ball Race",
    "question": "Who's your pick?",
@@ -1475,7 +1495,7 @@
    "formats": [
     "race"
    ],
-   "note": "Just for fun \u00b7 random physics",
+   "note": "Just for fun · random physics",
    "priority": 3,
    "pick_by_group": 4,
    "pool": [
@@ -1545,7 +1565,7 @@
    "formats": [
     "race"
    ],
-   "note": "Just for fun \u00b7 random physics",
+   "note": "Just for fun · random physics",
    "priority": 2,
    "sides": [
     {

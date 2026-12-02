@@ -210,21 +210,24 @@
   }
  },
  "2028-race": {
-  "rounds": 1,
+  "rounds": 2,
   "wins": {
-   "Trump Jr.": 1
+   "Trump Jr.": 1,
+   "AOC": 1
   }
  },
  "dems-vs-reps": {
-  "rounds": 1,
+  "rounds": 2,
   "wins": {
-   "Democrats": 1
+   "Democrats": 1,
+   "Republicans": 1
   }
  },
  "avengers-vs-dune": {
-  "rounds": 1,
+  "rounds": 2,
   "wins": {
-   "Dune": 1
+   "Dune": 1,
+   "Avengers": 1
   }
  },
  "goty-2026": {
@@ -237,6 +240,18 @@
   "rounds": 1,
   "wins": {
    "Meta AI": 1
+  }
+ },
+ "wizards-vs-heat-2026-12-03": {
+  "rounds": 1,
+  "wins": {
+   "Heat": 1
+  }
+ },
+ "texas-tech-vs-utah-2026-12-04": {
+  "rounds": 1,
+  "wins": {
+   "Texas Tech": 1
   }
  }
 }

@@ -39,3 +39,8 @@
 {"date": "2026-12-01T08:36:27-05:00", "file": "20261201-083627_sim_game-of-the-year-race-race.mp4", "matchup": "goty-2026", "category": "gaming", "format": "race", "winner": "GTA VI", "round": 1, "duration": 24.8}
 {"date": "2026-12-01T08:36:57-05:00", "file": "20261201-083657_sim_ai-chatbot-race-race.mp4", "matchup": "ai-race", "category": "tech", "format": "race", "winner": "Meta AI", "round": 1, "duration": 21.48}
 {"date": "2026-12-01T08:37:24-05:00", "file": "20261201-083724_sim_gta-6-vs-gta-5-race.mp4", "matchup": "gta6-vs-gta5", "category": "gaming", "format": "race", "winner": "GTA 6", "round": 2, "duration": 26.37}
+{"date": "2026-12-02T03:09:53-05:00", "file": "20261202-030953_sim_wizards-vs-heat-battle.mp4", "matchup": "wizards-vs-heat-2026-12-03", "category": "sports", "format": "battle", "winner": "Heat", "round": 1, "duration": 14.5}
+{"date": "2026-12-02T03:10:17-05:00", "file": "20261202-031017_sim_texas-tech-vs-utah-race.mp4", "matchup": "texas-tech-vs-utah-2026-12-04", "category": "sports", "format": "race", "winner": "Texas Tech", "round": 1, "duration": 26.28}
+{"date": "2026-12-02T03:10:48-05:00", "file": "20261202-031048_sim_2028-ball-race-race.mp4", "matchup": "2028-race", "category": "politics", "format": "race", "winner": "AOC", "round": 2, "duration": 24.7}
+{"date": "2026-12-02T03:11:19-05:00", "file": "20261202-031119_sim_avengers-doomsday-vs-dune-3-race.mp4", "matchup": "avengers-vs-dune", "category": "movies", "format": "race", "winner": "Avengers", "round": 2, "duration": 22.23}
+{"date": "2026-12-02T03:11:47-05:00", "file": "20261202-031147_sim_democrats-vs-republicans-race.mp4", "matchup": "dems-vs-reps", "category": "politics", "format": "race", "winner": "Republicans", "round": 2, "duration": 23.63}
