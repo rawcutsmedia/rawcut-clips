@@ -1,0 +1,30 @@
+{
+  "title": "Knicks vs Bucks: Who wins tonight?",
+  "campaign": "sim-battles",
+  "kind": "sim",
+  "format": "race",
+  "matchup": "knicks-vs-bucks-2026-12-02",
+  "category": "sports",
+  "sides": [
+    "Knicks",
+    "Bucks"
+  ],
+  "winner": "Knicks",
+  "round": 1,
+  "series": {
+    "Knicks": 1
+  },
+  "seed": 694534441,
+  "duration": 24.67,
+  "winner_at": 22.07,
+  "topic_tag": "#nba",
+  "post_on": "2026-12-02",
+  "kickoff": "20:00",
+  "ai_generated": false,
+  "credit": null,
+  "transcript": "",
+  "media_path": "media/2026-12-02/knicks-vs-bucks-who-wins-tonight.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-12-02/knicks-vs-bucks-who-wins-tonight.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-12-02T06:09:19-05:00"
+}
