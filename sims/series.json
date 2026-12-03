@@ -231,15 +231,17 @@
   }
  },
  "goty-2026": {
-  "rounds": 1,
+  "rounds": 2,
   "wins": {
-   "GTA VI": 1
+   "GTA VI": 1,
+   "Phantom Blade Zero": 1
   }
  },
  "ai-race": {
-  "rounds": 1,
+  "rounds": 2,
   "wins": {
-   "Meta AI": 1
+   "Meta AI": 1,
+   "ChatGPT": 1
   }
  },
  "wizards-vs-heat-2026-12-03": {
@@ -252,6 +254,24 @@
   "rounds": 1,
   "wins": {
    "Texas Tech": 1
+  }
+ },
+ "wake-forest-vs-miami-2026-12-05": {
+  "rounds": 1,
+  "wins": {
+   "Wake Forest": 1
+  }
+ },
+ "texas-vs-georgia-2026-12-05": {
+  "rounds": 1,
+  "wins": {
+   "Texas": 1
+  }
+ },
+ "ucla-vs-indiana-2026-12-05": {
+  "rounds": 1,
+  "wins": {
+   "Indiana": 1
   }
  }
 }

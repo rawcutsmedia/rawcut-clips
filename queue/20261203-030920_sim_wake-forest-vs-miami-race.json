@@ -1,0 +1,26 @@
+{
+ "title": "Wake Forest vs Miami: Who wins the ACC?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "wake-forest-vs-miami-2026-12-05",
+ "category": "sports",
+ "sides": [
+  "Wake Forest",
+  "Miami"
+ ],
+ "winner": "Wake Forest",
+ "round": 1,
+ "series": {
+  "Wake Forest": 1
+ },
+ "seed": 889333067,
+ "duration": 23.97,
+ "winner_at": 21.37,
+ "topic_tag": "#collegefootball",
+ "post_on": "2026-12-05",
+ "kickoff": "12:00",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}
