@@ -1,19 +1,19 @@
 # What's working (updated by the evening job; each section daily once there's data)
 
 ## Simulations (sim-battles on @mediarawcut, started Nov 27, 2026)
-- 21 measured posts (Dec 2): avg 210 views; 3 game-day posts avg 827 vs 18 evergreen avg 107.
-  Sports 620 avg (4), countries 183 (2), food 138 (3), lifestyle 118 (7), tech 103 (1), gaming 52 (4).
-  Battle 354 avg (median 201, 10) vs escape 78 (median 27, 11); races too new to have views. 26-35 s
-  videos 405 avg (6) vs 16-25 s 131 (15). 2 sides 232 (17) vs 3 sides 112 (4). 07:00 posts 426 (5),
-  18:00 303 (3), 12:00 0 (3). Question captions 270 (13) vs take 111 (8). YouTube still shows 0 views.
-- Rules (Dec 1):
-  1. Game-day videos first, 3-5 a day, posted ~2 h before kickoff; they are the only proven winner.
-  2. Make fewer escape videos; favour battles and races, and keep videos 26-35 s.
-  3. Use question captions by default; post evergreen at 07:00 and 18:00 rather than midday.
-  4. Retire GTA 6 vs GTA 5 and Coke vs Pepsi; try one new rivalry in college/pro sports.
-  5. Compare race vs battle once races have 5+ measured posts. YouTube shows 0 views so far.
-  6. Dec 1 (user): only current topics from now on (game days, politicians in the news, big
-     releases, awards, viral debates). Countries and generic matchups retired.
+- 28 measured posts (Dec 3): avg 157 views; game-day 310 avg (8) vs evergreen 96 (20).
+  Sports 276 avg (9), food 138 (3), countries 122 (3), lifestyle 118 (7), gaming 52 (4).
+  Battle 354 avg (median 201, 10), escape 66 (median 0, 13), race 0 (5): races have not got views yet.
+  26-35 s 347 avg (7) vs 16-25 s 104 (19). 2 sides 180 (22) vs 3 sides 112 (4). 07:00 posts 355 (6),
+  18:00 182 (5), 12:00 0 (3). Question captions 176 (20) vs take 111 (8). #ballbattle 326 (9), #satisfying 234 (13),
+  #nba 0 (4), #shorts 0 (7): YouTube still shows ~0 views. Dec 2 evening NBA/college hoops posts got 0-6 views.
+- Rules (Dec 3):
+  1. Game-day first, but favour college football and big-audience games; NBA/college-hoops posts got 0-6 views.
+  2. Make more battles (not for real people); fewer escapes; races only as a small test until they show views.
+  3. Keep videos 26-35 s; question captions by default; evergreen at 07:00 and 18:00.
+  4. Use #ballbattle and #satisfying; drop #nba, #ballsimulation on weak posts.
+  5. YouTube: max 2/day (Dec 2 one post failed on the daily limit); give it the best 2 only.
+  6. Dec 1 (user): only current topics (game days, politicians in news, releases, awards, viral debates).
 
 ## GTA clips (paused Nov 27, 2026; Clix GTA VI marathon on @mediarawcut, started Nov 18, 2026)
 - Night 1 (Nov 18, only 2 clips, so an early signal): ~46 views each; viewers left after ~5 seconds
