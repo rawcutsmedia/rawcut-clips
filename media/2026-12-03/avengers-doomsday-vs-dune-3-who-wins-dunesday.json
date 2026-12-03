@@ -1,0 +1,30 @@
+{
+  "title": "Avengers: Doomsday vs Dune 3: Who wins Dunesday?",
+  "campaign": "sim-battles",
+  "kind": "sim",
+  "format": "race",
+  "matchup": "avengers-vs-dune",
+  "category": "movies",
+  "sides": [
+    "Avengers",
+    "Dune"
+  ],
+  "winner": "Dune",
+  "round": 1,
+  "series": {
+    "Dune": 1
+  },
+  "seed": 601764754,
+  "duration": 18.08,
+  "winner_at": 15.48,
+  "topic_tag": "#dunesday",
+  "post_on": null,
+  "kickoff": null,
+  "ai_generated": false,
+  "credit": null,
+  "transcript": "",
+  "media_path": "media/2026-12-03/avengers-doomsday-vs-dune-3-who-wins-dunesday.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-12-03/avengers-doomsday-vs-dune-3-who-wins-dunesday.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-12-03T06:09:32-05:00"
+}

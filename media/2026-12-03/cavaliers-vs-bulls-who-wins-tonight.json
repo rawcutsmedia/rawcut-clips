@@ -1,0 +1,30 @@
+{
+  "title": "Cavaliers vs Bulls: Who wins tonight?",
+  "campaign": "sim-battles",
+  "kind": "sim",
+  "format": "battle",
+  "matchup": "cavaliers-vs-bulls-2026-12-03",
+  "category": "sports",
+  "sides": [
+    "Cavaliers",
+    "Bulls"
+  ],
+  "winner": "Cavaliers",
+  "round": 1,
+  "series": {
+    "Cavaliers": 1
+  },
+  "seed": 793438328,
+  "duration": 14.67,
+  "winner_at": 12.47,
+  "topic_tag": "#nba",
+  "post_on": "2026-12-03",
+  "kickoff": "20:00",
+  "ai_generated": false,
+  "credit": null,
+  "transcript": "",
+  "media_path": "media/2026-12-03/cavaliers-vs-bulls-who-wins-tonight.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-12-03/cavaliers-vs-bulls-who-wins-tonight.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-12-03T06:09:32-05:00"
+}
