@@ -1,0 +1,36 @@
+{
+  "title": "AI Chatbot Race: Which AI wins?",
+  "campaign": "sim-battles",
+  "kind": "sim",
+  "format": "race",
+  "matchup": "ai-race",
+  "category": "tech",
+  "sides": [
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Grok",
+    "Meta AI",
+    "Copilot",
+    "DeepSeek",
+    "Perplexity"
+  ],
+  "winner": "Meta AI",
+  "round": 1,
+  "series": {
+    "Meta AI": 1
+  },
+  "seed": 85519194,
+  "duration": 21.48,
+  "winner_at": 18.88,
+  "topic_tag": "#ai",
+  "post_on": null,
+  "kickoff": null,
+  "ai_generated": false,
+  "credit": null,
+  "transcript": "",
+  "media_path": "media/2026-12-04/ai-chatbot-race-which-ai-wins.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-12-04/ai-chatbot-race-which-ai-wins.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-12-04T06:08:33-05:00"
+}
