@@ -273,5 +273,35 @@
   "wins": {
    "Indiana": 1
   }
+ },
+ "san-diego-state-vs-boise-state-2026-12-04": {
+  "rounds": 1,
+  "wins": {
+   "Boise State": 1
+  }
+ },
+ "packers-vs-saints-2026-12-06": {
+  "rounds": 1,
+  "wins": {
+   "Saints": 1
+  }
+ },
+ "eagles-vs-cardinals-2026-12-06": {
+  "rounds": 1,
+  "wins": {
+   "Eagles": 1
+  }
+ },
+ "bills-vs-patriots-2026-12-06": {
+  "rounds": 1,
+  "wins": {
+   "Patriots": 1
+  }
+ },
+ "texans-vs-steelers-2026-12-06": {
+  "rounds": 1,
+  "wins": {
+   "Texans": 1
+  }
  }
 }

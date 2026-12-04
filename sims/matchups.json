@@ -1703,6 +1703,48 @@
      "skin": "stripe:#20808d,#ffffff"
     }
    ]
+  },
+  {
+   "id": "san-diego-state-vs-boise-state-2026-12-04",
+   "title": "San Diego State vs Boise State",
+   "question": "Who wins the Pac-12?",
+   "category": "sports",
+   "tag": "#collegefootball",
+   "event_date": "2026-12-04",
+   "kickoff": "20:00",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "San Diego St",
+     "color": "#a6192e"
+    },
+    {
+     "name": "Boise State",
+     "color": "#0033a0"
+    }
+   ],
+   "source": "fbschedules.com 2026 conference championship schedule (Fri Dec 4, 8pm ET, CBS)"
+  },
+  {
+   "id": "packers-vs-saints-2026-12-06",
+   "title": "Packers vs Saints",
+   "question": "Who wins Sunday?",
+   "category": "sports",
+   "tag": "#nfl",
+   "event_date": "2026-12-06",
+   "kickoff": "13:00",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Packers",
+     "color": "#203731"
+    },
+    {
+     "name": "Saints",
+     "color": "#d3bc8d"
+    }
+   ],
+   "source": "cbssports.com NFL 2026 week 13 schedule (Sun Dec 6, 1pm ET)"
   }
  ]
 }
