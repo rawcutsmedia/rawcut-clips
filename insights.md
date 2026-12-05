@@ -1,16 +1,16 @@
 # What's working (updated by the evening job; each section daily once there's data)
 
 ## Simulations (sim-battles on @mediarawcut, started Nov 27, 2026)
-- 34 measured posts (Dec 4): avg 175 views (median ~119). Game-day 262 avg (13) vs evergreen 121 (21), but game-day median is 37: a few college-football hits carry it (Michigan-OSU 1,745, Iron Bowl 461); NBA/hoops posts mostly under 40.
-  Battle 326 avg (12, watched 42%), escape 88 (14), race 99 (8, median 37; Dec 3 races still 0-240). Sports 243 (14), countries 192 (3), food 138 (3), lifestyle 121 (7), gaming 77 (4).
-  26-35 s 357 avg (7) vs 16-25 s 130 (22) vs <=15 s 115 (5). 2 sides 185 (28). 07:00 posts 369 (7), 18:00 173 (7), 12:00 0 (3, YouTube).
-  Question captions 205 (24) vs take 103 (10). #collegefootball 735 (3), #ballbattle 321 (11), #satisfying 243 (16), #nba 109 (8), #shorts 0 (8): YouTube shows ~0 views.
-- Rules (Dec 4):
+- 41 measured posts (Dec 5): avg 172 views. Game-day 226 avg (18) vs evergreen 130 (23); big college-football games carry it (Michigan-OSU 1,748, Iron Bowl 461), NBA mostly under 40.
+  Battle 289 avg (15, watched 48%), race 123 (12, median 200, high engagement 12.7%), escape 89 (14). Sports 214 (19), countries 192 (3), food 138 (3), lifestyle 121 (7), gaming 102 (5).
+  26-35 s 357 avg (7) vs 16-25 s 137 (26) vs <=15 s 124 (8). 2 sides 179 (34). 07:00 posts 354 (8), 18:00 162 (9), 12:00 0 (3, YouTube).
+  Question captions 204 (28) vs take 103 (13). #collegefootball 736 (3), #ballbattle 289 (15), #satisfying 235 (20), #nba 112 (8), #shorts 0 (10): YouTube shows ~0 views.
+- Rules (Dec 5):
   1. Prioritise big-audience game days (college football, NFL); keep NBA to the best 1-2 a day.
-  2. Keep battles for non-person matchups; races for people/politics only; fewer escapes.
+  2. Battles for non-person matchups; races for people/politics only; fewer escapes.
   3. Aim for 26-35 s; question captions by default; evergreen at 07:00 and 18:00.
-  4. Use #ballbattle and #satisfying plus the sport tag; drop weak #ballsimulation.
-  5. YouTube max 2/day, best two only; views still ~0, so do not spend effort there.
+  4. Use #ballbattle and #satisfying plus the sport tag; drop #ballsimulation.
+  5. YouTube max 2/day; views still ~0, so do not spend effort there.
   6. Dec 1 (user): only current topics (game days, politicians in news, releases, awards, viral debates).
 
 ## GTA clips (paused Nov 27, 2026; Clix GTA VI marathon on @mediarawcut, started Nov 18, 2026)
