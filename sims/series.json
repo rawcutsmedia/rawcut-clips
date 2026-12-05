@@ -210,31 +210,33 @@
   }
  },
  "2028-race": {
-  "rounds": 2,
+  "rounds": 3,
   "wins": {
    "Trump Jr.": 1,
-   "AOC": 1
+   "AOC": 1,
+   "DeSantis": 1
   }
  },
  "dems-vs-reps": {
-  "rounds": 2,
+  "rounds": 3,
   "wins": {
-   "Democrats": 1,
+   "Democrats": 2,
    "Republicans": 1
   }
  },
  "avengers-vs-dune": {
-  "rounds": 2,
+  "rounds": 3,
   "wins": {
-   "Dune": 1,
+   "Dune": 2,
    "Avengers": 1
   }
  },
  "goty-2026": {
-  "rounds": 2,
+  "rounds": 3,
   "wins": {
    "GTA VI": 1,
-   "Phantom Blade Zero": 1
+   "Phantom Blade Zero": 1,
+   "Control Resonant": 1
   }
  },
  "ai-race": {
@@ -302,6 +304,12 @@
   "rounds": 1,
   "wins": {
    "Texans": 1
+  }
+ },
+ "cowboys-vs-seahawks-2026-12-07": {
+  "rounds": 1,
+  "wins": {
+   "Seahawks": 1
   }
  }
 }
