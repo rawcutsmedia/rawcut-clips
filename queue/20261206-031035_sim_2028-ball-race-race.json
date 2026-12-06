@@ -1,0 +1,34 @@
+{
+ "title": "2028 Ball Race: Who's your pick?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "2028-race",
+ "category": "politics",
+ "sides": [
+  "Trump Jr.",
+  "DeSantis",
+  "Ossoff",
+  "Vance",
+  "Newsom",
+  "Buttigieg",
+  "Rubio",
+  "AOC"
+ ],
+ "winner": "AOC",
+ "round": 4,
+ "series": {
+  "Trump Jr.": 1,
+  "AOC": 2,
+  "DeSantis": 1
+ },
+ "seed": 194618053,
+ "duration": 22.55,
+ "winner_at": 19.95,
+ "topic_tag": "#politics",
+ "post_on": null,
+ "kickoff": null,
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

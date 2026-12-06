@@ -210,10 +210,10 @@
   }
  },
  "2028-race": {
-  "rounds": 3,
+  "rounds": 4,
   "wins": {
    "Trump Jr.": 1,
-   "AOC": 1,
+   "AOC": 2,
    "DeSantis": 1
   }
  },
@@ -225,9 +225,9 @@
   }
  },
  "avengers-vs-dune": {
-  "rounds": 3,
+  "rounds": 4,
   "wins": {
-   "Dune": 2,
+   "Dune": 3,
    "Avengers": 1
   }
  },
@@ -240,10 +240,10 @@
   }
  },
  "ai-race": {
-  "rounds": 2,
+  "rounds": 3,
   "wins": {
    "Meta AI": 1,
-   "ChatGPT": 1
+   "ChatGPT": 2
   }
  },
  "wizards-vs-heat-2026-12-03": {
@@ -310,6 +310,18 @@
   "rounds": 1,
   "wins": {
    "Seahawks": 1
+  }
+ },
+ "49ers-vs-giants-2026-12-06": {
+  "rounds": 1,
+  "wins": {
+   "49ers": 1
+  }
+ },
+ "houston-vs-alabama-2026-12-08": {
+  "rounds": 1,
+  "wins": {
+   "Houston": 1
   }
  }
 }

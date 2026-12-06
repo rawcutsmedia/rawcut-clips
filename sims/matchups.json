@@ -1745,6 +1745,48 @@
     }
    ],
    "source": "cbssports.com NFL 2026 week 13 schedule (Sun Dec 6, 1pm ET)"
+  },
+  {
+   "id": "houston-vs-alabama-2026-12-08",
+   "title": "Houston vs Alabama",
+   "question": "Who wins Tuesday?",
+   "category": "sports",
+   "tag": "#collegebasketball",
+   "event_date": "2026-12-08",
+   "kickoff": "18:30",
+   "priority": 3,
+   "sides": [
+    {
+     "name": "Houston",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Alabama",
+     "color": "#9e1b32"
+    }
+   ],
+   "source": "cbssports.com college basketball schedule Tue Dec 8 2026 (#1 Houston at #24 Alabama, 6:30pm ESPN)"
+  },
+  {
+   "id": "49ers-vs-giants-2026-12-06",
+   "title": "49ers vs Giants",
+   "question": "Who wins Sunday?",
+   "category": "sports",
+   "tag": "#nfl",
+   "event_date": "2026-12-06",
+   "kickoff": "13:00",
+   "priority": 2,
+   "sides": [
+    {
+     "name": "49ers",
+     "color": "#aa0000"
+    },
+    {
+     "name": "Giants",
+     "color": "#0b2265"
+    }
+   ],
+   "source": "cbssports.com NFL 2026 week 13 schedule (Sun Dec 6, 1pm ET FOX)"
   }
  ]
 }

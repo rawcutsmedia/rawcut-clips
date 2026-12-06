@@ -1,0 +1,26 @@
+{
+ "title": "Houston vs Alabama: Who wins Tuesday?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "houston-vs-alabama-2026-12-08",
+ "category": "sports",
+ "sides": [
+  "Houston",
+  "Alabama"
+ ],
+ "winner": "Houston",
+ "round": 1,
+ "series": {
+  "Houston": 1
+ },
+ "seed": 347367699,
+ "duration": 23.88,
+ "winner_at": 21.28,
+ "topic_tag": "#collegebasketball",
+ "post_on": "2026-12-08",
+ "kickoff": "18:30",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

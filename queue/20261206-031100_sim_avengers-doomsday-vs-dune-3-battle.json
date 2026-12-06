@@ -1,0 +1,27 @@
+{
+ "title": "Avengers: Doomsday vs Dune 3: Who wins Dunesday?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "battle",
+ "matchup": "avengers-vs-dune",
+ "category": "movies",
+ "sides": [
+  "Avengers",
+  "Dune"
+ ],
+ "winner": "Dune",
+ "round": 4,
+ "series": {
+  "Dune": 3,
+  "Avengers": 1
+ },
+ "seed": 279020322,
+ "duration": 14.32,
+ "winner_at": 12.12,
+ "topic_tag": "#dunesday",
+ "post_on": null,
+ "kickoff": null,
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}
