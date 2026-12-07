@@ -75,7 +75,7 @@
     "buffer_clips": 4
   },
   "block_story": {
-    "_note": "tools/block_story.py settings. narrator am_adam is the stock Kokoro voice closest to the sample narrator (speaker-similarity test Dec 7); narrator_fixed keeps it for every story (the channel's voice). Delivery per the user (Dec 7): slower and louder with emphasis: speed 1.2, real pauses after sentences, punchlines (short beats and music-stop beats) at punch_speed, a short pause and a volume lift on *starred* words, the voice compressed and brought up over quieter music. render_width 720 is upscaled to 1080x1920.",
+    "_note": "tools/block_story.py settings. narrator = the stock Kokoro voice closest to the sample narrator (speaker-similarity test Dec 7); narrator_fixed keeps it for every story (the channel's voice). Delivery per the user (Dec 7): slower, louder, emphasized: speed 1.2, real pauses after sentences, punchlines at punch_speed, a gentle lift on *starred* words, voice compressed over quiet music, mastered to lufs. Every line is checked by speech recognition and re-recorded at another pace when it comes out slurred (retakes).",
     "narrator": "am_adam",
     "speed": 1.2,
     "sentence_pause": 0.24,
@@ -84,7 +84,7 @@
     "render_width": 720,
     "max_shot_seconds": 3.6,
     "max_crowd": 36,
-    "music_gain": 0.32,
+    "music_gain": 0.28,
     "caption_size": 150,
     "caption_y": 1110,
     "words": [
@@ -95,8 +95,11 @@
     "narrator_fixed": true,
     "beat_tail": 0.1,
     "punch_speed": 0.88,
-    "emphasis_pause": 0.16,
-    "emphasis_gain": 1.35,
-    "sfx_gain": 0.5
+    "emphasis_pause": 0.0,
+    "emphasis_gain": 1.2,
+    "sfx_gain": 0.5,
+    "lufs": -11.5,
+    "retakes": true,
+    "retake_below": 0.9
   }
 }

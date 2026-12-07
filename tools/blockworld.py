@@ -208,7 +208,33 @@ def _toy_head(seg=28, rings=16, p=3.2):
     return np.array(verts, dtype="f4"), np.array(idx, dtype="i4")
 
 
-MESHES = ("box", "rbox", "head", "cyl", "sphere", "wedge", "toyhead")
+def _block_head(n=4.2, res=10):
+    """Blocky head with softened corners (a superellipsoid |x|^n+|y|^n+|z|^n=1): flat front for the face,
+    rounded edges, the classic toy-brick figure head. UVs are a flat projection from the front."""
+    verts, idx = [], []
+    faces = [((0, 0, 1), (1, 0, 0), (0, 1, 0)), ((0, 0, -1), (-1, 0, 0), (0, 1, 0)),
+             ((1, 0, 0), (0, 0, -1), (0, 1, 0)), ((-1, 0, 0), (0, 0, 1), (0, 1, 0)),
+             ((0, 1, 0), (1, 0, 0), (0, 0, -1)), ((0, -1, 0), (1, 0, 0), (0, 0, 1))]
+    for nrm, uax, vax in faces:
+        nrm, uax, vax = (np.array(v, dtype="f8") for v in (nrm, uax, vax))
+        base = len(verts)
+        for j in range(res + 1):
+            for i in range(res + 1):
+                u, v = i / res, j / res
+                q = nrm + uax * (2 * u - 1) + vax * (2 * v - 1)
+                q = np.sign(q) * np.abs(np.tan(q * math.pi / 4))  # spread points evenly
+                q = q / (np.sum(np.abs(q) ** n) ** (1 / n) + 1e-9)
+                g = np.sign(q) * np.abs(q) ** (n - 1)
+                g = g / (np.linalg.norm(g) + 1e-9)
+                verts.append((*(q * 0.5), *g, q[0] * 0.5 + 0.5, q[1] * 0.5 + 0.5))
+        for j in range(res):
+            for i in range(res):
+                a = base + j * (res + 1) + i
+                idx += [a, a + 1, a + res + 2, a, a + res + 2, a + res + 1]
+    return np.array(verts, dtype="f4"), np.array(idx, dtype="i4")
+
+
+MESHES = ("box", "rbox", "head", "cyl", "sphere", "wedge", "toyhead", "blockhead", "body")
 
 # ----------------------------------------------------------------------------- shaders
 
@@ -457,7 +483,8 @@ class Renderer:
         self.blurprog = ctx.program(vertex_shader=POST_VS, fragment_shader=BLUR_FS)
         self.finalprog = ctx.program(vertex_shader=POST_VS, fragment_shader=FINAL_FS)
         meshes = {"box": _box_grid(1, 0), "rbox": _box_grid(3, 0.16), "head": _box_grid(5, 0.42),
-                  "cyl": _cylinder(), "sphere": _sphere(), "wedge": _wedge(), "toyhead": _toy_head()}
+                  "cyl": _cylinder(), "sphere": _sphere(), "wedge": _wedge(), "toyhead": _toy_head(),
+                  "blockhead": _block_head(), "body": _box_grid(2, 0.07)}
         self.meshes = {}
         bufs = {name: (ctx.buffer(v.tobytes()), ctx.buffer(i.tobytes())) for name, (v, i) in meshes.items()}
         for name in meshes:
@@ -466,7 +493,7 @@ class Renderer:
             vao = ctx.vertex_array(self.prog, [(vbo, "3f 3f 2f", "in_pos", "in_norm", "in_uv"),
                                               (inst, INST_FMT, *INST_ATTRS)], index_buffer=ibo)
             # shadows of rounded parts are drawn with the plain box: same silhouette, far cheaper
-            svbo, sibo = bufs["box"] if name in ("rbox", "head", "toyhead") else (vbo, ibo)
+            svbo, sibo = bufs["box"] if name in ("rbox", "head", "toyhead", "blockhead", "body") else (vbo, ibo)
             svao = ctx.vertex_array(self.sprog, [(svbo, "3f 3x4 2x4", "in_pos"),
                                                 (inst, "4f 4f 4f 4f 8x4/i", "m0", "m1", "m2", "m3")],
                                     index_buffer=sibo)
@@ -640,7 +667,7 @@ class Renderer:
         self.tex.use(location=1)
         p["u_shadow"].value = 0
         p["u_tex"].value = 1
-        for name in ("toyhead", "head", "rbox", "box", "cyl", "sphere", "wedge"):
+        for name in ("blockhead", "toyhead", "head", "body", "rbox", "box", "cyl", "sphere", "wedge"):
             md = self.meshes[name]
             if md.get("n"):
                 md["vao"].render(instances=md["n"])

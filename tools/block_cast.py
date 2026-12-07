@@ -57,7 +57,7 @@ def face_rgba(expr, blink=False, mouth_open=False, size=256, eye_col=(18, 16, 20
         poly([(ix, inner_y), (ox, outer_y), (ox, outer_y - thick), (ix, inner_y - thick * 0.8)])
 
     def out():  # features drawn on a 256 canvas, then enlarged ~1.3x about the face centre
-        big_s = pygame.transform.smoothscale(s, (int(size * 1.32), int(size * 1.32)))
+        big_s = pygame.transform.smoothscale(s, (int(size * 1.22), int(size * 1.22)))
         o = pygame.Surface((size, size), pygame.SRCALPHA)
         o.blit(big_s, (-(big_s.get_width() - size) // 2, -(big_s.get_height() - size) // 2 - int(size * 0.05)))
         return np.frombuffer(pygame.image.tobytes(o, "RGBA"), np.uint8).reshape(size, size, 4).copy()
@@ -91,13 +91,12 @@ def face_rgba(expr, blink=False, mouth_open=False, size=256, eye_col=(18, 16, 20
                 L([(cx - 17, ey + 4), (cx + 17, ey + 4)], 10)
         else:
             E(cx, ey, ew, eh)
-            E(cx - 6, ey - eh * 0.2, ew * 0.34, eh * 0.26, (255, 255, 255, 240))
-            E(cx + 7, ey + eh * 0.18, ew * 0.14, eh * 0.11, (255, 255, 255, 170))
+            E(cx - 5, ey - eh * 0.22, ew * 0.26, eh * 0.18, (255, 255, 255, 200))
         # brows (filled, chunky)
         if expr in ("angry", "evil", "determined"):
-            brow(cx, side, ey - 30, ey - 46, 12)
+            brow(cx, side, ey - 26, ey - 40, 12)
         elif expr in ("sad", "cry", "worried", "scared", "nervous"):
-            brow(cx, side, ey - 46, ey - 32, 11)
+            brow(cx, side, ey - 40, ey - 28, 11)
         elif expr in ("shocked", "surprised"):
             arc(cx, ey - 50, 44, 24, 0.25, 2.9, 10)
         elif expr == "confused":
@@ -360,10 +359,10 @@ def character(items, rend, st, x, z, yaw, act="idle", t=0.0, expr="neutral", bli
     shoe = hexrgb(st.get("shoes", "#2a2a2a"))
     for side, ang in ((-1, p["ll"]), (1, p["rl"])):
         L = hip @ T(0.5 * side, 0, 0) @ RX(-ang)
-        part(items, "rbox", L @ T(0, -0.85, 0) @ S(0.96, 1.7, 1.0), body_col or pants, gloss=0.12, surf=0.0 if body_col else 1.7)
-        part(items, "rbox", L @ T(0, -1.82, 0.06) @ S(0.98, 0.36, 1.1), shoe, gloss=0.3, surf=0.4)
+        part(items, "body", L @ T(0, -0.85, 0) @ S(0.99, 1.7, 1.0), body_col or pants, gloss=0.12, surf=0.0 if body_col else 1.7)
+        part(items, "body", L @ T(0, -1.82, 0.02) @ S(1.0, 0.36, 1.04), shoe, gloss=0.3, surf=0.4)
     # torso
-    part(items, "rbox", torso @ T(0, 1.0, 0) @ S(2.0, 2.0, 1.0), body_col or shirt, gloss=0.12, surf=0.0 if body_col else 1.85,
+    part(items, "body", torso @ T(0, 1.0, 0) @ S(2.0, 2.0, 1.0), body_col or shirt, gloss=0.12, surf=0.0 if body_col else 1.85,
          layer=rend.layer(f"shirt:{st['shirt_text']}", lambda: text_rgba(st["shirt_text"], fg=(255, 255, 255), bg=None))
          if st.get("shirt_text") else -1)
     if "tie" in st["extra"]:
@@ -385,10 +384,10 @@ def character(items, rend, st, x, z, yaw, act="idle", t=0.0, expr="neutral", bli
     # arms
     for side, ang, roll in ((-1, p["la"], p["lar"]), (1, p["ra"], p["rar"])):
         A = torso @ T(1.5 * side, 1.95, 0) @ RZ(side * roll) @ RX(-ang)
-        part(items, "rbox", A @ T(0, -0.95, 0) @ S(0.96, 1.9, 0.96), arm_col if st.get("sleeves") else skin,
+        part(items, "body", A @ T(0, -0.95, 0) @ S(0.98, 1.9, 0.98), arm_col if st.get("sleeves") else skin,
              gloss=0.2, surf=1.85 if st.get("sleeves") and not body_col else 0.0)
         if st.get("sleeves"):
-            part(items, "rbox", A @ T(0, -1.72, 0) @ S(0.98, 0.42, 0.98), skin, gloss=0.2, surf=0.0)
+            part(items, "body", A @ T(0, -1.72, 0) @ S(1.0, 0.42, 1.0), skin, gloss=0.2, surf=0.0)
         if hold and side == 1:
             _held(items, rend, hold, A @ T(0, -2.05, 0.35))
     # head
@@ -396,16 +395,16 @@ def character(items, rend, st, x, z, yaw, act="idle", t=0.0, expr="neutral", bli
     hcol = skin
     is_mask = "mask" in st["extra"]
     flayer = face_layer(rend, "blank" if is_mask else expr, blink, mouth)
-    part(items, "toyhead", H @ T(0, 0.68, 0) @ S(1.46, 1.34, 1.38), hcol, gloss=0.3, layer=flayer, surf=0.0)
-    Hs = H @ T(0, 0.02, 0) @ S(1.15, 1.1, 1.14)  # accessories were sized for a smaller head
+    part(items, "blockhead", H @ T(0, 0.64, 0) @ S(1.32, 1.24, 1.24), hcol, gloss=0.28, layer=flayer, surf=0.0)
+    Hs = H @ T(0, 0.01, 0) @ S(1.06, 1.04, 1.05)  # accessories were sized for a slightly smaller head
     _hair(items, Hs, st)
     _hat(items, rend, Hs, st)
     if is_mask:  # full head cover with a dark visor slit and a small red camera light
         mc = hexrgb(st.get("mask_color", "#8c9196"))
-        part(items, "toyhead", H @ T(0, 0.74, -0.02) @ S(1.62, 1.56, 1.56), mc, gloss=0.35, surf=0.9)
-        part(items, "box", H @ T(0, 0.78, 0.74) @ S(1.1, 0.22, 0.08), (0.05, 0.05, 0.07), gloss=0.9, surf=0.0)
+        part(items, "blockhead", H @ T(0, 0.68, -0.01) @ S(1.46, 1.4, 1.4), mc, gloss=0.35, surf=0.9)
+        part(items, "box", H @ T(0, 0.72, 0.69) @ S(1.04, 0.2, 0.08), (0.05, 0.05, 0.07), gloss=0.9, surf=0.0)
         if st.get("mask_light", True):
-            part(items, "sphere", H @ T(0.0, 1.16, 0.7) @ S(0.24), (1.0, 0.12, 0.06), emis=1.0, surf=0.0)
+            part(items, "sphere", H @ T(0.0, 1.08, 0.69) @ S(0.22), (1.0, 0.12, 0.06), emis=1.0, surf=0.0)
     if "sunglasses" in st["extra"]:
         for side in (-1, 1):
             part(items, "box", Hs @ T(0.3 * side, 0.73, 0.62) @ S(0.42, 0.3, 0.04), (0.05, 0.05, 0.06), gloss=0.9)
@@ -500,8 +499,8 @@ def _hair(items, H, st):
                  shade(hc, 0.92 + 0.16 * (k % 2)), mesh="sphere")
         return
     # rounded cap hugging the top and back of the head (its front sits behind the face)
-    blob(H @ T(0, 0.98, -0.1) @ S(1.36, 1.0, 1.34), mesh="toyhead")
-    blob(H @ T(0, 0.72, -0.42) @ S(1.3, 0.9, 0.5), mesh="toyhead")
+    blob(H @ T(0, 0.98, -0.08) @ S(1.32, 0.86, 1.3), mesh="blockhead")
+    blob(H @ T(0, 0.7, -0.44) @ S(1.3, 0.92, 0.46), mesh="blockhead")
     long_hair = h in ("long", "ponytail", "bun")
     sweep = 0.45 if h == "swoop" else 0.0
     # fringe: locks hanging over the forehead
@@ -509,7 +508,7 @@ def _hair(items, H, st):
     for i in range(nf):
         x = -0.6 + i * 1.2 / (nf - 1)
         tilt = rng.uniform(-0.25, 0.25) + sweep
-        ln = rng.uniform(0.22, 0.36) * (0.8 if long_hair else 1.0)
+        ln = rng.uniform(0.16, 0.27) * (0.8 if long_hair else 1.0)
         lock(H @ T(x * 0.92 + sweep * 0.12, 1.24 - abs(x) * 0.12, 0.5 - abs(x) * 0.18) @ RZ(tilt) @ RX(math.pi + 0.55)
              @ T(0, ln / 2 - 0.05, 0) @ S(0.32, ln, 0.18), hl if i % 3 == 1 else hc)
     # crown: tilted locks all over the top

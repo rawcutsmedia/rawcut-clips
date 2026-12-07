@@ -128,6 +128,18 @@ def clean_words(text):
     return [w for w in text.split() if w.strip()]
 
 
+ABBREV = [(r"\bMr\.", "Mister"), (r"\bMrs\.", "Missus"), (r"\bMs\.", "Miz"), (r"\bDr\.", "Doctor"),
+          (r"\bSt\.(?=\s+[A-Z])", "Saint"), (r"\bJr\.", "Junior"), (r"\bvs\.?", "versus"), (r"\betc\.", "etcetera"),
+          (r"\s&\s", " and "), (r"(\d+)%", r"\1 percent"), (r"\.\.\.|…", ","), (r"\s+[-–—]+\s+", ", ")]
+
+
+def voice_ready(text):
+    """Fix what trips the voice up: 'Mr.' read as a full stop, ellipses, dashes, symbols."""
+    for pat, rep in ABBREV:
+        text = re.sub(pat, rep, text)
+    return text
+
+
 def spoken_text(text):
     t = text.replace("*", "")
     t = re.sub(r"\s+", " ", t).strip()
@@ -166,25 +178,21 @@ def voice_beats(story, narr, sm):
         if voice not in styles:
             styles[voice] = narr._voice(voice)
         narr.style = styles[voice]
-        disp = sm.speech_text(text)
+        disp = sm.speech_text(voice_ready(text))
         toks = clean_words(disp)
         tts = spoken_text(disp)
         if not toks:
             out.append({"audio": np.zeros(int(SR * 0.6), np.float32), "words": [], "voice": voice})
             continue
-        if narr.timed:
-            audio, times = narr.say_timed(tts, speed=speed)
-        else:
-            audio = narr.say(tts, speed=speed)
-            times = sm.align_words(audio, narr.rate, tts.split(), sm.word_weights(narr, tts.split()))
+        audio, times = take(narr, sm, tts, speed, styles, voice, cfg)
         if narr.rate != SR:
             n = int(len(audio) * SR / narr.rate)
             audio = np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype(np.float32)
         # trim leading/trailing silence so beats flow straight into each other, like the format's narrators
         env = np.abs(audio)
-        thr = max(env.max() * 0.02, 1e-4)
+        thr = max(env.max() * 0.01, 1e-4)
         nz = np.where(env > thr)[0]
-        lead = max(0, (nz[0] if len(nz) else 0) - int(0.02 * SR))
+        lead = max(0, (nz[0] if len(nz) else 0) - int(0.06 * SR))
         tail = min(len(audio), (nz[-1] if len(nz) else len(audio)) + int(float(load_cfg().get("beat_tail", 0.06)) * SR))
         audio = audio[lead:tail]
         off = lead / SR
@@ -199,11 +207,62 @@ def voice_beats(story, narr, sm):
     return out
 
 
+_ASR = {"rec": None, "tried": False}
+
+
+def heard_ratio(audio, rate, text):
+    """How much of `text` a speech recogniser hears in `audio` (1.0 = every word). None if unavailable."""
+    import difflib
+    if not _ASR["tried"]:
+        _ASR["tried"] = True
+        try:
+            import stream_clips
+            _ASR["rec"] = stream_clips.recognizer()
+        except Exception as e:  # no recogniser: keep the first take
+            print(f"  (retake check off: {e})", flush=True)
+    rec = _ASR["rec"]
+    if rec is None or not len(audio):
+        return None
+    a16 = np.interp(np.linspace(0, len(audio) - 1, int(len(audio) * 16000 / rate)), np.arange(len(audio)),
+                    audio).astype(np.float32)
+    st = rec.create_stream()
+    st.accept_waveform(16000, a16)
+    rec.decode_stream(st)
+    norm = lambda t: re.sub(r"[^a-z0-9' ]", " ", t.lower().replace("-", " ")).split()  # noqa: E731
+    return difflib.SequenceMatcher(None, norm(text), norm(st.result.text)).ratio()
+
+
+def take(narr, sm, tts, speed, styles, voice, cfg):
+    """Voice one line; if the recogniser can't follow it (a slurred or garbled phrase), record it again
+    at a slightly different pace and keep the clearest take."""
+    def once(sp):
+        if narr.timed:
+            return narr.say_timed(tts, speed=sp)
+        au = narr.say(tts, speed=sp)
+        return au, sm.align_words(au, narr.rate, tts.split(), sm.word_weights(narr, tts.split()))
+    best = once(speed)
+    if not cfg.get("retakes", True) or len(tts.split()) < 3:
+        return best
+    score = heard_ratio(best[0], narr.rate, tts)
+    if score is None or score >= float(cfg.get("retake_below", 0.9)):
+        return best
+    first = score
+    for sp in (speed * 0.93, speed * 1.06, speed * 0.88):
+        alt = once(sp)
+        sc = heard_ratio(alt[0], narr.rate, tts)
+        if sc is not None and sc > score + 0.02:
+            best, score = alt, sc
+        if score >= 0.95:
+            break
+    print(f"  retake: {tts[:50]!r} {first:.2f} -> {score:.2f}", flush=True)
+    return best
+
+
 def emphasize(audio, words, cfg):
     """Storyteller emphasis on *starred* words: a short beat of silence before the word and a
     little more volume on it, the way a narrator leans on the key word."""
-    pause = float(cfg.get("emphasis_pause", 0.16))
-    gain = float(cfg.get("emphasis_gain", 1.35))
+    pause = float(cfg.get("emphasis_pause", 0.0))
+    gain = float(cfg.get("emphasis_gain", 1.2))
     marks = [k for k, w in enumerate(words) if "*" in w["w"]]
     if not marks or not len(audio):
         return audio, words
@@ -212,7 +271,7 @@ def emphasize(audio, words, cfg):
     for k in marks:
         a = int(words[k]["s"] * SR)
         b = min(len(audio), int(words[k]["e"] * SR) + int(0.04 * SR))
-        if k > 0 and a > last:
+        if pause > 0 and k > 0 and a > last:
             pieces.append(audio[last:a])
             pieces.append(np.zeros(int(pause * SR), np.float32))
             for j in range(k, len(words)):
@@ -221,7 +280,7 @@ def emphasize(audio, words, cfg):
             last = a
         if b > a:
             seg = audio[a:b].copy()
-            ramp = np.minimum(1.0, np.minimum(np.arange(len(seg)), np.arange(len(seg))[::-1]) / (0.01 * SR))
+            ramp = np.minimum(1.0, np.minimum(np.arange(len(seg)), np.arange(len(seg))[::-1]) / (0.03 * SR))
             audio = audio.copy()
             audio[a:b] = seg * (1 + (gain - 1) * ramp)
     pieces.append(audio[last:])
