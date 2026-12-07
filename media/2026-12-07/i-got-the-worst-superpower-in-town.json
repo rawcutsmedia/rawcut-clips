@@ -1,0 +1,33 @@
+{
+  "title": "I got the worst superpower in town",
+  "campaign": "block-stories",
+  "kind": "blockstory",
+  "story": "stories3d/2026-12-07/02.json",
+  "hook": "you get a superpower on your tenth birthday, from the giant gumball machine in the town square.",
+  "theme": "superpower",
+  "mood": "playful",
+  "premise": "Every kid gets a superpower from a gumball machine; the narrator gets 'talk to doors' and uses it to solve the theft of the Golden Gumball.",
+  "duration": 112.89,
+  "words": 390,
+  "beats": 30,
+  "sets": [
+    "bank",
+    "bedroom",
+    "jail",
+    "school",
+    "square",
+    "street"
+  ],
+  "series": null,
+  "part": null,
+  "caption_hint": "Talking to doors is NOT useless \ud83d\udeaa",
+  "topic_tag": "#superpower",
+  "transcript": "you get a superpower on your tenth birthday, from the giant gumball machine in the town square. One coin. One turn. Whatever gumball rolls out, that's your power. Forever. My best friend Max got super speed. The baker's daughter got wings. On my birthday, the whole town came to watch. I put in my coin. I turned the handle. And out rolled a tiny, brown gumball. The power to talk to doors. Everyone laughed. Even the gumball machine laughed. I didn't know it could do that. For a whole year, I was the kid who talks to doors. And doors are terrible at conversation. My bedroom door only talks about the wind. The school doors gossip all day. And the fridge door never stops complaining. Then one morning, the town's Golden Gumball was stolen. It's what powers the machine. No Golden Gumball, no more powers. For anyone. Ever. The police chief used her super hearing. Max searched the whole town in four seconds. Skye checked from the sky. Nothing. No footprints. No fingerprints. The vault lock wasn't even scratched. And that's when I realized. Everyone asked the wrong question. Nobody had asked the vault door. So I put my hand on the giant steel door and asked: who opened you last night? Nobody opened me, kid. I've been shut all week. Ask the floor. The floor? Floors aren't doors. Then I looked down. In the corner, there was a tiny square. A trapdoor. Trapdoor. Who opened you? Oh, he comes every Tuesday. Big hat. Smells like peppermint. Big hat. Peppermint. There was only one person in town with a hat that big. The mayor. He just laughed. He said, who's going to believe a kid who talks to doors? So I didn't argue. I walked straight to his front door, and asked it one question. And his front door told the whole town where the Golden Gumball was. Under his bed. Inside a sock. The mayor went to jail. The jail door says he cries a lot. And the town made me the first ever Chief Door Detective. Now everyone wants my power. Max even offered to trade me his super speed. I said no way. But last night, my own bedroom door whispered something I wasn't ready to hear. Your gumball wasn't an accident, Jay. Because in this town,",
+  "ai_generated": true,
+  "render_minutes": 8.2,
+  "shots_fixed": 8,
+  "media_path": "media/2026-12-07/i-got-the-worst-superpower-in-town.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-12-07/i-got-the-worst-superpower-in-town.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-12-07T06:08:40-05:00"
+}
