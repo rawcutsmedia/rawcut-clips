@@ -1,0 +1,27 @@
+{
+ "title": "My shirt says I can only lie once",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-07/05.json",
+ "hook": "everyone is born with a number on their shirt. It's how many lies you get to tell. Ever.",
+ "theme": "lie-counter",
+ "mood": "playful",
+ "premise": "Everyone's shirt shows how many lies they have left; at zero, one more lie turns you to stone. The narrator has one lie and exposes a candidate hiding a zero.",
+ "duration": 65.9,
+ "words": 349,
+ "beats": 29,
+ "sets": [
+  "hall",
+  "school",
+  "square",
+  "street"
+ ],
+ "series": null,
+ "part": null,
+ "caption_hint": "One lie. My whole life. \ud83e\udd10",
+ "topic_tag": "#storytime",
+ "transcript": "everyone is born with a number on their shirt. It's how many lies you get to tell. Ever. Most people get about a hundred. Every time you lie, it goes down by one. And if you're at zero and you lie again, you turn to stone. Right there. Mid-sentence. That's why our town square is full of statues. I'm Nico. When I was born, the doctor looked at my shirt and went very quiet. It said one. One lie. For my whole life. So I became the most honest kid in history. Do you like my drawing? No. Is this soup good? Not really. Am I your best friend? You're top five. People stopped asking me questions. Brock once asked me if he was the coolest kid in school. I said no. He cried for a week. Honestly? Being honest is exhausting. Then came the election for mayor. Mister Vance against Grandma Lou. Grandma Lou had fifty-two lies left. Mister Vance never took off his big gray cape. Not once. Not even in July. He promised free pizza, a water park, and a pony for every kid. The town loved him. But I had a weird feeling about that cape. On debate night, the host asked: does anyone have a question? I raised my hand. The whole room groaned. Here comes the honest kid. Mister Vance, will every kid really get a pony? Absolutely. And then, starting at his shoes, he turned gray. His cape slid off. Under it, his shirt said zero. It had said zero for years. He'd spent every single lie getting to the top. And he had nothing left. Grandma Lou won by a landslide. Her first promise: absolutely no ponies. And the town gave me a brand new job. Official Question Asker. I still had my one lie. I was saving it for something important. Like yesterday, when Grandma Lou got a brand new haircut and asked if I liked it. I love it. Her haircut is still terrible. It looks like a bird sat on her head. Worth it. Because in this town,",
+ "ai_generated": true,
+ "render_minutes": 4.9,
+ "shots_fixed": 0
+}
