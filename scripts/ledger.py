@@ -59,7 +59,7 @@ def main():
     u.add_argument("--cr-views", type=int, help="approved views Content Rewards shows")
     u.add_argument("--cr-note", help="rejection reason or note from Content Rewards")
     lp = sub.add_parser("learn", help="compare posts by feature to find what gets views")
-    lp.add_argument("--kind", default="stream", help="stream (GTA clips) or story")
+    lp.add_argument("--kind", default="stream", help="stream (GTA clips), story, sim or blockstory")
     lp.add_argument("--days", type=int, default=14)
     lp.add_argument("--min-age-hours", type=int, default=24, help="let views settle first")
     sub.add_parser("pending")
@@ -201,7 +201,11 @@ def main():
                 return None
             if name == "seconds":
                 v = float(v)
-                return "<=15s" if v <= 15 else "16-25s" if v <= 25 else "26-35s" if v <= 35 else "36s+"
+                return ("<=15s" if v <= 15 else "16-25s" if v <= 25 else "26-35s" if v <= 35 else "36-60s" if v <= 60
+                        else "61-90s" if v <= 90 else "91-120s" if v <= 120 else "121s+")
+            if name == "words":
+                v = int(v)
+                return "<300" if v < 300 else "300-399" if v < 400 else "400-499" if v < 500 else "500+"
             if name == "source_views":
                 v = int(v)
                 return "<1k" if v < 1000 else "1k-5k" if v < 5000 else "5k+"

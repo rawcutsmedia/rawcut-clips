@@ -1,0 +1,358 @@
+{
+ "title": "Nobody has found our mayor in 40 years",
+ "premise": "The mayor is whoever wins the yearly hide-and-seek; Mayor Gus has hidden for 40 years as the statue in the town square.",
+ "theme": "hide-and-seek",
+ "mood": "playful",
+ "topic_tag": "#funny",
+ "narrator": "af_bella",
+ "caption": "40 years of hide and seek \ud83d\uddff",
+ "cast": {
+  "rosie": {
+   "skin": "#c68642",
+   "shirt": "#e84393",
+   "pants": "#1f3a60",
+   "hair": "curly",
+   "hair_color": "#2b1b10",
+   "size": 0.85,
+   "voice": "af_bella"
+  },
+  "rosie_mayor": {
+   "skin": "#c68642",
+   "shirt": "#e84393",
+   "pants": "#1f3a60",
+   "hair": "curly",
+   "hair_color": "#2b1b10",
+   "size": 0.85,
+   "hat": "crown",
+   "extra": [
+    "cape"
+   ],
+   "voice": "af_bella"
+  },
+  "gus": {
+   "skin": "#b6b9bd",
+   "shirt": "#a9adb2",
+   "pants": "#a9adb2",
+   "shoes": "#a9adb2",
+   "hair": "short",
+   "hair_color": "#a9adb2",
+   "extra": [
+    "beard"
+   ],
+   "sleeves": true,
+   "voice": "bm_george"
+  },
+  "gus_free": {
+   "skin": "#b6b9bd",
+   "shirt": "#f2b134",
+   "pants": "#3d6fb6",
+   "hair": "short",
+   "hair_color": "#a9adb2",
+   "extra": [
+    "beard",
+    "sunglasses"
+   ],
+   "hat": "cap",
+   "hat_color": "#e74c3c",
+   "voice": "bm_george"
+  },
+  "grandpa": {
+   "skin": "#f6d1b0",
+   "shirt": "#7f8c8d",
+   "pants": "#4b3b2a",
+   "hair": "buzz",
+   "hair_color": "#e0e0e0",
+   "extra": [
+    "glasses"
+   ],
+   "sleeves": true,
+   "voice": "am_michael"
+  },
+  "baker": {
+   "skin": "#ffdbac",
+   "shirt": "#ffffff",
+   "pants": "#5d6d7e",
+   "hat": "chef",
+   "hair": "bun",
+   "hair_color": "#b8860b"
+  }
+ },
+ "sets": {
+  "square": {
+   "prefab": "town_square",
+   "time": "golden",
+   "statue": false,
+   "shops": [
+    "BAKERY",
+    "ICE CREAM",
+    "TOWN HALL",
+    "CAFE",
+    "BOOKS",
+    "TOYS"
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "text": "MAYOR GUS: UNFOUND 40 YEARS",
+     "at": "0,-26",
+     "y": 11,
+     "color": "#2c3e50",
+     "size": 1.6
+    }
+   ]
+  },
+  "lake": {
+   "prefab": "park",
+   "time": "day"
+  },
+  "woods": {
+   "prefab": "forest",
+   "time": "golden"
+  },
+  "beach": {
+   "prefab": "beach",
+   "time": "golden",
+   "props": [
+    {
+     "type": "chair",
+     "at": "4,2",
+     "color": "#e74c3c"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "the mayor is whoever wins the yearly game of hide and seek.",
+   "set": "square",
+   "cast": [
+    "gus@0,-10 point determined y:6",
+    "crowd:14@center happy"
+   ],
+   "shot": "wide",
+   "sfx": "bell"
+  },
+  {
+   "say": "Every summer, the mayor hides and the whole town seeks. Find the mayor, and you become the new one.",
+   "cast": [
+    "crowd:14@center run happy"
+   ],
+   "shot": "crowd",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "And for forty years, nobody has found Mayor Gus.",
+   "shot": "at:0,-26,12",
+   "sfx": "thud"
+  },
+  {
+   "say": "Forty years. People checked every closet, every attic, every tree. The town even drained the lake once.",
+   "set": "lake",
+   "cast": [
+    "crowd:10@back look_around confused"
+   ],
+   "shot": "wide",
+   "fx": []
+  },
+  {
+   "say": "Some people think he moved away. Some think he's a ghost.",
+   "set": "woods",
+   "cast": [
+    "crowd:8@back scared look_around"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "smoke"
+   ]
+  },
+  {
+   "line": "Nah. He's just really, really good at hiding.",
+   "who": "grandpa",
+   "set": "square",
+   "cast": [
+    "grandpa@left talk smile",
+    "rosie@right neutral look:grandpa"
+   ],
+   "shot": "close:grandpa"
+  },
+  {
+   "say": "I'm Rosie. I'm eleven. And this year, I was going to find him.",
+   "cast": [
+    "rosie@center determined"
+   ],
+   "shot": "low:rosie",
+   "music": "up"
+  },
+  {
+   "say": "On day one, the whole town ran off in every direction. I sat down by the statue in the square to think.",
+   "cast": [
+    "rosie@0,-3 sit think",
+    "gus@0,-10 point determined y:6"
+   ],
+   "shot": "two:rosie,gus"
+  },
+  {
+   "say": "The statue is a man pointing at the sky. Every kid in town has climbed it. Every pigeon has sat on its head.",
+   "shot": "low:gus"
+  },
+  {
+   "say": "Then a pigeon landed right on its nose. And the statue *sneezed*.",
+   "cast": [
+    "rosie@0,-3 sit neutral",
+    "gus@0,-10 point shocked y:6"
+   ],
+   "shot": "close:gus",
+   "fx": [
+    "shake"
+   ],
+   "sfx": "pop",
+   "music": "stop"
+  },
+  {
+   "say": "I froze. Statues don't sneeze.",
+   "cast": [
+    "rosie@0,-3 sit shocked",
+    "gus@0,-10 point determined y:6"
+   ],
+   "shot": "extreme:rosie",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "I walked around it slowly. Gray hair. Gray clothes. Gray paint. And on its shoe, a tiny sticker that said, *wet paint*.",
+   "cast": [
+    "rosie@-3,-6 sneak>3,-6 suspicious",
+    "gus@0,-10 point determined y:6"
+   ],
+   "shot": "track:rosie"
+  },
+  {
+   "line": "Mayor Gus?",
+   "who": "rosie",
+   "cast": [
+    "rosie@2,-7 talk worried look:gus",
+    "gus@0,-10 point determined y:6"
+   ],
+   "shot": "over:rosie,gus"
+  },
+  {
+   "say": "Nothing. Then, very quietly, the statue whispered back.",
+   "shot": "extreme:gus",
+   "music": "stop"
+  },
+  {
+   "line": "How long have you known?",
+   "who": "gus",
+   "cast": [
+    "rosie@2,-7 shocked look:gus",
+    "gus@0,-10 point worried y:6"
+   ],
+   "shot": "close:gus"
+  },
+  {
+   "line": "About ten seconds.",
+   "who": "rosie",
+   "cast": [
+    "rosie@2,-7 smirk look:gus",
+    "gus@0,-10 point worried y:6"
+   ],
+   "shot": "close:rosie"
+  },
+  {
+   "say": "He let out a forty-year sigh. Then he climbed down, and his knees made the loudest crack I have ever heard.",
+   "cast": [
+    "gus@0,-10 walk>0,-5 sad",
+    "rosie@3,-5 shocked look:gus"
+   ],
+   "shot": "two:gus,rosie",
+   "sfx": "crunch"
+  },
+  {
+   "say": "The whole town came running. People were crying. The baker fainted. My grandpa dropped his sandwich.",
+   "cast": [
+    "gus@0,-5 shrug neutral",
+    "baker@-5,-2 fall dead",
+    "grandpa@5,-2 shocked",
+    "crowd:14@center shocked yaw:3.14"
+   ],
+   "shot": "crowd",
+   "sfx": "cheer_crowd"
+  },
+  {
+   "line": "Forty years, kid. I've been standing right here. You all said good morning to me every day.",
+   "who": "gus",
+   "cast": [
+    "gus@0,-5 talk smile",
+    "rosie@3,-5 smile look:gus"
+   ],
+   "shot": "close:gus"
+  },
+  {
+   "say": "Turns out nobody ever looks at the thing they see every single day.",
+   "cast": [
+    "rosie@3,-5 think"
+   ],
+   "shot": "medium:rosie"
+  },
+  {
+   "say": "And by the rules, that made me the new mayor. Eleven years old. *Mayor Rosie*.",
+   "cast": [
+    "rosie_mayor@0,-5 cheer happy",
+    "crowd:16@center cheer"
+   ],
+   "shot": "low:rosie_mayor",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd",
+   "music": "up"
+  },
+  {
+   "say": "My first law: free ice cream on Fridays. My second law: Gus has to take a vacation.",
+   "set": "beach",
+   "cast": [
+    "gus_free@4,2 sit happy"
+   ],
+   "shot": "medium:gus_free",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": "splash"
+  },
+  {
+   "say": "But now it's my turn to hide. Next summer, the whole town will be looking for me.",
+   "set": "square",
+   "cast": [
+    "rosie_mayor@center smirk"
+   ],
+   "shot": "medium:rosie_mayor"
+  },
+  {
+   "say": "I've already picked my spot. Somewhere nobody ever looks. Somewhere you see every single day.",
+   "cast": [
+    "rosie_mayor@center smirk"
+   ],
+   "shot": "close:rosie_mayor",
+   "music": "down"
+  },
+  {
+   "say": "Actually, you might be looking at it right now.",
+   "cast": [
+    "rosie_mayor@center evil"
+   ],
+   "shot": "extreme:rosie_mayor",
+   "fx": [
+    "zoom"
+   ],
+   "sfx": "thud",
+   "music": "stop"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "rosie_mayor@center smirk"
+   ],
+   "shot": "close:rosie_mayor",
+   "music": "stop"
+  }
+ ]
+}

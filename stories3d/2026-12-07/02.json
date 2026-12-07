@@ -1,0 +1,427 @@
+{
+ "title": "I got the worst superpower in town",
+ "premise": "Every kid gets a superpower from a gumball machine; the narrator gets 'talk to doors' and uses it to solve the theft of the Golden Gumball.",
+ "theme": "superpower",
+ "mood": "playful",
+ "topic_tag": "#superpower",
+ "caption": "Talking to doors is NOT useless \ud83d\udeaa",
+ "cast": {
+  "jay": {
+   "skin": "#e0ac69",
+   "shirt": "#3a6fd8",
+   "pants": "#2c2c38",
+   "hair": "swoop",
+   "hair_color": "#2b1b10",
+   "size": 0.85,
+   "sleeves": true
+  },
+  "max": {
+   "skin": "#f6d1b0",
+   "shirt": "#d84a3a",
+   "pants": "#1f3a60",
+   "hair": "spiky",
+   "hair_color": "#d9a441",
+   "size": 0.85,
+   "voice": "am_echo"
+  },
+  "mayor": {
+   "skin": "#f1c27d",
+   "shirt": "#6b2d5c",
+   "pants": "#2c2c38",
+   "hat": "top_hat",
+   "hat_color": "#4a1a3a",
+   "extra": [
+    "tie",
+    "beard"
+   ],
+   "hair_color": "#6b4423",
+   "sleeves": true,
+   "size": 1.15,
+   "voice": "am_onyx"
+  },
+  "chief": {
+   "skin": "#8d5524",
+   "shirt": "#1f3a60",
+   "pants": "#1f3a60",
+   "hat": "police",
+   "hat_color": "#1f3a60",
+   "hair": "bun",
+   "hair_color": "#1a1a1a",
+   "extra": [
+    "badge"
+   ],
+   "sleeves": true
+  },
+  "skye": {
+   "skin": "#ffdbac",
+   "shirt": "#f39c12",
+   "pants": "#34495e",
+   "hair": "ponytail",
+   "hair_color": "#8b3a1a",
+   "size": 0.85,
+   "extra": [
+    "wings"
+   ]
+  },
+  "vault": {
+   "voice": "bm_george"
+  },
+  "trapdoor": {
+   "voice": "bm_fable"
+  },
+  "bedroomdoor": {
+   "voice": "af_nicole"
+  }
+ },
+ "sets": {
+  "square": {
+   "prefab": "town_square",
+   "time": "day",
+   "shops": [
+    "CANDY",
+    "TOYS",
+    "BANK",
+    "CAFE",
+    "BOOKS",
+    "PIZZA"
+   ],
+   "props": [
+    {
+     "type": "orb",
+     "at": "0,-4",
+     "y": 2.2,
+     "color": "#ff4d6d",
+     "size": 1.1
+    },
+    {
+     "type": "sign",
+     "text": "POWER GUMBALLS",
+     "at": "0,-6.8",
+     "y": 5.2,
+     "color": "#e84393"
+    }
+   ]
+  },
+  "bedroom": {
+   "prefab": "room",
+   "time": "day",
+   "wall": "#cfe3c8",
+   "poster": "DOORS ARE PEOPLE TOO"
+  },
+  "school": {
+   "prefab": "hallway",
+   "lockers": true,
+   "doors": "#c0392b"
+  },
+  "bank": {
+   "prefab": "lobby",
+   "number": "$",
+   "props": [
+    {
+     "type": "sign",
+     "text": "BANK VAULT",
+     "at": "0,-9.2",
+     "y": 10.5,
+     "color": "#2c3e50"
+    },
+    {
+     "type": "crate",
+     "at": "-9,-6",
+     "size": 0.5,
+     "color": "#6d4c2f"
+    }
+   ]
+  },
+  "street": {
+   "prefab": "street",
+   "time": "golden"
+  },
+  "jail": {
+   "prefab": "cell"
+  }
+ },
+ "beats": [
+  {
+   "say": "you get a superpower on your tenth birthday, from the giant gumball machine in the town square.",
+   "set": "square",
+   "cast": [
+    "crowd:14@back happy"
+   ],
+   "shot": "wide",
+   "sfx": "magic"
+  },
+  {
+   "say": "One coin. One turn. Whatever gumball rolls out, that's your power. Forever.",
+   "cast": [
+    "jay@center smile"
+   ],
+   "shot": "at:0,-4,3",
+   "sfx": "pop"
+  },
+  {
+   "say": "My best friend Max got super speed. The baker's daughter got wings.",
+   "cast": [
+    "max@left run>right happy",
+    "skye@center fly happy"
+   ],
+   "shot": "wide",
+   "fx": [],
+   "sfx": "whoosh"
+  },
+  {
+   "say": "On my birthday, the whole town came to watch. I put in my coin. I turned the handle.",
+   "cast": [
+    "jay@fountain hold",
+    "crowd:16@center happy yaw:3.14"
+   ],
+   "shot": "back:jay",
+   "sfx": "tick"
+  },
+  {
+   "say": "And out rolled a tiny, brown gumball.",
+   "cast": [
+    "jay@fountain shocked"
+   ],
+   "shot": "close:jay",
+   "sfx": "pop",
+   "music": "stop"
+  },
+  {
+   "say": "The power to *talk to doors*.",
+   "shot": "extreme:jay",
+   "fx": [
+    "zoom"
+   ],
+   "sfx": "thud",
+   "music": "stop"
+  },
+  {
+   "say": "Everyone laughed. Even the gumball machine laughed. I didn't know it could do that.",
+   "cast": [
+    "jay@fountain sad",
+    "crowd:16@center laugh yaw:3.14",
+    "max@left laugh"
+   ],
+   "shot": "high:jay",
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "For a whole year, I was the kid who talks to doors. And doors are terrible at conversation.",
+   "set": "bedroom",
+   "cast": [
+    "jay@door talk confused"
+   ],
+   "shot": "medium:jay"
+  },
+  {
+   "say": "My bedroom door only talks about the wind. The school doors gossip all day. And the fridge door never stops complaining.",
+   "set": "school",
+   "cast": [
+    "jay@near walk>mid worried"
+   ],
+   "shot": "track:jay",
+   "sfx": "door"
+  },
+  {
+   "say": "Then one morning, the town's *Golden Gumball* was stolen.",
+   "set": "square",
+   "cast": [
+    "crowd:14@center shocked yaw:3.14"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "flash",
+    "shake"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "It's what powers the machine. No Golden Gumball, no more powers. For anyone. Ever.",
+   "cast": [
+    "mayor@fountain talk worried",
+    "crowd:12@center scared yaw:3.14"
+   ],
+   "shot": "low:mayor"
+  },
+  {
+   "say": "The police chief used her super hearing. Max searched the whole town in four seconds. Skye checked from the sky.",
+   "cast": [
+    "chief@left think determined",
+    "max@right run>left determined"
+   ],
+   "shot": "wide",
+   "fx": []
+  },
+  {
+   "say": "Nothing. No footprints. No fingerprints. The vault lock wasn't even scratched.",
+   "set": "bank",
+   "cast": [
+    "chief@doors2 look_around confused"
+   ],
+   "shot": "medium:chief"
+  },
+  {
+   "say": "And that's when I realized. Everyone asked the wrong question. *Nobody* had asked the vault door.",
+   "cast": [
+    "jay@center determined"
+   ],
+   "shot": "low:jay",
+   "music": "up"
+  },
+  {
+   "say": "So I put my hand on the giant steel door and asked: who opened you last night?",
+   "cast": [
+    "jay@doors2 walk>5,-7.5 determined"
+   ],
+   "shot": "back:jay",
+   "sfx": "knock"
+  },
+  {
+   "line": "Nobody opened me, kid. I've been shut all week. Ask the floor.",
+   "who": "vault",
+   "cast": [
+    "jay@5,-7.5 confused yaw:3.14"
+   ],
+   "shot": "at:doors2,5"
+  },
+  {
+   "say": "The floor? Floors aren't doors. Then I looked down. In the corner, there was a tiny square. A *trapdoor*.",
+   "cast": [
+    "jay@5,-7.5 shocked look:crate"
+   ],
+   "shot": "at:-9,-6,1",
+   "sfx": "door"
+  },
+  {
+   "line": "Trapdoor. Who opened you?",
+   "who": "jay",
+   "cast": [
+    "jay@-7,-4 kneel determined yaw:-1.2"
+   ],
+   "shot": "close:jay"
+  },
+  {
+   "line": "Oh, he comes every Tuesday. Big hat. Smells like peppermint.",
+   "who": "trapdoor",
+   "shot": "high:jay",
+   "sfx": "pop"
+  },
+  {
+   "say": "Big hat. Peppermint. There was only one person in town with a hat that big.",
+   "cast": [
+    "jay@-7,-4 shocked"
+   ],
+   "shot": "extreme:jay",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "*The mayor*.",
+   "set": "square",
+   "cast": [
+    "mayor@fountain evil"
+   ],
+   "shot": "low:mayor",
+   "fx": [
+    "zoom",
+    "red"
+   ],
+   "sfx": "boom",
+   "music": "stop"
+  },
+  {
+   "say": "He just laughed. He said, who's going to believe a kid who talks to doors?",
+   "cast": [
+    "mayor@fountain laugh",
+    "jay@left angry look:mayor",
+    "crowd:12@center shocked yaw:3.14"
+   ],
+   "shot": "over:jay,mayor"
+  },
+  {
+   "say": "So I didn't argue. I walked straight to his front door, and asked it one question.",
+   "set": "street",
+   "cast": [
+    "jay@center walk>door determined"
+   ],
+   "shot": "track:jay",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "And his front door told the whole town where the Golden Gumball was. Under his bed. Inside a sock.",
+   "cast": [
+    "jay@door happy",
+    "crowd:14@center shocked yaw:3.14"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": "ding"
+  },
+  {
+   "say": "The mayor went to jail. The jail door says he cries a lot.",
+   "set": "jail",
+   "cast": [
+    "mayor@bunk sit cry"
+   ],
+   "shot": "medium:mayor",
+   "sfx": "slam"
+  },
+  {
+   "say": "And the town made me the first ever Chief Door Detective.",
+   "set": "square",
+   "cast": [
+    "jay@fountain cheer happy",
+    "max@left cheer happy",
+    "crowd:16@center cheer"
+   ],
+   "shot": "wide",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd",
+   "music": "up"
+  },
+  {
+   "say": "Now everyone wants my power. Max even offered to trade me his super speed. I said no way.",
+   "cast": [
+    "max@left talk smile",
+    "jay@right smirk look:max"
+   ],
+   "shot": "two:max,jay"
+  },
+  {
+   "say": "But last night, my own bedroom door whispered something I wasn't ready to hear.",
+   "set": "bedroom",
+   "cast": [
+    "jay@bed lie scared"
+   ],
+   "shot": "high:jay",
+   "fx": [
+    "dark"
+   ],
+   "music": "down"
+  },
+  {
+   "line": "Your gumball wasn't an accident, Jay.",
+   "who": "bedroomdoor",
+   "cast": [
+    "jay@bed lie shocked"
+   ],
+   "shot": "at:door,4",
+   "fx": [
+    "dark"
+   ],
+   "sfx": "heartbeat",
+   "music": "stop"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "jay@center determined"
+   ],
+   "shot": "close:jay",
+   "music": "stop"
+  }
+ ]
+}

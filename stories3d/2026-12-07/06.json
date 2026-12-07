@@ -1,0 +1,365 @@
+{
+ "title": "The floor is lava from 3 to 4 every day",
+ "premise": "Every day from 3 to 4 PM the floor turns into real lava; a kid crosses town to save his sister, then finds the rule book of the town in his own handwriting.",
+ "theme": "floor-is-lava",
+ "mood": "epic",
+ "topic_tag": "#floorislava",
+ "caption": "Real lava. Every day. 3 to 4 \ud83c\udf0b",
+ "cast": {
+  "leo": {
+   "skin": "#e0ac69",
+   "shirt": "#e74c3c",
+   "pants": "#2c2c38",
+   "hair": "spiky",
+   "hair_color": "#1a1a1a",
+   "size": 0.85,
+   "hat": "headband",
+   "hat_color": "#ffffff",
+   "sleeves": true
+  },
+  "pip": {
+   "skin": "#e0ac69",
+   "shirt": "#f39c12",
+   "pants": "#8e44ad",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 0.65,
+   "voice": "af_nicole"
+  },
+  "diaz": {
+   "skin": "#c68642",
+   "shirt": "#16a085",
+   "pants": "#34495e",
+   "hair": "buzz",
+   "hair_color": "#1a1a1a",
+   "extra": [
+    "beard"
+   ],
+   "sleeves": true
+  },
+  "granny": {
+   "skin": "#f6d1b0",
+   "shirt": "#e84393",
+   "pants": "#5d6d7e",
+   "hair": "bun",
+   "hair_color": "#d0d0d0",
+   "extra": [
+    "glasses"
+   ]
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "day",
+   "props": [
+    {
+     "type": "crate",
+     "at": "-6,-2",
+     "color": "#8e6e4e"
+    },
+    {
+     "type": "table",
+     "at": "-12,-5"
+    },
+    {
+     "type": "crate",
+     "at": "6,0.5",
+     "size": 0.8
+    }
+   ]
+  },
+  "lava": {
+   "prefab": "street",
+   "time": "sunset",
+   "lava": true,
+   "props": [
+    {
+     "type": "crate",
+     "at": "-6,-2",
+     "color": "#8e6e4e"
+    },
+    {
+     "type": "table",
+     "at": "-12,-5"
+    },
+    {
+     "type": "crate",
+     "at": "6,0.5",
+     "size": 0.8
+    },
+    {
+     "type": "crate",
+     "at": "-18,-3",
+     "size": 0.7
+    }
+   ]
+  },
+  "park": {
+   "prefab": "park",
+   "time": "day"
+  },
+  "parklava": {
+   "prefab": "park",
+   "time": "sunset",
+   "lava": true
+  },
+  "bedroom": {
+   "prefab": "room",
+   "time": "night"
+  }
+ },
+ "beats": [
+  {
+   "say": "every day from three to four PM, the floor turns into lava. *Real* lava.",
+   "set": "lava",
+   "cast": [
+    "crowd:8@back scared y:0.5"
+   ],
+   "shot": "wide",
+   "fx": [
+    "flash",
+    "smoke"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Nobody knows why. It's always been like that. So at 2:59, the whole town climbs onto something.",
+   "set": "street",
+   "cast": [
+    "diaz@-6,-2 scared y:2.5",
+    "granny@-12,-5 scared y:2.75",
+    "crowd:8@back run worried"
+   ],
+   "shot": "wide",
+   "sfx": "tick"
+  },
+  {
+   "say": "Couches. Cars. Tables. Trash cans. My neighbor Mr. Diaz has stood on the same crate every single day for six years. He eats lunch up there.",
+   "cast": [
+    "diaz@-6,-2 neutral y:2.5"
+   ],
+   "shot": "low:diaz"
+  },
+  {
+   "say": "I'm Leo. Fastest floor-is-lava runner in my whole school.",
+   "cast": [
+    "leo@center determined"
+   ],
+   "shot": "low:leo",
+   "music": "up"
+  },
+  {
+   "say": "Which matters, because today, at 2:58, my little sister Pip was still at the playground.",
+   "set": "park",
+   "cast": [
+    "pip@slide_top happy"
+   ],
+   "shot": "low:pip",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "And I was all the way across town.",
+   "set": "street",
+   "cast": [
+    "leo@center shocked"
+   ],
+   "shot": "extreme:leo",
+   "fx": [
+    "zoom"
+   ],
+   "sfx": "thud"
+  },
+  {
+   "say": "2:59. The road started glowing.",
+   "cast": [
+    "leo@center scared"
+   ],
+   "shot": "high:leo",
+   "fx": [
+    "red"
+   ],
+   "sfx": "riser"
+  },
+  {
+   "say": "3:00. *Lava*.",
+   "set": "lava",
+   "cast": [
+    "leo@6,0.5 scared y:2.0"
+   ],
+   "shot": "low:leo",
+   "fx": [
+    "flash",
+    "shake",
+    "smoke"
+   ],
+   "sfx": "boom",
+   "music": "up"
+  },
+  {
+   "say": "I jumped to Mr. Diaz's crate. Then a table. Then a car roof. Mr. Diaz screamed the whole time.",
+   "cast": [
+    "leo@-12,-5 cheer determined y:2.75",
+    "diaz@-6,-2 scared y:2.5 look:leo"
+   ],
+   "shot": "two:leo,diaz",
+   "sfx": "whoosh",
+   "fx": [
+    "smoke"
+   ]
+  },
+  {
+   "say": "Then I ran out of things to jump on.",
+   "cast": [
+    "leo@14,-6.5 scared y:3.7"
+   ],
+   "shot": "high:leo",
+   "music": "stop"
+  },
+  {
+   "say": "Twenty feet of bubbling lava between me and the next roof.",
+   "cast": [
+    "leo@14,-6.5 scared y:3.7"
+   ],
+   "shot": "back:leo",
+   "fx": [
+    "smoke"
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "And then, from every window, people started throwing out their stuff.",
+   "cast": [
+    "leo@14,-6.5 shocked y:3.7"
+   ],
+   "shot": "wide",
+   "sfx": "thud",
+   "fx": [
+    "stuff"
+   ]
+  },
+  {
+   "say": "Pillows. Chairs. A rocking chair. With a grandma still in it.",
+   "cast": [
+    "granny@20,-4 sit happy y:1.6"
+   ],
+   "shot": "close:granny",
+   "sfx": "slam"
+  },
+  {
+   "say": "They built me a path. And I ran.",
+   "cast": [
+    "leo@14,-6.5 run>30,-4 determined y:3.0"
+   ],
+   "shot": "track:leo",
+   "fx": [
+    "smoke"
+   ],
+   "sfx": "footsteps",
+   "music": "up"
+  },
+  {
+   "say": "I got to the park at 3:40. Pip was on top of the slide, crying. And the slide was starting to *melt*.",
+   "set": "parklava",
+   "cast": [
+    "pip@slide_top cry"
+   ],
+   "shot": "low:pip",
+   "fx": [
+    "smoke",
+    "red"
+   ],
+   "sfx": "riser"
+  },
+  {
+   "say": "I climbed the swings, jumped to the slide, grabbed her hand, and held on.",
+   "cast": [
+    "leo@12.6,-19 grab determined y:6",
+    "pip@11,-19 cry y:6 look:leo"
+   ],
+   "shot": "two:leo,pip",
+   "fx": [
+    "smoke"
+   ],
+   "sfx": "whoosh"
+  },
+  {
+   "say": "Fifty-seven. Fifty-eight. Fifty-nine.",
+   "cast": [
+    "leo@12.6,-19 hold scared y:6",
+    "pip@11,-19 scared y:6"
+   ],
+   "shot": "close:leo",
+   "sfx": "tick",
+   "music": "stop"
+  },
+  {
+   "say": "4:00. The lava vanished, like it was never there.",
+   "set": "park",
+   "cast": [
+    "leo@12.6,-19 cheer happy y:6",
+    "pip@11,-19 cheer happy y:6"
+   ],
+   "shot": "wide",
+   "fx": [
+    "flash",
+    "sparkle"
+   ],
+   "sfx": "magic",
+   "music": "up"
+  },
+  {
+   "say": "That night, Pip asked me why the floor is lava. I told her nobody knows.",
+   "set": "bedroom",
+   "cast": [
+    "pip@bed sit neutral",
+    "leo@center smile look:pip"
+   ],
+   "shot": "two:pip,leo",
+   "fx": [
+    "fade_in"
+   ],
+   "music": "down"
+  },
+  {
+   "say": "But that's not true. Because under the slide, I found something. An old notebook.",
+   "cast": [
+    "leo@desk hold:book think"
+   ],
+   "shot": "close:leo",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "On the first page, in messy kid writing, it said: Rules of my town. Rule one. The floor is lava, three to four.",
+   "shot": "extreme:leo",
+   "fx": [
+    "glow"
+   ]
+  },
+  {
+   "say": "And at the bottom, it was signed. Leo.",
+   "cast": [
+    "leo@desk hold:book shocked"
+   ],
+   "shot": "close:leo",
+   "fx": [
+    "zoom"
+   ],
+   "sfx": "boom",
+   "music": "stop"
+  },
+  {
+   "say": "My handwriting.",
+   "shot": "extreme:leo",
+   "music": "stop"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "leo@desk scared"
+   ],
+   "shot": "close:leo",
+   "music": "stop"
+  }
+ ]
+}

@@ -1,5 +1,13 @@
 # What's working (updated by the evening job; each section daily once there's data)
 
+## Block stories
+(Started Dec 6, 2026. The evening job rewrites this section once 8+ block stories have a day of views.)
+Starting rules from the Dec 6 research (not yet measured on this account):
+1. Hook = an impossible town rule in the first 3 seconds ("everyone is born with a number on their shirt").
+2. Conflict or stakes within 5 seconds; something new every ~3 beats; a twist set up by a planted detail.
+3. Trending length is 1.5-3 minutes with fast narration; end on a sting and the loop line "Because in this town,".
+4. Mix moods (playful, sad, spooky, epic, wholesome); recurring motifs and cliffhangers ("Part 2?") build series.
+
 ## Simulations (sim-battles on @mediarawcut, started Nov 27, 2026)
 - 48 measured posts (Dec 6): avg 178 views. Game-day 223 avg (22) vs evergreen 140 (26); median for sports is only 40, a few big college games carry it (Michigan-OSU 874 avg, Iron Bowl 461, SDSU-Boise 556).
   Battle 290 avg (15, watched 48%), race 140 (17, watched 28%, engagement 9%), escape 113 (16). Sports 213 (23), movies 222 (2), tech 209 (2), countries 192 (3), politics 143 (3), lifestyle 122 (7), gaming 103 (5).

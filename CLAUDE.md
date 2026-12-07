@@ -1,11 +1,12 @@
 # Rawcut Media: automated posting (instructions for Claude)
 
-This repo runs the Rawcut Media accounts. Since Nov 27, 2026 the content is **original
-physics-simulation battles and races** (campaign `sim-battles`), made by `tools/sim_maker.py`
-entirely in the cloud. Since Dec 1, 2026 (the user's call) the sides are only **current,
-attention-grabbing topics**: today's big games, politicians in the news (balanced, see the Never
-list), big releases and awards, the week's viral debates. Countries and generic matchups are retired.
-Viewers pick a side and the physics decides. Earlier formats (scary stories, Clix GTA clips) are paused. Scheduled Claude
+This repo runs the Rawcut Media accounts. Since Dec 6, 2026 (the user's call) the content is
+**blocky 3D storyline videos** (campaign `block-stories`): original "In this town..." stories with
+toy-like blocky characters, a fast narrator, one-word pop captions and a twist, the format that is
+exploding on TikTok and Reels. The clip factory writes the stories (`tools/BLOCK_STORY_PROMPT.txt`)
+and renders them entirely in the cloud with `tools/block_story.py`; the morning job posts them.
+Earlier formats are paused: physics-simulation races (`sim-battles`, paused Dec 6; the sim rules
+below only apply if it is turned back on), scary stories, Clix GTA clips. Scheduled Claude
 runs (the "clip factory job", the "morning job" and the "evening job") follow this file exactly. They run unattended: don't ask questions, make the safe
 choice, and report what you did in the final message and the email.
 
@@ -22,9 +23,11 @@ choice, and report what you did in the final message and the email.
   or the links won't exist.
 - `config.json` → `test_mode: true` means: create Buffer posts as **drafts** (`saveToDraft: true`)
   instead of scheduling them. Never change `test_mode` yourself.
-- `sim-battles` (not paid; no #ad; `kind: "sim"`) is the **active** campaign since Nov 27, 2026.
-  The clip factory job makes the videos and the morning job posts them on TikTok and YouTube
-  Shorts. Nothing needs the user's laptop.
+- `block-stories` (not paid; no #ad; `kind: "blockstory"`) is the **active** campaign since Dec 6,
+  2026. The clip factory job writes and renders the videos and the morning job posts them on TikTok
+  and YouTube Shorts (`clips_per_day` = 4). Nothing needs the user's laptop.
+- `sim-battles` (`kind: "sim"`) is **paused** since Dec 6, 2026 (`active: false`); its finished
+  videos are parked in `queue_paused/`. The sim steps below only apply if the user turns it back on.
 - `scary-stories` (not paid; no #ad) is **paused** since Nov 17, 2026 (`paused: true`); its
   finished videos are parked in `queue_paused/`. `boxabl` is retired (`active: false`).
 - GTA VI streamer campaigns (from contentrewards.com) are `gta6-<streamer>` entries with
@@ -35,14 +38,49 @@ choice, and report what you did in the final message and the email.
   It's free-to-use footage that requires credit. Never delete it.
 
 ## Clip factory job (make the videos)
-Goal: keep at least `factory.min_queue_days` × `clips_per_day` videos in `queue/` (3 × 5 = 15).
+Goal: keep at least `factory.min_queue_days` × `clips_per_day` videos in `queue/` (3 × 4 = 12).
 1. `git pull --rebase origin main`, then `python scripts/ledger.py summary`. need = target −
-   `queue_clips`, at most `factory.max_clips_per_run`. If need is 0, still do S2 and make the
-   game-day videos for the next 2 days (S3 with `--count` = the number of new games); only if there
-   are none, stop and say "Queue is full".
-2. If `sim-battles` is active, make simulations (steps S1–S5). Otherwise, if `scary-stories` is
-   active and not paused, follow "Story factory" below. If neither, stop and say "No active
-   campaign to make videos for."
+   `queue_clips`, at most `block_story.max_per_run` (6) for block stories (renders take ~6 min each)
+   or `factory.max_clips_per_run` for sims. If need is 0, stop and say "Queue is full" (for sims:
+   still do S2 and make the game-day videos for the next 2 days first).
+2. If `block-stories` is active, make block stories (steps B1–B8). Otherwise, if `sim-battles` is
+   active, make simulations (steps S1–S5). Otherwise, if `scary-stories` is active and not paused,
+   follow "Story factory" below. If none, stop and say "No active campaign to make videos for."
+
+### Block story factory (while `block-stories` is active)
+B1. Set up: `pip install -q --break-system-packages moderngl glcontext pygame-ce numpy scipy
+    imageio-ffmpeg soundfile kokoro-onnx==0.6.1` and `export CLIPKIT_WORK=$HOME/rawcut-work`.
+    The renderer draws with the workspace's software OpenGL (Mesa llvmpipe, no GPU). If
+    `python -c "import moderngl; moderngl.create_standalone_context(backend='egl')"` fails, stop and
+    report the error. The narrator voice downloads from GitHub on first use (keep kokoro-onnx pinned).
+B2. Learn first: read `tools/BLOCK_STORY_PROMPT.txt` (the writing rules and the JSON format) in full,
+    the `## Block stories` section of `insights.md` (what gets views), and the last 60 lines of
+    `stories3d/log.jsonl` (premises already used). One quick web search for this week's viral
+    "in this town" / storytime animation premises is welcome for inspiration; never copy one.
+B3. Write `need` new stories as `stories3d/<YYYY-MM-DD>/<NN>.json` (NN continues the day's
+    numbering). Every story a different premise and mood than the last few in the log, following
+    the prompt's shape: rule hook, named kid narrator, escalation, a twist set up by a planted detail,
+    a payoff, a last sting, and the loop line "Because in this town,". Run the prompt's self-check and
+    `python tools/block_story.py check <file>` until there are no errors or warnings.
+B4. Look before rendering: `python tools/block_story.py stills <file> --no-voice --res 360 --out
+    $CLIPKIT_WORK/stills/<NN>` writes one picture per shot (it also swaps shots that would show a
+    blank wall). Put them on one contact sheet (pygame or ffmpeg hstack/vstack) and look at it. Fix
+    the JSON where someone is missing or hidden, two people overlap, the wrong set shows, or a shot is
+    dull, then check again.
+B5. Render: `python tools/block_story.py make <file> --out queue` (about 6 minutes for a 2-minute
+    video; prints JSON with the video path and duration). Run them one after another in the
+    background with a single command and a log file, and check the log every few minutes (never a
+    foreground sleep).
+B6. Quality check every new video: frames at 1 s, 25 %, 50 %, 75 % and the last second
+    (`-ss <t> -i <video> -frames:v 1 <png>` with the imageio ffmpeg) and look at them: caption word
+    readable, characters visible, nothing black or blank, the duration 45–178 s. Delete a broken video
+    and its `.json`, fix the story and render it once more.
+B7. Append one line per story to `stories3d/log.jsonl`: `{"date": "...", "file": "...", "title": "...",
+    "premise": "...", "theme": "...", "mood": "...", "duration": n, "video": "queue/<name>.mp4"}`.
+B8. `git add queue stories3d && git commit -m "Factory: <n> block stories" && git push origin HEAD:main`.
+    Final message: stories added (title, mood, length) and the queue total with days covered.
+
+### Simulation factory (only while `sim-battles` is active)
 
 S1. Set up: `pip install -q pygame-ce numpy imageio-ffmpeg pymunk`.
 S2. Learn first: read the `## Simulations` section of `insights.md`. **Current topics are what
@@ -105,7 +143,7 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
 3. List `queue/*.mp4`, oldest first (by filename). If there are none, stop and say so. If the
    `scary-stories` campaign has `paused: true` and there is nothing else to post, stop and say only
    "Stories are paused; nothing to post."
-4. Work out which clips are allowed, up to `clips_per_day` (currently 5, so one clip per slot;
+4. Work out which clips are allowed, up to `clips_per_day` (currently 4, so one clip per slot;
    every clip goes to every connected platform in its campaign's `platforms`). **Skip GTA stream
    clips** (sidecar `kind: "stream"`): the GTA clip job posts those in the evening.
    - The clip's sidecar `queue/<same name>.json` names a `campaign`. If the sidecar or the campaign
@@ -118,6 +156,8 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
      whose `post_on` has passed to `queue_paused/` with their `.json` (an old game is no use). Fill
      the remaining slots with evergreen sims (no `post_on`), oldest first, and keep every TikTok post
      at least 45 minutes from the next. YouTube's 2 a day go to the day's game-day videos first.
+   - **Block stories** (`kind: "blockstory"`): oldest first, one per slot from `next_slots.py`, every
+     TikTok post at least 2 hours from the next. YouTube's 2 a day go to the day's first 2 stories.
 5. Voiceover: only when `config.voiceover.enabled` is true **and** the campaign's `voiceover_allowed`
    is true. Write a spoken hook of 12 words or fewer that teases the clip without spoiling it.
    (Story videos already have narration; their campaign doesn't allow an extra voiceover.)
@@ -151,7 +191,9 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
     "category": "<category>", "matchup": "<matchup>", "sides": <number of sides>, "seconds":
     <duration>, "post_time": "<HH:MM>", "caption_style": "<question|take>", "game_day": <true if
     the sidecar has post_on, else false>}'` so the evening job can
-    learn what wins.
+    learn what wins. For block stories add, from the sidecar, `--features '{"theme": "<theme>", "mood":
+    "<mood>", "seconds": <duration>, "words": <words>, "beats": <beats>, "post_time": "<HH:MM>",
+    "caption_style": "<teaser|question>", "cliffhanger": <true if the story ends on an open question>}'`.
 12. `git add -A && git commit -m "Log posts <date>" && git push origin HEAD:main`.
 13. Final message: what was scheduled (platform, time, title), anything skipped and why, and how
     many clips are left in `queue/` (`python scripts/ledger.py summary`).
@@ -199,6 +241,16 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
   "<sidecar title> | Marble Race" for races (90 characters max, no hashtags). Race captions name the
   pack ("Which country takes it? 🏁", "8 NFL teams, one finish line"). `isAiGenerated` is false: the videos are drawn by code from
   physics, with no AI imagery or voice. No credit line.
+- Block story videos (`kind: "blockstory"`): TikTok caption = ONE hook line under 60 characters,
+  then the hashtags. Alternate two styles and record which one in the features: `teaser` (the rule or
+  the stakes, flatly: "One lie. My whole life. 🤐", "The floor is lava. Every day at 3.") and
+  `question` ("Would you stay awake at 3 AM?", "What power would you get? 🍬"). The sidecar's
+  `caption_hint` is a starting idea; vary it. Never spoil the twist or the ending, never say the story
+  is true. A cliffhanger story may end the line with "Part 2?". Hashtags: `#storytime`, 1–2 rotated
+  `core` tags, and the sidecar's `topic_tag` (or the mood's `by_topic` tag); YouTube adds `#shorts`
+  last. YouTube title: the sidecar `title` (90 characters max, no hashtags; one emoji is fine).
+  YouTube description: the hook line, then the hashtags. `isAiGenerated` is true (the narrator voice
+  is synthetic). No credit line. Never #roblox or the word Roblox: these are our own animations.
 - GTA stream clips: short and a little controversial, to get people arguing in the comments (the
   user's call, Nov 20). Start the caption with `#ad` (the disclosure must come first), then ONE
   brief hot take, 8 words or fewer and under 60 characters, saying GTA VI is way better than GTA V,
@@ -368,7 +420,16 @@ each link on Content Rewards within 30 minutes. Runs unattended; the user does n
    - **Queue**: clips left and roughly how many days that covers. If fewer than 2 days are left,
      say so.
    - **Tomorrow**: scheduled posts.
-6. **Learn (every day, simulations):** run `python scripts/ledger.py learn --kind sim`. When it says
+6. **Learn (every day, block stories):** run `python scripts/ledger.py learn --kind blockstory`. When
+   it says `"enough_data": true` (8+ block story posts at least a day old), rewrite the
+   `## Block stories` section of `insights.md` (12 lines or fewer, leave other sections alone): what
+   wins and loses by theme, mood, length, words, posting time, caption style, cliffhanger and
+   hashtag, with average views, watched %, interaction rate and the post counts behind each (ignore
+   buckets with fewer than 3 posts); then 3–5 concrete rules for tomorrow's factory (which moods and
+   premise families to make more of, the best length, hook styles to drop). Only state what the
+   numbers show; before there's enough data, leave the section as is. Add one line to the email: the
+   single biggest lesson so far.
+   **Simulations (only while `sim-battles` is active):** run `python scripts/ledger.py learn --kind sim`. When it says
    `"enough_data": true` (8+ sim posts at least a day old), rewrite the `## Simulations` section of
    `insights.md` (12 lines or fewer, leave other sections alone): what wins and loses by format,
    category, matchup, number of sides, length, posting time, caption style and hashtag, with
@@ -429,6 +490,10 @@ each link on Content Rewards within 30 minutes. Runs unattended; the user does n
 - Never post a GTA clip for a streamer without an active `gta6-*` campaign for that streamer.
 - Never choose, re-roll or edit a simulation to get a particular winner, and never say a result was
   rigged or predicted.
+- Block stories: original fiction with original characters only. Never present one as true, never
+  name or tag Roblox (they are not made in Roblox), and never use real people, brands, games, songs or
+  known characters. Kid-safe: spooky is fine; gore, romance beyond a crush, bullying for laughs,
+  self-harm and real tragedies are not.
 - Real people in simulations (politicians, celebrities, streamers, athletes; the user's call, Dec 1):
   names and colours only, never photos, likenesses or logos; race or escape formats only, never a
   battle where they damage each other; no insults, fake quotes or claims about them. Political

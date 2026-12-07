@@ -1,0 +1,345 @@
+{
+ "title": "Everyone in my town sleepwalks at 3 AM",
+ "premise": "The whole town sleepwalks to the forest every night to stare at a tall thing; the one girl who's awake learns it's her grandma keeping something worse away.",
+ "theme": "3am-ritual",
+ "mood": "horror",
+ "topic_tag": "#scarystories",
+ "narrator": "af_sky",
+ "caption": "Never turn your back on the trees \ud83c\udf32",
+ "cast": {
+  "ivy": {
+   "skin": "#f1c27d",
+   "shirt": "#16a085",
+   "pants": "#2c2c38",
+   "hair": "ponytail",
+   "hair_color": "#4a2f1d",
+   "size": 0.85,
+   "sleeves": true
+  },
+  "theo": {
+   "skin": "#f1c27d",
+   "shirt": "#27ae60",
+   "pants": "#27ae60",
+   "hair": "curly",
+   "hair_color": "#4a2f1d",
+   "size": 0.65
+  },
+  "grandma": {
+   "skin": "#f6d1b0",
+   "shirt": "#8e44ad",
+   "pants": "#5d6d7e",
+   "hair": "bun",
+   "hair_color": "#d0d0d0",
+   "extra": [
+    "glasses"
+   ],
+   "sleeves": true,
+   "voice": "af_sarah"
+  },
+  "mom": {
+   "skin": "#f1c27d",
+   "shirt": "#5d8aa8",
+   "pants": "#2c2c38",
+   "hair": "long",
+   "hair_color": "#4a2f1d"
+  },
+  "tall": {
+   "skin": "#151518",
+   "shirt": "#151518",
+   "pants": "#151518",
+   "shoes": "#151518",
+   "hair": "none",
+   "size": 1.9,
+   "voice": "af_sarah",
+   "speed": 0.85
+  }
+ },
+ "sets": {
+  "bedroom": {
+   "prefab": "room",
+   "time": "night",
+   "wall": "#8a9bb0"
+  },
+  "street": {
+   "prefab": "street",
+   "time": "night"
+  },
+  "woods": {
+   "prefab": "forest",
+   "time": "horror"
+  },
+  "porch": {
+   "prefab": "street",
+   "time": "golden"
+  }
+ },
+ "beats": [
+  {
+   "say": "every night at exactly 3 AM, the whole town sleepwalks.",
+   "set": "street",
+   "cast": [
+    "crowd:14@center walk sleepy yaw:3.14"
+   ],
+   "shot": "wide",
+   "sfx": "bell"
+  },
+  {
+   "say": "Every single person gets out of bed, walks to the edge of the forest, and stands perfectly still. Staring at the trees.",
+   "set": "woods",
+   "cast": [
+    "crowd:16@0,0 sleepy yaw:3.14"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "smoke"
+   ]
+  },
+  {
+   "say": "At 4 AM, they all walk home, climb back into bed, and wake up remembering nothing.",
+   "set": "bedroom",
+   "cast": [
+    "mom@bed lie sleepy"
+   ],
+   "shot": "high:mom"
+  },
+  {
+   "say": "Everyone except me. I've never been able to sleep.",
+   "cast": [
+    "ivy@center worried"
+   ],
+   "shot": "close:ivy",
+   "sfx": "tick"
+  },
+  {
+   "say": "My grandma, who always tilts her head when she's listening, gave me one rule before she moved away.",
+   "set": "porch",
+   "cast": [
+    "grandma@center smile",
+    "ivy@left smile look:grandma"
+   ],
+   "shot": "two:grandma,ivy",
+   "fx": [
+    "fade_in"
+   ]
+  },
+  {
+   "line": "If you're ever awake at three, never turn your back on the trees.",
+   "who": "grandma",
+   "cast": [
+    "grandma@center talk worried",
+    "ivy@left neutral look:grandma"
+   ],
+   "shot": "close:grandma"
+  },
+  {
+   "say": "I thought it was just a grandma thing. Until last night.",
+   "set": "bedroom",
+   "cast": [
+    "ivy@window worried"
+   ],
+   "shot": "medium:ivy",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "At 2:59, I heard the doors open. All of them. Up and down the street.",
+   "set": "street",
+   "cast": [
+    "crowd:12@far walk sleepy"
+   ],
+   "shot": "crowd",
+   "sfx": "door"
+  },
+  {
+   "say": "I followed them. Mom. My teacher. Even the mailman, still holding his letters.",
+   "cast": [
+    "ivy@center sneak>road scared",
+    "mom@left walk>-4,-6 sleepy"
+   ],
+   "shot": "track:ivy",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "They lined up at the edge of the forest, shoulder to shoulder. Eyes wide open. Not blinking.",
+   "set": "woods",
+   "cast": [
+    "crowd:14@0,0 sleepy yaw:3.14",
+    "ivy@0,10 scared yaw:3.14"
+   ],
+   "shot": "back:ivy",
+   "music": "down"
+  },
+  {
+   "say": "And then I saw why.",
+   "cast": [
+    "ivy@0,10 shocked yaw:3.14"
+   ],
+   "shot": "close:ivy",
+   "music": "stop",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "Between the trees, something tall was standing. Watching them back.",
+   "cast": [
+    "tall@0,-12 glow"
+   ],
+   "shot": "low:tall",
+   "fx": [
+    "dark",
+    "smoke"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "It didn't move. Not even an inch. As long as everyone kept staring at it, it couldn't move.",
+   "cast": [
+    "tall@0,-12 glow",
+    "crowd:14@0,0 sleepy yaw:3.14"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "dark"
+   ]
+  },
+  {
+   "say": "Then I noticed someone was missing from the line. My little brother, Theo.",
+   "cast": [
+    "ivy@0,10 scared look_around"
+   ],
+   "shot": "medium:ivy"
+  },
+  {
+   "say": "He was behind me, in his dinosaur pajamas, sleepwalking the wrong way. Back toward town.",
+   "cast": [
+    "theo@0,14 walk>0,20 sleepy"
+   ],
+   "shot": "track:theo"
+  },
+  {
+   "say": "His back was to the trees.",
+   "cast": [
+    "theo@0,20 sleepy"
+   ],
+   "shot": "back:theo",
+   "sfx": "tick",
+   "music": "stop"
+  },
+  {
+   "say": "And the tall thing took one step forward.",
+   "cast": [
+    "tall@0,-12 walk>0,-8 glow"
+   ],
+   "shot": "low:tall",
+   "fx": [
+    "shake",
+    "red"
+   ],
+   "sfx": "thud"
+  },
+  {
+   "say": "I spun Theo around, but it was already closer. Every time anyone looked away, even for a second, it moved.",
+   "cast": [
+    "ivy@0,16 grab scared",
+    "theo@0,18 sleepy yaw:3.14",
+    "tall@0,-8 glow"
+   ],
+   "shot": "two:ivy,theo",
+   "sfx": "thud"
+  },
+  {
+   "say": "So I did the one thing Grandma told me. I stared.",
+   "cast": [
+    "ivy@0,16 determined yaw:3.14"
+   ],
+   "shot": "extreme:ivy",
+   "music": "up"
+  },
+  {
+   "say": "I didn't blink. My eyes burned. My legs shook. I stared at it for a whole hour.",
+   "cast": [
+    "ivy@0,16 determined yaw:3.14",
+    "tall@0,-8 glow"
+   ],
+   "shot": "over:ivy,tall",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "At 4 AM, the bell rang, and everyone turned around and walked home.",
+   "cast": [
+    "crowd:14@0,0 walk sleepy",
+    "ivy@0,16 scared yaw:3.14"
+   ],
+   "shot": "crowd",
+   "sfx": "bell"
+  },
+  {
+   "say": "But the tall thing didn't go back into the forest. It just tilted its head. At me.",
+   "cast": [
+    "tall@0,-8 glow yaw:0.3"
+   ],
+   "shot": "close:tall",
+   "fx": [
+    "dark"
+   ],
+   "music": "stop"
+  },
+  {
+   "line": "You're the first one who has ever stayed awake.",
+   "who": "tall",
+   "shot": "extreme:tall",
+   "fx": [
+    "dark",
+    "shake"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "The next morning, I called Grandma and told her everything. She was quiet for a long time.",
+   "set": "bedroom",
+   "cast": [
+    "ivy@center hold:phone worried"
+   ],
+   "shot": "close:ivy",
+   "fx": [
+    "fade_in"
+   ]
+  },
+  {
+   "line": "Sweetheart. I never moved away. Who do you think has been standing in those trees, keeping the others out?",
+   "who": "grandma",
+   "shot": "extreme:ivy",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "The others.",
+   "cast": [
+    "ivy@center hold:phone shocked"
+   ],
+   "shot": "close:ivy",
+   "fx": [
+    "zoom"
+   ],
+   "music": "stop"
+  },
+  {
+   "say": "Tonight, she wants me to stand next to her. Because she can't hold the line forever.",
+   "set": "woods",
+   "cast": [
+    "tall@0,-8 glow",
+    "ivy@0,10 determined yaw:3.14"
+   ],
+   "shot": "back:ivy",
+   "fx": [
+    "smoke"
+   ],
+   "music": "up"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "ivy@0,10 determined"
+   ],
+   "shot": "close:ivy",
+   "music": "stop"
+  }
+ ]
+}

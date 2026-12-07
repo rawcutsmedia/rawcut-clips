@@ -1,0 +1,132 @@
+BLOCK STORY WRITING RULES (campaign "block-stories", rendered by tools/block_story.py)
+
+WHAT THESE VIDEOS ARE
+Blocky 3D toy-figure animations told by a fast first-person narrator, one big word on screen at a time.
+The format that is exploding on TikTok, Reels and Shorts (Dec 2026) is the "In this town / In this world"
+story: one impossible rule changes normal life, a kid lives under it, something goes wrong, a twist,
+a payoff. Silly, make-believe, emotional or spooky are all fine. Boring is the only failure.
+These are ORIGINAL characters in our own blocky style. They are not made in Roblox: never say "Roblox"
+in a story, caption, title or hashtag, never copy a real creator's story, and never use real people,
+brands, games, songs or known characters.
+
+THE SHAPE (every story)
+1. Hook, beat 1 (0-3 s): the rule, stated flatly, so it is strange right away. Write it as the
+   CONTINUATION of "In this town," or "In this world," because the video loops: the LAST beat is
+   exactly "Because in this town," (or "Because in this world,") and beat 1 starts lowercase:
+   "everyone is born with a number on their shirt..."  -> loop reads "Because in this town, everyone..."
+2. Beats 2-5: how the rule works, with 1-2 concrete, funny or eerie details (the man who has stood on
+   the same crate for six years). Show the stakes (what happens if you break it).
+3. By beat 5-7: the narrator. First person, a kid or teen with a name and age ("I'm Rosie. I'm eleven.")
+   and what makes them different under the rule (one lie, never sleeps, worst power).
+4. Middle: something goes wrong, then escalates every 3-4 beats. Plant one small detail early that
+   pays off later (the mayor's coat he never takes off; grandma tilts her head when she listens).
+5. Twist: built on the planted detail, never random. The viewer should think "oh, THAT's why."
+6. Payoff: emotional (hug, tears, a real smile), funny (a silly last law), or satisfying (the bad guy
+   turns to stone). Then ONE last sting or cliffhanger line (a new cloud forms; the door whispers;
+   the notebook is in his handwriting). Then the loop line.
+
+STYLE
+- 300-480 words total (about 1:30-2:40 of video). 24-34 beats. Each beat ONE short thought:
+  6-25 words, usually 1-2 sentences. Short sentences hit harder: "Three years. The same as the rain."
+- Present the rule as fact. No "imagine if". No narrator meta-talk. No "like and follow".
+- 2-5 spoken lines from characters ("line" beats) make it feel alive. Keep them short.
+- Put *asterisks* around 0-1 key words per beat; they show in yellow.
+- Kid-friendly: spooky is fine, gore is not. No weapons used on people, no romance beyond a crush,
+  no swearing, no bullying played for laughs, no self-harm, no real-world tragedies, politics or religion.
+- Numbers and times are spoken naturally (2:59 -> "two fifty-nine") by the tool; write them normally.
+- Mix the moods across the week: playful (silly rule, comic details), sad (family, loss, kindness),
+  horror (kid-safe spooky), epic (race against time), wholesome, mystery. Never two in a row the same.
+- Never repeat a premise from stories3d/log.jsonl. Fresh rule, fresh twist, fresh setting.
+- Good premise test: can you say the rule in one line, and does it make you ask "wait, what happens
+  if...?" Strong families: a number/timer/label everyone has; a daily event at a set time; a power or
+  curse given at an age; a law that sounds silly but has a dark reason; swapped roles; weather/gravity/
+  colour tied to people; an object that talks or knows secrets.
+
+THE JSON (stories3d/<YYYY-MM-DD>/<NN>.json)
+{
+ "title": "Nobody has found our mayor in 40 years",      <- punchy, 4-9 words, used for YouTube
+ "premise": "one line, for the log",
+ "theme": "hide-and-seek", "mood": "playful",           <- mystery|playful|epic|sad|horror|wholesome
+ "topic_tag": "#funny",                                  <- one niche tag that fits the story
+ "caption": "40 years of hide and seek 🗿",              <- TikTok hook line idea, under 60 chars
+ "narrator": "af_bella",                                 <- optional; default am_puck (boy). girls: af_sky, af_bella
+ "cast": {
+   "rosie": {"skin": "#c68642", "shirt": "#e84393", "pants": "#1f3a60", "hair": "curly",
+             "hair_color": "#2b1b10", "size": 0.85, "voice": "af_bella"},
+   ...
+ },
+ "sets": {"square": {"prefab": "town_square", "time": "golden", "props": [...]}, ...},
+ "beats": [
+   {"say": "the mayor is whoever wins...", "set": "square", "cast": ["crowd:14@center happy"], "shot": "wide", "sfx": "bell"},
+   {"line": "How long have you known?", "who": "gus", "cast": ["gus@0,-10 point worried y:6"], "shot": "close:gus"},
+   ...
+   {"say": "Because in this town,", "cast": ["rosie@center smirk"], "shot": "close:rosie", "music": "stop"}
+ ]
+}
+
+CAST STYLE KEYS
+skin, shirt, pants, shoes, hair (short long spiky bun curly afro buzz ponytail swoop mohawk none),
+hair_color, hat (cap beanie top_hat crown helmet astronaut hood chef wizard police headband party),
+hat_color, extra: [glasses sunglasses tie belt cape backpack wings badge beard horns halo antenna
+headphones mask], sleeves (true = long sleeves), size (kids 0.65-0.85, adults 1.0, giants 1.5-2.2),
+shirt_text (a number or 1-4 letters printed on the shirt), voice (Kokoro voice for their lines:
+am_echo am_eric am_liam am_adam am_michael am_onyx(deep) am_fenrir bm_george(British) bm_fable
+af_heart af_bella af_nicole af_sarah af_sky bf_emma), speed (voice speed, e.g. 0.85 for creepy).
+A character who changes look (turns to stone, gets a crown) = a second cast entry ("nova0", "rosie_mayor").
+A voice-only speaker (a talking door) = a cast entry with only "voice", never placed in a scene.
+"mask" = full gray helmet with a red light. A monster = dark colours + size 1.8 + face "glow".
+
+SETS (prefab names; each set entry may add "time", "props", and prefab options)
+street town_square city wall_town room living_room classroom hallway stairwell lobby tower
+control_room forest beach park castle lab void stage store hospital cell cave snow desert space
+sky_island underwater cafeteria office farm graveyard
+time: day golden sunset night overcast storm horror alarm magic void white underwater space indoor indoor_dark
+options: room/living_room "wall", "floor", "bed", "poster", "tv"; classroom "board" (text);
+stairwell "sign"; lobby "number" (text over the doors); town_square "shops" (6 names), "statue": false;
+city "billboard"; stage "banner"; store "sign"; lab "screen", "tube" (colour); control_room "screens"
+(list of texts), "hooks": true; wall_town "wall_height"; any set: "lava": true (glowing lava floor).
+props: {"type": sign|screen|door|portal|orb|chest|cage|money|cake|trophy|statue|tree|house|car|rock|
+crate|table|bed|chair|bench|lamp|fire|boat|wall|phone_big|light|text3d, "at": spot or "x,z",
+"y": height, "yaw": radians, "size": 1, "text": "...", "color": "#hex", "pose"/"face" (statue)}
+Spots every set has: center left right back front. Extra spots: street (road door far car[roof]),
+town_square (fountain), room (bed bed_l bed_r bedside desk door window), living_room (sofa tv door),
+classroom (teacher board door desk1..desk9), hallway (near mid far door), stairwell (bottom guard top),
+lobby (doors doors2), tower (base), control_room (console), forest (deep), beach (shore dock),
+park (swings slide slide_top swing_l swing_r bench), castle (throne guard_l guard_r), lab (tube machine),
+stage (stage_left stage_right audience; stage spots are raised), store (counter cashier aisle),
+hospital (bed bed2), cell (bunk bars outside), cave (deep), snow (snowman cabin), farm (barn field).
+Coordinates: x left/right, z toward the camera is +; characters face +z (the camera) by default.
+
+BEAT KEYS
+say (narrator) | line + who (a character speaks in their voice; their mouth moves)
+set (omit = same set as before)
+cast: list of "who@spot act face extras", e.g. "dad@left walk>door scared look:me hold:phone y:2 yaw:3.14"
+   omit cast = the same people stay where they ended up (sitting/lying people keep sitting/lying)
+   acts: idle walk run sneak talk point wave cheer dance scared shocked sad cry angry stomp think shrug
+         look_around sit lie sleep dead fall jump float fly push grab hold spin kneel facepalm laugh type
+         eat salute tpose      ("walk>spot" moves there during the beat)
+   faces: neutral smile happy grin sad cry scared shocked angry smirk evil worried determined sleepy
+          blank glow dead love nervous surprised talk laugh confused suspicious
+   hold: phone sword money torch flashlight orb key book cup flower letter candy
+   crowds: "crowd:14@center cheer happy" (random townspeople), "crowd:20@back as:guard" (copies of a
+           cast member), "yaw:3.14" (facing away), "shirts:numbers" (random numbers on shirts). Max ~36.
+shot: wide full:x medium:x close:x extreme:x two:a,b over:a,b (over a's shoulder at b) low:x (looking
+      up, powerful/scary) high:x (looking down, small/sad) pov:x back:x (behind x, looking where x looks)
+      track:x (side, follows movement) orbit:x up (sky) top crowd at:spot[,height] at:x,z[,height]
+      Use a list for two shots in one beat. Long beats are split automatically. Vary shots: never the
+      same shot three beats in a row; close-ups on feelings and lines; wide or crowd to set a place.
+fx: shake flash fade_in fade_out red dark zoom rain snow confetti sparkle money hearts smoke dust glow stuff
+sfx: whoosh ding thud crunch boom door alarm magic pop cash heartbeat footsteps glitch splash riser bell
+     knock zap slam cheer_crowd tick    ("boom@1.2" = 1.2 s into the beat)
+music: stop (silence for a punchline/shock) | up (energy) | down (quiet, sad or tense)
+hold: extra seconds to linger after the words (e.g. 0.6 after a shock)
+
+SELF-CHECK (rewrite until every answer is yes)
+- Would a 13-year-old stop scrolling at beat 1? Is the rule clear in one line?
+- Is there a named kid narrator by beat 7, and a problem by beat 10?
+- Does something new happen at least every 3 beats?
+- Is the twist set up by a detail planted earlier, and is it a surprise?
+- Is there a feeling at the end (laugh, aww, chills) and a last sting before the loop line?
+- Does the last beat read "Because in this town," and does beat 1 continue it naturally?
+- 300-480 words? No beat over 25 words? No real people/brands/"Roblox"? Kid-safe?
+- python tools/block_story.py check <file> shows no errors and no warnings?
