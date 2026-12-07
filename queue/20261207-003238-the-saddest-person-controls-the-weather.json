@@ -1,0 +1,28 @@
+{
+ "title": "The saddest person controls the weather",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-07/01.json",
+ "hook": "the weather always copies the mood of the saddest person in town.",
+ "theme": "weather-mood",
+ "mood": "sad",
+ "premise": "The weather copies the saddest person in town; a kid hunts for them and finds it's his own mom.",
+ "duration": 112.24,
+ "words": 415,
+ "beats": 30,
+ "sets": [
+  "beach",
+  "bedroom",
+  "square",
+  "street",
+  "sunny"
+ ],
+ "series": null,
+ "part": null,
+ "caption_hint": "",
+ "topic_tag": "#storytime",
+ "transcript": "the weather always copies the mood of the saddest person in town. A little down? It drizzles. Heartbroken? It storms. And right now, it has been raining for three years straight. Nobody knows who the saddest person is. So the mayor made a rule. Everyone must smile in public. All day. Every day. Frown, and you pay a fine. It didn't work. Everyone just got really good at fake smiles. And the rain kept falling. I'm Milo. I'm twelve. And last week, I decided I would find the saddest person in town, and fix them. First, Mr. Pratt, who lost his bakery. I gave him my whole allowance. He cried happy tears. The rain didn't stop. I tried everyone. The kid with no friends. The lady who talks to pigeons. The man under the bridge. Every one of them got happier. And every single day, it rained harder. Then one night, the thunder was so loud the windows shook. And through my wall, I heard something. Someone crying. Quietly. Like they didn't want anyone to know. It was coming from my mom's room. My mom. The one who makes pancakes every morning. The one with the biggest smile in town. She was sitting on her bed, holding a picture of my dad. Dad left on a fishing boat three years ago. He never came back. Three years. The same as the rain. Milo! I'm fine, sweetie. Go back to bed. But the window behind her was flashing with lightning. I sat down next to her, and I said the one thing nobody in this town is allowed to say. You don't have to smile, Mom. You can be sad with me. She looked at me for a long time. And then she cried. Really cried. And so did I. We cried until the sun came up. And then the sun actually came up. For the first time in three years, the clouds broke open. The whole town ran outside, dancing in the puddles. Even the mayor forgot to fake his smile. He was too busy really smiling. And Mom held my hand on the porch, and smiled. A real one. That's when I got it. The rain was never about being sad. It was about being sad alone. But then I noticed old Mr. Hollis at the end of the street. Not dancing. Just staring at the sea. And right above his house, one small gray cloud was starting to form. Because in this town,",
+ "ai_generated": true,
+ "render_minutes": 5.6,
+ "shots_fixed": 5
+}

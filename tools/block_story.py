@@ -763,9 +763,13 @@ def camera_for(seg, t, pos, b, plan_cast, extras=()):
         if perp[2] < 0:
             perp = -perp
         if kind == "two":
-            d = max(9.0, sep * 1.25 + 5.5)
-            eye = mid + perp * d + up * 4.4
-            tgt = mid + up * 3.4
+            # a vertical frame is narrow: look from a 3/4 angle so the pair overlaps in depth
+            view = perp + axis * (0.9 if sep > 4 else 0.3) * side
+            view /= np.linalg.norm(view) + 1e-9
+            across = abs(float(np.dot(np.cross(view, up), axis))) * sep
+            d = max(9.0, (across / 2 + 2.4) / 0.27)
+            eye = mid + view * d + up * (3.2 + d * 0.08)
+            tgt = mid + up * 3.2
         else:
             yb = math.atan2(*(bb - a)[[0, 2]])
             eye = a + up * 5.1 - axis * 3.0 + right(yb) * 1.5 * side
@@ -1029,7 +1033,20 @@ def write_ass(path, timeline, total):
              "MarginR, MarginV, Encoding",
              f"Style: W,{CAPTION_FONT},{fs},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,11,5,5,40,40,0,1",
              "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
-    words = [w for b in timeline for w in b["words"]]
+    words = []
+    for b in timeline:
+        for w in b["words"]:
+            parts = [p for p in w["w"].split("-") if p] if w["w"].count("-") >= 1 and len(w["w"]) > 9 else [w["w"]]
+            if len(parts) == 1:
+                words.append(w)
+                continue
+            emph = "*" in w["w"]
+            n = sum(len(p) for p in parts)
+            t, span = w["s"], max(0.05, w["e"] - w["s"])
+            for p in parts:  # long hyphenated words show one piece at a time
+                d = span * len(p) / n
+                words.append({"w": (f"*{p.strip('*')}*" if emph else p), "s": t, "e": t + d})
+                t += d
     for i, w in enumerate(words):
         nxt = words[i + 1]["s"] if i + 1 < len(words) else w["e"] + 0.5
         end = min(nxt, max(w["e"] + 0.35, w["s"] + 0.18))
@@ -1042,8 +1059,8 @@ def write_ass(path, timeline, total):
             continue
         core = re.sub(r"^[\"“‘(]+|[\"”’)]+$", "", txt)
         core = core.rstrip(",;:")
-        n = len(core)
-        size = fs if n <= 7 else int(fs * 7.4 / n)
+        n = len(core.rstrip(".!?…"))
+        size = fs if n <= 8 else int(fs * 8.6 / n)
         col = r"{\c&H0030D8FF&}" if emph else ""
         pop = r"{\fscx78\fscy78\t(0,80,\fscx104\fscy104)\t(80,140,\fscx100\fscy100)}"
         lines.append(f"Dialogue: 0,{ass_time(w['s'])},{ass_time(end)},W,,0,0,0,,{{\\pos(540,{y})\\fs{size}}}{pop}{col}{core}")
@@ -1188,7 +1205,9 @@ def detail(buf, w, h):
     """How much is going on in a frame: near 0 for a wall or the inside of something."""
     a = np.frombuffer(buf, np.uint8).reshape(h, w, 3).astype(np.float32).mean(axis=2)
     a = a[:h - h % 20, :w - w % 20].reshape(h // 20, 20, w // 20, 20).mean(axis=(1, 3))
-    return float(np.abs(np.diff(a, axis=0)).mean() + np.abs(np.diff(a, axis=1)).mean()), float(a.std())
+    g = float(np.abs(np.diff(a, axis=0)).mean() + np.abs(np.diff(a, axis=1)).mean())
+    # judged relative to brightness, so a dark scene with glowing eyes still counts as detailed
+    return g / (float(a.mean()) + 8.0) * 40.0, float(a.std())
 
 
 def fix_blank_shots(plans, stage, log=print):
@@ -1203,8 +1222,12 @@ def fix_blank_shots(plans, stage, log=print):
                 worst = 99.0
                 for f in (0.08, 0.5, 0.92):
                     t = seg["start"] + (seg["end"] - seg["start"]) * f
+                    if any(x in plan["fx"] for x in ("flash", "fade_in")):  # skip the white/black flash itself
+                        t = max(t, plan["start"] + 0.5)
+                    if "fade_out" in plan["fx"]:
+                        t = min(t, plan["end"] - 0.7)
                     g, sd = detail(render_one(stage, plans, pi, trial, t), rw, rh)
-                    worst = min(worst, g if sd > 9 else g * 0.3)
+                    worst = min(worst, g if sd > 4 else g * 0.3)
                 return worst, trial.get("turn")
             sc, _ = score(seg["shot"])
             if sc >= 3.5:
@@ -1393,7 +1416,11 @@ def cmd_make(a):
         sys.exit("ffmpeg failed")
     words = sum(len((b.get("say") or b.get("line") or "").split()) for b in story["beats"])
     winner_frames = {}
-    side = {"title": story["title"], "campaign": a.campaign, "kind": "blockstory", "story": str(a.story),
+    try:
+        story_rel = str(Path(a.story).resolve().relative_to(ROOT))
+    except ValueError:
+        story_rel = str(a.story)
+    side = {"title": story["title"], "campaign": a.campaign, "kind": "blockstory", "story": story_rel,
             "hook": spoken_text(story["beats"][0].get("say") or story["beats"][0].get("line") or ""),
             "theme": story.get("theme", ""), "mood": story.get("mood", "mystery"), "premise": story.get("premise", ""),
             "duration": round(total, 2), "words": words, "beats": len(story["beats"]),
