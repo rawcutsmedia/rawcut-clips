@@ -28,12 +28,17 @@ THE SHAPE (every story)
    the notebook is in his handwriting). Then the loop line.
 
 STYLE
-- 380-560 words total (about 1:30-2:30 of video: the narrator talks fast, ~4.5 words a second, with
-  almost no pauses, like the format's top channels). 26-38 beats. Each beat ONE short thought:
+- 380-560 words total (about 1:50-2:45 of video: the narrator speaks ~3.5 words a second with real
+  pauses between sentences, the slower, punchier delivery the user picked on Dec 7). 26-38 beats.
+  Each beat ONE short thought:
   6-25 words, usually 1-2 sentences. Short sentences hit harder: "Three years. The same as the rain."
 - Present the rule as fact. No "imagine if". No narrator meta-talk. No "like and follow".
 - 2-5 spoken lines from characters ("line" beats) make it feel alive. Keep them short.
-- Put *asterisks* around 0-1 key words per beat; they show in yellow.
+- Put *asterisks* around 0-1 key words per beat: the narrator takes a short beat before the word and
+  leans on it (louder), and it shows in yellow. Use it on the words that carry the story ("*one*",
+  "*the mayor*", "*harder*"), roughly every second or third beat, never on filler words.
+- Very short beats (5 words or fewer) and beats with "music": "stop" are spoken a little slower, as
+  punchlines. Use them for reveals: "The mayor." "My handwriting." "Worth it." 
 - Kid-friendly: spooky is fine, gore is not. No weapons used on people, no romance beyond a crush,
   no swearing, no bullying played for laughs, no self-harm, no real-world tragedies, politics or religion.
 - Numbers and times are spoken naturally (2:59 -> "two fifty-nine") by the tool; write them normally.

@@ -140,7 +140,7 @@ def get_voice_engine():
     import story_maker as sm
     cfg = load_cfg()
     v = cfg.get("narrator", "am_adam")
-    narr = sm.KokoroNarrator(v, float(cfg.get("speed", 1.5)), float(cfg.get("sentence_pause", 0.08)),
+    narr = sm.KokoroNarrator(v, float(cfg.get("speed", 1.2)), float(cfg.get("sentence_pause", 0.24)),
                              float(cfg.get("clause_pause", 0.025)))
     return narr, sm
 
@@ -150,7 +150,7 @@ def voice_beats(story, narr, sm):
     cfg = load_cfg()
     default_voice = cfg.get("narrator", "am_adam") if cfg.get("narrator_fixed", True) else (
         story.get("narrator") or cfg.get("narrator", "am_adam"))
-    default_speed = float(cfg.get("speed", 1.5))
+    default_speed = float(cfg.get("speed", 1.2))
     styles = {}
     out = []
     for i, beat in enumerate(story["beats"]):
@@ -160,6 +160,9 @@ def voice_beats(story, narr, sm):
         voice = member.get("voice") if who and who != "narrator" and (beat.get("line") or beat.get("who")) else None
         voice = voice or default_voice
         speed = float(member.get("speed", default_speed)) if voice != default_voice else default_speed
+        # punchlines land slower: short beats and beats that stop the music
+        if beat.get("music") == "stop" or len(text.split()) <= 5:
+            speed *= float(cfg.get("punch_speed", 0.88))
         if voice not in styles:
             styles[voice] = narr._voice(voice)
         narr.style = styles[voice]
@@ -190,9 +193,63 @@ def voice_beats(story, narr, sm):
         for k, tok in enumerate(toks):
             s, e = times[min(k, len(times) - 1)] if times else (0, len(audio) / SR)
             words.append({"w": tok, "s": max(0.0, s - off), "e": max(0.0, e - off)})
+        audio, words = emphasize(audio, words, cfg)
         out.append({"audio": audio, "words": words, "voice": voice, "speaker": who if voice != default_voice else None,
                     "n_tts": len(tt)})
     return out
+
+
+def emphasize(audio, words, cfg):
+    """Storyteller emphasis on *starred* words: a short beat of silence before the word and a
+    little more volume on it, the way a narrator leans on the key word."""
+    pause = float(cfg.get("emphasis_pause", 0.16))
+    gain = float(cfg.get("emphasis_gain", 1.35))
+    marks = [k for k, w in enumerate(words) if "*" in w["w"]]
+    if not marks or not len(audio):
+        return audio, words
+    pieces, last, shift = [], 0, 0.0
+    words = [dict(w) for w in words]
+    for k in marks:
+        a = int(words[k]["s"] * SR)
+        b = min(len(audio), int(words[k]["e"] * SR) + int(0.04 * SR))
+        if k > 0 and a > last:
+            pieces.append(audio[last:a])
+            pieces.append(np.zeros(int(pause * SR), np.float32))
+            for j in range(k, len(words)):
+                words[j]["s"] += pause
+                words[j]["e"] += pause
+            last = a
+        if b > a:
+            seg = audio[a:b].copy()
+            ramp = np.minimum(1.0, np.minimum(np.arange(len(seg)), np.arange(len(seg))[::-1]) / (0.01 * SR))
+            audio = audio.copy()
+            audio[a:b] = seg * (1 + (gain - 1) * ramp)
+    pieces.append(audio[last:])
+    return np.concatenate(pieces).astype(np.float32), words
+
+
+def voice_chain(x):
+    """Make the narration sit loud and clear on a phone: trim lows, add presence, compress."""
+    try:
+        from scipy.signal import butter, sosfilt
+        x = sosfilt(butter(2, 90, "highpass", fs=SR, output="sos"), x)
+        x = x + 0.35 * sosfilt(butter(2, [2200, 5200], "bandpass", fs=SR, output="sos"), x)
+    except Exception:
+        pass
+    # compressor: 3:1 above -20 dB of peak, 5 ms attack, 120 ms release
+    peak = float(np.abs(x).max()) or 1.0
+    x = x / peak
+    env = np.sqrt(np.convolve(x * x, np.ones(int(0.01 * SR)) / int(0.01 * SR), mode="same")) + 1e-6
+    thr, ratio = 0.1, 3.0
+    g = np.where(env > thr, (thr / env) ** (1 - 1 / ratio), 1.0)
+    try:
+        from scipy.signal import lfilter
+        att, rel = 1 - math.exp(-1 / (0.005 * SR)), 1 - math.exp(-1 / (0.12 * SR))
+        g = lfilter([rel], [1, -(1 - rel)], g)  # smooth (release-weighted)
+    except Exception:
+        pass
+    y = x * g
+    return (y / (np.abs(y).max() or 1) * 0.95).astype(np.float32)
 
 
 # ----------------------------------------------------------------------------- audio synthesis
@@ -1080,8 +1137,7 @@ def mix_audio(story, voiced, timeline, plans, total, seed):
         a = v["audio"]
         e = min(len(a), n - s0)
         voice[s0:s0 + e] += a[:e]
-    peak = np.abs(voice).max() or 1
-    voice = voice / peak * 0.9
+    voice = voice_chain(voice)
     # energy curve: rises toward the climax, follows beat "music" marks
     secs = int(total) + 2
     inten = np.full(secs, 0.75, np.float32)
@@ -1110,7 +1166,7 @@ def mix_audio(story, voiced, timeline, plans, total, seed):
     env = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode="same"))
     env = env / (env.max() or 1)
     env = np.convolve(env, np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")
-    mus = mus * (1 - 0.6 * np.clip(env * 2.2, 0, 1)) * float(load_cfg().get("music_gain", 0.55))
+    mus = mus * (1 - 0.72 * np.clip(env * 2.2, 0, 1)) * float(load_cfg().get("music_gain", 0.32))
     fxbus = np.zeros(n, np.float32)
     rng = np.random.default_rng(seed)
     cut_times = sorted({round(s["start"], 3) for p in plans for s in p["segs"]})
@@ -1134,9 +1190,29 @@ def mix_audio(story, voiced, timeline, plans, total, seed):
             e = min(len(w), n - s0)
             if e > 0:
                 fxbus[s0:s0 + e] += w[:e] * 0.8
-    mix = voice + mus + fxbus * 0.7
+    mix = voice + mus + fxbus * float(load_cfg().get("sfx_gain", 0.5))
     mix = np.tanh(mix * 1.1) / math.tanh(1.1)
     return mix.astype(np.float32)
+
+
+def loudness(path):
+    """Integrated loudness (LUFS) of a wav, measured by ffmpeg's EBU R128 meter."""
+    ff = "/usr/local/bin/ffmpeg" if Path("/usr/local/bin/ffmpeg").exists() else __import__("imageio_ffmpeg").get_ffmpeg_exe()
+    r = subprocess.run([ff, "-hide_banner", "-i", str(path), "-af", "ebur128", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    vals = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+    return float(vals[-1]) if vals else None
+
+
+def write_loud_wav(path, x, target=-13.0):
+    """Write the mix at a set loudness: measure, apply the gain, soft-limit the peaks."""
+    write_wav(path, x)
+    lu = loudness(path)
+    if lu is not None:
+        g = 10 ** ((target - lu) / 20)
+        y = x * g
+        y = np.where(np.abs(y) > 0.9, np.sign(y) * (0.9 + 0.08 * np.tanh((np.abs(y) - 0.9) / 0.08)), y)
+        write_wav(path, y.astype(np.float32))
 
 
 def write_wav(path, x, sr=SR):
@@ -1390,7 +1466,7 @@ def cmd_make(a):
     tag = slug(story["title"])
     wav = work / f"{tag}.wav"
     ass = work / f"{tag}.ass"
-    write_wav(wav, mix_audio(story, voiced, timeline, plans, total, seed))
+    write_loud_wav(wav, mix_audio(story, voiced, timeline, plans, total, seed), float(load_cfg().get("lufs", -13)))
     write_ass(ass, timeline, total)
     out_dir = Path(a.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1404,7 +1480,7 @@ def cmd_make(a):
           f"subtitles={str(ass)}:fontsdir={fontsdir}")
     cmd = [ff, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{rw}x{rh}", "-r", str(FPS), "-i", "-",
            "-i", str(wav), "-vf", vf, "-c:v", "libx264", "-preset", a.preset, "-crf", "23", "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-shortest",
+           "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-af", "alimiter=limit=0.97:level=false", "-shortest",
            "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     nfr = int(total * FPS)

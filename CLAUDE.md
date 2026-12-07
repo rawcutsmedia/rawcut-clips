@@ -40,7 +40,7 @@ choice, and report what you did in the final message and the email.
 ## Clip factory job (make the videos)
 Goal: keep at least `factory.min_queue_days` × `clips_per_day` videos in `queue/` (3 × 4 = 12).
 1. `git pull --rebase origin main`, then `python scripts/ledger.py summary`. need = target −
-   `queue_clips`, at most `block_story.max_per_run` (6) for block stories (renders take ~6 min each)
+   `queue_clips`, at most `block_story.max_per_run` (6) for block stories (renders take ~8 min each)
    or `factory.max_clips_per_run` for sims. If need is 0, stop and say "Queue is full" (for sims:
    still do S2 and make the game-day videos for the next 2 days first).
 2. If `block-stories` is active, make block stories (steps B1–B8). Otherwise, if `sim-battles` is
@@ -60,7 +60,8 @@ B2. Learn first: read `tools/BLOCK_STORY_PROMPT.txt` (the writing rules and the 
 B3. Write `need` new stories as `stories3d/<YYYY-MM-DD>/<NN>.json` (NN continues the day's
     numbering). Every story a different premise and mood than the last few in the log, following
     the prompt's shape: rule hook, a named boy narrator (the narrator voice is fixed: `am_adam`, the
-    closest match to the sample the user picked, at its fast pace), escalation, a twist set up by a planted detail,
+    closest match to the sample the user picked, with the slower, emphasized delivery he asked for on Dec 7),
+    escalation, a twist set up by a planted detail,
     a payoff, a last sting, and the loop line "Because in this town,". Run the prompt's self-check and
     `python tools/block_story.py check <file>` until there are no errors or warnings.
 B4. Look before rendering: `python tools/block_story.py stills <file> --no-voice --res 360 --out
@@ -68,7 +69,7 @@ B4. Look before rendering: `python tools/block_story.py stills <file> --no-voice
     blank wall). Put them on one contact sheet (pygame or ffmpeg hstack/vstack) and look at it. Fix
     the JSON where someone is missing or hidden, two people overlap, the wrong set shows, or a shot is
     dull, then check again.
-B5. Render: `python tools/block_story.py make <file> --out queue` (about 6 minutes for a 2-minute
+B5. Render: `python tools/block_story.py make <file> --out queue` (about 8 minutes for a 2-minute
     video; prints JSON with the video path and duration). Run them one after another in the
     background with a single command and a log file, and check the log every few minutes (never a
     foreground sleep).
