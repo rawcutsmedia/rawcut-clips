@@ -139,17 +139,18 @@ def spoken_text(text):
 def get_voice_engine():
     import story_maker as sm
     cfg = load_cfg()
-    v = cfg.get("narrator", "am_puck")
-    narr = sm.KokoroNarrator(v, float(cfg.get("speed", 1.15)), float(cfg.get("sentence_pause", 0.2)),
-                             float(cfg.get("clause_pause", 0.07)))
+    v = cfg.get("narrator", "am_adam")
+    narr = sm.KokoroNarrator(v, float(cfg.get("speed", 1.5)), float(cfg.get("sentence_pause", 0.08)),
+                             float(cfg.get("clause_pause", 0.025)))
     return narr, sm
 
 
 def voice_beats(story, narr, sm):
     """Synthesize each beat; returns list of dicts with audio (float32 @ SR) and word timings."""
     cfg = load_cfg()
-    default_voice = story.get("narrator") or cfg.get("narrator", "am_puck")
-    default_speed = float(story.get("speed") or cfg.get("speed", 1.15))
+    default_voice = cfg.get("narrator", "am_adam") if cfg.get("narrator_fixed", True) else (
+        story.get("narrator") or cfg.get("narrator", "am_adam"))
+    default_speed = float(cfg.get("speed", 1.5))
     styles = {}
     out = []
     for i, beat in enumerate(story["beats"]):
@@ -176,12 +177,12 @@ def voice_beats(story, narr, sm):
         if narr.rate != SR:
             n = int(len(audio) * SR / narr.rate)
             audio = np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype(np.float32)
-        # trim leading/trailing silence a little so beats flow quickly
+        # trim leading/trailing silence so beats flow straight into each other, like the format's narrators
         env = np.abs(audio)
         thr = max(env.max() * 0.02, 1e-4)
         nz = np.where(env > thr)[0]
-        lead = max(0, (nz[0] if len(nz) else 0) - int(0.03 * SR))
-        tail = min(len(audio), (nz[-1] if len(nz) else len(audio)) + int(0.12 * SR))
+        lead = max(0, (nz[0] if len(nz) else 0) - int(0.02 * SR))
+        tail = min(len(audio), (nz[-1] if len(nz) else len(audio)) + int(float(load_cfg().get("beat_tail", 0.06)) * SR))
         audio = audio[lead:tail]
         off = lead / SR
         tt = tts.split()
@@ -732,7 +733,7 @@ def camera_for(seg, t, pos, b, plan_cast, extras=()):
         tgt = head - up * 0.9 * size
         fov = 46
     elif kind == "extreme":
-        d = 3.3 * size
+        d = 4.3 * size
         eye = head + fwd(yaw + off * 0.4) * d + up * 0.05
         tgt = head - up * 0.45 * size
         fov = 42
@@ -858,6 +859,8 @@ def camera_for(seg, t, pos, b, plan_cast, extras=()):
         eye = eye + up * (u - 0.5) * 1.2
     # keep the camera inside the set
     x0, x1, y0, y1, z0, z1 = b.bounds
+    dof = {"close": 1.3, "extreme": 1.5, "medium": 0.9, "low": 0.8, "high": 0.7, "two": 0.6, "over": 0.9, "full": 0.5,
+           "back": 0.7, "track": 0.6, "orbit": 0.8, "pov": 0.4, "at": 0.9}.get(kind, 0.25)
     clamp = lambda e: np.array([min(max(e[0], x0), x1), min(max(e[1], y0), y1), min(max(e[2], z0), z1)])  # noqa: E731
     subjects = set(names[:1]) if kind == "over" else set(names) | ({main} if main else set())
     if kind == "over" and len(names) > 1:
@@ -893,7 +896,7 @@ def camera_for(seg, t, pos, b, plan_cast, extras=()):
                 best, bd = cand, d
         eye = best
     eye = unblock(b, eye, tgt, others)
-    return {"eye": eye, "target": tgt, "fov": fov}
+    return {"eye": eye, "target": tgt, "fov": fov, "dof": dof}
 
 
 def clear_fraction(b, eye, tgt, others=()):

@@ -4,14 +4,13 @@
  "theme": "3am-ritual",
  "mood": "horror",
  "topic_tag": "#scarystories",
- "narrator": "af_sky",
- "caption": "Never turn your back on the trees \ud83c\udf32",
+ "caption": "Never turn your back on the trees 🌲",
  "cast": {
   "ivy": {
    "skin": "#f1c27d",
    "shirt": "#16a085",
    "pants": "#2c2c38",
-   "hair": "ponytail",
+   "hair": "short",
    "hair_color": "#4a2f1d",
    "size": 0.85,
    "sleeves": true

@@ -25,110 +25,137 @@ EXPRESSIONS = ("neutral", "smile", "happy", "grin", "sad", "cry", "scared", "sho
                "surprised", "talk", "laugh", "confused", "mask", "suspicious")
 
 
-def face_rgba(expr, blink=False, mouth_open=False, size=256, eye_col=(20, 20, 24)):
-    """Draw a classic blocky-toy face: black oval eyes, simple brows and mouth."""
+def face_rgba(expr, blink=False, mouth_open=False, size=256, eye_col=(18, 16, 20)):
+    """Bold toy-figure face: big glossy oval eyes, thick brows, chunky mouth shapes."""
     import pygame
     s = pygame.Surface((size, size), pygame.SRCALPHA)
     k = size / 256
     ink = (*eye_col, 255)
+    dark_mouth = (36, 10, 14, 255)
+    teeth = (250, 250, 248, 255)
+    tongue = (214, 84, 96, 255)
 
-    def L(pts, w=7):
-        pygame.draw.lines(s, ink, False, [(x * k, y * k) for x, y in pts], max(1, int(w * k)))
+    def P(pts):
+        return [(x * k, y * k) for x, y in pts]
+
+    def L(pts, w=10):
+        pygame.draw.lines(s, ink, False, P(pts), max(1, int(w * k)))
+        for x, y in (pts[0], pts[-1]):  # round caps
+            pygame.draw.circle(s, ink, (x * k, y * k), max(1, int(w * k / 2)))
 
     def E(cx, cy, w, h, col=ink):
         pygame.draw.ellipse(s, col, pygame.Rect((cx - w / 2) * k, (cy - h / 2) * k, w * k, h * k))
 
-    def arc(cx, cy, w, h, a0, a1, wd=8):
+    def poly(pts, col=ink):
+        pygame.draw.polygon(s, col, P(pts))
+
+    def arc(cx, cy, w, h, a0, a1, wd=10):
         pygame.draw.arc(s, ink, pygame.Rect((cx - w / 2) * k, (cy - h / 2) * k, w * k, h * k), a0, a1, max(1, int(wd * k)))
 
+    def brow(cx, side, inner_y, outer_y, thick=11):
+        ix, ox = cx - side * 22, cx + side * 24
+        poly([(ix, inner_y), (ox, outer_y), (ox, outer_y - thick), (ix, inner_y - thick * 0.8)])
+
+    def out():  # features drawn on a 256 canvas, then enlarged ~1.3x about the face centre
+        big_s = pygame.transform.smoothscale(s, (int(size * 1.32), int(size * 1.32)))
+        o = pygame.Surface((size, size), pygame.SRCALPHA)
+        o.blit(big_s, (-(big_s.get_width() - size) // 2, -(big_s.get_height() - size) // 2 - int(size * 0.05)))
+        return np.frombuffer(pygame.image.tobytes(o, "RGBA"), np.uint8).reshape(size, size, 4).copy()
     if expr in ("blank", "mask"):
-        return np.frombuffer(pygame.image.tobytes(s, "RGBA"), np.uint8).reshape(size, size, 4).copy()
-    ex, ey, ew, eh = 78, 108, 30, 44  # eye centres at x=128±50
+        return out()
+    ey = 112
+    ew, eh = 34, 54
     big = expr in ("scared", "shocked", "surprised")
     if big:
-        ew, eh = 36, 54
+        ew, eh = 40, 62
     if expr == "glow":
-        for cx in (128 - 50, 128 + 50):
-            E(cx, ey, 46, 30, (255, 40, 30, 255))
-            E(cx, ey, 22, 14, (255, 220, 200, 255))
-        L([(96, 162), (112, 172), (128, 162), (144, 172), (160, 162)], 6)
-        return np.frombuffer(pygame.image.tobytes(s, "RGBA"), np.uint8).reshape(size, size, 4).copy()
+        for cx in (128 - 46, 128 + 46):
+            E(cx, ey, 48, 30, (255, 40, 30, 255))
+            E(cx, ey, 22, 14, (255, 225, 205, 255))
+        L([(94, 168), (110, 178), (128, 168), (146, 178), (162, 168)], 7)
+        return out()
     for side in (-1, 1):
-        cx = 128 + side * 50
+        cx = 128 + side * 46
         if expr == "dead":
-            L([(cx - 16, ey - 16), (cx + 16, ey + 16)], 8)
-            L([(cx - 16, ey + 16), (cx + 16, ey - 16)], 8)
+            L([(cx - 16, ey - 16), (cx + 16, ey + 16)], 10)
+            L([(cx - 16, ey + 16), (cx + 16, ey - 16)], 10)
         elif expr == "love":
-            pygame.draw.polygon(s, (225, 30, 60, 255), [((cx - 20) * k, (ey - 6) * k), (cx * k, (ey + 20) * k),
-                                                         ((cx + 20) * k, (ey - 6) * k), ((cx + 10) * k, (ey - 18) * k),
-                                                         (cx * k, (ey - 8) * k), ((cx - 10) * k, (ey - 18) * k)])
+            poly([(cx - 22, ey - 6), (cx, ey + 22), (cx + 22, ey - 6), (cx + 11, ey - 19), (cx, ey - 9), (cx - 11, ey - 19)],
+                 (230, 30, 64, 255))
         elif expr == "suspicious" and not blink:
-            pygame.draw.rect(s, ink, pygame.Rect((cx - 15) * k, (ey - 4) * k, 30 * k, 14 * k), border_radius=int(6 * k))
-            L([(cx - 20, ey - 14 + (6 if side > 0 else 0)), (cx + 20, ey - 14 + (0 if side > 0 else 6))], 8)
-        elif blink or expr == "sleepy" or expr == "laugh":
-            if expr == "laugh":
-                L([(cx - 16, ey + 6), (cx, ey - 8), (cx + 16, ey + 6)], 8)
+            pygame.draw.rect(s, ink, pygame.Rect((cx - 17) * k, (ey - 5) * k, 34 * k, 16 * k), border_radius=int(7 * k))
+        elif blink or expr in ("sleepy", "laugh"):
+            if expr == "laugh" or expr == "happy" and not blink:
+                L([(cx - 17, ey + 7), (cx, ey - 9), (cx + 17, ey + 7)], 10)
             else:
-                L([(cx - 16, ey + 4), (cx + 16, ey + 4)], 8)
+                L([(cx - 17, ey + 4), (cx + 17, ey + 4)], 10)
         else:
             E(cx, ey, ew, eh)
-            E(cx - 5, ey - eh * 0.2, ew * 0.32, eh * 0.26, (255, 255, 255, 235))  # shine
-            if big:
-                E(cx + 6, ey + 10, 7, 9, (255, 255, 255, 200))
-        # brows
+            E(cx - 6, ey - eh * 0.2, ew * 0.34, eh * 0.26, (255, 255, 255, 240))
+            E(cx + 7, ey + eh * 0.18, ew * 0.14, eh * 0.11, (255, 255, 255, 170))
+        # brows (filled, chunky)
         if expr in ("angry", "evil", "determined"):
-            L([(cx + side * 22, ey - 48), (cx - side * 18, ey - 32)], 9)
+            brow(cx, side, ey - 30, ey - 46, 12)
         elif expr in ("sad", "cry", "worried", "scared", "nervous"):
-            L([(cx + side * 22, ey - 34), (cx - side * 18, ey - 48)], 8)
+            brow(cx, side, ey - 46, ey - 32, 11)
         elif expr in ("shocked", "surprised"):
-            arc(cx, ey - 52, 40, 22, 0.3, 2.85, 7)
+            arc(cx, ey - 50, 44, 24, 0.25, 2.9, 10)
         elif expr == "confused":
             if side < 0:
-                L([(cx - 20, ey - 40), (cx + 18, ey - 40)], 8)
+                brow(cx, side, ey - 40, ey - 40, 10)
             else:
-                arc(cx, ey - 50, 40, 22, 0.3, 2.85, 7)
-    my = 172
-    if mouth_open and expr not in ("dead",):
-        E(128, my + 4, 46 if expr not in ("happy", "laugh", "grin") else 62, 34, (40, 14, 14, 255))
-        E(128, my + 12, 26, 12, (200, 70, 80, 255))
-    elif expr in ("smile", "neutral_smile"):
-        arc(128, my - 22, 70, 50, math.pi * 1.1, math.pi * 1.9, 8)
+                arc(cx, ey - 48, 44, 24, 0.25, 2.9, 10)
+        elif expr == "suspicious":
+            brow(cx, side, ey - 26 if side < 0 else ey - 38, ey - 30 if side < 0 else ey - 44, 10)
+        elif expr in ("happy", "smile", "grin", "laugh", "love"):
+            arc(cx, ey - 44, 40, 18, 0.35, 2.8, 8)
+    my = 176
+    if mouth_open and expr != "dead":
+        w_ = 66 if expr in ("happy", "laugh", "grin") else 50
+        E(128, my + 2, w_, 40, dark_mouth)
+        E(128, my + 12, w_ * 0.55, 14, tongue)
+        pygame.draw.rect(s, teeth, pygame.Rect((128 - w_ * 0.36) * k, (my - 16) * k, w_ * 0.72 * k, 9 * k), border_radius=int(4 * k))
+    elif expr in ("smile", "neutral_smile", "love"):
+        arc(128, my - 24, 76, 52, math.pi * 1.12, math.pi * 1.88, 11)
     elif expr in ("happy", "laugh"):
-        pygame.draw.polygon(s, (40, 14, 14, 255), [(96 * k, 160 * k), (160 * k, 160 * k), (150 * k, 186 * k),
-                                                  (128 * k, 196 * k), (106 * k, 186 * k)])
-        pygame.draw.rect(s, (250, 250, 250, 255), pygame.Rect(102 * k, 160 * k, 52 * k, 8 * k))
+        poly([(90, 158), (166, 158), (156, 188), (128, 200), (100, 188)], dark_mouth)
+        pygame.draw.rect(s, teeth, pygame.Rect(96 * k, 158 * k, 64 * k, 10 * k))
+        E(128, 190, 30, 10, tongue)
     elif expr == "grin":
-        pygame.draw.rect(s, (40, 14, 14, 255), pygame.Rect(92 * k, 158 * k, 72 * k, 26 * k), border_radius=int(10 * k))
-        pygame.draw.rect(s, (250, 250, 250, 255), pygame.Rect(96 * k, 160 * k, 64 * k, 10 * k))
+        pygame.draw.rect(s, dark_mouth, pygame.Rect(86 * k, 156 * k, 84 * k, 32 * k), border_radius=int(12 * k))
+        pygame.draw.rect(s, teeth, pygame.Rect(91 * k, 159 * k, 74 * k, 12 * k), border_radius=int(4 * k))
+        pygame.draw.rect(s, teeth, pygame.Rect(91 * k, 176 * k, 74 * k, 9 * k), border_radius=int(4 * k))
     elif expr in ("sad", "cry"):
-        arc(128, my + 26, 60, 40, math.pi * 0.15, math.pi * 0.85, 8)
+        arc(128, my + 26, 64, 42, math.pi * 0.15, math.pi * 0.85, 11)
         if expr == "cry":
-            for cx in (128 - 50, 128 + 50):
-                pygame.draw.rect(s, (90, 170, 255, 255), pygame.Rect((cx - 6) * k, (ey + 22) * k, 12 * k, 60 * k),
-                                 border_radius=int(6 * k))
+            for cx in (128 - 46, 128 + 46):
+                pygame.draw.rect(s, (80, 165, 255, 255), pygame.Rect((cx - 7) * k, (ey + 26) * k, 14 * k, 70 * k),
+                                 border_radius=int(7 * k))
     elif expr in ("scared", "shocked", "surprised"):
-        E(128, my + 6, 30 if expr != "scared" else 40, 38 if expr != "scared" else 30, (40, 14, 14, 255))
+        # big open mouth with a white top row of teeth, like a gasp
+        w_, h_ = (40, 50) if expr != "scared" else (54, 40)
+        E(128, my + 6, w_, h_, dark_mouth)
+        pygame.draw.rect(s, teeth, pygame.Rect((128 - w_ * 0.32) * k, (my + 6 - h_ * 0.42) * k, w_ * 0.64 * k, h_ * 0.3 * k),
+                         border_radius=int(5 * k))
     elif expr == "angry":
-        L([(104, my + 6), (128, my - 2), (152, my + 6)], 8)
+        poly([(100, my + 8), (128, my - 4), (156, my + 8), (156, my + 16), (128, my + 6), (100, my + 16)])
     elif expr in ("smirk", "evil"):
-        L([(100, my + 2), (130, my + 2), (156, my - 14)], 8)
+        L([(98, my + 4), (130, my + 4), (158, my - 14)], 10)
         if expr == "evil":
-            pygame.draw.polygon(s, (250, 250, 250, 255), [(118 * k, (my + 3) * k), (124 * k, (my + 14) * k), (130 * k, (my + 3) * k)])
+            poly([(116, my + 6), (123, my + 19), (130, my + 6)], teeth)
     elif expr in ("worried", "nervous", "confused"):
-        L([(100, my + 4), (114, my - 4), (128, my + 4), (142, my - 4), (156, my + 4)], 6)
+        L([(98, my + 4), (113, my - 5), (128, my + 4), (143, my - 5), (158, my + 4)], 8)
         if expr == "nervous":
-            pygame.draw.ellipse(s, (120, 190, 255, 255), pygame.Rect(196 * k, 60 * k, 18 * k, 28 * k))
+            pygame.draw.ellipse(s, (120, 190, 255, 255), pygame.Rect(200 * k, 58 * k, 20 * k, 30 * k))
     elif expr in ("determined", "suspicious"):
-        L([(104, my), (152, my - (6 if expr == "suspicious" else 0))], 8)
+        L([(104, my), (152, my - (7 if expr == "suspicious" else 0))], 10)
     elif expr == "sleepy":
-        E(128, my + 4, 16, 16, (40, 14, 14, 255))
+        E(128, my + 4, 18, 18, dark_mouth)
     elif expr == "dead":
-        L([(104, my + 4), (152, my + 4)], 8)
-    elif expr == "love":
-        arc(128, my - 22, 70, 50, math.pi * 1.1, math.pi * 1.9, 8)
+        L([(104, my + 4), (152, my + 4)], 10)
     else:  # neutral
-        arc(128, my - 26, 50, 36, math.pi * 1.2, math.pi * 1.8, 7)
-    return np.frombuffer(pygame.image.tobytes(s, "RGBA"), np.uint8).reshape(size, size, 4).copy()
+        arc(128, my - 28, 54, 38, math.pi * 1.22, math.pi * 1.78, 9)
+    return out()
 
 
 def face_layer(rend, expr, blink=False, mouth_open=False):
@@ -299,8 +326,9 @@ def pose_for(act, t, phase=0.0, speed=1.0):
 
 # ----------------------------------------------------------------------------- build
 
-def part(items, mesh, M, color, emis=0.0, gloss=0.25, layer=-1, temis=0.0):
-    items.append((mesh, M, color, emis, gloss, layer, temis))
+def part(items, mesh, M, color, emis=0.0, gloss=0.25, layer=-1, temis=0.0, surf=0.35):
+    """surf: 0..1 grain, 1..2 knit fabric, 2..3 hair strands."""
+    items.append((mesh, M, color, emis, gloss, layer, temis, surf))
 
 
 def character(items, rend, st, x, z, yaw, act="idle", t=0.0, expr="neutral", blink=False, mouth=False,
@@ -332,10 +360,10 @@ def character(items, rend, st, x, z, yaw, act="idle", t=0.0, expr="neutral", bli
     shoe = hexrgb(st.get("shoes", "#2a2a2a"))
     for side, ang in ((-1, p["ll"]), (1, p["rl"])):
         L = hip @ T(0.5 * side, 0, 0) @ RX(-ang)
-        part(items, "rbox", L @ T(0, -0.85, 0) @ S(0.96, 1.7, 1.0), body_col or pants, gloss=0.15)
-        part(items, "rbox", L @ T(0, -1.82, 0.06) @ S(0.98, 0.36, 1.1), shoe, gloss=0.3)
+        part(items, "rbox", L @ T(0, -0.85, 0) @ S(0.96, 1.7, 1.0), body_col or pants, gloss=0.12, surf=0.0 if body_col else 1.7)
+        part(items, "rbox", L @ T(0, -1.82, 0.06) @ S(0.98, 0.36, 1.1), shoe, gloss=0.3, surf=0.4)
     # torso
-    part(items, "rbox", torso @ T(0, 1.0, 0) @ S(2.0, 2.0, 1.0), body_col or shirt, gloss=0.18,
+    part(items, "rbox", torso @ T(0, 1.0, 0) @ S(2.0, 2.0, 1.0), body_col or shirt, gloss=0.12, surf=0.0 if body_col else 1.85,
          layer=rend.layer(f"shirt:{st['shirt_text']}", lambda: text_rgba(st["shirt_text"], fg=(255, 255, 255), bg=None))
          if st.get("shirt_text") else -1)
     if "tie" in st["extra"]:
@@ -358,9 +386,9 @@ def character(items, rend, st, x, z, yaw, act="idle", t=0.0, expr="neutral", bli
     for side, ang, roll in ((-1, p["la"], p["lar"]), (1, p["ra"], p["rar"])):
         A = torso @ T(1.5 * side, 1.95, 0) @ RZ(side * roll) @ RX(-ang)
         part(items, "rbox", A @ T(0, -0.95, 0) @ S(0.96, 1.9, 0.96), arm_col if st.get("sleeves") else skin,
-             gloss=0.2)
+             gloss=0.2, surf=1.85 if st.get("sleeves") and not body_col else 0.0)
         if st.get("sleeves"):
-            part(items, "rbox", A @ T(0, -1.72, 0) @ S(0.98, 0.42, 0.98), skin, gloss=0.2)
+            part(items, "rbox", A @ T(0, -1.72, 0) @ S(0.98, 0.42, 0.98), skin, gloss=0.2, surf=0.0)
         if hold and side == 1:
             _held(items, rend, hold, A @ T(0, -2.05, 0.35))
     # head
@@ -368,42 +396,43 @@ def character(items, rend, st, x, z, yaw, act="idle", t=0.0, expr="neutral", bli
     hcol = skin
     is_mask = "mask" in st["extra"]
     flayer = face_layer(rend, "blank" if is_mask else expr, blink, mouth)
-    part(items, "head", H @ T(0, 0.62, 0) @ S(1.25, 1.2, 1.2), hcol, gloss=0.25, layer=flayer)
-    _hair(items, H, st)
-    _hat(items, rend, H, st)
+    part(items, "toyhead", H @ T(0, 0.68, 0) @ S(1.46, 1.34, 1.38), hcol, gloss=0.3, layer=flayer, surf=0.0)
+    Hs = H @ T(0, 0.02, 0) @ S(1.15, 1.1, 1.14)  # accessories were sized for a smaller head
+    _hair(items, Hs, st)
+    _hat(items, rend, Hs, st)
     if is_mask:  # full head cover with a dark visor slit and a small red camera light
         mc = hexrgb(st.get("mask_color", "#8c9196"))
-        part(items, "head", H @ T(0, 0.66, 0) @ S(1.4, 1.36, 1.36), mc, gloss=0.35)
-        part(items, "box", H @ T(0, 0.74, 0.66) @ S(1.04, 0.2, 0.06), (0.06, 0.06, 0.08), gloss=0.9)
+        part(items, "toyhead", H @ T(0, 0.74, -0.02) @ S(1.62, 1.56, 1.56), mc, gloss=0.35, surf=0.9)
+        part(items, "box", H @ T(0, 0.78, 0.74) @ S(1.1, 0.22, 0.08), (0.05, 0.05, 0.07), gloss=0.9, surf=0.0)
         if st.get("mask_light", True):
-            part(items, "sphere", H @ T(0.36, 1.0, 0.66) @ S(0.16), (1.0, 0.08, 0.06), emis=1.0)
+            part(items, "sphere", H @ T(0.0, 1.16, 0.7) @ S(0.24), (1.0, 0.12, 0.06), emis=1.0, surf=0.0)
     if "sunglasses" in st["extra"]:
         for side in (-1, 1):
-            part(items, "box", H @ T(0.3 * side, 0.73, 0.62) @ S(0.42, 0.3, 0.04), (0.05, 0.05, 0.06), gloss=0.9)
-        part(items, "box", H @ T(0, 0.78, 0.62) @ S(0.2, 0.06, 0.04), (0.1, 0.1, 0.1))
+            part(items, "box", Hs @ T(0.3 * side, 0.73, 0.62) @ S(0.42, 0.3, 0.04), (0.05, 0.05, 0.06), gloss=0.9)
+        part(items, "box", Hs @ T(0, 0.78, 0.62) @ S(0.2, 0.06, 0.04), (0.1, 0.1, 0.1))
     elif "glasses" in st["extra"]:  # thin frames around the eyes
         fc = (0.1, 0.1, 0.12)
         for side in (-1, 1):
             cx = 0.39 * side
-            part(items, "box", H @ T(cx, 0.88, 0.62) @ S(0.4, 0.05, 0.03), fc)
-            part(items, "box", H @ T(cx, 0.6, 0.62) @ S(0.4, 0.05, 0.03), fc)
-            part(items, "box", H @ T(cx - 0.18, 0.74, 0.62) @ S(0.05, 0.3, 0.03), fc)
-            part(items, "box", H @ T(cx + 0.18, 0.74, 0.62) @ S(0.05, 0.3, 0.03), fc)
-        part(items, "box", H @ T(0, 0.82, 0.62) @ S(0.4, 0.05, 0.03), fc)
+            part(items, "box", Hs @ T(cx, 0.88, 0.62) @ S(0.4, 0.05, 0.03), fc)
+            part(items, "box", Hs @ T(cx, 0.6, 0.62) @ S(0.4, 0.05, 0.03), fc)
+            part(items, "box", Hs @ T(cx - 0.18, 0.74, 0.62) @ S(0.05, 0.3, 0.03), fc)
+            part(items, "box", Hs @ T(cx + 0.18, 0.74, 0.62) @ S(0.05, 0.3, 0.03), fc)
+        part(items, "box", Hs @ T(0, 0.82, 0.62) @ S(0.4, 0.05, 0.03), fc)
     if "beard" in st["extra"]:
-        part(items, "rbox", H @ T(0, 0.18, 0.42) @ S(1.1, 0.55, 0.42), hexrgb(st["hair_color"]))
+        part(items, "rbox", Hs @ T(0, 0.18, 0.42) @ S(1.1, 0.55, 0.42), hexrgb(st["hair_color"]), surf=2.6)
     if "horns" in st["extra"]:
         for side in (-1, 1):
-            part(items, "box", H @ T(0.42 * side, 1.35, 0) @ RZ(-side * 0.35) @ S(0.18, 0.45, 0.18), (0.75, 0.1, 0.1))
+            part(items, "box", Hs @ T(0.42 * side, 1.35, 0) @ RZ(-side * 0.35) @ S(0.18, 0.45, 0.18), (0.75, 0.1, 0.1))
     if "halo" in st["extra"]:
-        part(items, "cyl", H @ T(0, 1.65, 0) @ S(1.1, 0.06, 1.1), (1.0, 0.9, 0.4), emis=1.0)
+        part(items, "cyl", Hs @ T(0, 1.65, 0) @ S(1.1, 0.06, 1.1), (1.0, 0.9, 0.4), emis=1.0)
     if "antenna" in st["extra"]:
-        part(items, "box", H @ T(0, 1.45, 0) @ S(0.08, 0.5, 0.08), (0.6, 0.6, 0.65))
-        part(items, "sphere", H @ T(0, 1.75, 0) @ S(0.22), (1.0, 0.3, 0.2), emis=1.0)
+        part(items, "box", Hs @ T(0, 1.45, 0) @ S(0.08, 0.5, 0.08), (0.6, 0.6, 0.65))
+        part(items, "sphere", Hs @ T(0, 1.75, 0) @ S(0.22), (1.0, 0.3, 0.2), emis=1.0)
     if "headphones" in st["extra"]:
-        part(items, "box", H @ T(0, 1.28, 0) @ S(1.4, 0.15, 0.3), (0.1, 0.1, 0.12))
+        part(items, "box", Hs @ T(0, 1.28, 0) @ S(1.4, 0.15, 0.3), (0.1, 0.1, 0.12))
         for side in (-1, 1):
-            part(items, "rbox", H @ T(0.68 * side, 0.65, 0) @ S(0.22, 0.5, 0.5), (0.1, 0.1, 0.12))
+            part(items, "rbox", Hs @ T(0.68 * side, 0.65, 0) @ S(0.22, 0.5, 0.5), (0.1, 0.1, 0.12))
     return H
 
 
@@ -440,42 +469,73 @@ def _held(items, rend, hold, M):
 
 
 def _hair(items, H, st):
+    """Layered hair: a cap plus many tilted locks, so it reads as hair rather than a block."""
     hc = hexrgb(st["hair_color"])
     h = st.get("hair", "short")
     if h in (None, "none", "bald") or st.get("hat") in ("helmet", "hood", "astronaut") or "mask" in st["extra"]:
         return
-    if h == "short":
-        part(items, "rbox", H @ T(0, 1.18, -0.05) @ S(1.34, 0.36, 1.3), hc, gloss=0.2)
-        part(items, "rbox", H @ T(0, 0.85, -0.5) @ S(1.34, 0.8, 0.34), hc, gloss=0.2)
-        part(items, "rbox", H @ T(0, 1.08, 0.56) @ S(1.3, 0.2, 0.18), hc, gloss=0.2)
-    elif h == "buzz":
-        part(items, "rbox", H @ T(0, 1.13, -0.08) @ S(1.3, 0.22, 1.26), hc, gloss=0.1)
-    elif h == "swoop":
-        part(items, "rbox", H @ T(0, 1.2, -0.05) @ S(1.36, 0.4, 1.32), hc, gloss=0.2)
-        part(items, "rbox", H @ T(-0.15, 1.05, 0.55) @ RZ(0.35) @ S(1.1, 0.32, 0.3), hc, gloss=0.2)
-        part(items, "rbox", H @ T(0, 0.85, -0.5) @ S(1.34, 0.8, 0.34), hc, gloss=0.2)
-    elif h == "spiky":
-        part(items, "rbox", H @ T(0, 1.15, -0.05) @ S(1.32, 0.3, 1.28), hc)
-        for k, (dx, dz) in enumerate(((-0.4, 0.3), (0, 0.35), (0.4, 0.3), (-0.3, -0.25), (0.3, -0.25), (0, -0.05))):
-            part(items, "box", H @ T(dx, 1.45, dz) @ RZ(dx * 0.8) @ RX(-dz * 0.8) @ S(0.32, 0.55, 0.32), hc)
-    elif h in ("long", "ponytail", "bun"):
-        part(items, "rbox", H @ T(0, 1.17, -0.05) @ S(1.36, 0.36, 1.32), hc, gloss=0.25)
-        part(items, "rbox", H @ T(0, 1.02, 0.56) @ S(1.3, 0.24, 0.18), hc, gloss=0.25)
-        if h == "long":
-            part(items, "rbox", H @ T(0, 0.35, -0.5) @ S(1.4, 1.9, 0.38), hc, gloss=0.25)
-            for side in (-1, 1):
-                part(items, "rbox", H @ T(0.66 * side, 0.45, -0.05) @ S(0.16, 1.5, 1.05), hc, gloss=0.25)
-        else:
-            part(items, "rbox", H @ T(0, 0.85, -0.52) @ S(1.36, 0.8, 0.32), hc, gloss=0.25)
-            if h == "bun":
-                part(items, "sphere", H @ T(0, 1.5, -0.45) @ S(0.62), hc, gloss=0.25)
-            else:
-                part(items, "rbox", H @ T(0, 0.55, -0.85) @ RX(0.3) @ S(0.42, 1.2, 0.42), hc, gloss=0.25)
-    elif h == "curly" or h == "afro":
-        big = 1.0 if h == "curly" else 1.35
-        part(items, "sphere", H @ T(0, 1.15, -0.1) @ S(1.6 * big, 0.95 * big, 1.5 * big), hc, gloss=0.05)
-    elif h == "mohawk":
-        part(items, "box", H @ T(0, 1.42, -0.05) @ S(0.3, 0.6, 1.3), hc)
+    seed = sum(ord(c) for c in f"{h}{st['hair_color']}{st.get('shirt', '')}")
+    rng = np.random.default_rng(seed)
+    hl = shade(hc, 1.12)
+
+    def lock(M, col=hc):
+        items.append(("wedge", M, col, 0.0, 0.3, -1, 0.0, 2.7))
+
+    def blob(M, col=hc, mesh="rbox"):
+        items.append((mesh, M, col, 0.0, 0.3, -1, 0.0, 2.6))
+
+    if h == "buzz":
+        blob(H @ T(0, 1.13, -0.08) @ S(1.3, 0.24, 1.26))
+        return
+    if h == "mohawk":
+        for k in range(6):
+            lock(H @ T(0, 1.32, 0.45 - k * 0.19) @ RX(-0.4) @ S(0.24, 0.7 - abs(k - 2.5) * 0.08, 0.3))
+        return
+    if h in ("curly", "afro"):
+        big = 1.0 if h == "curly" else 1.32
+        blob(H @ T(0, 1.15, -0.1) @ S(1.55 * big, 0.9 * big, 1.45 * big), mesh="sphere")
+        for k in range(10):
+            a = k * 2 * math.pi / 10
+            blob(H @ T(math.cos(a) * 0.62 * big, 1.05 + 0.15 * math.sin(k), math.sin(a) * 0.55 * big - 0.1) @ S(0.55 * big),
+                 shade(hc, 0.92 + 0.16 * (k % 2)), mesh="sphere")
+        return
+    # rounded cap hugging the top and back of the head (its front sits behind the face)
+    blob(H @ T(0, 0.98, -0.1) @ S(1.36, 1.0, 1.34), mesh="toyhead")
+    blob(H @ T(0, 0.72, -0.42) @ S(1.3, 0.9, 0.5), mesh="toyhead")
+    long_hair = h in ("long", "ponytail", "bun")
+    sweep = 0.45 if h == "swoop" else 0.0
+    # fringe: locks hanging over the forehead
+    nf = 7
+    for i in range(nf):
+        x = -0.6 + i * 1.2 / (nf - 1)
+        tilt = rng.uniform(-0.25, 0.25) + sweep
+        ln = rng.uniform(0.22, 0.36) * (0.8 if long_hair else 1.0)
+        lock(H @ T(x * 0.92 + sweep * 0.12, 1.24 - abs(x) * 0.12, 0.5 - abs(x) * 0.18) @ RZ(tilt) @ RX(math.pi + 0.55)
+             @ T(0, ln / 2 - 0.05, 0) @ S(0.32, ln, 0.18), hl if i % 3 == 1 else hc)
+    # crown: tilted locks all over the top
+    nt = 10 if h == "spiky" else 8
+    for i in range(nt):
+        a = i * 2 * math.pi / nt + rng.uniform(-0.2, 0.2)
+        r = rng.uniform(0.15, 0.5)
+        x, z = math.cos(a) * r, math.sin(a) * r * 0.9 - 0.05
+        up = 0.55 if h == "spiky" else 0.32
+        lock(H @ T(x, 1.36, z) @ RY(-a + math.pi / 2) @ RX(-0.5 - rng.uniform(0, 0.6)) @ RZ(rng.uniform(-0.3, 0.3))
+             @ T(0, up / 2, 0) @ S(0.36, up + rng.uniform(0, 0.2), 0.34), hl if i % 4 == 0 else hc)
+    # side locks over the ears
+    for side in (-1, 1):
+        for j in range(2):
+            ln = 0.42 if not long_hair else 1.5
+            lock(H @ T(0.64 * side, 1.05, 0.12 - j * 0.42) @ RZ(side * 0.12) @ RY(side * math.pi / 2) @ RX(math.pi + 0.15)
+                 @ T(0, ln / 2, 0) @ S(0.42, ln, 0.16))
+    if h == "long":
+        blob(H @ T(0, 0.3, -0.52) @ S(1.42, 1.95, 0.4))
+        for k in range(5):
+            lock(H @ T(-0.55 + k * 0.275, -0.62, -0.56) @ RX(math.pi) @ S(0.3, 0.4, 0.2), hl if k % 2 else hc)
+    elif h == "ponytail":
+        blob(H @ T(0, 0.55, -0.88) @ RX(0.35) @ S(0.44, 1.25, 0.44))
+        blob(H @ T(0, 1.05, -0.72) @ S(0.3, 0.3, 0.3), (0.85, 0.2, 0.3))
+    elif h == "bun":
+        blob(H @ T(0, 1.52, -0.42) @ S(0.68), mesh="sphere")
 
 
 def _hat(items, rend, H, st):

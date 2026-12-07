@@ -59,7 +59,8 @@ B2. Learn first: read `tools/BLOCK_STORY_PROMPT.txt` (the writing rules and the 
     "in this town" / storytime animation premises is welcome for inspiration; never copy one.
 B3. Write `need` new stories as `stories3d/<YYYY-MM-DD>/<NN>.json` (NN continues the day's
     numbering). Every story a different premise and mood than the last few in the log, following
-    the prompt's shape: rule hook, named kid narrator, escalation, a twist set up by a planted detail,
+    the prompt's shape: rule hook, a named boy narrator (the narrator voice is fixed: `am_adam`, the
+    closest match to the sample the user picked, at its fast pace), escalation, a twist set up by a planted detail,
     a payoff, a last sting, and the loop line "Because in this town,". Run the prompt's self-check and
     `python tools/block_story.py check <file>` until there are no errors or warnings.
 B4. Look before rendering: `python tools/block_story.py stills <file> --no-voice --res 360 --out

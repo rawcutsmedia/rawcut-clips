@@ -1,50 +1,362 @@
 {
  "title": "My shirt says I can only lie once",
  "premise": "Everyone's shirt shows how many lies they have left; at zero, one more lie turns you to stone. The narrator has one lie and exposes a candidate hiding a zero.",
- "theme": "lie-counter", "mood": "playful", "topic_tag": "#storytime", "narrator": "af_sky",
+ "theme": "lie-counter",
+ "mood": "playful",
+ "topic_tag": "#storytime",
  "caption": "One lie. My whole life. 🤐",
  "cast": {
-  "nova": {"skin": "#ffdbac", "shirt": "#3a6fd8", "pants": "#2c2c38", "hair": "long", "hair_color": "#d9a441", "size": 0.85, "shirt_text": "1", "voice": "af_sky"},
-  "nova0": {"skin": "#ffdbac", "shirt": "#3a6fd8", "pants": "#2c2c38", "hair": "long", "hair_color": "#d9a441", "size": 0.85, "shirt_text": "0", "voice": "af_sky"},
-  "brock": {"skin": "#f1c27d", "shirt": "#e67e22", "pants": "#34495e", "hair": "spiky", "hair_color": "#1a1a1a", "size": 0.85, "shirt_text": "98", "voice": "am_echo"},
-  "vance": {"skin": "#f1c27d", "shirt": "#2c3e50", "pants": "#2c3e50", "hair": "swoop", "hair_color": "#b8860b", "extra": ["cape"], "cape_color": "#4a4a52", "sleeves": true, "size": 1.1, "voice": "am_adam"},
-  "vance_stone": {"skin": "#9da1a6", "shirt": "#9da1a6", "pants": "#9da1a6", "shoes": "#9da1a6", "hair": "swoop", "hair_color": "#9da1a6", "sleeves": true, "size": 1.1, "shirt_text": "0"},
-  "lou": {"skin": "#8d5524", "shirt": "#e84393", "pants": "#4b3b2a", "hair": "bun", "hair_color": "#e0e0e0", "extra": ["glasses"], "shirt_text": "52", "sleeves": true, "voice": "af_heart"},
-  "kid_stone": {"skin": "#9da1a6", "shirt": "#9da1a6", "pants": "#9da1a6", "shoes": "#9da1a6", "hair": "short", "hair_color": "#9da1a6", "size": 0.85, "shirt_text": "0"}
+  "nova": {
+   "skin": "#ffdbac",
+   "shirt": "#3a6fd8",
+   "pants": "#2c2c38",
+   "hair": "swoop",
+   "hair_color": "#d9a441",
+   "size": 0.85,
+   "shirt_text": "1"
+  },
+  "nova0": {
+   "skin": "#ffdbac",
+   "shirt": "#3a6fd8",
+   "pants": "#2c2c38",
+   "hair": "swoop",
+   "hair_color": "#d9a441",
+   "size": 0.85,
+   "shirt_text": "0"
+  },
+  "brock": {
+   "skin": "#f1c27d",
+   "shirt": "#e67e22",
+   "pants": "#34495e",
+   "hair": "spiky",
+   "hair_color": "#1a1a1a",
+   "size": 0.85,
+   "shirt_text": "98",
+   "voice": "am_echo"
+  },
+  "vance": {
+   "skin": "#f1c27d",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "swoop",
+   "hair_color": "#b8860b",
+   "extra": [
+    "cape"
+   ],
+   "cape_color": "#4a4a52",
+   "sleeves": true,
+   "size": 1.1,
+   "voice": "am_adam"
+  },
+  "vance_stone": {
+   "skin": "#9da1a6",
+   "shirt": "#9da1a6",
+   "pants": "#9da1a6",
+   "shoes": "#9da1a6",
+   "hair": "swoop",
+   "hair_color": "#9da1a6",
+   "sleeves": true,
+   "size": 1.1,
+   "shirt_text": "0"
+  },
+  "lou": {
+   "skin": "#8d5524",
+   "shirt": "#e84393",
+   "pants": "#4b3b2a",
+   "hair": "bun",
+   "hair_color": "#e0e0e0",
+   "extra": [
+    "glasses"
+   ],
+   "shirt_text": "52",
+   "sleeves": true,
+   "voice": "af_heart"
+  },
+  "kid_stone": {
+   "skin": "#9da1a6",
+   "shirt": "#9da1a6",
+   "pants": "#9da1a6",
+   "shoes": "#9da1a6",
+   "hair": "short",
+   "hair_color": "#9da1a6",
+   "size": 0.85,
+   "shirt_text": "0"
+  }
  },
  "sets": {
-  "street": {"prefab": "street", "time": "day"},
-  "square": {"prefab": "town_square", "time": "golden", "statue": false,
-             "props": [{"type": "statue", "at": "-8,-12", "pose": "shrug", "color": "#9da1a6", "face": "smirk"}, {"type": "statue", "at": "8,-12", "pose": "point", "color": "#9da1a6", "face": "grin"}, {"type": "statue", "at": "0,-14", "pose": "wave", "color": "#9da1a6", "face": "smile"}]},
-  "school": {"prefab": "classroom", "board": "NO LYING IN CLASS"},
-  "hall": {"prefab": "stage", "banner": "MAYOR DEBATE"}
+  "street": {
+   "prefab": "street",
+   "time": "day"
+  },
+  "square": {
+   "prefab": "town_square",
+   "time": "golden",
+   "statue": false,
+   "props": [
+    {
+     "type": "statue",
+     "at": "-8,-12",
+     "pose": "shrug",
+     "color": "#9da1a6",
+     "face": "smirk"
+    },
+    {
+     "type": "statue",
+     "at": "8,-12",
+     "pose": "point",
+     "color": "#9da1a6",
+     "face": "grin"
+    },
+    {
+     "type": "statue",
+     "at": "0,-14",
+     "pose": "wave",
+     "color": "#9da1a6",
+     "face": "smile"
+    }
+   ]
+  },
+  "school": {
+   "prefab": "classroom",
+   "board": "NO LYING IN CLASS"
+  },
+  "hall": {
+   "prefab": "stage",
+   "banner": "MAYOR DEBATE"
+  }
  },
  "beats": [
-  {"say": "everyone is born with a number on their shirt. It's how many lies you get to tell. *Ever*.", "set": "street", "cast": ["crowd:14@center neutral shirts:numbers"], "shot": "crowd", "sfx": "ding"},
-  {"say": "Most people get about a hundred. Every time you lie, it goes down by one.", "cast": ["brock@center smirk"], "shot": "medium:brock"},
-  {"say": "And if you're at zero and you lie again, you turn to stone. Right there. Mid-sentence.", "set": "school", "cast": ["kid_stone@center talk shocked"], "shot": "close:kid_stone", "fx": ["flash"], "sfx": "crunch"},
-  {"say": "That's why our town square is full of statues.", "set": "square", "cast": [], "shot": "wide", "sfx": "thud"},
-  {"say": "I'm Nova. When I was born, the doctor looked at my shirt and went very quiet. It said *one*.", "cast": ["nova@center worried"], "shot": "medium:nova", "music": "stop"},
-  {"say": "One lie. For my whole life.", "shot": "close:nova", "sfx": "heartbeat"},
-  {"say": "So I became the most honest kid in history. Do you like my drawing? No. Is this soup good? Not really. Am I your best friend? You're top five.", "set": "school", "cast": ["nova@center shrug neutral", "brock@left facepalm sad"], "shot": "two:nova,brock", "sfx": "pop"},
-  {"say": "People stopped asking me questions.", "cast": ["nova@center sad"], "shot": "high:nova"},
-  {"say": "Then came the election for mayor. Mister Vance against Grandma Lou.", "set": "hall", "cast": ["vance@stage_left smile", "lou@stage_right smile"], "shot": "wide", "sfx": "bell"},
-  {"say": "Grandma Lou had fifty-two lies left. Mister Vance never took off his big gray cape. Not once. Not even in July.", "cast": ["vance@stage_left grin"], "shot": "medium:vance"},
-  {"say": "He promised free pizza, a water park, and a pony for every kid. The town *loved* him.", "cast": ["vance@stage_left cheer grin", "crowd:14@audience cheer happy"], "shot": "crowd", "fx": ["confetti"], "sfx": "cheer_crowd"},
-  {"say": "But I had a weird feeling about that cape.", "cast": ["nova@0,4 think suspicious yaw:3.14"], "shot": "close:nova", "music": "down"},
-  {"say": "On debate night, the host asked: does anyone have a question?", "cast": ["vance@stage_left smile", "lou@stage_right smile", "nova@0,4 neutral yaw:3.14"], "shot": "back:nova"},
-  {"say": "I raised my hand. The whole room groaned. Here comes the honest kid.", "cast": ["nova@0,4 point yaw:3.14", "crowd:10@audience facepalm sad yaw:3.14"], "shot": "crowd"},
-  {"line": "Mister Vance, will every kid *really* get a pony?", "who": "nova", "cast": ["nova@0,4 talk determined yaw:3.14", "vance@stage_left smile"], "shot": "over:nova,vance"},
-  {"line": "Absolutely.", "who": "vance", "cast": ["vance@stage_left grin"], "shot": "close:vance", "music": "stop"},
-  {"say": "And then, starting at his shoes, he turned gray.", "cast": ["vance_stone@stage_left shocked"], "shot": "full:vance_stone", "fx": ["flash", "shake"], "sfx": "crunch"},
-  {"say": "His cape slid off. Under it, his shirt said zero. It had said zero for years.", "shot": "close:vance_stone", "sfx": "thud"},
-  {"say": "He'd spent every single lie getting to the top. And he had nothing left.", "cast": ["vance_stone@stage_left shocked", "crowd:12@audience shocked yaw:3.14"], "shot": "low:vance_stone", "music": "down"},
-  {"say": "Grandma Lou won by a landslide. Her first promise: absolutely no ponies.", "cast": ["lou@center cheer happy", "crowd:14@audience cheer yaw:3.14"], "shot": "medium:lou", "fx": ["confetti"], "sfx": "cheer_crowd", "music": "up"},
-  {"say": "And the town gave me a brand new job. Official Question Asker.", "set": "square", "cast": ["nova@center cheer happy", "crowd:12@back cheer"], "shot": "low:nova", "fx": ["confetti"]},
-  {"say": "I still had my one lie. I was saving it for something important.", "cast": ["nova@center think"], "shot": "medium:nova"},
-  {"say": "Like yesterday, when Grandma Lou got a brand new haircut and asked if I liked it.", "cast": ["lou@left smile", "nova@right neutral look:lou"], "shot": "two:lou,nova"},
-  {"line": "I love it.", "who": "nova", "cast": ["lou@left happy", "nova0@right smile look:lou"], "shot": "close:nova0", "sfx": "ding"},
-  {"say": "Worth it.", "cast": ["nova0@right smirk"], "shot": "extreme:nova0", "fx": ["zoom"], "music": "stop"},
-  {"say": "Because in this town,", "cast": ["nova0@right smile"], "shot": "close:nova0", "music": "stop"}
+  {
+   "say": "everyone is born with a number on their shirt. It's how many lies you get to tell. *Ever*.",
+   "set": "street",
+   "cast": [
+    "crowd:14@center neutral shirts:numbers"
+   ],
+   "shot": "crowd",
+   "sfx": "ding"
+  },
+  {
+   "say": "Most people get about a hundred. Every time you lie, it goes down by one.",
+   "cast": [
+    "brock@center smirk"
+   ],
+   "shot": "medium:brock"
+  },
+  {
+   "say": "And if you're at zero and you lie again, you turn to stone. Right there. Mid-sentence.",
+   "set": "school",
+   "cast": [
+    "kid_stone@center talk shocked"
+   ],
+   "shot": "close:kid_stone",
+   "fx": [
+    "flash"
+   ],
+   "sfx": "crunch"
+  },
+  {
+   "say": "That's why our town square is full of statues.",
+   "set": "square",
+   "cast": [],
+   "shot": "wide",
+   "sfx": "thud"
+  },
+  {
+   "say": "I'm Nico. When I was born, the doctor looked at my shirt and went very quiet. It said *one*.",
+   "cast": [
+    "nova@center worried"
+   ],
+   "shot": "medium:nova",
+   "music": "stop"
+  },
+  {
+   "say": "One lie. For my whole life.",
+   "shot": "close:nova",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "So I became the most honest kid in history. Do you like my drawing? No. Is this soup good? Not really. Am I your best friend? You're top five.",
+   "set": "school",
+   "cast": [
+    "nova@center shrug neutral",
+    "brock@left facepalm sad"
+   ],
+   "shot": "two:nova,brock",
+   "sfx": "pop"
+  },
+  {
+   "say": "People stopped asking me questions.",
+   "cast": [
+    "nova@center sad"
+   ],
+   "shot": "high:nova"
+  },
+  {
+   "say": "Then came the election for mayor. Mister Vance against Grandma Lou.",
+   "set": "hall",
+   "cast": [
+    "vance@stage_left smile",
+    "lou@stage_right smile"
+   ],
+   "shot": "wide",
+   "sfx": "bell"
+  },
+  {
+   "say": "Grandma Lou had fifty-two lies left. Mister Vance never took off his big gray cape. Not once. Not even in July.",
+   "cast": [
+    "vance@stage_left grin"
+   ],
+   "shot": "medium:vance"
+  },
+  {
+   "say": "He promised free pizza, a water park, and a pony for every kid. The town *loved* him.",
+   "cast": [
+    "vance@stage_left cheer grin",
+    "crowd:14@audience cheer happy"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "But I had a weird feeling about that cape.",
+   "cast": [
+    "nova@0,4 think suspicious yaw:3.14"
+   ],
+   "shot": "close:nova",
+   "music": "down"
+  },
+  {
+   "say": "On debate night, the host asked: does anyone have a question?",
+   "cast": [
+    "vance@stage_left smile",
+    "lou@stage_right smile",
+    "nova@0,4 neutral yaw:3.14"
+   ],
+   "shot": "back:nova"
+  },
+  {
+   "say": "I raised my hand. The whole room groaned. Here comes the honest kid.",
+   "cast": [
+    "nova@0,4 point yaw:3.14",
+    "crowd:10@audience facepalm sad yaw:3.14"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "line": "Mister Vance, will every kid *really* get a pony?",
+   "who": "nova",
+   "cast": [
+    "nova@0,4 talk determined yaw:3.14",
+    "vance@stage_left smile"
+   ],
+   "shot": "over:nova,vance"
+  },
+  {
+   "line": "Absolutely.",
+   "who": "vance",
+   "cast": [
+    "vance@stage_left grin"
+   ],
+   "shot": "close:vance",
+   "music": "stop"
+  },
+  {
+   "say": "And then, starting at his shoes, he turned gray.",
+   "cast": [
+    "vance_stone@stage_left shocked"
+   ],
+   "shot": "full:vance_stone",
+   "fx": [
+    "flash",
+    "shake"
+   ],
+   "sfx": "crunch"
+  },
+  {
+   "say": "His cape slid off. Under it, his shirt said zero. It had said zero for years.",
+   "shot": "close:vance_stone",
+   "sfx": "thud"
+  },
+  {
+   "say": "He'd spent every single lie getting to the top. And he had nothing left.",
+   "cast": [
+    "vance_stone@stage_left shocked",
+    "crowd:12@audience shocked yaw:3.14"
+   ],
+   "shot": "low:vance_stone",
+   "music": "down"
+  },
+  {
+   "say": "Grandma Lou won by a landslide. Her first promise: absolutely no ponies.",
+   "cast": [
+    "lou@center cheer happy",
+    "crowd:14@audience cheer yaw:3.14"
+   ],
+   "shot": "medium:lou",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd",
+   "music": "up"
+  },
+  {
+   "say": "And the town gave me a brand new job. Official Question Asker.",
+   "set": "square",
+   "cast": [
+    "nova@center cheer happy",
+    "crowd:12@back cheer"
+   ],
+   "shot": "low:nova",
+   "fx": [
+    "confetti"
+   ]
+  },
+  {
+   "say": "I still had my one lie. I was saving it for something important.",
+   "cast": [
+    "nova@center think"
+   ],
+   "shot": "medium:nova"
+  },
+  {
+   "say": "Like yesterday, when Grandma Lou got a brand new haircut and asked if I liked it.",
+   "cast": [
+    "lou@left smile",
+    "nova@right neutral look:lou"
+   ],
+   "shot": "two:lou,nova"
+  },
+  {
+   "line": "I love it.",
+   "who": "nova",
+   "cast": [
+    "lou@left happy",
+    "nova0@right smile look:lou"
+   ],
+   "shot": "close:nova0",
+   "sfx": "ding"
+  },
+  {
+   "say": "Worth it.",
+   "cast": [
+    "nova0@right smirk"
+   ],
+   "shot": "extreme:nova0",
+   "fx": [
+    "zoom"
+   ],
+   "music": "stop"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "nova0@right smile"
+   ],
+   "shot": "close:nova0",
+   "music": "stop"
+  }
  ]
 }

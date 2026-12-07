@@ -16,8 +16,10 @@ THE SHAPE (every story)
    "everyone is born with a number on their shirt..."  -> loop reads "Because in this town, everyone..."
 2. Beats 2-5: how the rule works, with 1-2 concrete, funny or eerie details (the man who has stood on
    the same crate for six years). Show the stakes (what happens if you break it).
-3. By beat 5-7: the narrator. First person, a kid or teen with a name and age ("I'm Rosie. I'm eleven.")
-   and what makes them different under the rule (one lie, never sleeps, worst power).
+3. By beat 5-7: the narrator. First person, a boy or teen with a name and age ("I'm Rory. I'm eleven.")
+   and what makes him different under the rule (one lie, never sleeps, worst power). The narrator
+   voice is fixed (a young male storyteller, the channel's voice), so the narrator is always a boy;
+   girls, moms, grandmas and everyone else speak in "line" beats with their own voices.
 4. Middle: something goes wrong, then escalates every 3-4 beats. Plant one small detail early that
    pays off later (the mayor's coat he never takes off; grandma tilts her head when she listens).
 5. Twist: built on the planted detail, never random. The viewer should think "oh, THAT's why."
@@ -26,7 +28,8 @@ THE SHAPE (every story)
    the notebook is in his handwriting). Then the loop line.
 
 STYLE
-- 300-480 words total (about 1:30-2:40 of video). 24-34 beats. Each beat ONE short thought:
+- 380-560 words total (about 1:30-2:30 of video: the narrator talks fast, ~4.5 words a second, with
+  almost no pauses, like the format's top channels). 26-38 beats. Each beat ONE short thought:
   6-25 words, usually 1-2 sentences. Short sentences hit harder: "Three years. The same as the rain."
 - Present the rule as fact. No "imagine if". No narrator meta-talk. No "like and follow".
 - 2-5 spoken lines from characters ("line" beats) make it feel alive. Keep them short.
@@ -49,10 +52,9 @@ THE JSON (stories3d/<YYYY-MM-DD>/<NN>.json)
  "theme": "hide-and-seek", "mood": "playful",           <- mystery|playful|epic|sad|horror|wholesome
  "topic_tag": "#funny",                                  <- one niche tag that fits the story
  "caption": "40 years of hide and seek 🗿",              <- TikTok hook line idea, under 60 chars
- "narrator": "af_bella",                                 <- optional; default am_puck (boy). girls: af_sky, af_bella
  "cast": {
-   "rosie": {"skin": "#c68642", "shirt": "#e84393", "pants": "#1f3a60", "hair": "curly",
-             "hair_color": "#2b1b10", "size": 0.85, "voice": "af_bella"},
+   "rory": {"skin": "#c68642", "shirt": "#e84393", "pants": "#1f3a60", "hair": "spiky",
+            "hair_color": "#2b1b10", "size": 0.85},          <- the narrator: no voice key (uses the narrator's)
    ...
  },
  "sets": {"square": {"prefab": "town_square", "time": "golden", "props": [...]}, ...},
@@ -60,7 +62,7 @@ THE JSON (stories3d/<YYYY-MM-DD>/<NN>.json)
    {"say": "the mayor is whoever wins...", "set": "square", "cast": ["crowd:14@center happy"], "shot": "wide", "sfx": "bell"},
    {"line": "How long have you known?", "who": "gus", "cast": ["gus@0,-10 point worried y:6"], "shot": "close:gus"},
    ...
-   {"say": "Because in this town,", "cast": ["rosie@center smirk"], "shot": "close:rosie", "music": "stop"}
+   {"say": "Because in this town,", "cast": ["rory@center smirk"], "shot": "close:rory", "music": "stop"}
  ]
 }
 
@@ -128,5 +130,5 @@ SELF-CHECK (rewrite until every answer is yes)
 - Is the twist set up by a detail planted earlier, and is it a surprise?
 - Is there a feeling at the end (laugh, aww, chills) and a last sting before the loop line?
 - Does the last beat read "Because in this town," and does beat 1 continue it naturally?
-- 300-480 words? No beat over 25 words? No real people/brands/"Roblox"? Kid-safe?
+- 380-560 words? No beat over 25 words? No real people/brands/"Roblox"? Kid-safe? Narrator a boy?
 - python tools/block_story.py check <file> shows no errors and no warnings?

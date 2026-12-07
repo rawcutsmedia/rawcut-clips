@@ -4,30 +4,27 @@
  "theme": "hide-and-seek",
  "mood": "playful",
  "topic_tag": "#funny",
- "narrator": "af_bella",
- "caption": "40 years of hide and seek \ud83d\uddff",
+ "caption": "40 years of hide and seek 🗿",
  "cast": {
   "rosie": {
    "skin": "#c68642",
    "shirt": "#e84393",
    "pants": "#1f3a60",
-   "hair": "curly",
+   "hair": "spiky",
    "hair_color": "#2b1b10",
-   "size": 0.85,
-   "voice": "af_bella"
+   "size": 0.85
   },
   "rosie_mayor": {
    "skin": "#c68642",
    "shirt": "#e84393",
    "pants": "#1f3a60",
-   "hair": "curly",
+   "hair": "spiky",
    "hair_color": "#2b1b10",
    "size": 0.85,
    "hat": "crown",
    "extra": [
     "cape"
-   ],
-   "voice": "af_bella"
+   ]
   },
   "gus": {
    "skin": "#b6b9bd",
@@ -176,7 +173,7 @@
    "shot": "close:grandpa"
   },
   {
-   "say": "I'm Rosie. I'm eleven. And this year, I was going to find him.",
+   "say": "I'm Rory. I'm eleven. And this year, I was going to find him.",
    "cast": [
     "rosie@center determined"
    ],
@@ -294,7 +291,7 @@
    "shot": "medium:rosie"
   },
   {
-   "say": "And by the rules, that made me the new mayor. Eleven years old. *Mayor Rosie*.",
+   "say": "And by the rules, that made me the new mayor. Eleven years old. *Mayor Rory*.",
    "cast": [
     "rosie_mayor@0,-5 cheer happy",
     "crowd:16@center cheer"

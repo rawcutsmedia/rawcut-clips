@@ -75,12 +75,12 @@
     "buffer_clips": 4
   },
   "block_story": {
-    "_note": "tools/block_story.py settings. narrator = default Kokoro voice (a story can set its own). speed ~1.15 = the fast pace of the format. render_width 720 is upscaled to 1080x1920 (about 6 min per 2-min video on the cloud CPU). max_per_run caps how many the factory renders per run.",
-    "narrator": "am_puck",
-    "speed": 1.15,
-    "sentence_pause": 0.2,
-    "clause_pause": 0.07,
-    "beat_gap": 0.1,
+    "_note": "tools/block_story.py settings. narrator am_adam is the stock Kokoro voice closest to the sample narrator (speaker-similarity test Dec 7); narrator_fixed keeps it for every story (the channel's voice). speed 1.5 with tight pauses gives the format's fast pace (~4.7 words/s, the sample's pace). render_width 720 is upscaled to 1080x1920. max_per_run caps how many the factory renders per run.",
+    "narrator": "am_adam",
+    "speed": 1.5,
+    "sentence_pause": 0.08,
+    "clause_pause": 0.025,
+    "beat_gap": 0.04,
     "render_width": 720,
     "max_shot_seconds": 3.6,
     "max_crowd": 36,
@@ -88,9 +88,11 @@
     "caption_size": 150,
     "caption_y": 1110,
     "words": [
-      300,
-      520
+      340,
+      580
     ],
-    "max_per_run": 6
+    "max_per_run": 6,
+    "narrator_fixed": true,
+    "beat_tail": 0.06
   }
 }
