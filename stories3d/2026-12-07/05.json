@@ -192,6 +192,23 @@
    "shot": "high:nova"
   },
   {
+   "say": "Brock once asked me if he was the coolest kid in school. I said no. He cried for a week.",
+   "set": "school",
+   "cast": [
+    "brock@center cry",
+    "nova@left shrug neutral"
+   ],
+   "shot": "two:brock,nova"
+  },
+  {
+   "say": "Honestly? Being honest is exhausting.",
+   "cast": [
+    "nova@center facepalm sad"
+   ],
+   "shot": "close:nova",
+   "music": "down"
+  },
+  {
    "say": "Then came the election for mayor. Mister Vance against Grandma Lou.",
    "set": "hall",
    "cast": [
@@ -338,6 +355,14 @@
    ],
    "shot": "close:nova0",
    "sfx": "ding"
+  },
+  {
+   "say": "Her haircut is still terrible. It looks like a bird sat on her head.",
+   "cast": [
+    "lou@left happy"
+   ],
+   "shot": "close:lou",
+   "sfx": "pop"
   },
   {
    "say": "Worth it.",

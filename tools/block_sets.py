@@ -984,11 +984,12 @@ def build_set(rend, name, seed=0, opts=None):
     if b.opts.get("lava"):  # the floor is lava: a glowing sheet over the ground with slow bubbles
         x0, x1, _, _, z0, z1 = b.bounds
         x0, x1, z0, z1 = max(x0, -70), min(x1, 70), max(z0, -70), min(z1, 40)
-        b.add("box", T((x0 + x1) / 2, 0.25, (z0 + z1) / 2) @ S(x1 - x0 + 4, 0.5, z1 - z0 + 4), (1.0, 0.33, 0.06), 0.85, 0.6)
+        b.items.append(("box", T((x0 + x1) / 2, 0.25, (z0 + z1) / 2) @ S(x1 - x0 + 4, 0.5, z1 - z0 + 4), (0.9, 0.22, 0.04),
+                        0.42, 0.6, -1, 0.0, 0.9))
         rng = np.random.default_rng(7)
         bub = [(rng.uniform(x0, x1), rng.uniform(z0, z1), rng.uniform(0, 3)) for _ in range(60)]
         b.anim.append(lambda items, t: [items.append(("sphere", T(x, 0.5, z) @ S(0.3 + 0.9 * ((t + ph) % 1.6) / 1.6),
-                                                      (1.0, 0.75, 0.2), 1.0, 0.3, -1, 0)) for x, z, ph in bub])
+                                                      (1.0, 0.6, 0.15), 0.8, 0.3, -1, 0)) for x, z, ph in bub])
         b.points.append({"pos": (0, 2.5, 0), "col": (1.0, 0.4, 0.1), "power": 1.8, "radius": 40})
     for k, v in (b.opts.get("spots") or {}).items():
         b.spots[k] = (float(v[0]), float(v[1]), float(v[2]) if len(v) > 2 else 0.0)

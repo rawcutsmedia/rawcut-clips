@@ -4,7 +4,7 @@
  "theme": "floor-is-lava",
  "mood": "epic",
  "topic_tag": "#floorislava",
- "caption": "Real lava. Every day. 3 to 4 \ud83c\udf0b",
+ "caption": "Real lava. Every day. 3 to 4 🌋",
  "cast": {
   "leo": {
    "skin": "#e0ac69",
@@ -228,6 +228,14 @@
    "sfx": "heartbeat"
   },
   {
+   "say": "I could hear Pip crying from four streets away. The clock on the bank said 3:31.",
+   "cast": [
+    "leo@14,-6.5 worried y:3.7"
+   ],
+   "shot": "close:leo",
+   "sfx": "tick"
+  },
+  {
    "say": "And then, from every window, people started throwing out their stuff.",
    "cast": [
     "leo@14,-6.5 shocked y:3.7"
@@ -270,6 +278,17 @@
     "red"
    ],
    "sfx": "riser"
+  },
+  {
+   "say": "Below her, the whole playground was bubbling. The swings were the only thing still standing.",
+   "set": "parklava",
+   "cast": [
+    "pip@slide_top scared"
+   ],
+   "shot": "wide",
+   "fx": [
+    "smoke"
+   ]
   },
   {
    "say": "I climbed the swings, jumped to the slide, grabbed her hand, and held on.",
@@ -335,6 +354,14 @@
    "fx": [
     "glow"
    ]
+  },
+  {
+   "say": "The paper was yellow and crumbly. Older than my grandpa. Older than the town hall.",
+   "cast": [
+    "leo@desk hold:book worried"
+   ],
+   "shot": "medium:leo",
+   "music": "down"
   },
   {
    "say": "And at the bottom, it was signed. Leo.",
