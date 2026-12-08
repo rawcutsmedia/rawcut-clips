@@ -43,6 +43,11 @@ Goal: keep at least `factory.min_queue_days` × `clips_per_day` videos in `queue
    `queue_clips`, at most `block_story.max_per_run` (6) for block stories (renders take ~8 min each)
    or `factory.max_clips_per_run` for sims. If need is 0, stop and say "Queue is full" (for sims:
    still do S2 and make the game-day videos for the next 2 days first).
+   **Always leave a trace:** before finishing, whatever happened (success, "Queue is full", or a
+   failure at any step), write `log/factory_last.json` = `{"run_at": "<ISO time>", "need": n, "made": n,
+   "step_failed": "<B1..B8 or null>", "error": "<the exact error text or null>"}` and commit and push it
+   (with the videos when there are any). A failed run must still push this file so the problem can be
+   seen and fixed.
 2. If `block-stories` is active, make block stories (steps B1–B8). Otherwise, if `sim-battles` is
    active, make simulations (steps S1–S5). Otherwise, if `scary-stories` is active and not paused,
    follow "Story factory" below. If none, stop and say "No active campaign to make videos for."
@@ -52,9 +57,10 @@ B1. Set up: `pip install -q --break-system-packages moderngl glcontext pygame-ce
     imageio-ffmpeg soundfile sherpa-onnx kokoro-onnx==0.6.1` and `export CLIPKIT_WORK=$HOME/rawcut-work`.
     (sherpa-onnx is the speech recogniser that checks every narrated line and re-records slurred ones;
     its model downloads from GitHub once.)
-    The renderer draws with the workspace's software OpenGL (Mesa llvmpipe, no GPU). If
-    `python -c "import moderngl; moderngl.create_standalone_context(backend='egl')"` fails, stop and
-    report the error. The narrator voice downloads from GitHub on first use (keep kokoro-onnx pinned).
+    The renderer draws with the workspace's software OpenGL (Mesa llvmpipe, no GPU). Check it with
+    `python tools/block_story.py doctor` (it tests OpenGL, the voice and ffmpeg, and prints what's
+    wrong). If it reports a problem, try its suggested fix once; if it still fails, record the exact
+    error in `log/factory_last.json` (see above), push, and stop. The narrator voice downloads from GitHub on first use (keep kokoro-onnx pinned).
 B2. Learn first: read `tools/BLOCK_STORY_PROMPT.txt` (the writing rules and the JSON format) in full,
     the `## Block stories` section of `insights.md` (what gets views), and the last 60 lines of
     `stories3d/log.jsonl` (premises already used). One quick web search for this week's viral

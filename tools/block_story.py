@@ -1571,6 +1571,42 @@ def cmd_make(a):
                       "minutes": round((time.time() - t0) / 60, 1), "warnings": warns}, indent=1))
 
 
+def cmd_doctor(a):
+    """Check everything the factory needs and say plainly what's missing."""
+    report = {}
+    try:
+        import moderngl
+        ctx = moderngl.create_standalone_context(backend="egl", require=330)
+        report["opengl"] = f"ok ({ctx.info.get('GL_RENDERER')})"
+        ctx.release()
+    except Exception as e:
+        report["opengl"] = (f"FAILED: {type(e).__name__}: {e}. Fix: pip install --break-system-packages moderngl "
+                            "glcontext; the workspace needs Mesa's libEGL (ldconfig -p | grep libEGL)")
+    try:
+        import story_maker as sm
+        n = sm.KokoroNarrator(load_cfg().get("narrator", "am_adam"), 1.2)
+        au = n.say("Test.")
+        report["voice"] = f"ok ({len(au) / n.rate:.1f}s test clip)"
+    except Exception as e:
+        report["voice"] = f"FAILED: {type(e).__name__}: {e}. Fix: pip install --break-system-packages kokoro-onnx==0.6.1 soundfile"
+    try:
+        import imageio_ffmpeg
+        ff = "/usr/local/bin/ffmpeg" if Path("/usr/local/bin/ffmpeg").exists() else imageio_ffmpeg.get_ffmpeg_exe()
+        out = subprocess.run([ff, "-hide_banner", "-filters"], capture_output=True, text=True).stdout
+        report["ffmpeg"] = "ok" if "subtitles" in out else f"WARNING: {ff} has no subtitles filter (captions need libass)"
+    except Exception as e:
+        report["ffmpeg"] = f"FAILED: {e}"
+    try:
+        import stream_clips
+        stream_clips.recognizer()
+        report["recogniser"] = "ok"
+    except Exception as e:
+        report["recogniser"] = f"not available ({e}); narration retakes are skipped"
+    report["ok"] = not any(str(v).startswith("FAILED") for v in report.values())
+    print(json.dumps(report, indent=1))
+    sys.exit(0 if report["ok"] else 1)
+
+
 def cmd_list(a):
     print(json.dumps({"sets": list(SET_NAMES), "acts": list(ACTS), "faces": list(EXPRESSIONS), "shots": list(SHOTS),
                       "fx": list(FX), "sfx": list(SFX), "moods": list(MOODS)}, indent=1))
@@ -1597,6 +1633,8 @@ def main():
     m.add_argument("--res", default=load_cfg().get("render_width", 720))
     m.add_argument("--preset", default="veryfast")
     m.set_defaults(fn=cmd_make)
+    dr = sub.add_parser("doctor")
+    dr.set_defaults(fn=cmd_doctor)
     ls = sub.add_parser("list")
     ls.set_defaults(fn=cmd_list)
     a = ap.parse_args()
