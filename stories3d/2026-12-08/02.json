@@ -264,7 +264,7 @@
    "say": "I sat down next to him in the dirt. I wasn't even mad. I was just tired of being the sock kid.",
    "cast": [
     "bolt@center lie dead",
-    "max@2,3 sit sad"
+    "max@-3,0.5 sit sad"
    ],
    "shot": "high:max",
    "music": "down"
@@ -272,7 +272,7 @@
   {
    "say": "And that's when Bolt's chest popped open, and something rolled out.",
    "cast": [
-    "max@2,3 sit shocked"
+    "max@-3,0.5 sit shocked"
    ],
    "shot": "close:max",
    "sfx": "pop"
@@ -280,7 +280,7 @@
   {
    "say": "A gold watch. Old and scratched. On the back it said: To my champ. Love, Grandpa.",
    "cast": [
-    "max@2,3 sit hold:key cry"
+    "max@-3,0.5 sit hold:key cry"
    ],
    "shot": "extreme:max",
    "fx": [
@@ -290,7 +290,7 @@
   {
    "say": "Grandpa gave me that watch the summer before he passed away. I lost it a week later.",
    "cast": [
-    "max@2,3 sit hold:key sad"
+    "max@-3,0.5 sit hold:key sad"
    ],
    "shot": "close:max"
   },
@@ -311,7 +311,7 @@
    "set": "park",
    "cast": [
     "bolt@center sit happy",
-    "max@2,3 sit cry look:bolt"
+    "max@-3,0.5 sit cry look:bolt"
    ],
    "shot": "two:bolt,max",
    "music": "up"
@@ -319,7 +319,7 @@
   {
    "say": "Bolt wasn't broken. He was built around the one thing I missed the most.",
    "cast": [
-    "max@2,3 sit happy look:bolt"
+    "max@-3,0.5 sit happy look:bolt"
    ],
    "shot": "close:max"
   },
@@ -327,7 +327,7 @@
    "say": "I put the watch back in his chest, stood him up, and whispered: let's just finish.",
    "cast": [
     "bolt@center walk>0,-10 determined",
-    "max@2,3 walk>2,-9 determined"
+    "max@-3,0.5 walk>-3,-9 determined"
    ],
    "shot": [
     "two:bolt,max",
