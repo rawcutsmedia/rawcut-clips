@@ -219,6 +219,23 @@ def place(world, body, want, others, notes, label):
                 body.x, body.z, body.y = hit
                 level, note = body.y, None
                 break
+    if body.mode == "sit" and body.y < world.ground - 0.2 * body.size:
+        # meant to sit but missed the seat: slide onto a seat within reach (sofa, chair, bench, bed)
+        for r in np.arange(0.4, 1.81, 0.35):
+            hit = None
+            for k in range(16):
+                ang = 2 * math.pi * k / 16
+                x, z = body.x + r * math.cos(ang), body.z + r * math.sin(ang)
+                yy, _ = settle_height(world, x, z, want, body.size, body.yaw, "sit")
+                if yy > world.ground - 0.2 * body.size and not any(
+                        clash(Body(body.who, x, z, body.yaw, body.size, "sit", yy), o) > 0.05 for o in others):
+                    hit = (x, z, yy)
+                    break
+            if hit:
+                body.x, body.z, body.y = hit
+                notes.append(f"{label}: moved {r:.1f} onto the seat next to it")
+                note = None
+                break
     if note:
         notes.append(f"{label}: {note}; now at height {body.y:.1f}")
     bad_body = body.mode == "stand" and not world.body_clear(body.x, body.y, body.z, body.size, body.yaw)

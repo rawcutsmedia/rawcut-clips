@@ -344,7 +344,7 @@
   {
    "say": "But that's not true. Because under the slide, I found something. An old notebook.",
    "cast": [
-    "leo@desk hold:book think"
+    "leo@bedside hold:book"
    ],
    "shot": "close:leo",
    "sfx": "heartbeat"
@@ -359,7 +359,7 @@
   {
    "say": "The paper was yellow and crumbly. Older than my grandpa. Older than the town hall.",
    "cast": [
-    "leo@desk hold:book worried"
+    "leo@bedside hold:book worried"
    ],
    "shot": "medium:leo",
    "music": "down"
@@ -367,7 +367,7 @@
   {
    "say": "And at the bottom, it was signed. Leo.",
    "cast": [
-    "leo@desk hold:book shocked"
+    "leo@bedside hold:book shocked"
    ],
    "shot": "close:leo",
    "fx": [
@@ -384,7 +384,7 @@
   {
    "say": "Because in this town,",
    "cast": [
-    "leo@desk scared"
+    "leo@bedside scared"
    ],
    "shot": "close:leo",
    "music": "stop"
