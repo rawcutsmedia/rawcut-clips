@@ -320,22 +320,35 @@ def place_crowd(world, cx, cz, cy, cyaw, styles, avoid, rng, act="idle"):
         x = cx + rx * off * sx * size - fx * r * sz * size + jx
         z = cz + rz * off * sx * size - fz * r * sz * size + jz
         yaw = cyaw + rng.uniform(-0.2, 0.2)
-        y, note = settle_height(world, x, z, cy, size, yaw, mode)
-        if note and mode != "sit":
+        got = None
+        # try the grid point, then small nudges (to fit between chairs, tables, trees)
+        for r in (0.0, 0.4, 0.8, 1.2):
+            for k in range(1 if r == 0 else 8):
+                ang = 2 * math.pi * k / 8
+                xx, zz = x + r * math.cos(ang), z + r * math.sin(ang)
+                y, note = settle_height(world, xx, zz, cy, size, yaw, mode)
+                if note and mode != "sit":
+                    continue
+                if elevated and abs(y - cy) > 1.2 and mode == "stand":
+                    continue
+                if world.in_lava(y) and mode != "air":
+                    continue
+                if mode == "stand" and not world.body_clear(xx, y, zz, size, yaw):
+                    continue
+                if mode == "sit" and not world.sit_clear(xx, y, zz, size, yaw):
+                    continue
+                body = Body("crowd", xx, zz, yaw, size, mode, y)
+                if any(clash(body, o, 1.0) > 0.05 for o in avoid) or any(clash(body, o) > 0.05 for o in placed):
+                    continue
+                got = (xx, zz, y, body)
+                break
+            if got:
+                break
+        if not got:
             continue
-        if elevated and abs(y - cy) > 1.2 and mode == "stand":
-            continue
-        if world.in_lava(y) and mode != "air":
-            continue
-        if mode == "stand" and not world.body_clear(x, y, z, size, yaw):
-            continue
-        if mode == "sit" and not world.sit_clear(x, y, z, size, yaw):
-            continue
-        body = Body("crowd", x, z, yaw, size, mode, y)
-        if any(clash(body, o, 1.0) > 0.05 for o in avoid) or any(clash(body, o) > 0.05 for o in placed):
-            continue
+        xx, zz, y, body = got
         placed.append(body)
-        out.append((x, z, y, yaw))
+        out.append((xx, zz, y, yaw))
     return out, nn - len(out)
 
 

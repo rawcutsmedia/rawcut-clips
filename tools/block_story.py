@@ -1020,10 +1020,12 @@ def camera_for(seg, t, pos, b, plan_cast, extras=()):
     elif kind == "crowd":
         if extras:
             pts = np.array([[e["x"], e.get("y", 0.0), e["z"]] for e in extras])
-            c = pts.mean(axis=0)
+            med = np.median(pts, axis=0)
+            near = pts[np.argsort(np.hypot(pts[:, 0] - med[0], pts[:, 2] - med[2]))[:max(4, int(len(pts) * 0.65))]]
+            c = near.mean(axis=0)  # frame the main group, not stragglers at the edges
             fy = float(np.mean([e["yaw"] for e in extras]))
-            spread = float(np.ptp(pts[:, 0])) + 4
-            d = max(14.0, spread * 1.1)
+            spread = float(np.ptp(near[:, 0])) + 4
+            d = min(26.0, max(14.0, spread * 1.1))
             eye = c + fwd(fy) * d + up * (6.0 + d * 0.15) + right(fy) * 3.0 * side
             tgt = c + up * 2.5
         else:
