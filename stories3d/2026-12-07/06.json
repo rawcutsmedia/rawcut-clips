@@ -114,7 +114,8 @@
    "say": "every day from three to four PM, the floor turns into lava. *Real* lava.",
    "set": "lava",
    "cast": [
-    "crowd:8@back scared y:0.5"
+    "diaz@-6,-2 scared y:2.5",
+    "granny@-12,-5 scared y:2.75"
    ],
    "shot": "wide",
    "fx": [
@@ -293,7 +294,7 @@
   {
    "say": "I climbed the swings, jumped to the slide, grabbed her hand, and held on.",
    "cast": [
-    "leo@12.6,-19 grab determined y:6",
+    "leo@12.6,-19 grab determined y:6 look:pip",
     "pip@11,-19 cry y:6 look:leo"
    ],
    "shot": "two:leo,pip",
@@ -305,7 +306,7 @@
   {
    "say": "Fifty-seven. Fifty-eight. Fifty-nine.",
    "cast": [
-    "leo@12.6,-19 hold scared y:6",
+    "leo@12.6,-19 hold scared y:6 look:pip",
     "pip@11,-19 scared y:6"
    ],
    "shot": "close:leo",
@@ -316,7 +317,7 @@
    "say": "4:00. The lava vanished, like it was never there.",
    "set": "park",
    "cast": [
-    "leo@12.6,-19 cheer happy y:6",
+    "leo@12.6,-19 cheer happy y:6 look:pip",
     "pip@11,-19 cheer happy y:6"
    ],
    "shot": "wide",

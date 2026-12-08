@@ -74,18 +74,25 @@ B3. Write `need` new stories as `stories3d/<YYYY-MM-DD>/<NN>.json` (NN continues
     escalation, a twist set up by a planted detail,
     a payoff, a last sting, and the loop line "Because in this town,". Run the prompt's self-check and
     `python tools/block_story.py check <file>` until there are no errors or warnings.
-B4. Look before rendering: `python tools/block_story.py stills <file> --no-voice --res 360 --out
+B4. Physics first: `python tools/block_story.py physics <file>` (seconds). The renderer itself puts
+    feet on real surfaces, spaces people out (arms included), keeps crowds off furniture, walls and the
+    named cast, and adds a chair under anyone written as sitting on nothing; `auto_fixed` lists those.
+    `fix_in_json` lists what only the story can fix: someone standing in the lava, nothing to stand on,
+    people who still overlap, crowd members left out for lack of space. Fix the JSON (move them onto a
+    prop, add a prop under them, a smaller crowd or a more open spot) until it prints `"ok": true`.
+    Then look before rendering: `python tools/block_story.py stills <file> --no-voice --res 360 --out
     $CLIPKIT_WORK/stills/<NN>` writes one picture per shot (it also swaps shots that would show a
     blank wall). Put them on one contact sheet (pygame or ffmpeg hstack/vstack) and look at it. Fix
-    the JSON where someone is missing or hidden, two people overlap, the wrong set shows, or a shot is
-    dull, then check again.
+    the JSON where someone is missing or hidden, floats, sinks into something or overlaps someone, the
+    wrong set shows, or a shot is dull, then check again.
 B5. Render: `python tools/block_story.py make <file> --out queue` (about 8 minutes for a 2-minute
     video; prints JSON with the video path and duration). Run them one after another in the
     background with a single command and a log file, and check the log every few minutes (never a
     foreground sleep).
 B6. Quality check every new video: frames at 1 s, 25 %, 50 %, 75 % and the last second
     (`-ss <t> -i <video> -frames:v 1 <png>` with the imageio ffmpeg) and look at them: caption word
-    readable, characters visible, nothing black or blank, the duration 45–178 s. Delete a broken video
+    readable, characters visible and standing on something (no floating, no overlapping bodies), nothing
+    black or blank, the duration 45–178 s. Delete a broken video
     and its `.json`, fix the story and render it once more.
 B7. Append one line per story to `stories3d/log.jsonl`: `{"date": "...", "file": "...", "title": "...",
     "premise": "...", "theme": "...", "mood": "...", "duration": n, "video": "queue/<name>.mp4"}`.

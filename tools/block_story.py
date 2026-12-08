@@ -33,7 +33,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import blockworld as bw  # noqa: E402
 from block_cast import EXPRESSIONS, character, face_layer, normalize_style, random_style  # noqa: E402
-from block_sets import PREFABS, SET_NAMES, build_set  # noqa: E402
+from block_sets import PREFABS, SET_NAMES, Builder, build_set  # noqa: E402
+import block_physics as phys  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "fonts"
@@ -578,7 +579,7 @@ class Stage:
 
     def __init__(self, story, rend, seed):
         self.story, self.rend, self.seed = story, rend, seed
-        self.sets, self.static = {}, {}
+        self.sets, self.static, self.worlds = {}, {}, {}
         self.cast = {k: normalize_style(v) for k, v in story.get("cast", {}).items()}
         self.pos = {}
 
@@ -590,6 +591,11 @@ class Stage:
             self.sets[name] = b
             self.static[name] = self.rend.pack(b.items)
         return self.sets[name]
+
+    def world(self, name):
+        if name not in self.worlds:
+            self.worlds[name] = phys.World(self.set(name))
+        return self.worlds[name]
 
 
 def plan_beats(story, stage, timeline):
@@ -611,30 +617,95 @@ def plan_beats(story, stage, timeline):
         else:
             members = [parse_member(e) for e in (raw if isinstance(raw, list) else [raw])]
         resolved = []
-        used = {}
         for m in members:
             who = m["who"]
             if who.startswith("crowd"):
                 resolved.append(m)
                 continue
-            default = last_pos.get(who, b.spots.get("center"))[:3]
-            x, z, yaw = resolve_xz(m.get("at"), b, default) if m.get("at") else default
-            key = (round(x, 1), round(z, 1))
-            if m.get("at") and key in used:
-                x += 2.8 * used[key]
-            used[key] = used.get(key, 0) + 1
+            default = last_pos.get(who, (*b.spots.get("center")[:3], None))
+            x, z, yaw = resolve_xz(m.get("at"), b, default[:3]) if m.get("at") else default[:3]
             m2 = dict(m)
+            m2.pop("yprof", None)
             m2.update(x0=x, z0=z, yaw=float(m.get("yaw", yaw)))
             if "y" not in m2 and spot_y(m.get("at"), b):
                 m2["y"] = spot_y(m.get("at"), b)
+            if "y" not in m2 and not m.get("at") and default[3] is not None:
+                m2["y"] = default[3]
             if m.get("to"):
                 tx, tz, tyaw = resolve_xz(m["to"], b, (x, z, yaw))
                 m2.update(x1=tx, z1=tz, yaw1=tyaw)
             else:
                 m2.update(x1=x, z1=z, yaw1=m2["yaw"])
             resolved.append(m2)
-            last_pos[who] = (m2["x1"], m2["z1"], m2["yaw1"])
-        # crowds
+        # physics: stand on real surfaces, never overlap people, furniture or walls
+        world = stage.world(set_name)
+        notes = []
+        placed = []
+        dyn = []
+        named = [m for m in resolved if not m["who"].startswith("crowd")]
+        for m in named:
+            who = m["who"]
+            size = float(m.get("size") or stage.cast.get(who, {}).get("size", 1.0))
+            mode = phys.mode_of(m.get("act", "idle"))
+            want = float(m.get("y", world.ground))
+            yaw_f = m["yaw"]
+            tgt = next((o for o in named if o["who"] == m.get("look")), None)
+            if tgt is not None and tgt is not m:
+                yaw_f = math.atan2(tgt["x0"] - m["x0"], tgt["z0"] - m["z0"])
+            mover = math.hypot(m["x1"] - m["x0"], m["z1"] - m["z0"]) > 0.5
+            body = phys.Body(who, m["x0"], m["z0"], yaw_f, size, mode)
+            label = f"beat {bi + 1} {who}"
+            phys.place(world, body, want, placed, notes, label)
+            if mode == "sit" and want > world.ground + 0.5 and body.y < world.ground - 0.2 * size:
+                # written as sitting up high on nothing: give them a chair to sit on
+                cb = Builder(stage.rend, 0, {})
+                cb.chair(body.x - math.sin(body.yaw) * 0.25, body.z - math.cos(body.yaw) * 0.25, yaw=body.yaw, col="#8a5a35")
+                dyn.extend(cb.items)
+                body.y = world.ground + 1.525 - 1.0 * size
+                notes[:] = [n for n in notes if not n.startswith(label + ": sits on the floor")]
+                notes.append(f"{label}: added a chair to sit on")
+            low = body.y + (1.0 * size if mode == "sit" else 0.0)
+            if mode != "air" and world.in_lava(low):
+                got = phys.find_place(world, body, want, placed, max_r=4.0, lava_ok=False)
+                if got:
+                    notes.append(f"{label}: moved out of the lava onto something solid")
+                    body.x, body.z, body.y = got
+                else:
+                    notes.append(f"{label}: stands in the lava (give them something to stand on)")
+            m["x0"], m["z0"], m["y"] = body.x, body.z, body.y
+            placed.append(body)
+            if mover:
+                walk_yaw = math.atan2(m["x1"] - m["x0"], m["z1"] - m["z0"])
+                if mode == "air":
+                    m["y_end"] = body.y
+                else:
+                    ys = phys.path_heights(world, m["x0"], m["z0"], m["x1"], m["z1"], body.y, size, walk_yaw)
+                    end = phys.Body(who, m["x1"], m["z1"], m["yaw1"], size, "stand", ys[-1])
+                    others = [o for o in placed if o is not body]
+                    if (not world.body_clear(end.x, end.y, end.z, size, end.yaw)
+                            or any(phys.clash(end, o) > 0.05 for o in others)):
+                        got = phys.find_place(world, end, end.y, others, keep_level=end.y)
+                        if got:
+                            moved = math.hypot(got[0] - end.x, got[1] - end.z)
+                            m["x1"], m["z1"] = got[0], got[1]
+                            ys = phys.path_heights(world, m["x0"], m["z0"], m["x1"], m["z1"], body.y, size, walk_yaw)
+                            end.x, end.z = m["x1"], m["z1"]
+                            notes.append(f"{label}: walk ends {moved:.1f} aside so it doesn't end inside someone or something")
+                    end.y = ys[-1]
+                    m["yprof"], m["y_end"] = ys, ys[-1]
+                    placed.append(end)
+            else:
+                m["x1"], m["z1"], m["y_end"] = body.x, body.z, body.y
+            last_pos[who] = (m["x1"], m["z1"], m["yaw1"], m["y_end"])
+        # crowds keep clear of the named cast, its walking paths, furniture, walls and each other
+        avoid = [phys.Body(o.who, o.x, o.z, o.yaw, o.size * 1.15, o.mode, o.y) for o in placed]
+        for m in named:
+            if m.get("yprof"):
+                d = math.hypot(m["x1"] - m["x0"], m["z1"] - m["z0"])
+                for k in range(1, int(d / 2.5) + 1):
+                    u = k * 2.5 / d
+                    avoid.append(phys.Body(m["who"], m["x0"] + (m["x1"] - m["x0"]) * u, m["z0"] + (m["z1"] - m["z0"]) * u,
+                                           0.0, 1.0, "stand", m["y"]))
         extras = []
         for m in resolved:
             if not m["who"].startswith("crowd"):
@@ -646,20 +717,23 @@ def plan_beats(story, stage, timeline):
                 cyaw = float(m["yaw"])
             cy = float(m.get("y", spot_y(m.get("at"), b)))
             template = stage.cast.get(m.get("as")) if m.get("as") else None
-            cols = max(4, int(math.sqrt(nn * 2.2)))
             crng = np.random.default_rng(stage.seed + bi * 31 + nn)
+            styles = []
             for k in range(nn):
-                r_, c_ = divmod(k, cols)
                 st = dict(template) if template else random_style(crng)
                 if template and m.get("vary", True) and not st.get("extra"):
                     st["shirt"] = random_style(crng)["shirt"]
                 if m.get("shirts") == "numbers" or st.get("shirt_text") == "#":
                     st["shirt_text"] = str(int(crng.integers(8, 99)))
-                depth = -1 if abs(math.cos(cyaw)) > 0.5 and math.cos(cyaw) < 0 else 1
-                extras.append({"style": st, "x": cx + (c_ - (cols - 1) / 2) * 2.7 + crng.uniform(-0.35, 0.35),
-                               "z": cz - depth * r_ * 2.8 + crng.uniform(-0.3, 0.3), "yaw": cyaw + crng.uniform(-0.25, 0.25),
-                               "act": m.get("act", "idle"), "face": m.get("face", "neutral"), "phase": crng.random() * 6,
-                               "y": cy})
+                styles.append(st)
+            spots_, skipped = phys.place_crowd(world, cx, cz, cy, cyaw, styles, avoid, crng, m.get("act", "idle"))
+            for (x, z, y, yaw), st in zip(spots_, styles):
+                extras.append({"style": st, "x": x, "z": z, "yaw": yaw, "act": m.get("act", "idle"),
+                               "face": m.get("face", "neutral"), "phase": crng.random() * 6, "y": y})
+                avoid.append(phys.Body("crowd", x, z, yaw, float(st.get("size", 1.0)), phys.mode_of(m.get("act", "idle")), y))
+            if skipped:
+                where = " outside the lava" if world.lava is not None else ""
+                notes.append(f"beat {bi + 1} crowd: {skipped} of {nn} left out (no free space{where} near {m.get('at', 'back')})")
         cast = [m for m in resolved if not m["who"].startswith("crowd")]
         # faces: beat-level "face" map wins, else member token, else neutral (persist from previous beat)
         prev_faces = {m["who"]: m.get("face") for m in prev_cast}
@@ -707,8 +781,8 @@ def plan_beats(story, stage, timeline):
         fx = fx if isinstance(fx, list) else [fx]
         plans.append({"set": set_name, "b": b, "cast": cast, "extras": extras, "segs": segs, "fx": fx,
                       "time": beat.get("time"), "start": tl["start"], "end": tl["end"], "speaker": tl["speaker"],
-                      "sfx": beat.get("sfx"), "music": beat.get("music")})
-        prev_set, prev_cast = set_name, [dict(m, at=f"{m['x1']},{m['z1']},{m['yaw1']}", face=m.get("face"),
+                      "sfx": beat.get("sfx"), "music": beat.get("music"), "notes": notes, "dyn": dyn})
+        prev_set, prev_cast = set_name, [dict(m, at=f"{m['x1']},{m['z1']},{m['yaw1']}", face=m.get("face"), y=m.get("y_end", m.get("y", 0.0)),
                                               keep_act=m.get("act") if m.get("act") in ("sit", "lie", "sleep", "dead", "kneel", "float", "fly") else None)
                                          for m in cast]
     return plans
@@ -769,6 +843,7 @@ def scene_at(plan, t, stage, cast_pos_cache):
     b = plan["b"]
     for f in b.anim:
         f(items, t)
+    items.extend(plan.get("dyn", ()))
     pos = {}
     for m in plan["cast"]:
         st = dict(stage.cast.get(m["who"], {}))
@@ -782,6 +857,12 @@ def scene_at(plan, t, stage, cast_pos_cache):
                 tx, tz, _, _ = member_state(tgt, lt, dur)
                 yaw = math.atan2(tx - x, tz - z)
         y = float(m.get("y", 0))
+        ys = m.get("yprof")
+        if ys:
+            d = math.hypot(m["x1"] - m["x0"], m["z1"] - m["z0"])
+            fi = min(1.0, math.hypot(x - m["x0"], z - m["z0"]) / max(d, 1e-6)) * (len(ys) - 1)
+            i = min(int(fi), len(ys) - 2)
+            y = ys[i] + (ys[i + 1] - ys[i]) * (fi - i)
         phase = (seed_of(m["who"]) % 100) / 17.0
         blink = ((t + phase) % 3.7) < 0.12
         mouth = False
@@ -1510,7 +1591,21 @@ def cmd_stills(a):
         p = out_dir / f"b{bn:02d}_{t:06.2f}.png"
         pygame.image.save(pygame.image.frombuffer(arr.tobytes(), (rw, rh), "RGB"), str(p))
         paths.append(str(p))
-    print(json.dumps({"stills": paths, "duration": round(total, 1), "warnings": warns}, indent=1))
+    print(json.dumps({"stills": paths, "duration": round(total, 1), "warnings": warns,
+                      "physics": [n for p in plans for n in p["notes"]]}, indent=1))
+
+
+def cmd_physics(a):
+    """Plan every beat without drawing it and list what the physics had to fix or couldn't."""
+    story, stage, seed, warns = prepare(a.story, 240)
+    voiced = [{"audio": np.zeros(int(SR * max(1.5, len((b.get('say') or b.get('line') or '').split()) / 3.2)), np.float32),
+               "words": [], "speaker": None} for b in story["beats"]]
+    timeline, total = build_timeline(story, voiced)
+    plans = plan_beats(story, stage, timeline)
+    notes = [n for p in plans for n in p["notes"]]
+    must = [n for n in notes if any(k in n for k in ("stands in the lava", "nothing to stand on", "still overlaps",
+                                                       "left out", "sits on the floor"))]
+    print(json.dumps({"ok": not must, "fix_in_json": must, "auto_fixed": [n for n in notes if n not in must]}, indent=1))
 
 
 def cmd_make(a):
@@ -1570,7 +1665,8 @@ def cmd_make(a):
             "ai_generated": True, "render_minutes": round((time.time() - t0) / 60, 1), "shots_fixed": nfix}
     out.with_suffix(".json").write_text(json.dumps(side, indent=1))
     print(json.dumps({"video": str(out), "duration": round(total, 1), "words": words,
-                      "minutes": round((time.time() - t0) / 60, 1), "warnings": warns}, indent=1))
+                      "minutes": round((time.time() - t0) / 60, 1), "warnings": warns,
+                      "physics": [n for p in plans for n in p["notes"]]}, indent=1))
 
 
 def cmd_doctor(a):
@@ -1635,6 +1731,9 @@ def main():
     m.add_argument("--res", default=load_cfg().get("render_width", 720))
     m.add_argument("--preset", default="veryfast")
     m.set_defaults(fn=cmd_make)
+    ph = sub.add_parser("physics", help="list floating/overlapping people the renderer fixes, and what the JSON must fix")
+    ph.add_argument("story")
+    ph.set_defaults(fn=cmd_physics)
     dr = sub.add_parser("doctor")
     dr.set_defaults(fn=cmd_doctor)
     ls = sub.add_parser("list")

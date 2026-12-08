@@ -134,6 +134,18 @@ sfx: whoosh ding thud crunch boom door alarm magic pop cash heartbeat footsteps 
 music: stop (silence for a punchline/shock) | up (energy) | down (quiet, sad or tense)
 hold: extra seconds to linger after the words (e.g. 0.6 after a shock)
 
+PHYSICAL SENSE (the renderer enforces it; write with it, not against it)
+- Feet go on real surfaces. To put someone on a crate, table, car roof, bed or stage, place them at that
+  thing's x,z (a y: hint is fine); the renderer lifts or lowers them onto its top. Never write a y: where
+  nothing is: they'll drop to the ground.
+- Sitting needs a seat (sofa, chair, bed, bench, swing, desk chair). Sitting on the ground is fine;
+  "sit" up high with nothing there gets a chair added.
+- Lava or flood scenes: nobody stands on the ground. Put people on props (add crates/tables in "props")
+  and keep crowds off the floor; a crowd with nothing to stand on is left out.
+- Personal space: side by side people need about 4.5 units between centres, facing each other about 3.
+  Two people on one small spot get spread apart, and a big crowd in a small room gets trimmed: pick an
+  open spot (center, back, audience) and a sensible number.
+
 SELF-CHECK (rewrite until every answer is yes)
 - Would a 13-year-old stop scrolling at beat 1? Is the rule clear in one line?
 - Is there a named kid narrator by beat 7, and a problem by beat 10?
@@ -143,3 +155,4 @@ SELF-CHECK (rewrite until every answer is yes)
 - Does the last beat read "Because in this town," and does beat 1 continue it naturally?
 - 380-560 words? No beat over 25 words? No real people/brands/"Roblox"? Kid-safe? Narrator a boy?
 - python tools/block_story.py check <file> shows no errors and no warnings?
+- python tools/block_story.py physics <file> says "ok": true (nobody in lava, on nothing, or overlapping)?

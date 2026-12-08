@@ -392,7 +392,7 @@ def pose_for(act, t, phase=0.0, speed=1.0):
         s = abs(math.sin(w * 8))
         p.update(la=0.3, ra=0.3, lar=0.4, rar=0.4, rl=0.8 * s, shake=0.02)
     elif act == "think":
-        p.update(ra=2.2, rar=-0.55, head_pitch=0.08, head_yaw=0.15, la=0.4, lar=-0.4)
+        p.update(ra=1.75, rar=-0.42, head_pitch=0.1, head_yaw=0.15, la=0.4, lar=-0.4)
     elif act == "shrug":
         p.update(la=0.5, ra=0.5, lar=0.9, rar=0.9, head_yaw=0.15)
     elif act == "look_around":

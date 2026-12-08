@@ -987,6 +987,8 @@ def build_set(rend, name, seed=0, opts=None):
     if b.opts.get("lava"):  # the floor is lava: a glowing sheet over the ground with slow bubbles
         x0, x1, _, _, z0, z1 = b.bounds
         x0, x1, z0, z1 = max(x0, -70), min(x1, 70), max(z0, -70), min(z1, 40)
+        b.nonsolid = getattr(b, "nonsolid", set()) | {len(b.items)}  # you can't stand on lava
+        b.lava_top = 0.5
         b.items.append(("box", T((x0 + x1) / 2, 0.25, (z0 + z1) / 2) @ S(x1 - x0 + 4, 0.5, z1 - z0 + 4), (0.9, 0.22, 0.04),
                         0.42, 0.6, -1, 0.0, 0.9))
         rng = np.random.default_rng(7)
