@@ -1,0 +1,374 @@
+{
+ "title": "My future self called me with one warning",
+ "premise": "At thirteen your future self calls once; Finn's says 'don't open the red door', which hides his surprise party, and a second red door behind it.",
+ "theme": "future-call",
+ "mood": "mystery",
+ "topic_tag": "#mystery",
+ "caption": "My future self called. One sentence. 📞",
+ "cast": {
+  "finn": {
+   "skin": "#f5c542",
+   "shirt": "#c0392b",
+   "pants": "#1d1d22",
+   "hair": "short",
+   "hair_color": "#2b1b10",
+   "size": 0.85,
+   "outfit": "hoodie",
+   "accent": "#ffd23a"
+  },
+  "future": {
+   "voice": "am_michael",
+   "speed": 1.05
+  },
+  "dev": {
+   "skin": "#8d5524",
+   "shirt": "#16a085",
+   "pants": "#2f5fa8",
+   "hair": "curly",
+   "hair_color": "#1a1a1a",
+   "size": 0.85,
+   "outfit": "tee",
+   "voice": "am_echo"
+  },
+  "mia": {
+   "skin": "#f5c542",
+   "shirt": "#f78fb3",
+   "pants": "#1d1d22",
+   "hair": "ponytail",
+   "hair_color": "#2b1b10",
+   "size": 0.65,
+   "outfit": "sweater",
+   "voice": "af_nicole"
+  },
+  "mom": {
+   "skin": "#f5c542",
+   "shirt": "#5d8aa8",
+   "pants": "#2f5fa8",
+   "hair": "bun",
+   "hair_color": "#2b1b10",
+   "outfit": "shirt",
+   "voice": "af_heart"
+  },
+  "teacher": {
+   "skin": "#f1c27d",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#777777",
+   "outfit": "suit",
+   "accent": "#16a085",
+   "extra": [
+    "glasses"
+   ]
+  }
+ },
+ "sets": {
+  "bedroom": {
+   "prefab": "room",
+   "time": "night",
+   "wall": "#7f95b5"
+  },
+  "kitchen": {
+   "prefab": "living_room",
+   "time": "day"
+  },
+  "school": {
+   "prefab": "hallway",
+   "lockers": true,
+   "doors": "#5d8aa8",
+   "props": [
+    {
+     "type": "door",
+     "at": "0,-59.3",
+     "color": "#d62f2f",
+     "size": 1.3
+    }
+   ]
+  },
+  "party": {
+   "prefab": "stage",
+   "banner": "HAPPY 13TH FINN!",
+   "props": [
+    {
+     "type": "cake",
+     "at": "0,-12",
+     "y": 3,
+     "size": 1.2
+    },
+    {
+     "type": "door",
+     "at": "-10,-18.9",
+     "y": 3,
+     "color": "#d62f2f",
+     "size": 1.0
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "on your thirteenth birthday, at exactly midnight, your phone rings. And it's *you*. From the future.",
+   "set": "bedroom",
+   "cast": [
+    "finn@bed lie hold:phone shocked"
+   ],
+   "shot": [
+    "high:finn",
+    "wide"
+   ],
+   "sfx": "ding"
+  },
+  {
+   "say": "You get one call. One sentence. That's the rule. The future can't tell you more.",
+   "cast": [
+    "finn@bed sit hold:phone neutral"
+   ],
+   "shot": "close:finn"
+  },
+  {
+   "say": "My mom's call told her: never cut your own bangs. She didn't listen. Big mistake.",
+   "set": "kitchen",
+   "cast": [
+    "mom@center facepalm sad"
+   ],
+   "shot": "close:mom",
+   "sfx": "pop"
+  },
+  {
+   "say": "My best friend Dev's call said: buy the blue bike, not the red one. The red one lost a wheel on day one.",
+   "cast": [
+    "dev@center laugh"
+   ],
+   "shot": "medium:dev"
+  },
+  {
+   "say": "So nobody ever ignores their call. Well. Almost nobody.",
+   "cast": [
+    "dev@center smirk"
+   ],
+   "shot": "close:dev"
+  },
+  {
+   "say": "I'm Finn. And last night, I turned thirteen.",
+   "set": "bedroom",
+   "cast": [
+    "finn@bed sit hold:phone worried"
+   ],
+   "shot": "medium:finn",
+   "music": "down"
+  },
+  {
+   "say": "At midnight my phone buzzed. I picked it up. And my own voice, just older, said...",
+   "cast": [
+    "finn@bed sit hold:phone scared"
+   ],
+   "shot": "extreme:finn",
+   "sfx": "heartbeat"
+  },
+  {
+   "line": "Whatever you do, don't open the red door.",
+   "who": "future",
+   "cast": [
+    "finn@bed sit hold:phone shocked"
+   ],
+   "shot": "close:finn",
+   "fx": [
+    "dark"
+   ]
+  },
+  {
+   "say": "Then it hung up.",
+   "shot": "extreme:finn",
+   "sfx": "glitch",
+   "music": "stop"
+  },
+  {
+   "say": "There's only one red door in this whole town. It's in the school basement. Nobody knows what's behind it.",
+   "set": "school",
+   "cast": [
+    "finn@near scared"
+   ],
+   "shot": [
+    "back:finn",
+    "close:finn"
+   ],
+   "fx": [
+    "dark"
+   ],
+   "music": "down"
+  },
+  {
+   "say": "And all day long, everyone kept trying to send me down there.",
+   "cast": [
+    "finn@near suspicious look_around"
+   ],
+   "shot": "medium:finn"
+  },
+  {
+   "say": "My teacher needed chalk from the basement. Mia said she lost her backpack down there. The principal even *winked* at me.",
+   "cast": [
+    "teacher@left point smile",
+    "mia@right point happy",
+    "finn@near suspicious"
+   ],
+   "shot": [
+    "close:teacher",
+    "close:mia"
+   ]
+  },
+  {
+   "say": "Everyone was acting so weird. Like they were all waiting for something to happen to me.",
+   "cast": [
+    "finn@near nervous"
+   ],
+   "shot": "close:finn",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "After the last bell, Dev grabbed my arm and pulled me down the stairs.",
+   "cast": [
+    "dev@mid grab determined",
+    "finn@near scared"
+   ],
+   "shot": "two:dev,finn",
+   "sfx": "footsteps",
+   "music": "up"
+  },
+  {
+   "line": "Finn, trust me. You need to see this.",
+   "who": "dev",
+   "cast": [
+    "dev@-1.5,-53 talk determined",
+    "finn@1.5,-53 scared look:dev"
+   ],
+   "shot": "close:dev"
+  },
+  {
+   "say": "And there it was. The red door. My hand shaking on the handle.",
+   "cast": [
+    "finn@0,-55 scared yaw:3.14"
+   ],
+   "shot": "back:finn",
+   "fx": [
+    "dark"
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "My future self told me not to. But he also didn't tell me *why*.",
+   "cast": [
+    "finn@0,-55 determined yaw:3.14"
+   ],
+   "shot": "close:finn",
+   "music": "down"
+  },
+  {
+   "say": "I opened it.",
+   "shot": "extreme:finn",
+   "sfx": "door",
+   "music": "stop"
+  },
+  {
+   "line": "Surprise!",
+   "who": "mia",
+   "set": "party",
+   "cast": [
+    "mia@stage_left cheer happy",
+    "dev@stage_right cheer happy",
+    "crowd:16@audience cheer yaw:3.14"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "confetti",
+    "flash"
+   ],
+   "sfx": "cheer_crowd",
+   "music": "up"
+  },
+  {
+   "say": "The whole school was in there. Balloons. A cake as tall as me. A banner with my name on it.",
+   "cast": [
+    "finn@center shocked",
+    "mia@stage_left cheer happy",
+    "dev@stage_right cheer happy"
+   ],
+   "shot": "wide",
+   "fx": [
+    "confetti"
+   ]
+  },
+  {
+   "say": "It was a surprise party. For me. I almost laughed at myself for being so scared.",
+   "cast": [
+    "finn@center laugh"
+   ],
+   "shot": "close:finn"
+  },
+  {
+   "say": "Everyone was singing and eating cake. Mia got frosting in her hair. Dev got frosting in his *ear*.",
+   "cast": [
+    "mia@stage_left laugh",
+    "dev@stage_right eat happy",
+    "finn@center happy"
+   ],
+   "shot": "two:mia,dev"
+  },
+  {
+   "say": "Then I noticed something behind the stage curtain. Another door. Smaller. Also red.",
+   "cast": [
+    "finn@center suspicious yaw:-0.9"
+   ],
+   "shot": "close:finn",
+   "music": "down"
+  },
+  {
+   "say": "And it was already open. Just a crack.",
+   "cast": [
+    "finn@-5,-13 sneak>-8.5,-15.5 scared y:3"
+   ],
+   "shot": "wide",
+   "fx": [
+    "dark"
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "My phone buzzed. A text. From my own number.",
+   "cast": [
+    "finn@-8.5,-15.5 hold:phone shocked y:3"
+   ],
+   "shot": "close:finn",
+   "sfx": "ding",
+   "music": "stop"
+  },
+  {
+   "say": "It said: Not that door, Finn. *This* one. Close it. Now.",
+   "shot": "extreme:finn",
+   "fx": [
+    "red"
+   ],
+   "sfx": "glitch"
+  },
+  {
+   "say": "And from the other side of the little red door, someone knocked. Three times.",
+   "cast": [
+    "finn@-8.5,-15.5 scared y:3"
+   ],
+   "shot": "low:finn",
+   "fx": [
+    "dark",
+    "shake"
+   ],
+   "sfx": "knock",
+   "music": "stop"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "finn@-8.5,-15.5 scared y:3"
+   ],
+   "shot": "close:finn",
+   "music": "stop"
+  }
+ ]
+}

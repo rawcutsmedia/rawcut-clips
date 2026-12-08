@@ -1,0 +1,27 @@
+{
+ "title": "My future self called me with one warning",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-08/04.json",
+ "hook": "on your thirteenth birthday, at exactly midnight, your phone rings. And it's you. From the future.",
+ "theme": "future-call",
+ "mood": "mystery",
+ "premise": "At thirteen your future self calls once; Finn's says 'don't open the red door', which hides his surprise party, and a second red door behind it.",
+ "duration": 99.1,
+ "words": 348,
+ "beats": 28,
+ "sets": [
+  "bedroom",
+  "kitchen",
+  "party",
+  "school"
+ ],
+ "series": null,
+ "part": null,
+ "caption_hint": "My future self called. One sentence. \ud83d\udcde",
+ "topic_tag": "#mystery",
+ "transcript": "on your thirteenth birthday, at exactly midnight, your phone rings. And it's you. From the future. You get one call. One sentence. That's the rule. The future can't tell you more. My mom's call told her: never cut your own bangs. She didn't listen. Big mistake. My best friend Dev's call said: buy the blue bike, not the red one. The red one lost a wheel on day one. So nobody ever ignores their call. Well. Almost nobody. I'm Finn. And last night, I turned thirteen. At midnight my phone buzzed. I picked it up. And my own voice, just older, said... Whatever you do, don't open the red door. Then it hung up. There's only one red door in this whole town. It's in the school basement. Nobody knows what's behind it. And all day long, everyone kept trying to send me down there. My teacher needed chalk from the basement. Mia said she lost her backpack down there. The principal even winked at me. Everyone was acting so weird. Like they were all waiting for something to happen to me. After the last bell, Dev grabbed my arm and pulled me down the stairs. Finn, trust me. You need to see this. And there it was. The red door. My hand shaking on the handle. My future self told me not to. But he also didn't tell me why. I opened it. Surprise! The whole school was in there. Balloons. A cake as tall as me. A banner with my name on it. It was a surprise party. For me. I almost laughed at myself for being so scared. Everyone was singing and eating cake. Mia got frosting in her hair. Dev got frosting in his ear. Then I noticed something behind the stage curtain. Another door. Smaller. Also red. And it was already open. Just a crack. My phone buzzed. A text. From my own number. It said: Not that door, Finn. This one. Close it. Now. And from the other side of the little red door, someone knocked. Three times. Because in this town,",
+ "ai_generated": true,
+ "render_minutes": 5.7,
+ "shots_fixed": 1
+}
