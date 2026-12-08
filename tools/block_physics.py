@@ -329,6 +329,8 @@ def place_crowd(world, cx, cz, cy, cyaw, styles, avoid, rng, act="idle"):
             continue
         if mode == "stand" and not world.body_clear(x, y, z, size, yaw):
             continue
+        if mode == "sit" and not world.sit_clear(x, y, z, size, yaw):
+            continue
         body = Body("crowd", x, z, yaw, size, mode, y)
         if any(clash(body, o, 1.0) > 0.05 for o in avoid) or any(clash(body, o) > 0.05 for o in placed):
             continue
