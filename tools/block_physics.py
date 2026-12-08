@@ -120,6 +120,20 @@ class World:
                     pts.append((x + (rx * lx + fx * lz) * size, y + h * size, z + (rz * lx + fz * lz) * size))
         return not self.blocked(np.array(pts))
 
+    def sit_clear(self, x, y, z, size, yaw):
+        """True when a seated body (hips at y + size, legs straight ahead) doesn't cut into anything."""
+        rx, rz = right(yaw)
+        fx, fz = fwd(yaw)
+        h = y + 1.0 * size
+        pts = []
+        for lx in (-0.8, 0.0, 0.8):
+            for up in (0.6, 1.5, 2.5):
+                pts.append((x + rx * lx * size, h + up * size, z + rz * lx * size))
+        for lx in (-0.45, 0.45):
+            for fw in (1.0, 1.8):
+                pts.append((x + (rx * lx + fx * fw) * size, h + 0.05 * size, z + (rz * lx + fz * fw) * size))
+        return not self.blocked(np.array(pts))
+
     def in_lava(self, y):
         return self.lava is not None and y <= self.lava + 0.05
 
@@ -188,6 +202,8 @@ def find_place(world, body, want, others, max_r=6.0, keep_level=None, slack=1.0,
                 continue
             if body.mode == "stand" and not world.body_clear(x, y, z, body.size, body.yaw):
                 continue
+            if body.mode == "sit" and not world.sit_clear(x, y, z, body.size, body.yaw):
+                continue
             cand = Body(body.who, x, z, body.yaw, body.size, body.mode, y)
             if any(clash(cand, o, slack) > 0.05 for o in others):
                 continue
@@ -219,7 +235,8 @@ def place(world, body, want, others, notes, label):
                 body.x, body.z, body.y = hit
                 level, note = body.y, None
                 break
-    if body.mode == "sit" and body.y < world.ground - 0.2 * body.size:
+    if (body.mode == "sit" and body.y < world.ground - 0.2 * body.size
+            and not world.sit_clear(body.x, body.y, body.z, body.size, body.yaw)):
         # meant to sit but missed the seat: slide onto a seat within reach (sofa, chair, bench, bed)
         for r in np.arange(0.4, 1.81, 0.35):
             hit = None
@@ -227,7 +244,7 @@ def place(world, body, want, others, notes, label):
                 ang = 2 * math.pi * k / 16
                 x, z = body.x + r * math.cos(ang), body.z + r * math.sin(ang)
                 yy, _ = settle_height(world, x, z, want, body.size, body.yaw, "sit")
-                if yy > world.ground - 0.2 * body.size and not any(
+                if yy > world.ground - 0.2 * body.size and world.sit_clear(x, yy, z, body.size, body.yaw) and not any(
                         clash(Body(body.who, x, z, body.yaw, body.size, "sit", yy), o) > 0.05 for o in others):
                     hit = (x, z, yy)
                     break
@@ -238,7 +255,8 @@ def place(world, body, want, others, notes, label):
                 break
     if note:
         notes.append(f"{label}: {note}; now at height {body.y:.1f}")
-    bad_body = body.mode == "stand" and not world.body_clear(body.x, body.y, body.z, body.size, body.yaw)
+    bad_body = ((body.mode == "stand" and not world.body_clear(body.x, body.y, body.z, body.size, body.yaw))
+                or (body.mode == "sit" and not world.sit_clear(body.x, body.y, body.z, body.size, body.yaw)))
     bad_people = any(clash(body, o) > 0.05 for o in others)
     if not (bad_body or bad_people):
         return
