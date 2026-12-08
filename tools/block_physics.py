@@ -300,3 +300,27 @@ def place_crowd(world, cx, cz, cy, cyaw, styles, avoid, rng, act="idle"):
         placed.append(body)
         out.append((x, z, y, yaw))
     return out, nn - len(out)
+
+
+def path_problems(world, x0, z0, x1, z1, ys, size, people):
+    """What a straight walk passes through: 'furniture/walls' and/or names of people in the way."""
+    d = math.hypot(x1 - x0, z1 - z0)
+    if d < 1.5:
+        return []
+    yaw = math.atan2(x1 - x0, z1 - z0)
+    out = []
+    n = int(d / 0.8)
+    for k in range(1, n):
+        u = k / n
+        if u * d < 0.8 or (1 - u) * d < 0.8:
+            continue
+        x, z = x0 + (x1 - x0) * u, z0 + (z1 - z0) * u
+        fi = u * (len(ys) - 1)
+        y = ys[min(int(round(fi)), len(ys) - 1)]
+        if "furniture/walls" not in out and not world.body_clear(x, y, z, size * 0.8, yaw):
+            out.append("furniture/walls")
+        me = Body("walker", x, z, yaw, size * 0.7, "stand", y)
+        for o in people:
+            if o.who not in out and clash(me, o, 0.6) > 0.05:
+                out.append(o.who)
+    return out

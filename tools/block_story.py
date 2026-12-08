@@ -693,6 +693,10 @@ def plan_beats(story, stage, timeline):
                             notes.append(f"{label}: walk ends {moved:.1f} aside so it doesn't end inside someone or something")
                     end.y = ys[-1]
                     m["yprof"], m["y_end"] = ys, ys[-1]
+                    blockers = phys.path_problems(world, m["x0"], m["z0"], m["x1"], m["z1"], ys, size,
+                                                  [o for o in placed if o.who != who])
+                    if blockers:
+                        notes.append(f"{label}: walks through {', '.join(blockers)} (change where they start or stop)")
                     placed.append(end)
             else:
                 m["x1"], m["z1"], m["y_end"] = body.x, body.z, body.y
@@ -1604,7 +1608,7 @@ def cmd_physics(a):
     plans = plan_beats(story, stage, timeline)
     notes = [n for p in plans for n in p["notes"]]
     must = [n for n in notes if any(k in n for k in ("stands in the lava", "nothing to stand on", "still overlaps",
-                                                       "left out", "sits on the floor"))]
+                                                       "left out", "sits on the floor", "walks through"))]
     print(json.dumps({"ok": not must, "fix_in_json": must, "auto_fixed": [n for n in notes if n not in must]}, indent=1))
 
 

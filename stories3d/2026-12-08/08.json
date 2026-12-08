@@ -234,8 +234,8 @@
   {
    "say": "Then Biscuit walked to the fridge. Turned around. And looked me right in the eyes.",
    "cast": [
-    "biscuit@back walk>center determined",
-    "jay@left surprised"
+    "biscuit@back determined",
+    "jay@left surprised look:biscuit"
    ],
    "shot": "close:biscuit",
    "sfx": "heartbeat"
