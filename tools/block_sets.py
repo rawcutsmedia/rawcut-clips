@@ -59,9 +59,10 @@ class Builder:
     def ground(self, col, size=240, y=0.0):
         self.add("box", T(0, y - 0.5, 0) @ S(size, 1, size), hexrgb(col), 0, 0.03)
 
-    def floor(self, x0, x1, z0, z1, col, y=0.0, tiles=None):
-        self.add("box", T((x0 + x1) / 2, y - 0.23, (z0 + z1) / 2) @ S(x1 - x0, 0.5, z1 - z0), hexrgb(col), 0, 0.12)
-        if tiles:
+    def floor(self, x0, x1, z0, z1, col, y=0.0, tiles=None, surf=3.55):
+        self.items.append(("box", T((x0 + x1) / 2, y - 0.23, (z0 + z1) / 2) @ S(x1 - x0, 0.5, z1 - z0), hexrgb(col), 0, 0.12,
+                           -1, 0.0, surf))
+        if tiles and surf < 3.0:  # old-style checker only when the floor isn't tiled already
             c2 = hexrgb(tiles)
             n = 4
             for i in range(int(x0), int(x1), n):
@@ -246,7 +247,7 @@ def _night(o):
 def set_street(b, o):
     night = _night(o)
     b.ground("#5d9b4f" if not o.get("ground") else o["ground"])
-    b.floor(-80, 80, -9, 0, "#3b3d42")
+    b.floor(-80, 80, -9, 0, "#3b3d42", surf=0.5)
     for x in range(-78, 80, 8):
         b.box(x, 0.01, -4.6, 3.5, 0.02, 0.4, "#f2d15b")
     b.floor(-80, 80, 0, 3.5, "#bfbdb6", y=0.3)
@@ -292,7 +293,7 @@ def set_town_square(b, o):
 def set_city(b, o):
     night = _night(o)
     b.ground("#555")
-    b.floor(-80, 80, -9, 3, "#2f3136")
+    b.floor(-80, 80, -9, 3, "#2f3136", surf=0.5)
     for x in range(-78, 80, 9):
         b.box(x, 0.01, -3, 4, 0.02, 0.35, "#f5f5f5")
     b.floor(-80, 80, 3, 10, "#a8a8a8", y=0.3)
@@ -516,7 +517,7 @@ def set_control_room(b, o):
 def set_forest(b, o):
     night = _night(o)
     b.ground(o.get("ground", "#3f6b35"))
-    b.floor(-2.5, 2.5, -80, 20, "#7a5c3e", y=0.02)
+    b.floor(-2.5, 2.5, -80, 20, "#7a5c3e", y=0.02, surf=0.6)
     rng = b.rng
     for k in range(70):
         x = rng.uniform(-60, 60)
@@ -534,8 +535,8 @@ def set_forest(b, o):
 def set_beach(b, o):
     night = _night(o)
     b.ground("#e9d7a4")
-    water = hexrgb(o.get("water", "#2e86c1"))
-    b.add("box", T(0, -0.3, -70) @ S(300, 0.6, 120), water, 0.15, 1.0)
+    water = hexrgb(o.get("water", "#2fd3c6"))
+    b.add("box", T(0, -0.3, -70) @ S(300, 0.6, 120), water, 0.3, 1.0)
     b.anim.append(lambda items, t: [items.append(("box", T(-60 + ((k * 23 + t * 2.5) % 120), 0.05, -12 - k * 6) @ S(14, 0.06, 0.5),
                                                   (0.85, 0.93, 1.0), 0.6, 0.5, -1, 0)) for k in range(8)])
     for z in range(-10, -40, -3):
@@ -556,7 +557,7 @@ def set_beach(b, o):
 def set_park(b, o):
     night = _night(o)
     b.ground("#5fa04e")
-    b.floor(-3, 3, -60, 20, "#c9b28a", y=0.02)
+    b.floor(-3, 3, -60, 20, "#c9b28a", y=0.02, surf=0.6)
     for x in (-14, -7):
         b.box(x, 0, -12, 0.4, 8, 0.4, "#c0392b")
     b.box(-10.5, 7.6, -12, 7.4, 0.4, 0.4, "#c0392b")
@@ -877,8 +878,10 @@ PREFABS = {name: globals()[f"set_{name}"] for name in SET_NAMES}
 def add_prop(b, p):
     """Story props: {"type": ..., "at": spot name or [x, z], "y": 0, "yaw": 0, "size": 1, "text": ..., "color": ...}"""
     at = p.get("at", "back")
-    if isinstance(at, str):
-        x, z, _ = b.spots.get(at, b.spots["back"])
+    if isinstance(at, str) and "," in at:
+        x, z = (float(v) for v in at.split(",")[:2])
+    elif isinstance(at, str):
+        x, z = b.spots.get(at, b.spots["back"])[:2]
     else:
         x, z = float(at[0]), float(at[1])
     y = float(p.get("y", 0))

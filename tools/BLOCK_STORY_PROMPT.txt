@@ -76,7 +76,9 @@ skin, shirt, pants, shoes, hair (short long spiky bun curly afro buzz ponytail s
 hair_color, hat (cap beanie top_hat crown helmet astronaut hood chef wizard police headband party),
 hat_color, extra: [glasses sunglasses tie belt cape backpack wings badge beard horns halo antenna
 headphones mask], sleeves (true = long sleeves), size (kids 0.65-0.85, adults 1.0, giants 1.5-2.2),
-shirt_text (a number or 1-4 letters printed on the shirt), voice (Kokoro voice for their lines:
+shirt_text (a number or 1-4 letters printed on the shirt), outfit (hoodie tee jacket shirt sweater
+suit uniform plain; picked for you if left out), accent (second outfit colour: zip, tie, badge),
+pants_style (jeans sweats plain), voice (Kokoro voice for their lines:
 am_echo am_eric am_liam am_adam am_michael am_onyx(deep) am_fenrir bm_george(British) bm_fable
 af_heart af_bella af_nicole af_sarah af_sky bf_emma), speed (voice speed, e.g. 0.85 for creepy).
 A character who changes look (turns to stone, gets a crown) = a second cast entry ("nova0", "rosie_mayor").
@@ -122,6 +124,10 @@ shot: wide full:x medium:x close:x extreme:x two:a,b over:a,b (over a's shoulder
       track:x (side, follows movement) orbit:x up (sky) top crowd at:spot[,height] at:x,z[,height]
       Use a list for two shots in one beat. Long beats are split automatically. Vary shots: never the
       same shot three beats in a row; close-ups on feelings and lines; wide or crowd to set a place.
+      Camera lessons: a giant (size 2+) reads best in full:x, low:x or wide, never track or back while
+      walking; a seated character at a desk is filmed from the front only if they face the camera (use
+      a standing spot for close-ups); keep a crowd behind the person you film, not between them and the
+      camera; back:x shows what x faces (a door at the end of a hallway); a flying character = wide.
 fx: shake flash fade_in fade_out red dark zoom rain snow confetti sparkle money hearts smoke dust glow stuff
 sfx: whoosh ding thud crunch boom door alarm magic pop cash heartbeat footsteps glitch splash riser bell
      knock zap slam cheer_crowd tick    ("boom@1.2" = 1.2 s into the beat)

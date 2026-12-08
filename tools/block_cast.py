@@ -38,7 +38,7 @@ def face_rgba(expr, blink=False, mouth_open=False, size=256, eye_col=(18, 16, 20
     def P(pts):
         return [(x * k, y * k) for x, y in pts]
 
-    def L(pts, w=10):
+    def L(pts, w=7):
         pygame.draw.lines(s, ink, False, P(pts), max(1, int(w * k)))
         for x, y in (pts[0], pts[-1]):  # round caps
             pygame.draw.circle(s, ink, (x * k, y * k), max(1, int(w * k / 2)))
@@ -49,25 +49,25 @@ def face_rgba(expr, blink=False, mouth_open=False, size=256, eye_col=(18, 16, 20
     def poly(pts, col=ink):
         pygame.draw.polygon(s, col, P(pts))
 
-    def arc(cx, cy, w, h, a0, a1, wd=10):
+    def arc(cx, cy, w, h, a0, a1, wd=7):
         pygame.draw.arc(s, ink, pygame.Rect((cx - w / 2) * k, (cy - h / 2) * k, w * k, h * k), a0, a1, max(1, int(wd * k)))
 
-    def brow(cx, side, inner_y, outer_y, thick=11):
+    def brow(cx, side, inner_y, outer_y, thick=8):
         ix, ox = cx - side * 22, cx + side * 24
         poly([(ix, inner_y), (ox, outer_y), (ox, outer_y - thick), (ix, inner_y - thick * 0.8)])
 
     def out():  # features drawn on a 256 canvas, then enlarged ~1.3x about the face centre
-        big_s = pygame.transform.smoothscale(s, (int(size * 1.22), int(size * 1.22)))
+        big_s = pygame.transform.smoothscale(s, (int(size * 1.02), int(size * 1.02)))
         o = pygame.Surface((size, size), pygame.SRCALPHA)
         o.blit(big_s, (-(big_s.get_width() - size) // 2, -(big_s.get_height() - size) // 2 - int(size * 0.05)))
         return np.frombuffer(pygame.image.tobytes(o, "RGBA"), np.uint8).reshape(size, size, 4).copy()
     if expr in ("blank", "mask"):
         return out()
     ey = 112
-    ew, eh = 34, 54
+    ew, eh = 24, 40
     big = expr in ("scared", "shocked", "surprised")
     if big:
-        ew, eh = 40, 62
+        ew, eh = 32, 50
     if expr == "glow":
         for cx in (128 - 46, 128 + 46):
             E(cx, ey, 48, 30, (255, 40, 30, 255))
@@ -75,10 +75,10 @@ def face_rgba(expr, blink=False, mouth_open=False, size=256, eye_col=(18, 16, 20
         L([(94, 168), (110, 178), (128, 168), (146, 178), (162, 168)], 7)
         return out()
     for side in (-1, 1):
-        cx = 128 + side * 46
+        cx = 128 + side * 40
         if expr == "dead":
-            L([(cx - 16, ey - 16), (cx + 16, ey + 16)], 10)
-            L([(cx - 16, ey + 16), (cx + 16, ey - 16)], 10)
+            L([(cx - 16, ey - 16), (cx + 16, ey + 16)], 7)
+            L([(cx - 16, ey + 16), (cx + 16, ey - 16)], 7)
         elif expr == "love":
             poly([(cx - 22, ey - 6), (cx, ey + 22), (cx + 22, ey - 6), (cx + 11, ey - 19), (cx, ey - 9), (cx - 11, ey - 19)],
                  (230, 30, 64, 255))
@@ -86,12 +86,12 @@ def face_rgba(expr, blink=False, mouth_open=False, size=256, eye_col=(18, 16, 20
             pygame.draw.rect(s, ink, pygame.Rect((cx - 17) * k, (ey - 5) * k, 34 * k, 16 * k), border_radius=int(7 * k))
         elif blink or expr in ("sleepy", "laugh"):
             if expr == "laugh" or expr == "happy" and not blink:
-                L([(cx - 17, ey + 7), (cx, ey - 9), (cx + 17, ey + 7)], 10)
+                L([(cx - 17, ey + 7), (cx, ey - 9), (cx + 17, ey + 7)], 7)
             else:
-                L([(cx - 17, ey + 4), (cx + 17, ey + 4)], 10)
+                L([(cx - 17, ey + 4), (cx + 17, ey + 4)], 7)
         else:
             E(cx, ey, ew, eh)
-            E(cx - 5, ey - eh * 0.22, ew * 0.26, eh * 0.18, (255, 255, 255, 200))
+            E(cx - 3, ey - eh * 0.24, ew * 0.24, eh * 0.16, (255, 255, 255, 150))
         # brows (filled, chunky)
         if expr in ("angry", "evil", "determined"):
             brow(cx, side, ey - 26, ey - 40, 12)
@@ -115,7 +115,7 @@ def face_rgba(expr, blink=False, mouth_open=False, size=256, eye_col=(18, 16, 20
         E(128, my + 12, w_ * 0.55, 14, tongue)
         pygame.draw.rect(s, teeth, pygame.Rect((128 - w_ * 0.36) * k, (my - 16) * k, w_ * 0.72 * k, 9 * k), border_radius=int(4 * k))
     elif expr in ("smile", "neutral_smile", "love"):
-        arc(128, my - 24, 76, 52, math.pi * 1.12, math.pi * 1.88, 11)
+        arc(128, my - 24, 76, 52, math.pi * 1.12, math.pi * 1.88, 8)
     elif expr in ("happy", "laugh"):
         poly([(90, 158), (166, 158), (156, 188), (128, 200), (100, 188)], dark_mouth)
         pygame.draw.rect(s, teeth, pygame.Rect(96 * k, 158 * k, 64 * k, 10 * k))
@@ -125,7 +125,7 @@ def face_rgba(expr, blink=False, mouth_open=False, size=256, eye_col=(18, 16, 20
         pygame.draw.rect(s, teeth, pygame.Rect(91 * k, 159 * k, 74 * k, 12 * k), border_radius=int(4 * k))
         pygame.draw.rect(s, teeth, pygame.Rect(91 * k, 176 * k, 74 * k, 9 * k), border_radius=int(4 * k))
     elif expr in ("sad", "cry"):
-        arc(128, my + 26, 64, 42, math.pi * 0.15, math.pi * 0.85, 11)
+        arc(128, my + 26, 64, 42, math.pi * 0.15, math.pi * 0.85, 8)
         if expr == "cry":
             for cx in (128 - 46, 128 + 46):
                 pygame.draw.rect(s, (80, 165, 255, 255), pygame.Rect((cx - 7) * k, (ey + 26) * k, 14 * k, 70 * k),
@@ -139,19 +139,19 @@ def face_rgba(expr, blink=False, mouth_open=False, size=256, eye_col=(18, 16, 20
     elif expr == "angry":
         poly([(100, my + 8), (128, my - 4), (156, my + 8), (156, my + 16), (128, my + 6), (100, my + 16)])
     elif expr in ("smirk", "evil"):
-        L([(98, my + 4), (130, my + 4), (158, my - 14)], 10)
+        L([(98, my + 4), (130, my + 4), (158, my - 14)], 7)
         if expr == "evil":
             poly([(116, my + 6), (123, my + 19), (130, my + 6)], teeth)
     elif expr in ("worried", "nervous", "confused"):
-        L([(98, my + 4), (113, my - 5), (128, my + 4), (143, my - 5), (158, my + 4)], 8)
+        L([(98, my + 4), (113, my - 5), (128, my + 4), (143, my - 5), (158, my + 4)], 6)
         if expr == "nervous":
             pygame.draw.ellipse(s, (120, 190, 255, 255), pygame.Rect(200 * k, 58 * k, 20 * k, 30 * k))
     elif expr in ("determined", "suspicious"):
-        L([(104, my), (152, my - (7 if expr == "suspicious" else 0))], 10)
+        L([(104, my), (152, my - (7 if expr == "suspicious" else 0))], 7)
     elif expr == "sleepy":
         E(128, my + 4, 18, 18, dark_mouth)
     elif expr == "dead":
-        L([(104, my + 4), (152, my + 4)], 10)
+        L([(104, my + 4), (152, my + 4)], 7)
     else:  # neutral
         arc(128, my - 28, 54, 38, math.pi * 1.22, math.pi * 1.78, 9)
     return out()
@@ -163,6 +163,119 @@ def face_layer(rend, expr, blink=False, mouth_open=False):
         expr, mouth_open = "neutral", True
     key = f"face:{expr}:{int(blink)}:{int(mouth_open)}"
     return rend.layer(key, lambda: face_rgba(expr, blink, mouth_open))
+
+
+OUTFITS = ("hoodie", "tee", "jacket", "shirt", "sweater", "suit", "uniform", "plain")
+
+
+def _c255(rgb, k=1.0):
+    return tuple(int(max(0, min(255, v * 255 * k))) for v in rgb)
+
+
+def outfit_rgba(outfit, shirt, accent=(0.95, 0.95, 0.95), text=None, size=256):
+    """Front of the torso, drawn like a game avatar's shirt: pocket, drawstrings, collar, zip, buttons."""
+    import pygame
+    s = pygame.Surface((size, size), pygame.SRCALPHA)
+    k = size / 256
+    dark, darker, light = _c255(shirt, 0.86), _c255(shirt, 0.7), _c255(shirt, 1.12)
+    acc = _c255(accent)
+
+    def R(x, y, w, h, col, r=0):
+        pygame.draw.rect(s, (*col, 255), pygame.Rect(x * k, y * k, w * k, h * k), border_radius=int(r * k))
+
+    def P(pts, col):
+        pygame.draw.polygon(s, (*col, 255), [(x * k, y * k) for x, y in pts])
+
+    def Ln(a, b, col, w=3):
+        pygame.draw.line(s, (*col, 255), (a[0] * k, a[1] * k), (b[0] * k, b[1] * k), max(1, int(w * k)))
+
+    if outfit == "hoodie":
+        P([(78, 0), (178, 0), (164, 26), (128, 40), (92, 26)], darker)             # hood bunched at the neck
+        P([(88, 0), (168, 0), (156, 18), (128, 28), (100, 18)], dark)
+        for x0, x1 in ((112, 108), (144, 148)):                                    # drawstrings
+            Ln((x0, 30), (x1, 104), acc, 4)
+            R(x1 - 3, 102, 7, 12, acc, 3)
+        P([(70, 148), (186, 148), (206, 222), (50, 222)], dark)                    # kangaroo pocket
+        Ln((70, 148), (50, 222), darker, 3)
+        Ln((186, 148), (206, 222), darker, 3)
+        Ln((70, 148), (186, 148), darker, 3)
+        R(0, 236, 256, 20, darker)                                                 # ribbed hem
+    elif outfit == "tee":
+        P([(92, 0), (164, 0), (152, 20), (128, 28), (104, 20)], darker)            # crew neck
+        R(0, 246, 256, 10, dark)
+        if not text:
+            R(96, 92, 64, 64, acc, 14)                                             # simple print
+            R(110, 106, 36, 36, _c255(shirt, 0.8), 10)
+    elif outfit == "jacket":
+        R(104, 0, 48, 256, acc)                                                    # shirt underneath
+        P([(104, 0), (84, 0), (104, 64)], darker)                                  # collar flaps
+        P([(152, 0), (172, 0), (152, 64)], darker)
+        Ln((104, 0), (104, 256), darker, 4)                                        # zip edges
+        Ln((152, 0), (152, 256), darker, 4)
+        R(30, 150, 50, 8, darker, 3)                                               # pocket slits
+        R(176, 150, 50, 8, darker, 3)
+        R(0, 238, 104, 18, darker)
+        R(152, 238, 104, 18, darker)
+    elif outfit == "shirt":
+        P([(100, 0), (128, 34), (96, 46)], light)                                  # collar
+        P([(156, 0), (128, 34), (160, 46)], light)
+        Ln((128, 34), (128, 256), dark, 3)
+        for y in (70, 116, 162, 208):
+            pygame.draw.circle(s, (*darker, 255), (128 * k, y * k), int(5 * k))
+        R(160, 70, 52, 46, dark, 4)                                                # chest pocket
+    elif outfit == "sweater":
+        P([(88, 0), (168, 0), (156, 22), (128, 30), (100, 22)], darker)
+        R(0, 226, 256, 30, dark)
+        for x in range(0, 256, 10):
+            Ln((x, 228), (x, 254), darker, 2)
+    elif outfit == "suit":
+        P([(128, 0), (100, 0), (128, 120)], (245, 245, 245))                       # shirt V
+        P([(128, 0), (156, 0), (128, 120)], (245, 245, 245))
+        P([(122, 10), (134, 10), (138, 96), (128, 112), (118, 96)], acc)           # tie
+        P([(100, 0), (78, 0), (120, 132)], darker)                                 # lapels
+        P([(156, 0), (178, 0), (136, 132)], darker)
+        for y in (156, 196):
+            pygame.draw.circle(s, (*darker, 255), (128 * k, y * k), int(6 * k))
+    elif outfit == "uniform":
+        P([(100, 0), (128, 30), (96, 42)], darker)
+        P([(156, 0), (128, 30), (160, 42)], darker)
+        Ln((128, 30), (128, 256), darker, 3)
+        R(40, 66, 54, 44, dark, 4)
+        R(162, 66, 54, 44, dark, 4)
+        P([(186, 40), (200, 34), (214, 40), (212, 58), (200, 66), (188, 58)], (240, 196, 60))  # badge
+    if text:
+        import pygame.font as pf
+        pf.init()
+        fs = int(size * (0.5 if len(text) <= 2 else 0.34))
+        f = pf.Font(None, fs)
+        img = f.render(str(text).upper(), True, acc if outfit != "tee" else (255, 255, 255))
+        s.blit(img, ((size - img.get_width()) / 2, size * 0.36))
+    return np.frombuffer(pygame.image.tobytes(s, "RGBA"), np.uint8).reshape(size, size, 4).copy()
+
+
+def pants_rgba(kind, pants, size=128):
+    """Front of a leg: seams, a pocket line at the top, a cuff at the bottom."""
+    import pygame
+    s = pygame.Surface((size, size), pygame.SRCALPHA)
+    k = size / 128
+    dark = _c255(pants, 0.78)
+    light = _c255(pants, 1.25)
+    if kind == "jeans":
+        pygame.draw.arc(s, (*light, 255), pygame.Rect(-40 * k, -50 * k, 100 * k, 80 * k), 4.7, 6.3, max(1, int(3 * k)))
+        pygame.draw.line(s, (*light, 255), (100 * k, 0), (100 * k, 128 * k), max(1, int(2 * k)))
+    elif kind == "sweats":
+        pygame.draw.rect(s, (245, 245, 245, 255), pygame.Rect(108 * k, 0, 12 * k, 128 * k))
+    pygame.draw.rect(s, (*dark, 255), pygame.Rect(0, 116 * k, 128 * k, 12 * k))
+    return np.frombuffer(pygame.image.tobytes(s, "RGBA"), np.uint8).reshape(size, size, 4).copy()
+
+
+def pick_outfit(st):
+    if st.get("outfit") in OUTFITS:
+        return st["outfit"]
+    if st.get("shirt_text"):
+        return "tee"
+    h = sum(ord(c) for c in f"{st.get('shirt')}{st.get('hair')}{st.get('hair_color')}{st.get('skin')}")
+    return ("hoodie", "tee", "hoodie", "jacket", "tee", "shirt", "sweater")[h % 7]
 
 
 def text_rgba(text, fg=(255, 255, 255), bg=(30, 30, 36), size=512, font=None, border=None, bold_scale=1.0):
@@ -223,7 +336,7 @@ def normalize_style(st):
     st.setdefault("hair", "short")
     st.setdefault("hair_color", "#3b2416")
     st.setdefault("size", 1.0)
-    st.setdefault("sleeves", False)
+    st.setdefault("sleeves", "auto")
     st.setdefault("extra", [])
     if isinstance(st["extra"], str):
         st["extra"] = [st["extra"]]
@@ -340,6 +453,9 @@ def character(items, rend, st, x, z, yaw, act="idle", t=0.0, expr="neutral", bli
     body_col = hexrgb(st.get("body")) if st.get("body") else None
     if st.get("kind") == "robot":
         skin = hexrgb(st.get("skin", "#9aa3ad"))
+    outfit_sl = pick_outfit(st) if not st.get("body") else "plain"
+    if st.get("sleeves") is None or st.get("sleeves") == "auto":
+        st["sleeves"] = outfit_sl in ("hoodie", "jacket", "shirt", "sweater", "suit", "uniform")
     arm_col = shirt if st.get("sleeves") else skin
     shake = p["shake"]
     sx = math.sin(t * 61 + phase * 7) * shake
@@ -356,15 +472,28 @@ def character(items, rend, st, x, z, yaw, act="idle", t=0.0, expr="neutral", bli
     hip = base @ T(0, 2.0, 0)
     torso = hip @ lean
     # legs
-    shoe = hexrgb(st.get("shoes", "#2a2a2a"))
+    shoe = hexrgb(st.get("shoes", "#f3f3f1"))
+    outfit = "plain" if body_col else pick_outfit(st)
+    knit = outfit == "sweater"
+    cloth = 1.6 if knit else 0.45
+    pkind = st.get("pants_style") or ("jeans" if sum(hexrgb(st["pants"])) / 3 > 0.18 and hexrgb(st["pants"])[2] > hexrgb(st["pants"])[0] else "pants")
+    player = -1 if body_col else rend.layer(f"pants:{pkind}:{st['pants']}", lambda: pants_rgba(pkind, pants))
     for side, ang in ((-1, p["ll"]), (1, p["rl"])):
         L = hip @ T(0.5 * side, 0, 0) @ RX(-ang)
-        part(items, "body", L @ T(0, -0.85, 0) @ S(0.99, 1.7, 1.0), body_col or pants, gloss=0.12, surf=0.0 if body_col else 1.7)
-        part(items, "body", L @ T(0, -1.82, 0.02) @ S(1.0, 0.36, 1.04), shoe, gloss=0.3, surf=0.4)
-    # torso
-    part(items, "body", torso @ T(0, 1.0, 0) @ S(2.0, 2.0, 1.0), body_col or shirt, gloss=0.12, surf=0.0 if body_col else 1.85,
-         layer=rend.layer(f"shirt:{st['shirt_text']}", lambda: text_rgba(st["shirt_text"], fg=(255, 255, 255), bg=None))
-         if st.get("shirt_text") else -1)
+        part(items, "body", L @ T(0, -0.84, 0) @ S(0.99, 1.68, 1.0), body_col or pants, gloss=0.12,
+             surf=0.0 if body_col else 0.5, layer=player)
+        part(items, "body", L @ T(0, -1.79, 0.02) @ S(1.0, 0.3, 1.04), shoe, gloss=0.3, surf=0.3)
+        part(items, "body", L @ T(0, -1.96, 0.02) @ S(1.01, 0.08, 1.05), shade(shoe, 0.25) if sum(shoe) > 1.5 else (0.95, 0.95, 0.93),
+             gloss=0.2, surf=0.0)
+    # torso: a game-avatar shirt (hoodie, tee, jacket...) drawn on the front
+    accent = hexrgb(st.get("accent", "#f2f2f2"))
+    tlayer = -1 if body_col else rend.layer(
+        f"outfit:{outfit}:{st['shirt']}:{st.get('accent', '')}:{st.get('shirt_text', '')}",
+        lambda: outfit_rgba(outfit, shirt, accent, st.get("shirt_text")))
+    part(items, "body", torso @ T(0, 1.0, 0) @ S(2.0, 2.0, 1.0), body_col or shirt, gloss=0.12,
+         surf=0.0 if body_col else (1.85 if knit else cloth), layer=tlayer)
+    if outfit == "hoodie":  # the hood bunched up behind the neck
+        part(items, "rbox", torso @ T(0, 2.02, -0.3) @ S(1.5, 0.34, 0.56), shade(shirt, 0.86), gloss=0.1, surf=cloth)
     if "tie" in st["extra"]:
         part(items, "box", torso @ T(0, 1.15, 0.52) @ S(0.3, 1.4, 0.05), hexrgb(st.get("tie_color", "#b22")))
     if "belt" in st["extra"]:
@@ -385,9 +514,12 @@ def character(items, rend, st, x, z, yaw, act="idle", t=0.0, expr="neutral", bli
     for side, ang, roll in ((-1, p["la"], p["lar"]), (1, p["ra"], p["rar"])):
         A = torso @ T(1.5 * side, 1.95, 0) @ RZ(side * roll) @ RX(-ang)
         part(items, "body", A @ T(0, -0.95, 0) @ S(0.98, 1.9, 0.98), arm_col if st.get("sleeves") else skin,
-             gloss=0.2, surf=1.85 if st.get("sleeves") and not body_col else 0.0)
+             gloss=0.2, surf=(1.85 if outfit_sl == "sweater" else 0.45) if st.get("sleeves") and not body_col else 0.0)
         if st.get("sleeves"):
             part(items, "body", A @ T(0, -1.72, 0) @ S(1.0, 0.42, 1.0), skin, gloss=0.2, surf=0.0)
+            part(items, "body", A @ T(0, -1.47, 0) @ S(1.01, 0.1, 1.01), shade(arm_col, 0.82), gloss=0.1, surf=0.0)
+        elif not body_col and outfit_sl in ("tee",):  # short sleeve
+            part(items, "body", A @ T(0, -0.34, 0) @ S(1.01, 0.7, 1.01), shirt, gloss=0.12, surf=0.45)
         if hold and side == 1:
             _held(items, rend, hold, A @ T(0, -2.05, 0.35))
     # head
@@ -395,8 +527,8 @@ def character(items, rend, st, x, z, yaw, act="idle", t=0.0, expr="neutral", bli
     hcol = skin
     is_mask = "mask" in st["extra"]
     flayer = face_layer(rend, "blank" if is_mask else expr, blink, mouth)
-    part(items, "blockhead", H @ T(0, 0.64, 0) @ S(1.32, 1.24, 1.24), hcol, gloss=0.28, layer=flayer, surf=0.0)
-    Hs = H @ T(0, 0.01, 0) @ S(1.06, 1.04, 1.05)  # accessories were sized for a slightly smaller head
+    part(items, "blockhead", H @ T(0, 0.6, 0) @ S(1.24, 1.18, 1.18), hcol, gloss=0.28, layer=flayer, surf=0.0)
+    Hs = H @ T(0, -0.03, 0) @ S(1.0, 0.99, 1.0)
     _hair(items, Hs, st)
     _hat(items, rend, Hs, st)
     if is_mask:  # full head cover with a dark visor slit and a small red camera light

@@ -37,7 +37,7 @@ from block_sets import PREFABS, SET_NAMES, build_set  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "fonts"
-CAPTION_FONT = "Poppins"
+CAPTION_FONT = "Fredoka Bold"
 OUT_W, OUT_H = 1080, 1920
 FPS = 30
 SR = 24000
@@ -897,10 +897,10 @@ def camera_for(seg, t, pos, b, plan_cast, extras=()):
         fov = 60
     elif kind == "back":
         eye = p + up * 6.2 * size - fwd(yaw) * 9.5 * size + right(yaw) * 1.3 * side
-        tgt = p + up * 2.6 * size + fwd(yaw) * 10
+        tgt = p + up * 2.6 * size + fwd(yaw) * 3.5 * size
     elif kind == "track":
-        eye = chest + right(yaw) * 8.0 * side + up * 1.0 + fwd(yaw) * 2.0
-        tgt = chest + fwd(yaw) * 1.5
+        eye = chest + (right(yaw) * 8.0 * side + up * 1.0 + fwd(yaw) * 2.0) * max(1.0, size)
+        tgt = chest + fwd(yaw) * 1.5 * max(1.0, size)
     elif kind == "orbit":
         a0 = yaw + 0.9 * side * (u - 0.5)
         eye = chest + fwd(a0) * 9.0 * size + up * 2.2
@@ -976,7 +976,7 @@ def camera_for(seg, t, pos, b, plan_cast, extras=()):
     # keep the camera inside the set
     x0, x1, y0, y1, z0, z1 = b.bounds
     dof = {"close": 1.3, "extreme": 1.5, "medium": 0.9, "low": 0.8, "high": 0.7, "two": 0.6, "over": 0.9, "full": 0.5,
-           "back": 0.7, "track": 0.6, "orbit": 0.8, "pov": 0.4, "at": 0.9}.get(kind, 0.25)
+           "back": 0.7, "track": 0.6, "orbit": 0.8, "pov": 0.4, "at": 0.9}.get(kind, 0.45)
     clamp = lambda e: np.array([min(max(e[0], x0), x1), min(max(e[1], y0), y1), min(max(e[2], z0), z1)])  # noqa: E731
     subjects = set(names[:1]) if kind == "over" else set(names) | ({main} if main else set())
     if kind == "over" and len(names) > 1:
@@ -1144,13 +1144,13 @@ def ass_time(t):
 def write_ass(path, timeline, total):
     cfg = load_cfg()
     y = int(cfg.get("caption_y", 1110))
-    fs = int(cfg.get("caption_size", 150))
+    fs = int(cfg.get("caption_size", 140))
     lines = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {OUT_W}", f"PlayResY: {OUT_H}", "WrapStyle: 2", "",
              "[V4+ Styles]",
              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
              "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
              "MarginR, MarginV, Encoding",
-             f"Style: W,{CAPTION_FONT},{fs},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,11,5,5,40,40,0,1",
+             f"Style: W,{CAPTION_FONT},{fs},&H0034DFFF,&H0034DFFF,&H001A1A1A,&H78000000,0,0,0,0,100,100,0,0,1,10,6,5,40,40,0,1",
              "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     words = []
     for b in timeline:
@@ -1180,7 +1180,7 @@ def write_ass(path, timeline, total):
         core = core.rstrip(",;:")
         n = len(core.rstrip(".!?…"))
         size = fs if n <= 8 else int(fs * 8.6 / n)
-        col = r"{\c&H0030D8FF&}" if emph else ""
+        col = r"{\c&H00FFFFFF&}" if emph else ""
         pop = r"{\fscx78\fscy78\t(0,80,\fscx104\fscy104)\t(80,140,\fscx100\fscy100)}"
         lines.append(f"Dialogue: 0,{ass_time(w['s'])},{ass_time(end)},W,,0,0,0,,{{\\pos(540,{y})\\fs{size}}}{pop}{col}{core}")
     Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -1493,11 +1493,12 @@ def cmd_stills(a):
     if not a.no_fix:
         fix_blank_shots(plans, stage)
     want = [int(x) - 1 for x in a.beats.split(",")] if a.beats else list(range(len(plans)))
-    times = []
+    times, beat_of = [], []
     for i in want:
         if 0 <= i < len(plans):
             for s in plans[i]["segs"]:
                 times.append(s["start"] + (s["end"] - s["start"]) * 0.6)
+                beat_of.append(i + 1)
     import pygame
     out_dir = Path(a.out or (Path(os.environ.get("CLIPKIT_WORK", Path.home() / "rawcut-work")) / "block_stills"))
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1505,7 +1506,8 @@ def cmd_stills(a):
     paths = []
     for t, buf in frames(story, plans, stage, total, FPS, only=times):
         arr = np.frombuffer(buf, np.uint8).reshape(rh, rw, 3)[::-1]
-        p = out_dir / f"{slug(story['title'])}_{t:06.2f}.png"
+        bn = beat_of[min(range(len(times)), key=lambda k: abs(times[k] - t))] if times else 0
+        p = out_dir / f"b{bn:02d}_{t:06.2f}.png"
         pygame.image.save(pygame.image.frombuffer(arr.tobytes(), (rw, rh), "RGB"), str(p))
         paths.append(str(p))
     print(json.dumps({"stills": paths, "duration": round(total, 1), "warnings": warns}, indent=1))

@@ -85,7 +85,7 @@
     "max_shot_seconds": 3.6,
     "max_crowd": 36,
     "music_gain": 0.28,
-    "caption_size": 150,
+    "caption_size": 140,
     "caption_y": 1110,
     "words": [
       340,

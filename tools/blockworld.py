@@ -302,10 +302,19 @@ void main(){
       float st = abs(fract(q.x * 4.2 + abs(fract(q.y * 5.0) - 0.5) * 0.9) - 0.5) * 2.0;
       float row = 0.5 + 0.5 * sin(q.y * 31.4);
       base *= 1.0 + k * (0.16 * (st - 0.5) + 0.05 * (row - 0.5) + 0.08 * g);
-    } else {
+    } else if (tex < 3.0) {
       float k = tex - 2.0;
       float strand = sin(q.x * 38.0 + sin(q.y * 6.0) * 2.0) * 0.5 + 0.5;
       base *= 1.0 + k * (0.24 * (strand - 0.5) + 0.06 * g);
+    } else {
+      // tiles: small square tiles with grout lines, laid in world space so they line up across parts
+      float k = tex - 3.0;
+      vec3 an = abs(n);
+      vec2 w = an.y > 0.5 ? v_world.xz : (an.x > 0.5 ? v_world.zy : v_world.xy);
+      vec2 f = abs(fract(w * 1.45) - 0.5);
+      float edge = smoothstep(0.40, 0.48, max(f.x, f.y));
+      float tg = hash(floor(vec3(w * 1.45, 7.0))) - 0.5;
+      base *= 1.0 - k * 0.32 * edge + 0.05 * tg;
     }
   }
   float temis = 0.0;
@@ -713,12 +722,12 @@ class Renderer:
 # sun_dir points from the sun toward the scene. Colours are linear-ish 0..1.
 
 LIGHTS = {
-    "day": dict(rim=(0.3, 0.33, 0.4), grade=(0.97, 0.97, 0.97), bloom=0.6, sun_dir=(-0.45, -0.62, -0.55), sun_col=(0.92, 0.87, 0.8), amb_sky=(0.42, 0.5, 0.64),
-                amb_gnd=(0.3, 0.27, 0.24), sky_top=(0.32, 0.55, 0.92), sky_bot=(0.75, 0.86, 0.97),
-                fog=(70, 320)),
-    "golden": dict(rim=(0.55, 0.35, 0.2), bloom=0.8, sun_dir=(-0.7, -0.33, -0.55), sun_col=(1.25, 0.88, 0.6), amb_sky=(0.42, 0.42, 0.55),
-                   amb_gnd=(0.32, 0.24, 0.2), sky_top=(0.36, 0.42, 0.72), sky_bot=(1.0, 0.7, 0.45),
-                   fog=(60, 300), grade=(1.03, 0.98, 0.93)),
+    "day": dict(rim=(0.32, 0.32, 0.36), grade=(1.03, 1.0, 0.95), bloom=0.95, sun_dir=(-0.45, -0.66, -0.55), sun_col=(1.02, 0.96, 0.86), amb_sky=(0.56, 0.6, 0.68),
+                amb_gnd=(0.38, 0.33, 0.28), sky_top=(0.45, 0.68, 0.95), sky_bot=(0.88, 0.93, 0.98),
+                fog=(70, 320), sat=1.22, shadow=0.6, dof=1.3),
+    "golden": dict(rim=(0.55, 0.38, 0.22), bloom=1.0, sun_dir=(-0.7, -0.38, -0.55), sun_col=(1.2, 0.92, 0.66), amb_sky=(0.5, 0.48, 0.56),
+                   amb_gnd=(0.4, 0.3, 0.24), sky_top=(0.42, 0.52, 0.82), sky_bot=(1.0, 0.78, 0.55),
+                   fog=(60, 300), grade=(1.05, 1.0, 0.92), sat=1.2, shadow=0.65, dof=1.3),
     "sunset": dict(rim=(0.6, 0.3, 0.25), bloom=0.9, sun_dir=(-0.8, -0.22, -0.5), sun_col=(1.3, 0.62, 0.38), amb_sky=(0.36, 0.3, 0.46),
                    amb_gnd=(0.26, 0.18, 0.18), sky_top=(0.2, 0.18, 0.42), sky_bot=(0.98, 0.48, 0.32),
                    fog=(50, 260)),
@@ -731,9 +740,9 @@ LIGHTS = {
     "night": dict(rim=(0.25, 0.35, 0.65), bloom=1.2, fill=0.55, sun_dir=(0.35, -0.7, -0.4), sun_col=(0.3, 0.36, 0.55), amb_sky=(0.13, 0.16, 0.28),
                   amb_gnd=(0.06, 0.06, 0.09), sky_top=(0.02, 0.03, 0.09), sky_bot=(0.08, 0.1, 0.2),
                   fog=(40, 200), stars=1.0, vignette=0.5),
-    "indoor": dict(rim=(0.28, 0.24, 0.2), sun_dir=(-0.35, -0.8, -0.45), sun_col=(0.85, 0.78, 0.66), amb_sky=(0.45, 0.43, 0.42),
-                   amb_gnd=(0.27, 0.24, 0.22), sky_top=(0.2, 0.2, 0.22), sky_bot=(0.3, 0.29, 0.28),
-                   fog=(60, 220), shadow=0.6),
+    "indoor": dict(rim=(0.3, 0.27, 0.24), sun_dir=(-0.35, -0.8, -0.45), sun_col=(0.92, 0.86, 0.76), amb_sky=(0.56, 0.54, 0.52),
+                   amb_gnd=(0.34, 0.3, 0.27), sky_top=(0.24, 0.24, 0.26), sky_bot=(0.34, 0.33, 0.32),
+                   fog=(60, 220), shadow=0.5, sat=1.15, bloom=0.9, dof=1.2),
     "indoor_dark": dict(rim=(0.3, 0.38, 0.6), bloom=1.2, fill=0.5, sun_dir=(-0.3, -0.85, -0.4), sun_col=(0.5, 0.52, 0.6), amb_sky=(0.26, 0.27, 0.32),
                         amb_gnd=(0.11, 0.11, 0.13), sky_top=(0.04, 0.04, 0.06), sky_bot=(0.07, 0.07, 0.1),
                         fog=(25, 120), fog_col=(0.04, 0.04, 0.06), vignette=0.6, shadow=0.7),
