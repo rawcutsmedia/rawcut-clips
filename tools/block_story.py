@@ -1078,16 +1078,22 @@ def camera_for(seg, t, pos, b, plan_cast, extras=()):
         c, s_ = math.cos(ang), math.sin(ang)
         return tgt + np.array([v0[0] * c + v0[2] * s_, v0[1], -v0[0] * s_ + v0[2] * c])
 
-    if "turn" not in seg:  # once per shot: swing around the subject until the view is clear
-        seg["turn"] = 0.0
+    if "turn" not in seg:  # once per shot: swing around the subject (and come closer) until the view is clear
+        seg["turn"], seg["near"] = 0.0, 1.0
         if kind not in ("pov", "up", "top"):
-            for ang in (0.0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6, 2.4, -2.4):
-                cand = clamp(swing(eye, ang))
-                if np.linalg.norm(cand - tgt) > 0.72 * want and not clear_fraction(b, cand, tgt, others):
-                    seg["turn"] = ang
+            done = False
+            for near in (1.0, 0.8, 0.65):
+                for ang in (0.0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6, 2.4, -2.4):
+                    cand = clamp(tgt + (swing(eye, ang) - tgt) * near)
+                    if np.linalg.norm(cand - tgt) > 0.6 * want and not clear_fraction(b, cand, tgt, others):
+                        seg["turn"], seg["near"], done = ang, near, True
+                        break
+                if done:
                     break
     if seg["turn"]:
         eye = swing(eye, seg["turn"])
+    if seg.get("near", 1.0) != 1.0:
+        eye = tgt + (eye - tgt) * seg["near"]
     eye = clamp(eye)
     if kind not in ("pov", "up", "top") and np.linalg.norm(eye - tgt) < 0.55 * want:
         # a wall or the set edge is too close (often a character walking toward us): look from elsewhere
