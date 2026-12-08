@@ -1,0 +1,30 @@
+{
+  "title": "The machine built my robot from everything I lost",
+  "campaign": "block-stories",
+  "kind": "blockstory",
+  "story": "stories3d/2026-12-08/02.json",
+  "hook": "on your twelfth birthday, the Lost and Found Machine builds you a robot out of everything you've ever lost.",
+  "theme": "lost-robot",
+  "mood": "wholesome",
+  "premise": "At twelve a machine builds your robot from everything you've lost; Max's clumsy sock robot is built around his late grandpa's watch.",
+  "duration": 115.25,
+  "words": 398,
+  "beats": 31,
+  "sets": [
+    "home",
+    "lab",
+    "park"
+  ],
+  "series": null,
+  "part": null,
+  "caption_hint": "My robot is made of 300 socks \ud83e\udde6",
+  "topic_tag": "#wholesome",
+  "transcript": "on your twelfth birthday, the Lost and Found Machine builds you a robot out of everything you've ever lost. Every sock. Every toy. Every pencil that rolled under the fridge. It all comes back. As a best friend. Jace lost a gold watch, two phones and a drone. His robot can fly. I'm Max. On my birthday, I stood in front of the machine with my whole class watching. The lights flashed. The machine shook. And out walked... a robot made of socks. Three hundred left socks. A toy car for a foot. A red balloon for a head. Everyone laughed. Jace laughed so hard his robot had to hold him up. I named him Bolt. Bolt can't fly. Bolt can't lift things. Bolt can fall down stairs. Very well. But Bolt did one weird thing. Every Sunday, at exactly eight, he walked into the kitchen and said, Time for pancakes, champ. I can't make pancakes. Neither can Bolt. He just stood there. Every single Sunday. Then came the Robot Race. Winner gets their name carved on the statue in the park. Jace's robot flew. Other robots rolled, jumped and zoomed off. Bolt took one step, tripped on his own sock, and fell flat on his face. I sat down next to him in the dirt. I wasn't even mad. I was just tired of being the sock kid. And that's when Bolt's chest popped open, and something rolled out. A gold watch. Old and scratched. On the back it said: To my champ. Love, Grandpa. Grandpa gave me that watch the summer before he passed away. I lost it a week later. Grandpa made pancakes every Sunday. At eight. And he always said the same thing. Time for pancakes, champ. Bolt wasn't broken. He was built around the one thing I missed the most. I put the watch back in his chest, stood him up, and whispered: let's just finish. We didn't win. We came in last. By a lot. But the whole crowd stood up and clapped for the sock robot. Even Jace. Now every Sunday at eight, Bolt and I make pancakes. They're terrible. Mom eats them anyway. Delicious. Really. Crunchy is a texture. But last Sunday, Bolt said something new. Something Grandpa only ever said to Mom. Tell your mother she still owes me five dollars. Mom dropped her fork. Because in this town,",
+  "ai_generated": true,
+  "render_minutes": 6.4,
+  "shots_fixed": 4,
+  "media_path": "media/2026-12-08/the-machine-built-my-robot-from-everything-i-lost.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-12-08/the-machine-built-my-robot-from-everything-i-lost.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-12-08T06:08:27-05:00"
+}
