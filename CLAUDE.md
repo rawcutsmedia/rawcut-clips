@@ -54,7 +54,9 @@ Goal: keep at least `factory.min_queue_days` × `clips_per_day` videos in `queue
 
 ### Block story factory (while `block-stories` is active)
 B1. Set up: `pip install -q --break-system-packages moderngl glcontext pygame-ce numpy scipy
-    imageio-ffmpeg soundfile sherpa-onnx kokoro-onnx==0.6.1` and `export CLIPKIT_WORK=$HOME/rawcut-work`.
+    imageio-ffmpeg soundfile sherpa-onnx kokoro-onnx==0.6.1`, then (the renderer needs Mesa's EGL, which a
+    fresh workspace lacks) `ldconfig -p | grep -q libEGL.so.1 || (apt-get update -qq && apt-get install -y -qq
+    libegl1 libegl-mesa0 libgl1-mesa-dri)` (with `sudo` if not root), and `export CLIPKIT_WORK=$HOME/rawcut-work`.
     (sherpa-onnx is the speech recogniser that checks every narrated line and re-records slurred ones;
     its model downloads from GitHub once.)
     The renderer draws with the workspace's software OpenGL (Mesa llvmpipe, no GPU). Check it with
