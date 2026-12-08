@@ -426,7 +426,7 @@
    "say": "Then I walked past Pell's old shop. Every mirror inside was dark. Except one.",
    "set": "shop",
    "cast": [
-    "owen@aisle nervous"
+    "owen@center nervous"
    ],
    "shot": "medium:owen",
    "fx": [
@@ -437,7 +437,7 @@
   {
    "say": "In it, a pair of sunglasses was floating. *Waving.* One second early.",
    "cast": [
-    "pell_glass@-6,-7 wave glow y:1"
+    "pell_glass@0,1 wave glow"
    ],
    "shot": "close:pell_glass",
    "fx": [
@@ -449,7 +449,7 @@
   {
    "say": "Because in this town,",
    "cast": [
-    "owen@aisle scared"
+    "owen@center scared"
    ],
    "shot": "close:owen",
    "music": "stop"
