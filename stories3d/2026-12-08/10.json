@@ -1,0 +1,350 @@
+{
+ "title": "Everyone wears how many hugs they need today",
+ "premise": "Everyone's chest shows how many hugs they need that day; Benny's own number is always zero and he thinks nobody needs him, until he lifts the grumpy crossing guard's scarf and finds a 1 that has always been his.",
+ "theme": "hug-number",
+ "mood": "wholesome",
+ "topic_tag": "#wholesome",
+ "caption": "Your shirt says how many hugs you need today 🤗",
+ "cast": {
+  "benny": {
+   "skin": "#f5c542",
+   "shirt": "#f6e58d",
+   "pants": "#30336b",
+   "hair": "mohawk",
+   "hair_color": "#e17055",
+   "size": 0.72,
+   "outfit": "tee",
+   "shirt_text": "0"
+  },
+  "benny_one": {
+   "skin": "#f5c542",
+   "shirt": "#f6e58d",
+   "pants": "#30336b",
+   "hair": "mohawk",
+   "hair_color": "#e17055",
+   "size": 0.72,
+   "outfit": "tee",
+   "shirt_text": "1"
+  },
+  "ott": {
+   "skin": "#c68642",
+   "shirt": "#f0932b",
+   "pants": "#2d3436",
+   "hair": "none",
+   "hat": "cap",
+   "hat_color": "#f0932b",
+   "outfit": "uniform",
+   "accent": "#ffffff",
+   "extra": [
+    "beard",
+    "badge"
+   ],
+   "voice": "am_onyx",
+   "speed": 0.9
+  },
+  "ott_one": {
+   "skin": "#c68642",
+   "shirt": "#f0932b",
+   "pants": "#2d3436",
+   "hair": "none",
+   "hat": "cap",
+   "hat_color": "#f0932b",
+   "outfit": "uniform",
+   "accent": "#ffffff",
+   "extra": [
+    "beard"
+   ],
+   "shirt_text": "1",
+   "voice": "am_onyx",
+   "speed": 0.9
+  },
+  "teacher": {
+   "skin": "#f1c27d",
+   "shirt": "#6ab04c",
+   "pants": "#535c68",
+   "hair": "bun",
+   "hair_color": "#7b5a3a",
+   "outfit": "sweater",
+   "shirt_text": "7",
+   "extra": [
+    "glasses"
+   ],
+   "voice": "af_bella"
+  },
+  "kid": {
+   "skin": "#8d5524",
+   "shirt": "#22a6b3",
+   "pants": "#130f40",
+   "hair": "afro",
+   "hair_color": "#1a1a1a",
+   "size": 0.7,
+   "outfit": "hoodie",
+   "shirt_text": "3",
+   "voice": "am_echo"
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "day"
+  },
+  "street_gold": {
+   "prefab": "street",
+   "time": "golden"
+  },
+  "school": {
+   "prefab": "classroom",
+   "time": "indoor",
+   "board": "HUG DAY?"
+  },
+  "park": {
+   "prefab": "park",
+   "time": "overcast"
+  },
+  "room": {
+   "prefab": "room",
+   "time": "night",
+   "wall": "#f8c291"
+  }
+ },
+ "beats": [
+  {
+   "say": "every morning, a number shows up on your shirt. It's how many *hugs* you need today.",
+   "set": "street",
+   "cast": [
+    "crowd:14@center idle happy shirts:numbers"
+   ],
+   "shot": "crowd",
+   "sfx": "pop"
+  },
+  {
+   "say": "Bad day? Maybe a nine. Great day? Maybe a one. And people are good about it. You see a number, you help.",
+   "cast": [
+    "teacher@left smile",
+    "kid@right happy"
+   ],
+   "shot": "two:teacher,kid"
+  },
+  {
+   "say": "My teacher was a seven on test day. We got her to zero before lunch.",
+   "set": "school",
+   "cast": [
+    "teacher@teacher laugh",
+    "kid@desk1 cheer"
+   ],
+   "shot": "medium:teacher",
+   "fx": [
+    "hearts"
+   ]
+  },
+  {
+   "say": "I'm Benny. I'm ten. And my number has *always* been zero.",
+   "set": "street",
+   "cast": [
+    "benny@center shrug neutral"
+   ],
+   "shot": "close:benny",
+   "music": "down"
+  },
+  {
+   "say": "Zero hugs needed. Every day. People say I'm lucky. But mostly it feels like nobody needs *me* either.",
+   "cast": [
+    "benny@center sad"
+   ],
+   "shot": "high:benny"
+  },
+  {
+   "say": "And then there's Mister Ott. The crossing guard. The grumpiest man in town.",
+   "cast": [
+    "ott@road idle angry"
+   ],
+   "shot": "low:ott",
+   "sfx": "thud"
+  },
+  {
+   "say": "He wears a big orange scarf up to his chin. Summer, winter, always. Nobody has ever seen his number.",
+   "cast": [
+    "ott@road idle suspicious"
+   ],
+   "shot": "close:ott"
+  },
+  {
+   "line": "Walk. Don't run. Next.",
+   "who": "ott",
+   "cast": [
+    "ott@road point angry",
+    "kid@left walk>right nervous"
+   ],
+   "shot": "close:ott"
+  },
+  {
+   "say": "But every morning, he waits for me. And we do our high five. It's the only time he ever smiles.",
+   "cast": [
+    "ott@road smile",
+    "benny@left wave happy"
+   ],
+   "shot": "two:ott,benny",
+   "music": "up"
+  },
+  {
+   "say": "So I made a plan. If I couldn't need hugs, I'd *give* them. To everyone.",
+   "set": "school",
+   "cast": [
+    "benny@center determined"
+   ],
+   "shot": "close:benny",
+   "music": "up"
+  },
+  {
+   "say": "The lunch lady. A *three*. Done. The mailman. A five. Done. The kid who lost his dog. Fourteen. Took all recess.",
+   "set": "park",
+   "cast": [
+    "benny@center cheer happy",
+    "kid@left cry"
+   ],
+   "shot": "two:benny,kid",
+   "fx": [
+    "hearts"
+   ]
+  },
+  {
+   "line": "Thanks, Benny. I'm at zero now. You're like a superhero.",
+   "who": "kid",
+   "cast": [
+    "kid@left smile"
+   ],
+   "shot": "close:kid"
+  },
+  {
+   "say": "By Friday, almost the whole town was at zero. Except one person.",
+   "set": "street_gold",
+   "cast": [
+    "ott@road idle sad"
+   ],
+   "shot": "wide",
+   "music": "down"
+  },
+  {
+   "say": "That morning, Mister Ott wasn't at the crossing. First time in *years*.",
+   "cast": [
+    "benny@center worried look_around"
+   ],
+   "shot": "medium:benny",
+   "music": "down"
+  },
+  {
+   "say": "I found him on a bench in the park. Alone. Scarf pulled up to his nose.",
+   "set": "park",
+   "cast": [
+    "ott@bench sit sad"
+   ],
+   "shot": "medium:ott"
+  },
+  {
+   "line": "Go to school, kid. I'm fine. I don't need anything.",
+   "who": "ott",
+   "cast": [
+    "ott@bench sit talk sad",
+    "benny@center worried"
+   ],
+   "shot": "close:ott"
+  },
+  {
+   "say": "But he wasn't fine. So I reached up, and gently pulled down his scarf.",
+   "cast": [
+    "benny@center grab nervous",
+    "ott@bench sit surprised"
+   ],
+   "shot": "two:benny,ott",
+   "music": "stop"
+  },
+  {
+   "say": "His number was a *one*.",
+   "cast": [
+    "ott_one@bench sit sad"
+   ],
+   "shot": "close:ott_one",
+   "fx": [
+    "glow"
+   ],
+   "sfx": "magic"
+  },
+  {
+   "say": "Just one. Every single day. Hidden for years.",
+   "cast": [
+    "ott_one@bench sit sad"
+   ],
+   "shot": "medium:ott_one"
+  },
+  {
+   "line": "Your high five. That's my one, Benny. It always has been.",
+   "who": "ott_one",
+   "cast": [
+    "ott_one@bench sit cry"
+   ],
+   "shot": "close:ott_one",
+   "music": "down"
+  },
+  {
+   "say": "Every morning, I'd been the hug he needed. And I never even knew.",
+   "cast": [
+    "benny@center cry"
+   ],
+   "shot": "close:benny"
+  },
+  {
+   "say": "And yesterday I didn't show up, because I was busy hugging everyone *else*.",
+   "cast": [
+    "benny@center sad"
+   ],
+   "shot": "high:benny"
+  },
+  {
+   "say": "So I gave him a real hug. Not a high five. The biggest one I had.",
+   "cast": [
+    "benny@bench_l cheer happy",
+    "ott_one@bench sit cry"
+   ],
+   "shot": "two:benny,ott_one",
+   "fx": [
+    "hearts",
+    "sparkle"
+   ],
+   "music": "up"
+  },
+  {
+   "say": "His one went to zero. And Mister Ott laughed. Out loud. In public.",
+   "cast": [
+    "ott@bench sit laugh"
+   ],
+   "shot": "close:ott",
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "That night, I looked down at my shirt. For the first time ever, it wasn't zero.",
+   "set": "room",
+   "cast": [
+    "benny_one@center shocked"
+   ],
+   "shot": "close:benny_one",
+   "music": "stop"
+  },
+  {
+   "say": "It was a *one*. And the doorbell was already ringing.",
+   "cast": [
+    "benny_one@center surprised"
+   ],
+   "shot": "extreme:benny_one",
+   "sfx": "ding",
+   "music": "stop"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "benny_one@center smile"
+   ],
+   "shot": "close:benny_one",
+   "music": "stop"
+  }
+ ]
+}

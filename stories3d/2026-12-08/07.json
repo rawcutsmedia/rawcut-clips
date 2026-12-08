@@ -1,0 +1,383 @@
+{
+ "title": "My brother let go of my balloon",
+ "premise": "Every kid's name-balloon is held by someone who loves them, or the kid fades gray; Leo's balloon drifts home after his brother moves away, but Sam tied it to his own balloon with his double knot because he is coming home.",
+ "theme": "name-balloon",
+ "mood": "sad",
+ "topic_tag": "#sad",
+ "caption": "If nobody holds your balloon, you fade. 🎈",
+ "cast": {
+  "leo": {
+   "skin": "#f5c542",
+   "shirt": "#e84393",
+   "pants": "#1f3a60",
+   "hair": "curly",
+   "hair_color": "#c0392b",
+   "size": 0.7,
+   "outfit": "tee"
+  },
+  "leo_gray": {
+   "skin": "#b8b8b8",
+   "shirt": "#8f8f8f",
+   "pants": "#5f5f5f",
+   "hair": "curly",
+   "hair_color": "#777777",
+   "size": 0.7,
+   "outfit": "tee"
+  },
+  "sam": {
+   "skin": "#f5c542",
+   "shirt": "#27ae60",
+   "pants": "#2c3e50",
+   "hair": "swoop",
+   "hair_color": "#c0392b",
+   "size": 0.95,
+   "outfit": "jacket",
+   "accent": "#f1c40f",
+   "extra": [
+    "backpack"
+   ],
+   "voice": "am_liam"
+  },
+  "mom": {
+   "skin": "#f5c542",
+   "shirt": "#f39c12",
+   "pants": "#2f5fa8",
+   "hair": "bun",
+   "hair_color": "#c0392b",
+   "outfit": "sweater",
+   "voice": "af_heart"
+  },
+  "ivy": {
+   "skin": "#8d5524",
+   "shirt": "#00b894",
+   "pants": "#2d3436",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 0.7,
+   "outfit": "hoodie",
+   "voice": "af_nicole"
+  }
+ },
+ "sets": {
+  "park": {
+   "prefab": "park",
+   "time": "day",
+   "props": [
+    {
+     "type": "orb",
+     "at": "-3,0",
+     "y": 7,
+     "size": 0.9,
+     "color": "#e84393"
+    },
+    {
+     "type": "orb",
+     "at": "3,-2",
+     "y": 7,
+     "size": 0.9,
+     "color": "#3498db"
+    },
+    {
+     "type": "orb",
+     "at": "0,-6",
+     "y": 8,
+     "size": 0.9,
+     "color": "#f1c40f"
+    }
+   ]
+  },
+  "park_gray": {
+   "prefab": "park",
+   "time": "overcast"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "bedroom": {
+   "prefab": "room",
+   "time": "overcast",
+   "wall": "#a7b6c4"
+  },
+  "sky": {
+   "prefab": "sky_island",
+   "time": "golden",
+   "props": [
+    {
+     "type": "orb",
+     "at": "center",
+     "y": 6,
+     "size": 1.0,
+     "color": "#e84393"
+    },
+    {
+     "type": "orb",
+     "at": "1.6,0",
+     "y": 6.4,
+     "size": 1.0,
+     "color": "#27ae60"
+    }
+   ]
+  },
+  "station": {
+   "prefab": "street",
+   "time": "sunset"
+  }
+ },
+ "beats": [
+  {
+   "say": "every kid gets a balloon the day they're born. Your name is written on it. And *somebody* has to hold it.",
+   "set": "park",
+   "cast": [
+    "crowd:12@center hold happy"
+   ],
+   "shot": "wide",
+   "sfx": "pop"
+  },
+  {
+   "say": "Moms hold them. Grandmas. Best friends. As long as someone holds your balloon, you'll never feel alone.",
+   "cast": [
+    "mom@left hold smile",
+    "ivy@right hold happy"
+   ],
+   "shot": "two:mom,ivy"
+  },
+  {
+   "say": "But if nobody holds it, you start to *fade*. Gray. A little more every day.",
+   "set": "park_gray",
+   "cast": [
+    "crowd:8@center sad"
+   ],
+   "shot": "wide",
+   "music": "down"
+  },
+  {
+   "say": "I'm Leo. I'm nine. And my balloon was always held by my big brother, Sam.",
+   "set": "home",
+   "cast": [
+    "leo@left happy",
+    "sam@right hold smile"
+   ],
+   "shot": "two:leo,sam",
+   "music": "up"
+  },
+  {
+   "say": "Sam ties *everything* with a double knot. Shoelaces. Kites. My balloon string. Twice, every time.",
+   "cast": [
+    "sam@right hold grin"
+   ],
+   "shot": "close:sam"
+  },
+  {
+   "line": "Double knot, Leo. That way it never comes loose.",
+   "who": "sam",
+   "cast": [
+    "sam@right talk smile"
+   ],
+   "shot": "close:sam"
+  },
+  {
+   "say": "Then Sam turned eighteen. And he moved to the big city. Four hours away.",
+   "set": "station",
+   "cast": [
+    "sam@center wave sad",
+    "leo@left sad"
+   ],
+   "shot": "wide",
+   "music": "down"
+  },
+  {
+   "say": "He took my balloon with him. He promised he'd hold it every day.",
+   "cast": [
+    "sam@center hold sad",
+    "leo@left cry"
+   ],
+   "shot": "close:leo"
+  },
+  {
+   "say": "And for a while, I didn't fade at all. Not even a little.",
+   "set": "bedroom",
+   "cast": [
+    "leo@bed sit smile"
+   ],
+   "shot": "medium:leo"
+  },
+  {
+   "say": "Then one morning, I looked out my window. And there it was. My balloon. *Floating home*.",
+   "cast": [
+    "leo@window shocked yaw:3.14"
+   ],
+   "shot": "back:leo",
+   "music": "stop"
+  },
+  {
+   "say": "Nobody was holding it.",
+   "cast": [
+    "leo@bedside sad"
+   ],
+   "shot": "close:leo",
+   "music": "stop"
+  },
+  {
+   "say": "Sam had *let go*.",
+   "cast": [
+    "leo@bedside cry"
+   ],
+   "shot": "extreme:leo",
+   "music": "down"
+  },
+  {
+   "say": "By lunch, my hands were gray. By dinner, my hair was too.",
+   "set": "home",
+   "cast": [
+    "leo_gray@left sad"
+   ],
+   "shot": "close:leo_gray",
+   "fx": [
+    "dark"
+   ]
+  },
+  {
+   "line": "Leo, your color... Honey, what happened?",
+   "who": "mom",
+   "cast": [
+    "mom@right worried",
+    "leo_gray@left sad"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "I couldn't say it out loud. That my brother forgot me.",
+   "cast": [
+    "leo_gray@left cry"
+   ],
+   "shot": "high:leo_gray"
+  },
+  {
+   "say": "My friend Ivy tried to hold it for me. But the string slid right through her fingers.",
+   "set": "park_gray",
+   "cast": [
+    "ivy@right grab worried",
+    "leo_gray@left sad"
+   ],
+   "shot": "two:ivy,leo_gray"
+  },
+  {
+   "say": "It only stays with someone who's *chosen*. And I hadn't been chosen anymore.",
+   "cast": [
+    "leo_gray@left sit sad"
+   ],
+   "shot": "high:leo_gray",
+   "music": "down"
+  },
+  {
+   "say": "So I followed it. All the way to the edge of town. Grayer every step.",
+   "set": "station",
+   "cast": [
+    "leo_gray@left walk>center sad"
+   ],
+   "shot": "track:leo_gray",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "It finally caught on a fence by the bus stop. I grabbed the string.",
+   "cast": [
+    "leo_gray@center grab sad"
+   ],
+   "shot": "close:leo_gray"
+  },
+  {
+   "say": "And that's when I saw the *knot*.",
+   "cast": [
+    "leo_gray@center shocked"
+   ],
+   "shot": "extreme:leo_gray",
+   "music": "stop"
+  },
+  {
+   "say": "A double knot. Tying my string to a second balloon. A green one. With *Sam's* name on it.",
+   "set": "sky",
+   "cast": [],
+   "shot": "up",
+   "fx": [
+    "glow"
+   ],
+   "sfx": "magic"
+  },
+  {
+   "say": "He didn't let go of me. He tied us together. So we'd find each other.",
+   "set": "station",
+   "cast": [
+    "leo_gray@center cry"
+   ],
+   "shot": "close:leo_gray",
+   "music": "up"
+  },
+  {
+   "say": "Then the bus doors opened.",
+   "cast": [
+    "leo_gray@center shocked"
+   ],
+   "shot": "wide",
+   "sfx": "door"
+  },
+  {
+   "line": "Hey, buddy. I'm coming home. For good.",
+   "who": "sam",
+   "cast": [
+    "sam@right talk happy",
+    "leo_gray@center cry"
+   ],
+   "shot": "close:sam"
+  },
+  {
+   "say": "I hugged him so hard we both fell over. And my color came back. All at once.",
+   "cast": [
+    "leo@center cheer happy",
+    "sam@right laugh"
+   ],
+   "shot": "two:leo,sam",
+   "fx": [
+    "sparkle",
+    "hearts"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "Now our balloons float over the house together. Double knotted. Forever.",
+   "set": "sky",
+   "cast": [],
+   "shot": "up",
+   "fx": [
+    "glow"
+   ],
+   "music": "down"
+  },
+  {
+   "say": "But last night, I noticed a *third* string tied to them. A tiny balloon.",
+   "set": "bedroom",
+   "cast": [
+    "leo@window suspicious yaw:3.14"
+   ],
+   "shot": "back:leo",
+   "music": "stop"
+  },
+  {
+   "say": "It doesn't have a name on it yet.",
+   "cast": [
+    "leo@bedside shocked"
+   ],
+   "shot": "close:leo",
+   "sfx": "heartbeat",
+   "music": "stop"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "leo@bedside shocked"
+   ],
+   "shot": "close:leo",
+   "music": "stop"
+  }
+ ]
+}

@@ -1,0 +1,375 @@
+{
+ "title": "It's against the law to whistle after dark",
+ "premise": "Whistling after dark is illegal because something in the forest whistles back; Cole follows the answering tune and finds it's the mayor's lost twin brother, who can whistle when the mayor never could.",
+ "theme": "whistle-law",
+ "mood": "mystery",
+ "topic_tag": "#mystery",
+ "caption": "Never whistle after dark here. Something answers.",
+ "cast": {
+  "cole": {
+   "skin": "#f1c27d",
+   "shirt": "#16a085",
+   "pants": "#2d3436",
+   "hair": "short",
+   "hair_color": "#3d2314",
+   "size": 0.82,
+   "outfit": "jacket",
+   "accent": "#fdcb6e"
+  },
+  "pip": {
+   "skin": "#f1c27d",
+   "shirt": "#fd79a8",
+   "pants": "#6c5ce7",
+   "hair": "bun",
+   "hair_color": "#3d2314",
+   "size": 0.6,
+   "outfit": "sweater",
+   "voice": "af_sky"
+  },
+  "mayor": {
+   "skin": "#e0ac69",
+   "shirt": "#2d3436",
+   "pants": "#2d3436",
+   "hair": "short",
+   "hair_color": "#888888",
+   "outfit": "suit",
+   "accent": "#d63031",
+   "extra": [
+    "tie"
+   ],
+   "voice": "am_michael"
+  },
+  "stranger": {
+   "skin": "#e0ac69",
+   "shirt": "#3b5b3b",
+   "pants": "#4a3b2a",
+   "hair": "long",
+   "hair_color": "#888888",
+   "outfit": "jacket",
+   "accent": "#6b8e23",
+   "extra": [
+    "beard"
+   ],
+   "voice": "am_fenrir",
+   "speed": 0.9
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "night"
+  },
+  "street_day": {
+   "prefab": "street",
+   "time": "day"
+  },
+  "square": {
+   "prefab": "town_square",
+   "time": "day",
+   "props": [
+    {
+     "type": "sign",
+     "at": "-6,2",
+     "text": "NO WHISTLING AFTER DARK",
+     "color": "#d63031"
+    }
+   ]
+  },
+  "bedroom": {
+   "prefab": "room",
+   "time": "night",
+   "wall": "#6c7a89"
+  },
+  "forest": {
+   "prefab": "forest",
+   "time": "night"
+  },
+  "cabin": {
+   "prefab": "snow",
+   "time": "night"
+  }
+ },
+ "beats": [
+  {
+   "say": "whistling after dark is *against the law*. Not singing. Not humming. Just whistling.",
+   "set": "square",
+   "cast": [
+    "crowd:10@center idle neutral"
+   ],
+   "shot": "wide",
+   "sfx": "bell"
+  },
+  {
+   "say": "There are signs everywhere. Fines. Even the birds seem to go quiet at sunset.",
+   "cast": [
+    "crowd:10@center look_around nervous"
+   ],
+   "shot": "at:-6,2",
+   "music": "down"
+  },
+  {
+   "say": "Because if you whistle at night, something in the forest *whistles back*. The same tune. Note for note.",
+   "set": "forest",
+   "cast": [],
+   "shot": "wide",
+   "fx": [
+    "dark"
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "Our mayor made the law thirty years ago. Funny thing is, he can't whistle at all. Never could. People tease him about it.",
+   "set": "square",
+   "cast": [
+    "mayor@center shrug smile"
+   ],
+   "shot": "close:mayor"
+  },
+  {
+   "say": "I'm Cole. I'm twelve. And last night my little cousin Pip broke the law.",
+   "set": "bedroom",
+   "cast": [
+    "cole@bed sit worried",
+    "pip@center happy"
+   ],
+   "shot": [
+    "medium:pip",
+    "close:cole"
+   ],
+   "music": "down"
+  },
+  {
+   "say": "She opened the window and whistled a little song she made up. Five notes.",
+   "cast": [
+    "pip@center talk happy yaw:3.14"
+   ],
+   "shot": "back:pip",
+   "sfx": "magic"
+  },
+  {
+   "say": "And from the dark trees, something whistled it right back. *Perfectly*.",
+   "cast": [
+    "pip@center scared",
+    "cole@bed shocked"
+   ],
+   "shot": "close:pip",
+   "fx": [
+    "dark"
+   ],
+   "music": "stop"
+  },
+  {
+   "line": "Cole... it knows my song.",
+   "who": "pip",
+   "cast": [
+    "pip@center talk scared"
+   ],
+   "shot": "close:pip"
+  },
+  {
+   "say": "The next night, the whistle was closer. The night after that, it was in our *street*.",
+   "set": "street",
+   "cast": [
+    "cole@door scared"
+   ],
+   "shot": "back:cole",
+   "fx": [
+    "dark"
+   ],
+   "sfx": "footsteps"
+  },
+  {
+   "say": "Grown-ups locked their doors. The mayor went pale. Paler than anyone.",
+   "set": "street_day",
+   "cast": [
+    "mayor@center scared",
+    "crowd:8@back worried"
+   ],
+   "shot": "close:mayor"
+  },
+  {
+   "line": "Nobody goes near that forest. Nobody. Do you hear me?",
+   "who": "mayor",
+   "cast": [
+    "mayor@center point angry"
+   ],
+   "shot": "low:mayor"
+  },
+  {
+   "say": "But I noticed something. The whistle never sounded angry. It sounded... *lonely*.",
+   "set": "bedroom",
+   "cast": [
+    "cole@center think"
+   ],
+   "shot": "close:cole",
+   "music": "down"
+  },
+  {
+   "say": "So the next night, I grabbed a flashlight and went in. Whistling Pip's song as I walked.",
+   "set": "forest",
+   "cast": [
+    "cole@front sneak>center nervous hold:flashlight"
+   ],
+   "shot": [
+    "wide",
+    "close:cole"
+   ],
+   "fx": [
+    "dark"
+   ],
+   "sfx": "footsteps"
+  },
+  {
+   "say": "It answered every time. Left. Right. Deeper. Until I saw a light. A tiny cabin.",
+   "set": "cabin",
+   "cast": [
+    "cole@front hold:flashlight scared"
+   ],
+   "shot": "back:cole",
+   "fx": [
+    "dark"
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "A man stepped out. Long gray hair. A big beard.",
+   "cast": [
+    "stranger@cabin idle neutral",
+    "cole@front scared"
+   ],
+   "shot": "low:stranger",
+   "music": "stop"
+  },
+  {
+   "say": "And his face. It was the *mayor's* face.",
+   "cast": [
+    "stranger@cabin idle sad"
+   ],
+   "shot": "close:stranger",
+   "fx": [
+    "flash"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "line": "Thirty years I've been whistling. Hoping my brother would whistle back.",
+   "who": "stranger",
+   "cast": [
+    "stranger@cabin talk sad"
+   ],
+   "shot": "close:stranger"
+  },
+  {
+   "say": "The mayor had a *twin*. He got lost in this forest when they were kids. They used to find each other by whistling.",
+   "cast": [
+    "stranger@cabin sad",
+    "cole@front surprised"
+   ],
+   "shot": "two:stranger,cole",
+   "music": "down"
+  },
+  {
+   "say": "But the mayor never learned how. So he couldn't answer. And he made the law so he'd never have to hear it.",
+   "cast": [
+    "cole@front sad"
+   ],
+   "shot": "close:cole"
+  },
+  {
+   "say": "I walked the man back to town. Right into the square. In the middle of the night.",
+   "set": "street",
+   "cast": [
+    "cole@left walk>center determined",
+    "stranger@right walk>center nervous"
+   ],
+   "shot": "two:cole,stranger",
+   "music": "up"
+  },
+  {
+   "say": "The mayor opened his door. And he froze.",
+   "cast": [
+    "mayor@left shocked",
+    "stranger@right sad"
+   ],
+   "shot": "two:mayor,stranger",
+   "music": "stop"
+  },
+  {
+   "say": "Then he puckered his lips. And for the first time in his life... he *whistled*.",
+   "cast": [
+    "mayor@left talk cry",
+    "stranger@right surprised"
+   ],
+   "shot": "close:mayor",
+   "sfx": "magic"
+  },
+  {
+   "say": "Badly. Really badly. But his brother hugged him anyway.",
+   "cast": [
+    "mayor@left cry",
+    "stranger@right laugh"
+   ],
+   "shot": "two:mayor,stranger",
+   "fx": [
+    "hearts"
+   ],
+   "music": "up"
+  },
+  {
+   "say": "The next morning, the signs came down. Now the whole town whistles at night. Even Pip.",
+   "set": "square",
+   "cast": [
+    "pip@center cheer happy",
+    "crowd:12@back dance happy"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "But last night, Pip whistled her five notes out the window again. And something answered.",
+   "set": "bedroom",
+   "cast": [
+    "pip@center happy yaw:3.14",
+    "cole@bed smile"
+   ],
+   "shot": "back:pip",
+   "music": "down"
+  },
+  {
+   "say": "From the forest. With a *sixth* note. One she never wrote.",
+   "cast": [
+    "cole@bed shocked",
+    "pip@center scared"
+   ],
+   "shot": "close:cole",
+   "fx": [
+    "dark"
+   ],
+   "sfx": "heartbeat",
+   "music": "stop"
+  },
+  {
+   "say": "The mayor and his brother were sitting right there in our kitchen.",
+   "cast": [
+    "cole@bed scared"
+   ],
+   "shot": "extreme:cole",
+   "fx": [
+    "red"
+   ],
+   "sfx": "glitch",
+   "music": "stop"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "cole@bed scared"
+   ],
+   "shot": "close:cole",
+   "music": "stop"
+  }
+ ]
+}

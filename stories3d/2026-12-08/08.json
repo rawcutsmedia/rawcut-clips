@@ -1,0 +1,375 @@
+{
+ "title": "Pets can talk for one hour on Sundays",
+ "premise": "Every pet can talk for one hour on Sunday; Jay's dog Biscuit stays silent while other pets spill family secrets, then reveals the fridge he's been staring at has been talking to him for years.",
+ "theme": "pet-talk-hour",
+ "mood": "playful",
+ "topic_tag": "#funny",
+ "caption": "Our dog finally talked. It was about the fridge. 🐶",
+ "cast": {
+  "jay": {
+   "skin": "#8d5524",
+   "shirt": "#00a8ff",
+   "pants": "#2f3640",
+   "hair": "buzz",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "tee",
+   "shirt_text": "J"
+  },
+  "biscuit": {
+   "skin": "#c8955a",
+   "shirt": "#c8955a",
+   "pants": "#c8955a",
+   "hair": "none",
+   "size": 0.5,
+   "outfit": "plain",
+   "extra": [
+    "antenna"
+   ],
+   "voice": "bm_george",
+   "speed": 0.95
+  },
+  "whiskers": {
+   "skin": "#7f8c8d",
+   "shirt": "#7f8c8d",
+   "pants": "#7f8c8d",
+   "hair": "none",
+   "size": 0.45,
+   "outfit": "plain",
+   "extra": [
+    "horns"
+   ],
+   "voice": "af_sarah"
+  },
+  "dad": {
+   "skin": "#8d5524",
+   "shirt": "#e1b12c",
+   "pants": "#273c75",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "outfit": "shirt",
+   "extra": [
+    "glasses"
+   ],
+   "voice": "am_eric"
+  },
+  "mom": {
+   "skin": "#8d5524",
+   "shirt": "#c23616",
+   "pants": "#2f3640",
+   "hair": "afro",
+   "hair_color": "#1a1a1a",
+   "outfit": "sweater",
+   "voice": "af_heart"
+  },
+  "fridge": {
+   "voice": "am_onyx",
+   "speed": 0.85
+  },
+  "parrot_lady": {
+   "skin": "#f1c27d",
+   "shirt": "#9c88ff",
+   "pants": "#353b48",
+   "hair": "bun",
+   "hair_color": "#aaaaaa",
+   "outfit": "sweater",
+   "extra": [
+    "glasses"
+   ]
+  }
+ },
+ "sets": {
+  "kitchen": {
+   "prefab": "living_room",
+   "time": "indoor",
+   "props": [
+    {
+     "type": "door",
+     "at": "back",
+     "color": "#dfe6e9",
+     "size": 1.1,
+     "text": "FRIDGE"
+    },
+    {
+     "type": "text3d",
+     "at": "6,-6",
+     "y": 5,
+     "text": "SUNDAY 3PM",
+     "color": "#e84118",
+     "size": 0.8
+    }
+   ]
+  },
+  "street": {
+   "prefab": "street",
+   "time": "day"
+  },
+  "square": {
+   "prefab": "town_square",
+   "time": "golden",
+   "statue": false
+  }
+ },
+ "beats": [
+  {
+   "say": "every Sunday at three o'clock, for exactly *one hour*, every pet can talk.",
+   "set": "square",
+   "cast": [
+    "crowd:14@center cheer happy"
+   ],
+   "shot": "wide",
+   "sfx": "bell"
+  },
+  {
+   "say": "Dogs. Cats. Goldfish. Even the turtle at the pet store. Sixty minutes, then they're back to barking.",
+   "set": "street",
+   "cast": [
+    "whiskers@center talk happy",
+    "crowd:8@back laugh"
+   ],
+   "shot": "low:whiskers"
+  },
+  {
+   "say": "And pets know *everything*. So Sunday is the most dangerous hour of the week.",
+   "cast": [
+    "crowd:10@center scared"
+   ],
+   "shot": "crowd",
+   "sfx": "tick"
+  },
+  {
+   "say": "Last week, the neighbor's cat told the whole street that her owner sings in the shower. In *opera*.",
+   "cast": [
+    "whiskers@center talk smirk",
+    "parrot_lady@right facepalm shocked"
+   ],
+   "shot": "two:whiskers,parrot_lady",
+   "sfx": "pop"
+  },
+  {
+   "line": "And he's terrible at it.",
+   "who": "whiskers",
+   "cast": [
+    "whiskers@center talk smirk"
+   ],
+   "shot": "close:whiskers"
+  },
+  {
+   "say": "I'm Jay. I'm eleven. And my dog Biscuit has *never* said a single word.",
+   "set": "kitchen",
+   "cast": [
+    "jay@left shrug",
+    "biscuit@center idle neutral"
+   ],
+   "shot": "two:jay,biscuit"
+  },
+  {
+   "say": "Six years of Sundays. Not one word. Not even a growl. He just sits in the kitchen and stares at the fridge.",
+   "cast": [
+    "biscuit@center idle blank yaw:3.14"
+   ],
+   "shot": "back:biscuit",
+   "music": "down"
+  },
+  {
+   "say": "Every Sunday, all hour long. Staring. Like it owes him money.",
+   "cast": [
+    "biscuit@center idle suspicious yaw:3.14",
+    "jay@left think"
+   ],
+   "shot": "close:jay"
+  },
+  {
+   "say": "This Sunday, Mom and Dad sat down in front of him with snacks. Like it was a show.",
+   "cast": [
+    "mom@left sit happy",
+    "dad@right sit happy",
+    "biscuit@center idle neutral"
+   ],
+   "shot": "wide",
+   "music": "up"
+  },
+  {
+   "line": "Come on, buddy. Say *anything*. Say Dad's the best.",
+   "who": "dad",
+   "cast": [
+    "dad@right talk grin"
+   ],
+   "shot": "close:dad"
+  },
+  {
+   "say": "Three o'clock. Nothing. Three fifteen. Nothing. Three thirty. Biscuit yawned and rolled onto his back.",
+   "cast": [
+    "biscuit@center sit sleepy"
+   ],
+   "shot": "close:biscuit",
+   "sfx": "tick"
+  },
+  {
+   "say": "Dad started guessing his secrets for him. Which was a mistake. Because Mom was listening.",
+   "cast": [
+    "dad@right talk nervous",
+    "mom@left angry"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "line": "So YOU ate the birthday cake.",
+   "who": "mom",
+   "cast": [
+    "mom@left point angry",
+    "dad@right scared"
+   ],
+   "shot": "close:mom",
+   "music": "stop"
+  },
+  {
+   "say": "Three fifty-eight. Two minutes left. I'd given up.",
+   "cast": [
+    "jay@left sad"
+   ],
+   "shot": "high:jay",
+   "music": "down"
+  },
+  {
+   "say": "Then Biscuit walked to the fridge. Turned around. And looked me right in the eyes.",
+   "cast": [
+    "biscuit@back walk>center determined",
+    "jay@left surprised"
+   ],
+   "shot": "close:biscuit",
+   "sfx": "heartbeat"
+  },
+  {
+   "line": "Jay. I've been saving my words for six years. Because of *the fridge*.",
+   "who": "biscuit",
+   "cast": [
+    "biscuit@center talk determined"
+   ],
+   "shot": "low:biscuit",
+   "fx": [
+    "zoom"
+   ]
+  },
+  {
+   "say": "He talked like a fancy old professor. My dog. A *professor*.",
+   "cast": [
+    "jay@left shocked",
+    "mom@left shocked",
+    "dad@right shocked"
+   ],
+   "shot": "wide",
+   "sfx": "pop"
+  },
+  {
+   "line": "The fridge talks every night at three AM. It has been *asking about you*.",
+   "who": "biscuit",
+   "cast": [
+    "biscuit@center point worried"
+   ],
+   "shot": "close:biscuit"
+  },
+  {
+   "say": "Before anyone could say anything... the clock hit four.",
+   "cast": [
+    "biscuit@center idle neutral"
+   ],
+   "shot": "medium:biscuit",
+   "sfx": "bell"
+  },
+  {
+   "say": "Biscuit barked once. Wagged his tail. And went back to staring.",
+   "cast": [
+    "biscuit@center idle blank yaw:3.14"
+   ],
+   "shot": "back:biscuit",
+   "music": "stop"
+  },
+  {
+   "say": "Dad laughed. Mom laughed. They said he was just a weird dog with a weird accent, and Dad ordered pizza to celebrate.",
+   "cast": [
+    "dad@right laugh",
+    "mom@left laugh"
+   ],
+   "shot": "two:dad,mom",
+   "music": "up"
+  },
+  {
+   "say": "But that night, I couldn't sleep. So at two fifty-nine, I snuck downstairs.",
+   "set": "kitchen",
+   "cast": [
+    "jay@left sneak nervous"
+   ],
+   "shot": "medium:jay",
+   "fx": [
+    "dark"
+   ],
+   "sfx": "footsteps",
+   "music": "down"
+  },
+  {
+   "say": "Biscuit was already there. Sitting perfectly still in the dark. Like he'd been waiting for me.",
+   "cast": [
+    "biscuit@center idle blank yaw:3.14",
+    "jay@left scared"
+   ],
+   "shot": "back:biscuit",
+   "fx": [
+    "dark"
+   ]
+  },
+  {
+   "say": "Three o'clock. The fridge light flickered on. All by itself.",
+   "cast": [
+    "jay@left shocked"
+   ],
+   "shot": "close:jay",
+   "fx": [
+    "dark",
+    "glow"
+   ],
+   "sfx": "zap"
+  },
+  {
+   "line": "Finally. Jay. We need to talk about who keeps eating the *cheese*.",
+   "who": "fridge",
+   "cast": [
+    "jay@left shocked",
+    "biscuit@center idle smirk"
+   ],
+   "shot": "over:jay,biscuit",
+   "fx": [
+    "dark"
+   ]
+  },
+  {
+   "say": "And I swear, Biscuit *smiled*.",
+   "cast": [
+    "biscuit@center idle smirk"
+   ],
+   "shot": "extreme:biscuit",
+   "music": "stop"
+  },
+  {
+   "line": "Also. Sunday is not just for pets.",
+   "who": "fridge",
+   "cast": [
+    "jay@left scared"
+   ],
+   "shot": "close:jay",
+   "fx": [
+    "red"
+   ],
+   "sfx": "glitch",
+   "music": "stop"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "jay@left scared"
+   ],
+   "shot": "close:jay",
+   "music": "stop"
+  }
+ ]
+}

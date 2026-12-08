@@ -1,0 +1,30 @@
+{
+ "title": "The sun only rises if Grandpa rings the bell",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-08/06.json",
+ "hook": "the sun doesn't rise on its own. Somebody has to ring it up.",
+ "theme": "sunrise-bell",
+ "mood": "epic",
+ "premise": "The sun only rises when the tower bell is rung at dawn; Grandpa falls ill, the rope snaps in a storm, and Theo learns the sun answers Grandpa's three-note hum, not the bell.",
+ "duration": 101.46,
+ "words": 357,
+ "beats": 31,
+ "sets": [
+  "bedroom",
+  "square",
+  "square_night",
+  "top",
+  "top_dawn",
+  "tower",
+  "tower_storm"
+ ],
+ "series": null,
+ "part": null,
+ "caption_hint": "No bell, no sunrise. Grandpa is sick. \ud83d\udd14",
+ "topic_tag": "#animation",
+ "transcript": "the sun doesn't rise on its own. Somebody has to ring it up. Every morning at six, someone climbs the old tower and rings the big brass bell. And the sun comes up. Miss it, and the night just keeps going. People still talk about the year it was dark for three days. For fifty years, the bell ringer has been my grandpa. I'm Theo. I'm twelve. And every morning I climb up with him. Before every ring, Grandpa hums. The same three notes. Every single day. I always thought it was just for luck. Then one night, Grandpa got sick. Too weak to climb. Theo. It has to be you tomorrow. Don't be late. And that night, the biggest storm in years rolled in. Five forty-five. Wind slamming the tower. Rain like rocks. Two hundred steps. My legs were shaking. I didn't stop. I made it to the top at five fifty-nine. I grabbed the rope. I pulled. And the rope snapped. Six o'clock. No bell. And the sky stayed black. Down in the square, people were holding flashlights. Waiting. Looking up at me. Theo! Is it broken? Is the sun broken? Six ten. Six twenty. Still dark. I tried hitting the bell with my fists. Nothing. The mayor shouted up through the storm. Ring it, boy! Or we're in the dark for good! I sat down in the rain. And without thinking, I started to hum. Grandpa's three notes. The bell started to glow. Without anyone touching it. It was never the bell. The sun had been listening to Grandpa's song. For fifty years. So I stood up and hummed it as loud as I could. And the sun came up. Right through the storm clouds. The whole town cheered. Nia was jumping. Even the mayor took off his hat. And in the window of our house, Grandpa was smiling. Humming along. Took you long enough. Now we climb up together. He hums the first note. I hum the rest. But this morning, before either of us hummed a thing, the sun rose anyway. Somebody else out there knows the song. Because in this town,",
+ "ai_generated": true,
+ "render_minutes": 5.2,
+ "shots_fixed": 2
+}

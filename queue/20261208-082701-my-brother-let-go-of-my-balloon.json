@@ -1,0 +1,29 @@
+{
+ "title": "My brother let go of my balloon",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-08/07.json",
+ "hook": "every kid gets a balloon the day they're born. Your name is written on it. And somebody has to hold it.",
+ "theme": "name-balloon",
+ "mood": "sad",
+ "premise": "Every kid's name-balloon is held by someone who loves them, or the kid fades gray; Leo's balloon drifts home after his brother moves away, but Sam tied it to his own balloon with his double knot because he is coming home.",
+ "duration": 96.55,
+ "words": 350,
+ "beats": 29,
+ "sets": [
+  "bedroom",
+  "home",
+  "park",
+  "park_gray",
+  "sky",
+  "station"
+ ],
+ "series": null,
+ "part": null,
+ "caption_hint": "If nobody holds your balloon, you fade. \ud83c\udf88",
+ "topic_tag": "#sad",
+ "transcript": "every kid gets a balloon the day they're born. Your name is written on it. And somebody has to hold it. Moms hold them. Grandmas. Best friends. As long as someone holds your balloon, you'll never feel alone. But if nobody holds it, you start to fade. Gray. A little more every day. I'm Leo. I'm nine. And my balloon was always held by my big brother, Sam. Sam ties everything with a double knot. Shoelaces. Kites. My balloon string. Twice, every time. Double knot, Leo. That way it never comes loose. Then Sam turned eighteen. And he moved to the big city. Four hours away. He took my balloon with him. He promised he'd hold it every day. And for a while, I didn't fade at all. Not even a little. Then one morning, I looked out my window. And there it was. My balloon. Floating home. Nobody was holding it. Sam had let go. By lunch, my hands were gray. By dinner, my hair was too. Leo, your color... Honey, what happened? I couldn't say it out loud. That my brother forgot me. My friend Ivy tried to hold it for me. But the string slid right through her fingers. It only stays with someone who's chosen. And I hadn't been chosen anymore. So I followed it. All the way to the edge of town. Grayer every step. It finally caught on a fence by the bus stop. I grabbed the string. And that's when I saw the knot. A double knot. Tying my string to a second balloon. A green one. With Sam's name on it. He didn't let go of me. He tied us together. So we'd find each other. Then the bus doors opened. Hey, buddy. I'm coming home. For good. I hugged him so hard we both fell over. And my color came back. All at once. Now our balloons float over the house together. Double knotted. Forever. But last night, I noticed a third string tied to them. A tiny balloon. It doesn't have a name on it yet. Because in this town,",
+ "ai_generated": true,
+ "render_minutes": 4.1,
+ "shots_fixed": 3
+}

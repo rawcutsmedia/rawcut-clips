@@ -1,0 +1,458 @@
+{
+ "title": "My reflection moves one second before I do",
+ "premise": "Every reflection in town lags one second behind; Owen's is one second ahead, because it's warning him about the mirror-shop owner who has no reflection at all.",
+ "theme": "early-reflection",
+ "mood": "horror",
+ "topic_tag": "#scary",
+ "caption": "My reflection moves first. Every time. 🪞",
+ "cast": {
+  "owen": {
+   "skin": "#f1c27d",
+   "shirt": "#2e86de",
+   "pants": "#1d1d22",
+   "hair": "swoop",
+   "hair_color": "#5a3a1a",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ffd23a"
+  },
+  "mirror_owen": {
+   "skin": "#d8e2ee",
+   "shirt": "#2e86de",
+   "pants": "#1d1d22",
+   "hair": "swoop",
+   "hair_color": "#5a3a1a",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ffd23a",
+   "voice": "am_echo",
+   "speed": 0.85
+  },
+  "pell": {
+   "skin": "#e0c8a8",
+   "shirt": "#3b3b4f",
+   "pants": "#22222c",
+   "hair": "short",
+   "hair_color": "#cccccc",
+   "outfit": "suit",
+   "accent": "#8e44ad",
+   "extra": [
+    "sunglasses"
+   ],
+   "voice": "am_onyx",
+   "speed": 0.85
+  },
+  "pell_glass": {
+   "skin": "#d8e2ee",
+   "shirt": "#3b3b4f",
+   "pants": "#22222c",
+   "hair": "short",
+   "hair_color": "#cccccc",
+   "outfit": "suit",
+   "accent": "#8e44ad",
+   "extra": [
+    "sunglasses"
+   ]
+  },
+  "mom": {
+   "skin": "#f1c27d",
+   "shirt": "#e17055",
+   "pants": "#2f5fa8",
+   "hair": "long",
+   "hair_color": "#5a3a1a",
+   "outfit": "sweater",
+   "voice": "af_heart"
+  },
+  "lily": {
+   "skin": "#8d5524",
+   "shirt": "#fdcb6e",
+   "pants": "#6c5ce7",
+   "hair": "afro",
+   "hair_color": "#1a1a1a",
+   "size": 0.75,
+   "outfit": "tee",
+   "voice": "af_sky"
+  }
+ },
+ "sets": {
+  "bath": {
+   "prefab": "room",
+   "time": "night",
+   "wall": "#9fb3c8",
+   "props": [
+    {
+     "type": "screen",
+     "at": "0,-6",
+     "y": 2,
+     "size": 1.4,
+     "color": "#cfe3f5",
+     "text": ""
+    }
+   ]
+  },
+  "street": {
+   "prefab": "street",
+   "time": "overcast"
+  },
+  "shop": {
+   "prefab": "store",
+   "time": "indoor_dark",
+   "sign": "PELL'S MIRRORS",
+   "props": [
+    {
+     "type": "screen",
+     "at": "-6,-6",
+     "y": 2,
+     "color": "#cfe3f5",
+     "text": ""
+    },
+    {
+     "type": "screen",
+     "at": "6,-6",
+     "y": 2,
+     "color": "#cfe3f5",
+     "text": ""
+    }
+   ]
+  },
+  "glass": {
+   "prefab": "void",
+   "time": "void"
+  },
+  "house": {
+   "prefab": "living_room",
+   "time": "indoor_dark"
+  },
+  "street_day": {
+   "prefab": "street",
+   "time": "day"
+  },
+  "bath_day": {
+   "prefab": "room",
+   "time": "indoor",
+   "wall": "#9fb3c8",
+   "props": [
+    {
+     "type": "screen",
+     "at": "0,-6",
+     "y": 2,
+     "size": 1.4,
+     "color": "#cfe3f5",
+     "text": ""
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "your reflection is always *one second* late. You wave, and a second later, the mirror waves back.",
+   "set": "bath",
+   "cast": [
+    "owen@center wave neutral",
+    "mirror_owen@0,-5 idle neutral"
+   ],
+   "shot": [
+    "close:mirror_owen",
+    "close:owen"
+   ],
+   "sfx": "tick"
+  },
+  {
+   "say": "Everybody's used to it. Grown-ups fix their hair, then wait. Babies laugh at the delay for hours.",
+   "set": "street",
+   "cast": [
+    "crowd:12@center talk happy",
+    "mom@left laugh"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "It's just how mirrors work here. Nobody even thinks about it.",
+   "cast": [
+    "mom@left shrug smile"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "I'm Owen. I'm ten. And this morning, my reflection moved *before* I did.",
+   "set": "bath",
+   "cast": [
+    "owen@center shocked yaw:3.14",
+    "mirror_owen@0,-5 wave neutral"
+   ],
+   "shot": "close:owen",
+   "music": "down",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "It waved. I hadn't waved yet. One full second ahead of me.",
+   "cast": [
+    "owen@center scared yaw:3.14",
+    "mirror_owen@0,-5 wave blank"
+   ],
+   "shot": "close:mirror_owen",
+   "fx": [
+    "dark"
+   ]
+  },
+  {
+   "say": "I tested it all day. Shop windows. Puddles. Spoons. Every time, it moved *first*.",
+   "set": "street",
+   "cast": [
+    "owen@center look_around nervous"
+   ],
+   "shot": "track:owen",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "There's only one person in town who knows about mirrors. Mister Pell. He sells them.",
+   "set": "shop",
+   "cast": [
+    "pell@cashier idle smile"
+   ],
+   "shot": "close:pell",
+   "music": "down"
+  },
+  {
+   "say": "He wears sunglasses indoors. Day and night. Nobody has ever seen his eyes.",
+   "cast": [
+    "pell@cashier idle smirk"
+   ],
+   "shot": "close:pell"
+  },
+  {
+   "line": "Ahead of you? How interesting. Bring that mirror to me, boy.",
+   "who": "pell",
+   "cast": [
+    "pell@cashier talk smirk",
+    "owen@aisle nervous yaw:3.14"
+   ],
+   "shot": "close:pell",
+   "fx": [
+    "dark"
+   ]
+  },
+  {
+   "say": "He smiled way too wide. I said no and ran home.",
+   "set": "street",
+   "cast": [
+    "owen@center run scared"
+   ],
+   "shot": "track:owen",
+   "sfx": "whoosh"
+  },
+  {
+   "say": "That night, I heard tapping. From the bathroom mirror.",
+   "set": "bath",
+   "cast": [
+    "owen@center scared yaw:3.14",
+    "mirror_owen@0,-5 talk worried"
+   ],
+   "shot": "back:owen",
+   "sfx": "knock",
+   "fx": [
+    "dark"
+   ],
+   "music": "stop"
+  },
+  {
+   "say": "My reflection was writing in the fog. Backwards. Two words.",
+   "cast": [
+    "owen@center shocked yaw:3.14",
+    "mirror_owen@0,-5 point worried"
+   ],
+   "shot": "close:mirror_owen",
+   "sfx": "heartbeat"
+  },
+  {
+   "line": "He's coming.",
+   "who": "mirror_owen",
+   "cast": [
+    "mirror_owen@0,-5 talk scared"
+   ],
+   "shot": "extreme:mirror_owen",
+   "music": "stop"
+  },
+  {
+   "say": "My reflection wasn't ahead because it was broken. It was ahead because it could *see* what was coming.",
+   "cast": [
+    "owen@center scared yaw:3.14",
+    "mirror_owen@0,-5 point worried"
+   ],
+   "shot": "over:owen,mirror_owen"
+  },
+  {
+   "say": "Then the front door creaked open downstairs.",
+   "cast": [
+    "owen@center shocked"
+   ],
+   "shot": "close:owen",
+   "sfx": "door",
+   "fx": [
+    "dark",
+    "shake"
+   ]
+  },
+  {
+   "say": "Mister Pell walked into our living room like he lived here. Still wearing his sunglasses.",
+   "set": "house",
+   "cast": [
+    "pell@center walk>front evil"
+   ],
+   "shot": "low:pell",
+   "fx": [
+    "dark"
+   ],
+   "sfx": "footsteps"
+  },
+  {
+   "line": "Every mirror in town is late, Owen. Because I *made* them late.",
+   "who": "pell",
+   "cast": [
+    "pell@center talk evil"
+   ],
+   "shot": "close:pell",
+   "fx": [
+    "red"
+   ]
+  },
+  {
+   "say": "One second of delay. One second where nobody is watching the other side.",
+   "cast": [
+    "pell@center point evil"
+   ],
+   "shot": "extreme:pell",
+   "sfx": "glitch"
+  },
+  {
+   "say": "And then I saw it. The dark window behind him showed the room. The lamp. Me. But *not him*.",
+   "cast": [
+    "pell@center idle evil"
+   ],
+   "shot": "high:pell",
+   "music": "stop"
+  },
+  {
+   "say": "Mister Pell has no reflection. Because Mister Pell *came out* of one.",
+   "cast": [
+    "pell@center idle glow"
+   ],
+   "shot": "low:pell",
+   "fx": [
+    "dark",
+    "shake"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "In the window, my reflection banged on the glass. Pointing at my pocket mirror. Pointing at Pell.",
+   "set": "house",
+   "cast": [
+    "mirror_owen@back point determined",
+    "owen@left determined",
+    "pell@center evil"
+   ],
+   "shot": "close:mirror_owen",
+   "music": "up"
+  },
+  {
+   "say": "I ran downstairs, held the mirror up, and pulled the sunglasses right off his face.",
+   "set": "house",
+   "cast": [
+    "owen@left grab determined",
+    "pell@center shocked"
+   ],
+   "shot": "two:owen,pell",
+   "sfx": "whoosh",
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "say": "He looked at himself. For the first time in forty years.",
+   "cast": [
+    "pell@center scared",
+    "owen@left hold determined"
+   ],
+   "shot": "close:pell",
+   "music": "stop"
+  },
+  {
+   "say": "And the glass *pulled him in*. Like water down a drain.",
+   "set": "glass",
+   "cast": [
+    "pell_glass@center fall scared"
+   ],
+   "shot": "full:pell_glass",
+   "fx": [
+    "glow",
+    "shake"
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "The next morning, every mirror in town was on time. Mom waved at herself and *screamed* with joy.",
+   "set": "street_day",
+   "cast": [
+    "mom@left wave happy",
+    "lily@right cheer happy",
+    "owen@center smile"
+   ],
+   "shot": "wide",
+   "music": "up",
+   "fx": [
+    "sparkle"
+   ]
+  },
+  {
+   "line": "It's not late anymore! It's perfect!",
+   "who": "lily",
+   "cast": [
+    "lily@right cheer happy"
+   ],
+   "shot": "close:lily"
+  },
+  {
+   "say": "Everyone thought it was a miracle. Only me and my reflection knew the truth.",
+   "set": "bath_day",
+   "cast": [
+    "owen@center smile yaw:3.14",
+    "mirror_owen@0,-5 smile"
+   ],
+   "shot": "over:owen,mirror_owen",
+   "music": "down"
+  },
+  {
+   "say": "Then I walked past Pell's old shop. Every mirror inside was dark. Except one.",
+   "set": "shop",
+   "cast": [
+    "owen@aisle nervous"
+   ],
+   "shot": "medium:owen",
+   "fx": [
+    "dark"
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "In it, a pair of sunglasses was floating. *Waving.* One second early.",
+   "cast": [
+    "pell_glass@-6,-7 wave glow y:1"
+   ],
+   "shot": "close:pell_glass",
+   "fx": [
+    "red"
+   ],
+   "sfx": "glitch",
+   "music": "stop"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "owen@aisle scared"
+   ],
+   "shot": "close:owen",
+   "music": "stop"
+  }
+ ]
+}
