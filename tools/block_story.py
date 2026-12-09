@@ -289,27 +289,85 @@ def split_units(au, k):
     return units
 
 
+def _lpc(seg, order):
+    from scipy.linalg import solve_toeplitz
+    r = np.correlate(seg, seg, "full")[len(seg) - 1:len(seg) + order]
+    if r[0] <= 1e-9:
+        return None
+    r[0] *= 1.0001
+    return np.concatenate([[1.0], solve_toeplitz(r[:order], -r[1:order + 1])])
+
+
+def whisper(x, rng, order=22):
+    """The same mouth shape with no vocal cords: re-excite the voice's vocal-tract filter (LPC) with noise."""
+    from scipy.signal import lfilter
+    fr = int(0.024 * SR)
+    hop, win = fr // 4, np.hanning(fr)
+    out, nz = np.zeros(len(x) + fr), rng.standard_normal(len(x) + fr)
+    for i in range(0, max(1, len(x) - fr), hop):
+        seg = x[i:i + fr] * win
+        if np.sqrt(np.mean(seg ** 2)) < 1e-5:
+            continue
+        a = _lpc(seg, order)
+        if a is None or not np.all(np.isfinite(a)):
+            continue
+        g = np.sqrt(np.mean(lfilter(a, [1], seg) ** 2))
+        y = lfilter([1], a, nz[i:i + fr] * g)
+        if not np.all(np.isfinite(y)) or np.abs(y).max() > 50 * (np.abs(seg).max() + 1e-6):
+            continue
+        out[i:i + fr] += y * win
+    return (out[:len(x)] / 1.5).astype(np.float32)
+
+
+def panted(u, rng, breath, voice, pitch, length):
+    """One huss as a real exhale: mostly air (the voice whispered through the same mouth shape) with a
+    little voice under it, a hard puff at the start like a boxer's exhale, chest weight, a clipped 's'."""
+    from scipy.signal import butter, sosfilt
+    rms = lambda z: float(np.sqrt(np.mean(z ** 2) + 1e-12))  # noqa: E731
+    u = np.interp(np.linspace(0, len(u) - 1, int(len(u) / pitch)), np.arange(len(u)), u).astype(np.float32)
+    w = whisper(u, rng)
+    w *= rms(u) / (rms(w) + 1e-9)
+    y = voice * u + breath * w
+    puff = sosfilt(butter(2, [400, 3500], "bandpass", fs=SR, output="sos"), rng.standard_normal(int(0.05 * SR)))
+    puff = puff * np.exp(-np.arange(len(puff)) / (0.012 * SR)) * rms(y) * 2.2 / (rms(puff) + 1e-9)
+    y[:len(puff)] += puff[:len(y)].astype(np.float32)
+    y = y + 0.5 * sosfilt(butter(2, [110, 320], "bandpass", fs=SR, output="sos"), y)
+    y = y[:min(len(y), int(length * SR))].astype(np.float32)
+    f = min(len(y) // 2, int(0.03 * SR))
+    y[-f:] *= np.linspace(1, 0, f) ** 2
+    return y
+
+
 def huss_chant(narr, text, cfg, variant, voice):
-    """'Huss. Huss. Huss.' the way the trend does it: the narrator panting three times, each on the
-    music's beat (huss_bpm, the hype beat's tempo), instead of three slow spoken words."""
+    """'Huss. Huss. Huss.' the way the trend does it: short, breathy, chesty exhales, panted fast and
+    tired (each one a little lower and different), locked to the music: huss_spacing "triplet" puts three
+    in two beats of the hype beat, "eighth" three in one and a half."""
     n_h = max(1, len(re.findall(r"huss", text, re.I)))
-    step = 60.0 / float(cfg.get("huss_bpm", 128))
+    beat = 60.0 / float(cfg.get("huss_bpm", 128))
+    spacing = {"triplet": beat * 2 / 3, "eighth": beat / 2, "quarter": beat}.get(cfg.get("huss_spacing", "triplet"), beat * 2 / 3)
     f = float(cfg.get("pitch_up", 1.0))
-    sp = float(cfg.get("huss_speed", 1.2)) * (1.0, 0.96)[variant % 2]
+    sp = float(cfg.get("huss_speed", 1.2))
     if sp not in _CHANT:
         au = narr.say("Huss! Huss! Huss!", speed=sp)
         _CHANT[sp] = split_units(play_faster(au, narr.rate, f), 3)
     units = _CHANT[sp]
-    gains = (1.0, 0.94, 1.1)
+    rng = np.random.default_rng(4100 + variant)
+    falls, gains = (1.0, 0.96, 0.92), (1.0, 0.8, 1.08)
     toks = clean_words(text) or ["Huss."] * n_h
-    out = np.zeros(int(((n_h - 1) * step + max(len(u) for u in units) / SR) * SR) + 1, np.float32)
+    length = float(cfg.get("huss_len", 0.2))
+    out = np.zeros(int(((n_h - 1) * spacing + 0.04 + length) * SR) + 1, np.float32)
     words = []
     for k in range(n_h):
-        u = units[k % 3] * gains[k % 3]
-        s0 = int(k * step * SR)
-        out[s0:s0 + len(u)] += u[:len(out) - s0]
-        words.append({"w": toks[min(k, len(toks) - 1)], "s": k * step, "e": k * step + len(u) / SR})
-    return {"audio": out, "words": words, "voice": voice, "speaker": None, "n_tts": n_h, "chant": step}
+        pitch = falls[k % 3] * (0.98 if variant % 2 else 1.0) * (1 + rng.uniform(-0.025, 0.025))
+        u = panted(units[(k + variant) % 3], rng, float(cfg.get("huss_breath", 0.8)), float(cfg.get("huss_voice", 0.35)),
+                   pitch, length * (1.15 if k % 3 == 2 else 1.0)) * gains[k % 3] * (1 + rng.uniform(-0.06, 0.06))
+        at = k * spacing + (rng.uniform(0, 0.012) if k else 0.0)
+        s0 = int(at * SR)
+        e = min(len(u), len(out) - s0)
+        out[s0:s0 + e] += u[:e]
+        words.append({"w": toks[min(k, len(toks) - 1)], "s": at, "e": at + len(u) / SR})
+    return {"audio": out, "words": words, "voice": voice, "speaker": None, "n_tts": n_h, "chant": beat,
+            "spacing": spacing}
 
 
 _ASR = {"rec": None, "tried": False}
@@ -720,11 +778,11 @@ def build_timeline(story, voiced):
         hold = float(beat.get("hold", 0))
         if beat.get("pause"):
             hold += float(beat["pause"])
-        if v.get("chant"):  # land every huss on the music's beat; the next line starts on the beat after
+        if v.get("chant"):  # land the chant on the music's beat; the next line starts on the beat after it
             step = v["chant"]
             t = math.ceil((t - 0.04) / step) * step
             start = t
-            end = t + max(dur + gap, v["n_tts"] * step) + hold
+            end = t + math.ceil((v["n_tts"] * v.get("spacing", step) - 0.02) / step) * step + hold
             beats.append({"i": i, "start": start, "end": end, "voice_start": start, "dur": end - start,
                           "words": [{"w": w["w"], "s": start + w["s"], "e": start + w["e"]} for w in v["words"]],
                           "speaker": None})
