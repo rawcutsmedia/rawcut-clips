@@ -1,60 +1,96 @@
 BLOCK STORY WRITING RULES (campaign "block-stories", rendered by tools/block_story.py)
 
 WHAT THESE VIDEOS ARE
-Blocky 3D toy-figure animations told by a fast first-person narrator, one big word on screen at a time.
-The format that is exploding on TikTok, Reels and Shorts (Dec 2026) is the "In this town / In this world"
-story: one impossible rule changes normal life, a kid lives under it, something goes wrong, a twist,
-a payoff. Silly, make-believe, emotional or spooky are all fine. Boring is the only failure.
-These are ORIGINAL characters in our own blocky style. They are not made in Roblox: never say "Roblox"
-in a story, caption, title or hashtag, never copy a real creator's story, and never use real people,
-brands, games, songs or known characters.
+Blocky 3D toy-figure animations told by a fast first-person narrator, one big word on screen at a time,
+with the hook pinned at the top of the frame. These are ORIGINAL characters in our own blocky style. They
+are not made in Roblox: never say "Roblox" in a story, caption, title or hashtag, never copy a real
+creator's story, and never use real people, brands, games, songs or known characters.
 
-THE SHAPE (every story)
-1. Hook, beat 1 (0-3 s): the rule, stated flatly, so it is strange right away. Write it as the
-   CONTINUATION of "In this town," or "In this world," because the video loops: the LAST beat is
-   exactly "Because in this town," (or "Because in this world,") and beat 1 starts lowercase:
-   "everyone is born with a number on their shirt..."  -> loop reads "Because in this town, everyone..."
-2. Beats 2-5: how the rule works, with 1-2 concrete, funny or eerie details (the man who has stood on
-   the same crate for six years). Show the stakes (what happens if you break it).
-3. By beat 5-7: the narrator. First person, a boy or teen with a name and age ("I'm Rory. I'm eleven.")
-   and what makes him different under the rule (one lie, never sleeps, worst power). The narrator
-   voice is fixed (a young male storyteller, the channel's voice), so the narrator is always a boy;
-   girls, moms, grandmas and everyone else speak in "line" beats with their own voices.
-4. Middle: something goes wrong, then escalates every 3-4 beats. Plant one small detail early that
-   pays off later (the mayor's coat he never takes off; grandma tilts her head when she listens).
-5. Twist: built on the planted detail, never random. The viewer should think "oh, THAT's why."
-6. Payoff: emotional (hug, tears, a real smile), funny (a silly last law), or satisfying (the bad guy
-   turns to stone). Then ONE last sting or cliffhanger line (a new cloud forms; the door whispers;
-   the notebook is in his handwriting). Then the loop line.
+WHAT WINS (our numbers + research, Dec 9 2026; the evening job's insights.md overrides this when it has data)
+- Our first block stories ran 97-113 s and people watched 13-18 s on average (12-19%). TikTok pushes a
+  video when most viewers finish it, so a slow 2-minute story dies in the test pool. Every second
+  must earn the next one. Shorter is the default now.
+- What the big "In this town" videos do: the rule AND its price in the very first line ("In this town,
+  if you touch the water, the watchers take you."), something personal at stake within ~10 s (my dad
+  was taken; my brother broke the rule), a threat you can SEE (a monster, glowing eyes, masked guards,
+  a black shadow), a new turn every 5-8 s, the kid beats it by using the rule itself, then a sting.
+- Mood: emotional and scary beat cute. Our best-liked so far was the sad one (9% engagement); the
+  whimsical underdog-power story had the lowest watch time.
+- The hottest format this month is the 15-30 s "In this town, everybody ___. Except me." short with
+  "Huss. Huss. Huss." training breaths and a deadpan last line (tens of millions of views; remixed by
+  everyone). Short, funny and loopable.
+- Series pull people back: a Part 1 that stops exactly when the action starts makes them comment
+  "Part 2??" and follow. Sequels to our own best performers are free wins.
+
+THE FORMATS (set "format" in the JSON; the factory mixes them, see CLAUDE.md)
+1. "huss" (15-30 s, 35-90 words, 8-12 beats). The trend short.
+   - Beat 1: "In this town, everybody <does the lazy, fun or silly thing>." Everyday thing, said flat.
+   - Beats 2-4: three examples that get more absurd, the silliest last ("The principal copies it.
+     Onto the report cards."). One picture each.
+   - Then: "Everybody. Except me." (close-up, determined, "music": "stop").
+   - Then 2 beats of exactly "Huss. Huss. Huss." (the kid training: push, run, jump, reading, typing),
+     "music": "up". Mood "hype" (the phonk training beat).
+   - Last 1-3 beats: a deadpan payoff or mini twist that pays off the grind ("They wake up in April.
+     They owe me eleven thousand dollars." / "Turns out Leo's been copying mine."). Optionally end
+     with the callback "Except me." No loop line.
+2. "short" (45-75 s, 130-270 words, 14-22 beats). The high-stakes rule story.
+   - Beat 1 (0-4 s): "In this town," + the rule + its price, in ONE sentence, over the scariest or
+     strangest picture in the story (not a calm establishing wide).
+   - By 10 s: the narrator's name and what he stands to lose (a parent, a sibling, his voice, home).
+   - Every 2-3 beats something NEW: a clue, a reveal, a closer threat, a betrayal. No breathers.
+   - Plant one small detail early that the twist pays off (the song Dad hummed; Grandma's head tilt).
+   - The kid wins by using the rule itself in a clever way (down isn't against the rules; the things
+     can't move when watched, so wake the whole town up).
+   - Payoff with a feeling (reunion, tears, the villain beaten), then ONE sting that opens a new
+     problem ("Then Mom came home. Her shadow was blacker than Dad's ever was.").
+   - The loop line "Because in this town," is optional here; a sting is better.
+3. "part" (40-70 s each, 110-250 words). A two-part series: write BOTH parts in the same run as two
+   files with the same "series" key and "part": 1 / 2, and the same headline.
+   - Part 1: the rule + price, the stakes, the danger seen, and it ENDS the moment it goes wrong
+     ("And that's when Ethan slipped."). Caption ends with "Part 2?".
+   - Part 2: beat 1 recaps in one breath ("In this town, if you touch the water, the watchers take
+     you. And Ethan just fell in."), then straight into the action, the clever fix, the payoff, a sting.
+   - A sequel to an older video we posted works the same way: "part": 2 and the recap as beat 1.
+"long" (the old 2-minute format) is retired: don't use it.
+
+PREMISE BANK (families that win; invent your own rule inside them, never copy one you've seen)
+- A rule with a deadly or permanent price: touch X / say X / go up X and you vanish, turn to stone,
+  lose your voice, become one of THEM.
+- Something you can see on everyone: a shadow, a number, a colour, a timer, height, a crown.
+- Night rules: what happens at 3 AM, when the lights go out, when the bell rings.
+- A monster with a rule of its own (only moves when nobody looks; only sees red; can't cross salt).
+- Rich side vs poor side, upstairs vs downstairs, the kids who get powers vs the one who doesn't.
+- Family secrets the rule exposes (Dad's shadow, Grandma in the trees, Mom's number).
+- "Everybody ___ except me" for huss: school, chores, sports, winter, screens, food, pets, weekends.
+- Seasonal and current hooks when they fit (snow day, the first day of school, a holiday) without
+  real brands or people.
 
 STYLE
-- 380-560 words total (about 1:50-2:45 of video: the narrator speaks ~3.5 words a second with real
-  pauses between sentences, the slower, punchier delivery the user picked on Dec 7). 26-38 beats.
-  Each beat ONE short thought:
-  6-25 words, usually 1-2 sentences. Short sentences hit harder: "Three years. The same as the rain."
+- Each beat ONE short thought: 4-22 words, usually one sentence. Short sentences hit harder.
 - Present the rule as fact. No "imagine if". No narrator meta-talk. No "like and follow".
-- 2-5 spoken lines from characters ("line" beats) make it feel alive. Keep them short.
-- Put *asterisks* around 0-1 key words per beat: the narrator takes a short beat before the word and
-  leans on it (louder), and it shows in yellow. Use it on the words that carry the story ("*one*",
-  "*the mayor*", "*harder*"), roughly every second or third beat, never on filler words.
-- Very short beats (5 words or fewer) and beats with "music": "stop" are spoken a little slower, as
-  punchlines. Use them for reveals: "The mayor." "My handwriting." "Worth it." 
+- The headline (pinned at the top for the whole video, max ~45 characters): the rule as a hook,
+  e.g. "In this town, every lie makes your shadow darker" or, for huss, "Everybody copies Leo's
+  homework. Except me". Parts get a PART badge automatically.
+- The narrator is always a boy (fixed voice). Girls, moms, grandmas and everyone else speak in "line"
+  beats with their own voices. 1-4 lines per story, short.
+- Put *asterisks* around 0-1 key words per beat: the narrator leans on it and it shows in white.
+- Very short beats (5 words or fewer) and beats with "music": "stop" are punchlines: use them for reveals.
 - Kid-friendly: spooky is fine, gore is not. No weapons used on people, no romance beyond a crush,
   no swearing, no bullying played for laughs, no self-harm, no real-world tragedies, politics or religion.
-- Numbers and times are spoken naturally (2:59 -> "two fifty-nine") by the tool; write them normally.
-- Mix the moods across the week: playful (silly rule, comic details), sad (family, loss, kindness),
-  horror (kid-safe spooky), epic (race against time), wholesome, mystery. Never two in a row the same.
-- Never repeat a premise from stories3d/log.jsonl. Fresh rule, fresh twist, fresh setting.
-- Good premise test: can you say the rule in one line, and does it make you ask "wait, what happens
-  if...?" Strong families: a number/timer/label everyone has; a daily event at a set time; a power or
-  curse given at an age; a law that sounds silly but has a dark reason; swapped roles; weather/gravity/
-  colour tied to people; an object that talks or knows secrets.
+- Numbers and times are spoken naturally by the tool; write them normally.
+- Mix moods across the week (horror, sad, mystery, hype, epic, wholesome, playful); never the same
+  premise twice; check stories3d/log.jsonl.
+- Mind the first frame: beat 1's shot is the thumbnail and the swipe decision. Show the threat, the
+  weird thing or a face mid-reaction; avoid dark or empty frames (no "dark" fx on beat 1).
 
 THE JSON (stories3d/<YYYY-MM-DD>/<NN>.json)
 {
- "title": "Nobody has found our mayor in 40 years",      <- punchy, 4-9 words, used for YouTube
+ "title": "Every lie makes your shadow darker",           <- punchy, 4-9 words, used for YouTube
+ "format": "short",                                     <- huss | short | part
+ "headline": "In this town, every lie makes your shadow darker",   <- pinned hook at the top
+ "series": "shadow", "part": 1,                         <- only for two-part series
  "premise": "one line, for the log",
- "theme": "hide-and-seek", "mood": "playful",           <- mystery|playful|epic|sad|horror|wholesome
+ "theme": "shadow-lies", "mood": "sad",                 <- mystery|playful|epic|sad|horror|wholesome|hype
  "topic_tag": "#funny",                                  <- one niche tag that fits the story
  "caption": "40 years of hide and seek 🗿",              <- TikTok hook line idea, under 60 chars
  "cast": {
@@ -64,10 +100,10 @@ THE JSON (stories3d/<YYYY-MM-DD>/<NN>.json)
  },
  "sets": {"square": {"prefab": "town_square", "time": "golden", "props": [...]}, ...},
  "beats": [
-   {"say": "the mayor is whoever wins...", "set": "square", "cast": ["crowd:14@center happy"], "shot": "wide", "sfx": "bell"},
+   {"say": "In this town, every lie you tell makes your shadow a little darker.", "set": "street", "cast": ["neighbor@-1,2 talk smile", "neighbor_sh@2,-1 idle blank"], "shot": "two:neighbor,neighbor_sh"},
    {"line": "How long have you known?", "who": "gus", "cast": ["gus@0,-10 point worried y:6"], "shot": "close:gus"},
    ...
-   {"say": "Because in this town,", "cast": ["rory@center smirk"], "shot": "close:rory", "music": "stop"}
+   {"say": "Her shadow was blacker than Dad's *ever* was.", "cast": ["mom@-1,1 smile", "mom_sh@2,-2 idle blank"], "shot": "two:mom,mom_sh", "music": "stop", "hold": 0.6}
  ]
 }
 
@@ -82,6 +118,8 @@ pants_style (jeans sweats plain), voice (Kokoro voice for their lines:
 am_echo am_eric am_liam am_adam am_michael am_onyx(deep) am_fenrir bm_george(British) bm_fable
 af_heart af_bella af_nicole af_sarah af_sky bf_emma), speed (voice speed, e.g. 0.85 for creepy).
 A character who changes look (turns to stone, gets a crown) = a second cast entry ("nova0", "rosie_mayor").
+A shadow/ghost/double = an all-black (or gray) copy of the character with face "blank", placed beside
+and a step behind them (x+2, z-1.5), filmed with "two:a,a_shadow" so both are in frame.
 A voice-only speaker (a talking door) = a cast entry with only "voice", never placed in a scene.
 "mask" = full gray helmet with a red light. A monster = dark colours + size 1.8 + face "glow".
 
@@ -147,12 +185,13 @@ PHYSICAL SENSE (the renderer enforces it; write with it, not against it)
   open spot (center, back, audience) and a sensible number.
 
 SELF-CHECK (rewrite until every answer is yes)
-- Would a 13-year-old stop scrolling at beat 1? Is the rule clear in one line?
-- Is there a named kid narrator by beat 7, and a problem by beat 10?
-- Does something new happen at least every 3 beats?
-- Is the twist set up by a detail planted earlier, and is it a surprise?
-- Is there a feeling at the end (laugh, aww, chills) and a last sting before the loop line?
-- Does the last beat read "Because in this town," and does beat 1 continue it naturally?
-- 380-560 words? No beat over 25 words? No real people/brands/"Roblox"? Kid-safe? Narrator a boy?
+- Would a 13-year-old stop scrolling in the first 2 seconds? Does beat 1 say the rule AND its price (or,
+  for huss, the absurd "everybody" rule)? Is beat 1's picture striking, not dark or empty?
+- short/part: is there a named boy narrator and something he can lose by beat 4? Does something new
+  happen at least every 3 beats? Is there a threat you can SEE on screen?
+- Is the twist set up by a detail planted earlier, and does the kid use the rule itself to win?
+- Is there a feeling at the end (laugh, aww, chills) and a sting (or, for Part 1, a cliffhanger)?
+- Is it inside its format's word range (huss 35-90, short 130-270, part 110-250)? No beat over 22 words?
+- Headline set and under ~45 characters? No real people/brands/"Roblox"? Kid-safe? Narrator a boy?
 - python tools/block_story.py check <file> shows no errors and no warnings?
 - python tools/block_story.py physics <file> says "ok": true (nobody in lava, on nothing, or overlapping)?

@@ -1,105 +1,124 @@
 {
-  "timezone": "America/New_York",
-  "test_mode": false,
-  "buffer": {
-    "organization_id": "6ad639a2de0f08ea4b18d4a9",
-    "channels": {
-      "tiktok": "6ad639df778b240e2f5a180e",
-      "youtube": "6ad639f6778b240e2f5a18c0",
-      "instagram": null
-    },
-    "max_scheduled_per_channel": 9
+ "timezone": "America/New_York",
+ "test_mode": false,
+ "buffer": {
+  "organization_id": "6ad639a2de0f08ea4b18d4a9",
+  "channels": {
+   "tiktok": "6ad639df778b240e2f5a180e",
+   "youtube": "6ad639f6778b240e2f5a18c0",
+   "instagram": null
   },
-  "clips_per_day": 4,
-  "slots": {
-    "tiktok": [
-      "07:00",
-      "12:30",
-      "17:30",
-      "20:30",
-      "22:00"
-    ],
-    "youtube": [
-      "07:30",
-      "12:30",
-      "16:30",
-      "19:30",
-      "21:30"
-    ],
-    "instagram": [
-      "09:00",
-      "12:00",
-      "17:45",
-      "19:45",
-      "21:15"
-    ]
+  "max_scheduled_per_channel": 9
+ },
+ "clips_per_day": 4,
+ "slots": {
+  "tiktok": [
+   "07:00",
+   "12:30",
+   "17:30",
+   "20:30",
+   "22:00"
+  ],
+  "youtube": [
+   "07:30",
+   "12:30",
+   "16:30",
+   "19:30",
+   "21:30"
+  ],
+  "instagram": [
+   "09:00",
+   "12:00",
+   "17:45",
+   "19:45",
+   "21:15"
+  ]
+ },
+ "youtube_category_id": "24",
+ "max_clip_seconds": 59,
+ "max_file_mb": 95,
+ "raw_base_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/",
+ "voiceover": {
+  "enabled": false,
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Puck",
+  "style": "energetic, confident short-form video narrator, fast pace",
+  "duck_volume": 0.22
+ },
+ "cleanup_after_days": 2,
+ "factory": {
+  "min_queue_days": 3,
+  "max_clips_per_run": 10,
+  "max_sources_per_run": 3,
+  "try_youtube": false
+ },
+ "story": {
+  "engine": "kokoro",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "sentence_pause": 0.42,
+  "clause_pause": 0.16,
+  "_note": "Kokoro voices: am_michael (US male), am_fenrir (deeper US male), am_puck, bm_george (UK male), af_heart (US female). Blends work: \"am_michael*0.6+am_fenrir*0.4\". speed <1 = slower. sentence_pause / clause_pause = minimum seconds of silence after . ! ? and , ; :"
+ },
+ "gta": {
+  "_note": "GTA VI streamer clips (Clix pool) post on @mediarawcut: at least min_posts_per_day (4) every day. The evening GTA clip job posts and submits them; it also keeps up to buffer_clips extra edited clips in queue/ as insurance. If fewer than 4 went out by 10:47 PM, the evening report job tops up from the queue.",
+  "pc_folder": "C:\\Users\\Declan\\Videos\\RawcutGTA",
+  "clips_per_channel_per_streamer": 10,
+  "min_source_views": 20,
+  "min_queue_days": 1,
+  "post_channel": "tiktok",
+  "clips_per_night": 4,
+  "spacing_minutes": 15,
+  "pc_folder_bash": "~/mnt/Videos/RawcutGTA",
+  "windows_task": "Rawcut GTA clips (daily 7:20 PM, Python 3.13, runs pc_gta_daily.py)",
+  "min_posts_per_day": 4,
+  "buffer_clips": 4
+ },
+ "block_story": {
+  "_note": "tools/block_story.py settings. narrator = the stock Kokoro voice closest to the sample narrator (speaker-similarity test Dec 7); narrator_fixed keeps it for every story (the channel's voice). Delivery per the user (Dec 7): slower, louder, emphasized: speed 1.2, real pauses after sentences, punchlines at punch_speed, a gentle lift on *starred* words, voice compressed over quiet music, mastered to lufs. Every line is checked by speech recognition and re-recorded at another pace when it comes out slurred (retakes).",
+  "narrator": "am_adam",
+  "speed": 1.2,
+  "sentence_pause": 0.24,
+  "clause_pause": 0.1,
+  "beat_gap": 0.14,
+  "render_width": 720,
+  "max_shot_seconds": 3.6,
+  "max_crowd": 36,
+  "music_gain": 0.28,
+  "caption_size": 140,
+  "caption_y": 1110,
+  "words": [
+   340,
+   580
+  ],
+  "max_per_run": 6,
+  "narrator_fixed": true,
+  "beat_tail": 0.1,
+  "punch_speed": 0.88,
+  "emphasis_pause": 0.0,
+  "emphasis_gain": 1.2,
+  "sfx_gain": 0.5,
+  "lufs": -11.5,
+  "retakes": true,
+  "retake_below": 0.9,
+  "formats": {
+   "huss": [
+    30,
+    95
+   ],
+   "short": [
+    130,
+    270
+   ],
+   "part": [
+    110,
+    250
+   ],
+   "long": [
+    340,
+    580
+   ]
   },
-  "youtube_category_id": "24",
-  "max_clip_seconds": 59,
-  "max_file_mb": 95,
-  "raw_base_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/",
-  "voiceover": {
-    "enabled": false,
-    "model": "gemini-3.8-flash-tts",
-    "voice": "Puck",
-    "style": "energetic, confident short-form video narrator, fast pace",
-    "duck_volume": 0.22
-  },
-  "cleanup_after_days": 2,
-  "factory": {
-    "min_queue_days": 3,
-    "max_clips_per_run": 10,
-    "max_sources_per_run": 3,
-    "try_youtube": false
-  },
-  "story": {
-    "engine": "kokoro",
-    "voice": "am_michael",
-    "speed": 1.0,
-    "sentence_pause": 0.42,
-    "clause_pause": 0.16,
-    "_note": "Kokoro voices: am_michael (US male), am_fenrir (deeper US male), am_puck, bm_george (UK male), af_heart (US female). Blends work: \"am_michael*0.6+am_fenrir*0.4\". speed <1 = slower. sentence_pause / clause_pause = minimum seconds of silence after . ! ? and , ; :"
-  },
-  "gta": {
-    "_note": "GTA VI streamer clips (Clix pool) post on @mediarawcut: at least min_posts_per_day (4) every day. The evening GTA clip job posts and submits them; it also keeps up to buffer_clips extra edited clips in queue/ as insurance. If fewer than 4 went out by 10:47 PM, the evening report job tops up from the queue.",
-    "pc_folder": "C:\\Users\\Declan\\Videos\\RawcutGTA",
-    "clips_per_channel_per_streamer": 10,
-    "min_source_views": 20,
-    "min_queue_days": 1,
-    "post_channel": "tiktok",
-    "clips_per_night": 4,
-    "spacing_minutes": 15,
-    "pc_folder_bash": "~/mnt/Videos/RawcutGTA",
-    "windows_task": "Rawcut GTA clips (daily 7:20 PM, Python 3.13, runs pc_gta_daily.py)",
-    "min_posts_per_day": 4,
-    "buffer_clips": 4
-  },
-  "block_story": {
-    "_note": "tools/block_story.py settings. narrator = the stock Kokoro voice closest to the sample narrator (speaker-similarity test Dec 7); narrator_fixed keeps it for every story (the channel's voice). Delivery per the user (Dec 7): slower, louder, emphasized: speed 1.2, real pauses after sentences, punchlines at punch_speed, a gentle lift on *starred* words, voice compressed over quiet music, mastered to lufs. Every line is checked by speech recognition and re-recorded at another pace when it comes out slurred (retakes).",
-    "narrator": "am_adam",
-    "speed": 1.2,
-    "sentence_pause": 0.24,
-    "clause_pause": 0.1,
-    "beat_gap": 0.14,
-    "render_width": 720,
-    "max_shot_seconds": 3.6,
-    "max_crowd": 36,
-    "music_gain": 0.28,
-    "caption_size": 140,
-    "caption_y": 1110,
-    "words": [
-      340,
-      580
-    ],
-    "max_per_run": 6,
-    "narrator_fixed": true,
-    "beat_tail": 0.1,
-    "punch_speed": 0.88,
-    "emphasis_pause": 0.0,
-    "emphasis_gain": 1.2,
-    "sfx_gain": 0.5,
-    "lufs": -11.5,
-    "retakes": true,
-    "retake_below": 0.9
-  }
+  "_formats_note": "Word ranges per story format (Dec 9 rework after 12-19% retention on 100-115 s stories): huss = the 'everybody... except me, huss huss huss' trend short (15-30 s); short = a high-stakes rule story (45-75 s); part = one half of a two-part series (40-70 s each); long = the old 2-minute format (avoid)."
+ }
 }

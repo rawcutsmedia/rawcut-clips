@@ -1,0 +1,153 @@
+{
+ "title": "Everybody takes the elevator. Except me",
+ "format": "huss",
+ "headline": "Everybody takes the elevator. Except me",
+ "premise": "A town that takes the elevator even for one floor; one kid trains on the stairs, then the power goes out and he's the only delivery left.",
+ "theme": "elevator-stairs",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Everybody takes the elevator. Even one floor 🛗",
+ "cast": {
+  "kai": {
+   "skin": "#8d5524",
+   "shirt": "#3498db",
+   "pants": "#1d1d22",
+   "hair": "afro",
+   "hair_color": "#1a1a1a",
+   "size": 0.85,
+   "outfit": "tee"
+  },
+  "mailman": {
+   "skin": "#f1c27d",
+   "shirt": "#2e5c9a",
+   "pants": "#1f2f4a",
+   "hat": "cap",
+   "hat_color": "#2e5c9a",
+   "outfit": "uniform"
+  },
+  "neighbor": {
+   "skin": "#ffdbac",
+   "shirt": "#e67e22",
+   "pants": "#4b3b2a",
+   "hair": "short",
+   "hair_color": "#6b4226",
+   "outfit": "sweater",
+   "extra": [
+    "glasses"
+   ]
+  },
+  "coach": {
+   "skin": "#c68642",
+   "shirt": "#c0392b",
+   "pants": "#2c3e50",
+   "hair": "buzz",
+   "hair_color": "#1a1a1a",
+   "outfit": "tee",
+   "pants_style": "sweats",
+   "extra": [
+    "headband"
+   ]
+  }
+ },
+ "sets": {
+  "lobby": {
+   "prefab": "lobby",
+   "number": "40 FLOORS"
+  },
+  "stairs": {
+   "prefab": "stairwell",
+   "sign": "STAIRS"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody takes the elevator. Even for one floor.",
+   "set": "lobby",
+   "cast": [
+    "crowd:7@doors idle yaw:3.14"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "The mailman takes it to the second floor.",
+   "cast": [
+    "mailman@doors2 wave smile"
+   ],
+   "shot": "medium:mailman"
+  },
+  {
+   "say": "My neighbor takes the elevator... to get to the elevator.",
+   "cast": [
+    "neighbor@doors look_around confused"
+   ],
+   "shot": "close:neighbor"
+  },
+  {
+   "say": "The gym teacher takes it to the gym.",
+   "cast": [
+    "coach@center talk smile"
+   ],
+   "shot": "medium:coach"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "cast": [
+    "kai@center determined"
+   ],
+   "shot": "close:kai",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "set": "stairs",
+   "cast": [
+    "kai@bottom run determined"
+   ],
+   "shot": "low:kai",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "kai@guard run determined"
+   ],
+   "shot": "high:kai"
+  },
+  {
+   "say": "Today, the power went out.",
+   "set": "lobby",
+   "cast": [
+    "crowd:7@doors shocked yaw:3.14"
+   ],
+   "shot": "wide",
+   "fx": [
+    "flash",
+    "dark"
+   ],
+   "sfx": "zap",
+   "music": "stop"
+  },
+  {
+   "say": "Forty floors. Three hundred pizza orders.",
+   "cast": [
+    "crowd:8@doors sad"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "dark"
+   ]
+  },
+  {
+   "say": "Guess who's the only delivery guy in town now.",
+   "cast": [
+    "kai@center hold:money smirk"
+   ],
+   "shot": "close:kai",
+   "fx": [
+    "money"
+   ],
+   "sfx": "cash",
+   "music": "up"
+  }
+ ]
+}

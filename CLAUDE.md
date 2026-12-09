@@ -2,8 +2,11 @@
 
 This repo runs the Rawcut Media accounts. Since Dec 6, 2026 (the user's call) the content is
 **blocky 3D storyline videos** (campaign `block-stories`): original "In this town..." stories with
-toy-like blocky characters, a fast narrator, one-word pop captions and a twist, the format that is
-exploding on TikTok and Reels. The clip factory writes the stories (`tools/BLOCK_STORY_PROMPT.txt`)
+toy-like blocky characters, a fast narrator, one-word pop captions, a pinned hook headline and a twist,
+the format that is exploding on TikTok and Reels. Since Dec 9 (the user asked for more entertaining
+videos after the 2-minute stories held viewers only 13-18 s) they come in three formats: `huss`
+(15-30 s "everybody... except me" trend shorts), `short` (45-75 s high-stakes rule stories) and
+`part` (two-part series, 40-70 s each). The clip factory writes the stories (`tools/BLOCK_STORY_PROMPT.txt`)
 and renders them entirely in the cloud with `tools/block_story.py`; the morning job posts them.
 Earlier formats are paused: physics-simulation races (`sim-battles`, paused Dec 6; the sim rules
 below only apply if it is turned back on), scary stories, Clix GTA clips. Scheduled Claude
@@ -25,7 +28,8 @@ choice, and report what you did in the final message and the email.
   instead of scheduling them. Never change `test_mode` yourself.
 - `block-stories` (not paid; no #ad; `kind: "blockstory"`) is the **active** campaign since Dec 6,
   2026. The clip factory job writes and renders the videos and the morning job posts them on TikTok
-  and YouTube Shorts (`clips_per_day` = 4). Nothing needs the user's laptop.
+  and YouTube Shorts (`clips_per_day` = 4). Nothing needs the user's laptop. The 8 old-style
+  2-minute stories made before Dec 9 are parked in `queue_paused/` (not posted).
 - `sim-battles` (`kind: "sim"`) is **paused** since Dec 6, 2026 (`active: false`); its finished
   videos are parked in `queue_paused/`. The sim steps below only apply if the user turns it back on.
 - `scary-stories` (not paid; no #ad) is **paused** since Nov 17, 2026 (`paused: true`); its
@@ -63,16 +67,22 @@ B1. Set up: `pip install -q --break-system-packages moderngl glcontext pygame-ce
     `python tools/block_story.py doctor` (it tests OpenGL, the voice and ffmpeg, and prints what's
     wrong). If it reports a problem, try its suggested fix once; if it still fails, record the exact
     error in `log/factory_last.json` (see above), push, and stop. The narrator voice downloads from GitHub on first use (keep kokoro-onnx pinned).
-B2. Learn first: read `tools/BLOCK_STORY_PROMPT.txt` (the writing rules and the JSON format) in full,
-    the `## Block stories` section of `insights.md` (what gets views), and the last 60 lines of
-    `stories3d/log.jsonl` (premises already used). One quick web search for this week's viral
-    "in this town" / storytime animation premises is welcome for inspiration; never copy one.
+B2. Learn first: read `tools/BLOCK_STORY_PROMPT.txt` (the writing rules, WHAT WINS, the formats and
+    the JSON format) in full, the `## Block stories` section of `insights.md` (what gets views; it
+    overrides the prompt when it has data), and the last 60 lines of `stories3d/log.jsonl` (premises
+    already used). One quick web search for this week's viral "in this town" / storytime animation
+    trends is welcome for inspiration (a new "everybody ___ except me" twist, a seasonal hook); never
+    copy one. Pick the format mix for `need` stories: about half `huss`, at least one `short`, and when
+    need is 3 or more one two-part series (`part` 1 + `part` 2, both written and rendered this run,
+    Part 1 first). If insights show one format clearly winning (watched % and views, 3+ posts), shift
+    up to two thirds of the run to it. A Part 2 of one of our own recent posts that got the most views
+    or likes is always a good pick (it needs only one file: `part` 2 with a one-line recap).
 B3. Write `need` new stories as `stories3d/<YYYY-MM-DD>/<NN>.json` (NN continues the day's
-    numbering). Every story a different premise and mood than the last few in the log, following
-    the prompt's shape: rule hook, a named boy narrator (the narrator voice is fixed: `am_adam`, the
-    closest match to the sample the user picked, with the slower, emphasized delivery he asked for on Dec 7),
-    escalation, a twist set up by a planted detail,
-    a payoff, a last sting, and the loop line "Because in this town,". Run the prompt's self-check and
+    numbering). Every story a different premise and mood than the last few in the log, following the
+    prompt's shape for its format (rule and price in the first line, a pinned `headline`, a named boy
+    narrator for short/part: the narrator voice is fixed, `am_adam`, the closest match to the sample
+    the user picked, with the slower, emphasized delivery he asked for on Dec 7; a new turn every few
+    beats, a twist from a planted detail, a sting or cliffhanger). Run the prompt's self-check and
     `python tools/block_story.py check <file>` until there are no errors or warnings.
 B4. Physics first: `python tools/block_story.py physics <file>` (seconds). The renderer itself puts
     feet on real surfaces, spaces people out (arms included), keeps crowds off furniture, walls and the
@@ -85,17 +95,19 @@ B4. Physics first: `python tools/block_story.py physics <file>` (seconds). The r
     blank wall). Put them on one contact sheet (pygame or ffmpeg hstack/vstack) and look at it. Fix
     the JSON where someone is missing or hidden, floats, sinks into something or overlaps someone, the
     wrong set shows, or a shot is dull, then check again.
-B5. Render: `python tools/block_story.py make <file> --out queue` (about 8 minutes for a 2-minute
-    video; prints JSON with the video path and duration). Run them one after another in the
+B5. Render: `python tools/block_story.py make <file> --out queue` (about 2 minutes for a huss short,
+    5 for a 60-second story; prints JSON with the video path and duration). Render a series' Part 1
+    before its Part 2 so the file names keep them in posting order. Run them one after another in the
     background with a single command and a log file, and check the log every few minutes (never a
     foreground sleep).
 B6. Quality check every new video: frames at 1 s, 25 %, 50 %, 75 % and the last second
     (`-ss <t> -i <video> -frames:v 1 <png>` with the imageio ffmpeg) and look at them: caption word
     readable, characters visible and standing on something (no floating, no overlapping bodies), nothing
-    black or blank, the duration 45–178 s. Delete a broken video
+    black or blank, the headline readable at the top, the duration right for its format (huss 12-35 s,
+    short and part 40-80 s, never over 95 s). Delete a broken video
     and its `.json`, fix the story and render it once more.
 B7. Append one line per story to `stories3d/log.jsonl`: `{"date": "...", "file": "...", "title": "...",
-    "premise": "...", "theme": "...", "mood": "...", "duration": n, "video": "queue/<name>.mp4"}`.
+    "premise": "...", "theme": "...", "mood": "...", "format": "...", "duration": n, "video": "queue/<name>.mp4"}`.
 B8. `git add queue stories3d && git commit -m "Factory: <n> block stories" && git push origin HEAD:main`.
     Final message: stories added (title, mood, length) and the queue total with days covered.
 
@@ -177,6 +189,8 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
      at least 45 minutes from the next. YouTube's 2 a day go to the day's game-day videos first.
    - **Block stories** (`kind: "blockstory"`): oldest first, one per slot from `next_slots.py`, every
      TikTok post at least 2 hours from the next. YouTube's 2 a day go to the day's first 2 stories.
+     Never post a Part 2 (sidecar `part: 2`) before its Part 1 (same `series`) has gone out or is in an
+     earlier slot the same day.
 5. Voiceover: only when `config.voiceover.enabled` is true **and** the campaign's `voiceover_allowed`
    is true. Write a spoken hook of 12 words or fewer that teases the clip without spoiling it.
    (Story videos already have narration; their campaign doesn't allow an extra voiceover.)
@@ -210,9 +224,10 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
     "category": "<category>", "matchup": "<matchup>", "sides": <number of sides>, "seconds":
     <duration>, "post_time": "<HH:MM>", "caption_style": "<question|take>", "game_day": <true if
     the sidecar has post_on, else false>}'` so the evening job can
-    learn what wins. For block stories add, from the sidecar, `--features '{"theme": "<theme>", "mood":
-    "<mood>", "seconds": <duration>, "words": <words>, "beats": <beats>, "post_time": "<HH:MM>",
-    "caption_style": "<teaser|question>", "cliffhanger": <true if the story ends on an open question>}'`.
+    learn what wins. For block stories add, from the sidecar, `--features '{"format": "<huss|short|part>",
+    "part": <1|2|null>, "theme": "<theme>", "mood": "<mood>", "seconds": <duration>, "words": <words>,
+    "beats": <beats>, "post_time": "<HH:MM>", "caption_style": "<teaser|question>",
+    "cliffhanger": <true if the story ends on an open question>}'`.
 12. `git add -A && git commit -m "Log posts <date>" && git push origin HEAD:main`.
 13. Final message: what was scheduled (platform, time, title), anything skipped and why, and how
     many clips are left in `queue/` (`python scripts/ledger.py summary`).
@@ -262,12 +277,13 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
   physics, with no AI imagery or voice. No credit line.
 - Block story videos (`kind: "blockstory"`): TikTok caption = ONE hook line under 60 characters,
   then the hashtags. Alternate two styles and record which one in the features: `teaser` (the rule or
-  the stakes, flatly: "One lie. My whole life. 🤐", "The floor is lava. Every day at 3.") and
-  `question` ("Would you stay awake at 3 AM?", "What power would you get? 🍬"). The sidecar's
-  `caption_hint` is a starting idea; vary it. Never spoil the twist or the ending, never say the story
-  is true. A cliffhanger story may end the line with "Part 2?". Hashtags: `#storytime`, 1–2 rotated
-  `core` tags, and the sidecar's `topic_tag` (or the mood's `by_topic` tag); YouTube adds `#shorts`
-  last. YouTube title: the sidecar `title` (90 characters max, no hashtags; one emoji is fine).
+  the stakes, flatly, ideally the headline itself: "In this town, every lie darkens your shadow",
+  "Everybody copies Leo's homework. Except me 📚") and `question` ("Would you touch the water?",
+  "Would you stay awake at 3 AM?"). The sidecar's `caption_hint` is a starting idea; vary it. Never
+  spoil the twist or the ending, never say the story is true. A Part 1 (or any cliffhanger) ends the
+  line with "Part 2?"; a Part 2 starts with "Part 2:". Hashtags: `#storytime` and `#inthistown`
+  (the campaign's `always`), 1 rotated `core` tag, and the sidecar's `topic_tag` (`#huss` for huss
+  shorts) or the mood's `by_topic` tag; YouTube adds `#shorts` last. YouTube title: the sidecar `title` (90 characters max, no hashtags; one emoji is fine).
   YouTube description: the hook line, then the hashtags. `isAiGenerated` is true (the narrator voice
   is synthetic). No credit line. Never #roblox or the word Roblox: these are our own animations.
 - GTA stream clips: short and a little controversial, to get people arguing in the comments (the
@@ -442,10 +458,10 @@ each link on Content Rewards within 30 minutes. Runs unattended; the user does n
 6. **Learn (every day, block stories):** run `python scripts/ledger.py learn --kind blockstory`. When
    it says `"enough_data": true` (8+ block story posts at least a day old), rewrite the
    `## Block stories` section of `insights.md` (12 lines or fewer, leave other sections alone): what
-   wins and loses by theme, mood, length, words, posting time, caption style, cliffhanger and
-   hashtag, with average views, watched %, interaction rate and the post counts behind each (ignore
-   buckets with fewer than 3 posts); then 3–5 concrete rules for tomorrow's factory (which moods and
-   premise families to make more of, the best length, hook styles to drop). Only state what the
+   wins and loses by format, theme, mood, length, words, posting time, caption style, cliffhanger and
+   hashtag (watched % first: it decides whether TikTok pushes a video), with average views, watched %, interaction rate and the post counts behind each (ignore
+   buckets with fewer than 3 posts); then 3–5 concrete rules for tomorrow's factory (which format to
+   make more of, which moods and premise families, the best length, hook styles to drop). Only state what the
    numbers show; before there's enough data, leave the section as is. Add one line to the email: the
    single biggest lesson so far.
    **Simulations (only while `sim-battles` is active):** run `python scripts/ledger.py learn --kind sim`. When it says

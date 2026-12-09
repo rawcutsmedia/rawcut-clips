@@ -1,0 +1,162 @@
+{
+ "title": "Everybody copies Leo's homework. Except me",
+ "format": "huss",
+ "headline": "Everybody copies Leo's homework. Except me",
+ "premise": "The whole town copies the smart kid's homework, even the principal; one kid studies alone and finds out Leo was copying him all along.",
+ "theme": "homework-copy",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Everybody copies Leo's homework. Except me 📚",
+ "cast": {
+  "nico": {
+   "skin": "#f1c27d",
+   "shirt": "#27ae60",
+   "pants": "#1d1d22",
+   "hair": "spiky",
+   "hair_color": "#2b1b10",
+   "size": 0.85,
+   "outfit": "hoodie"
+  },
+  "leo": {
+   "skin": "#ffdbac",
+   "shirt": "#f1c40f",
+   "pants": "#34495e",
+   "hair": "swoop",
+   "hair_color": "#d9a441",
+   "size": 0.85,
+   "outfit": "sweater",
+   "extra": [
+    "glasses"
+   ]
+  },
+  "teacher": {
+   "skin": "#c68642",
+   "shirt": "#16a085",
+   "pants": "#2c3e50",
+   "hair": "bun",
+   "hair_color": "#1a1a1a",
+   "outfit": "shirt"
+  },
+  "principal": {
+   "skin": "#f5c542",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "buzz",
+   "hair_color": "#888888",
+   "outfit": "suit",
+   "accent": "#c0392b",
+   "extra": [
+    "glasses"
+   ]
+  }
+ },
+ "sets": {
+  "class": {
+   "prefab": "classroom",
+   "board": "TEST TODAY"
+  },
+  "bedroom": {
+   "prefab": "room",
+   "time": "night",
+   "wall": "#6c7a99"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody copies Leo's homework.",
+   "set": "class",
+   "cast": [
+    "leo@center hold:book smirk",
+    "crowd:6@back type"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "The whole class copies it.",
+   "cast": [
+    "leo@center hold:book smirk",
+    "crowd:6@back type"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "say": "The teacher copies it.",
+   "cast": [
+    "teacher@teacher hold:book smirk",
+    "leo@center smirk"
+   ],
+   "shot": "close:teacher"
+  },
+  {
+   "say": "The principal copies it. Onto the report cards.",
+   "cast": [
+    "principal@door hold:letter smirk"
+   ],
+   "shot": "medium:principal"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "cast": [
+    "nico@center determined"
+   ],
+   "shot": "close:nico",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "set": "bedroom",
+   "cast": [
+    "nico@center hold:book determined"
+   ],
+   "shot": "low:nico",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "nico@bed sit hold:book determined"
+   ],
+   "shot": "high:nico"
+  },
+  {
+   "say": "Test day.",
+   "set": "class",
+   "cast": [
+    "nico@center determined",
+    "leo@left nervous",
+    "crowd:6@back nervous"
+   ],
+   "shot": "wide",
+   "sfx": "tick"
+  },
+  {
+   "say": "Leo failed.",
+   "cast": [
+    "leo@left shocked"
+   ],
+   "shot": "close:leo",
+   "sfx": "thud"
+  },
+  {
+   "say": "Turns out Leo's been copying *mine*. For three years.",
+   "cast": [
+    "nico@center smirk",
+    "leo@left facepalm"
+   ],
+   "shot": "close:nico",
+   "music": "stop"
+  },
+  {
+   "say": "The whole town failed. Except me.",
+   "cast": [
+    "nico@center cheer happy",
+    "crowd:6@back sad"
+   ],
+   "shot": "low:nico",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd"
+  }
+ ]
+}

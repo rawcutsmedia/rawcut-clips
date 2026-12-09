@@ -2,11 +2,16 @@
 
 ## Block stories
 (Started Dec 6, 2026. The evening job rewrites this section once 8+ block stories have a day of views.)
-Starting rules from the Dec 6 research (not yet measured on this account):
-1. Hook = an impossible town rule in the first 3 seconds ("everyone is born with a number on their shirt").
-2. Conflict or stakes within 5 seconds; something new every ~3 beats; a twist set up by a planted detail.
-3. Trending length is 1.5-3 minutes with fast narration; end on a sting and the loop line "Because in this town,".
-4. Mix moods (playful, sad, spooky, epic, wholesome); recurring motifs and cliffhangers ("Part 2?") build series.
+First numbers (Dec 7, 4 TikTok posts, 97-113 s each, one day old): 121-194 views, 0 comments,
+average watch 13.8-18.3 s = 12-19% watched. Most liked: the sad weather story (16 likes, 9.1%
+engagement); lowest watch: the whimsical worst-superpower story (13.8 s). Lesson: 2-minute stories
+lose people before the twist.
+Rules since Dec 9 (research + these numbers; replace with measured ones when there's data):
+1. Formats: huss (15-30 s "everybody... except me", the month's top trend), short (45-75 s
+   high-stakes rule story), part 1/2 series. No more 2-minute stories.
+2. First line = the rule AND its price, over a striking picture; personal stakes within ~10 s.
+3. A visible threat and a new turn every 5-8 s; emotional or scary beats cute.
+4. Pin the hook as the headline; Part 1 ends where the action starts and asks "Part 2?".
 
 ## Simulations (sim-battles on @mediarawcut, started Nov 27, 2026)
 - 48 measured posts (Dec 6): avg 178 views. Game-day 223 avg (22) vs evergreen 140 (26); median for sports is only 40, a few big college games carry it (Michigan-OSU 874 avg, Iron Bowl 461, SDSU-Boise 556).

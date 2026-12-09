@@ -1,0 +1,283 @@
+{
+ "title": "Every lie makes your shadow darker",
+ "format": "short",
+ "headline": "In this town, every lie makes your shadow darker",
+ "premise": "Lies darken your shadow until it walks off with your voice; Max's dad's shadow is almost black because he's hiding that he lost his job. The truth brings it back. Then Mom comes home.",
+ "theme": "shadow-lies",
+ "mood": "sad",
+ "topic_tag": "#emotional",
+ "caption": "Every lie makes your shadow darker. Dad's is almost black.",
+ "cast": {
+  "max": {
+   "skin": "#f1c27d",
+   "shirt": "#3498db",
+   "pants": "#1d1d22",
+   "hair": "spiky",
+   "hair_color": "#4a2f1d",
+   "size": 0.8,
+   "outfit": "hoodie"
+  },
+  "dad": {
+   "skin": "#f1c27d",
+   "shirt": "#ecf0f1",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#4a2f1d",
+   "outfit": "shirt",
+   "extra": [
+    "tie"
+   ],
+   "voice": "am_michael"
+  },
+  "dad_sh": {
+   "skin": "#0e0e10",
+   "shirt": "#0e0e10",
+   "pants": "#0e0e10",
+   "shoes": "#0e0e10",
+   "hair": "short",
+   "hair_color": "#0e0e10",
+   "outfit": "plain"
+  },
+  "dad_gray": {
+   "skin": "#6d6f75",
+   "shirt": "#6d6f75",
+   "pants": "#6d6f75",
+   "shoes": "#6d6f75",
+   "hair": "short",
+   "hair_color": "#6d6f75",
+   "outfit": "plain"
+  },
+  "mom": {
+   "skin": "#f1c27d",
+   "shirt": "#c0392b",
+   "pants": "#2c3e50",
+   "hair": "long",
+   "hair_color": "#4a2f1d",
+   "outfit": "jacket",
+   "accent": "#ecf0f1"
+  },
+  "mom_sh": {
+   "skin": "#060607",
+   "shirt": "#060607",
+   "pants": "#060607",
+   "shoes": "#060607",
+   "hair": "long",
+   "hair_color": "#060607",
+   "outfit": "plain",
+   "size": 1.08
+  },
+  "neighbor": {
+   "skin": "#c68642",
+   "shirt": "#f39c12",
+   "pants": "#4b3b2a",
+   "hair": "buzz",
+   "hair_color": "#1a1a1a",
+   "outfit": "sweater"
+  },
+  "walker": {
+   "skin": "#0e0e10",
+   "shirt": "#0e0e10",
+   "pants": "#0e0e10",
+   "shoes": "#0e0e10",
+   "hair": "buzz",
+   "hair_color": "#0e0e10",
+   "outfit": "plain"
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "golden"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "night": {
+   "prefab": "living_room",
+   "time": "indoor_dark"
+  },
+  "park": {
+   "prefab": "park",
+   "time": "overcast"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, every lie you tell makes your shadow a little darker.",
+   "set": "street",
+   "cast": [
+    "neighbor@-1,2 talk smile",
+    "walker@2,-1 idle blank"
+   ],
+   "shot": "two:neighbor,walker"
+  },
+  {
+   "say": "And when it turns pitch black, it peels off the ground... and walks away.",
+   "cast": [
+    "walker@0,-3 walk>far blank",
+    "neighbor@left shocked"
+   ],
+   "shot": "wide",
+   "sfx": "whoosh",
+   "music": "down"
+  },
+  {
+   "say": "It takes your voice with it. Forever.",
+   "cast": [
+    "neighbor@center talk scared"
+   ],
+   "shot": "close:neighbor",
+   "music": "stop"
+  },
+  {
+   "say": "I'm Max. I've never told a single lie.",
+   "cast": [
+    "max@center smile"
+   ],
+   "shot": "close:max",
+   "music": "up"
+  },
+  {
+   "say": "But my dad's shadow is *almost black*.",
+   "set": "home",
+   "cast": [
+    "dad@center smile hold:cup",
+    "dad_sh@2,-1.5 idle blank"
+   ],
+   "shot": "two:dad,dad_sh",
+   "sfx": "heartbeat"
+  },
+  {
+   "line": "Everything's fine, buddy.",
+   "who": "dad",
+   "cast": [
+    "dad@center talk smile",
+    "dad_sh@2,-1.5 idle blank",
+    "max@right worried look:dad"
+   ],
+   "shot": "close:dad"
+  },
+  {
+   "say": "He says that every morning. And every morning, it gets darker.",
+   "cast": [
+    "max@right worried"
+   ],
+   "shot": "close:max"
+  },
+  {
+   "say": "Yesterday, I found the letters. Dad lost his job. *Three months* ago.",
+   "cast": [
+    "max@sofa sit hold:letter shocked"
+   ],
+   "shot": "close:max",
+   "music": "stop"
+  },
+  {
+   "say": "Every day he puts on his tie... and sits in the park until dinner. So I won't worry.",
+   "set": "park",
+   "cast": [
+    "dad@bench sit sad"
+   ],
+   "shot": "wide",
+   "music": "down"
+  },
+  {
+   "say": "Tonight, his shadow had one thin gray line left.",
+   "set": "night",
+   "cast": [
+    "dad@center sad",
+    "dad_sh@2,-1.5 idle blank"
+   ],
+   "shot": "two:dad,dad_sh",
+   "fx": [
+    "dark"
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "line": "Everything's fi...",
+   "who": "dad",
+   "cast": [
+    "dad@center talk smile",
+    "dad_sh@2,-1.5 idle blank",
+    "max@3,1 determined look:dad"
+   ],
+   "shot": "close:dad"
+  },
+  {
+   "say": "I stopped him. If lies make shadows darker... maybe the *truth* makes them lighter.",
+   "cast": [
+    "max@3,1 grab determined look:dad",
+    "dad@center shocked"
+   ],
+   "shot": "two:max,dad",
+   "music": "up"
+  },
+  {
+   "say": "I know about the job, Dad. I don't care. I just want my dad back.",
+   "cast": [
+    "max@3,1 cry look:dad",
+    "dad@center sad look:max"
+   ],
+   "shot": "close:max"
+  },
+  {
+   "line": "I'm scared, buddy. I'm really scared.",
+   "who": "dad",
+   "cast": [
+    "dad@center cry look:max",
+    "dad_gray@2,-1.5 idle blank",
+    "max@3,1 cry look:dad"
+   ],
+   "shot": "close:dad"
+  },
+  {
+   "say": "And his shadow... got *lighter*.",
+   "cast": [
+    "dad@center cry",
+    "dad_gray@2,-1.5 idle blank"
+   ],
+   "shot": "medium:dad",
+   "fx": [
+    "glow",
+    "sparkle"
+   ],
+   "sfx": "magic"
+  },
+  {
+   "say": "We're broke. But we're okay. And that's not a lie.",
+   "cast": [
+    "dad@center smile look:max",
+    "max@3,1 happy look:dad"
+   ],
+   "shot": "two:dad,max",
+   "fx": [
+    "hearts"
+   ]
+  },
+  {
+   "say": "Then Mom came home from work.",
+   "cast": [
+    "mom@door wave smile"
+   ],
+   "shot": "full:mom",
+   "sfx": "door",
+   "music": "down"
+  },
+  {
+   "say": "Her shadow was blacker than Dad's *ever* was.",
+   "cast": [
+    "mom@-1,1 smile",
+    "mom_sh@2,-2 idle blank"
+   ],
+   "shot": "two:mom,mom_sh",
+   "fx": [
+    "dark"
+   ],
+   "sfx": "boom",
+   "music": "stop",
+   "hold": 0.6
+  }
+ ]
+}

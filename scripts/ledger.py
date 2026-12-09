@@ -205,7 +205,8 @@ def main():
                         else "61-90s" if v <= 90 else "91-120s" if v <= 120 else "121s+")
             if name == "words":
                 v = int(v)
-                return "<300" if v < 300 else "300-399" if v < 400 else "400-499" if v < 500 else "500+"
+                return ("<60" if v < 60 else "60-139" if v < 140 else "140-269" if v < 270 else "270-399" if v < 400
+                        else "400+")
             if name == "source_views":
                 v = int(v)
                 return "<1k" if v < 1000 else "1k-5k" if v < 5000 else "5k+"

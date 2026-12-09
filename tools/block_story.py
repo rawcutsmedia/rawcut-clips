@@ -50,9 +50,9 @@ SHOTS = ("wide", "full", "medium", "close", "extreme", "two", "over", "low", "hi
          "up", "top", "at", "crowd")
 FX = ("shake", "flash", "fade_in", "fade_out", "red", "dark", "zoom", "rain", "snow", "confetti", "sparkle", "money",
       "hearts", "smoke", "dust", "glow", "stuff")
-SFX = ("whoosh", "ding", "thud", "crunch", "boom", "door", "alarm", "magic", "pop", "cash", "heartbeat", "footsteps",
+SFX = ("huss", "whoosh", "ding", "thud", "crunch", "boom", "door", "alarm", "magic", "pop", "cash", "heartbeat", "footsteps",
        "glitch", "splash", "riser", "bell", "knock", "zap", "slam", "cheer_crowd", "gasp_hit", "tick")
-MOODS = ("mystery", "playful", "epic", "sad", "horror", "wholesome")
+MOODS = ("mystery", "playful", "epic", "sad", "horror", "wholesome", "hype")
 
 
 def load_cfg():
@@ -449,6 +449,14 @@ def sfx(name, rng):
         return lowpass(x, 0.18) * np.sin(np.linspace(0, math.pi, len(x))) * 0.45
     if name == "gasp_hit":
         return np.concatenate([sfx("boom", rng)[: n(0.9)] * 0.7])
+    if name == "huss":  # three hard training breaths, in rhythm
+        y = np.zeros(n(1.35))
+        for k in range(3):
+            x = _noise(n(0.26), rng)
+            br = (lowpass(x, 0.22) - lowpass(x, 0.03)) * _env(n(0.26), 0.02, 0.12)
+            s0 = int(k * 0.42 * SR)
+            y[s0:s0 + len(br)] += br * (1.5 - 0.15 * k)
+        return y
     if name == "tick":
         y = np.zeros(n(2.0))
         c = sfx("pop", rng) * 0.4
@@ -481,8 +489,51 @@ def chord_notes(root, q):
     return {"m": [0, 3, 7], "M": [0, 4, 7], "dim": [0, 3, 6]}[q]
 
 
+def hype_beat(dur, seed, intensity):
+    """Phonk-style training beat: 808 kick and slide bass, clap, rolling hats, a cowbell riff (minor)."""
+    rng = np.random.default_rng(seed)
+    bpm = 128
+    beat = 60.0 / bpm
+    n = int(dur * SR) + SR
+    out = np.zeros(n, np.float32)
+    root = 41  # F
+    riff = [12, 15, 12, 10, 12, 15, 17, 15, 12, 15, 12, 10, 8, 10, 7, 10]
+    bass_roots = [0, 0, -4, -2]
+    step = beat / 4
+    nsteps = int(dur / step) + 4
+
+    def put(sig, at):
+        s0 = int(at * SR)
+        e = min(len(sig), n - s0)
+        if e > 0:
+            out[s0:s0 + e] += sig[:e]
+    for i in range(nsteps):
+        t0 = i * step
+        bar, pos = divmod(i, 16)
+        if pos in (0, 6, 10):  # 808 with a pitch drop
+            tt = np.arange(int(0.55 * SR)) / SR
+            f = midi_hz(root + bass_roots[bar % 4]) * (1 + 1.5 * np.exp(-tt * 30))
+            put(np.tanh(2.2 * np.sin(2 * math.pi * np.cumsum(f) / SR)) * _env(len(tt), 0.002, 0.35) * 0.32, t0)
+        if pos in (4, 12):  # clap
+            x = _noise(int(0.16 * SR), rng)
+            put((x - lowpass(x, 0.08)) * _env(len(x), 0.001, 0.06) * 0.22, t0)
+        if pos % 2 == 0 or rng.random() < 0.25:  # hats, with rolls
+            x = _noise(int(0.03 * SR), rng)
+            put((x - lowpass(x, 0.3)) * _env(len(x), 0.0005, 0.012) * (0.08 if pos % 4 else 0.11), t0)
+        if bar % 2 == 1 or bar >= 2:  # cowbell riff from bar 2
+            m = root + 24 + riff[pos]
+            tt = np.arange(int(0.18 * SR)) / SR
+            cb = (np.sign(np.sin(2 * math.pi * midi_hz(m) * tt)) + np.sign(np.sin(2 * math.pi * midi_hz(m) * 1.48 * tt))) * 0.5
+            cb = cb - lowpass(cb, 0.05)
+            put(cb * _env(len(tt), 0.001, 0.06) * 0.05, t0)
+    ii = np.interp(np.arange(n) / SR, np.arange(len(intensity)), intensity)
+    return (out * ii).astype(np.float32)
+
+
 def music(mood, dur, seed, intensity):
     """Procedural background score. intensity: array per second (0..1.5) to ride the energy."""
+    if mood == "hype":
+        return hype_beat(dur, seed, intensity)
     rng = np.random.default_rng(seed)
     bpm, root, prog, pat, drums = MOOD_MUSIC.get(mood, MOOD_MUSIC["mystery"])
     n = int(dur * SR) + SR
@@ -1234,7 +1285,7 @@ def ass_time(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def write_ass(path, timeline, total):
+def write_ass(path, timeline, total, headline=None, part=None):
     cfg = load_cfg()
     y = int(cfg.get("caption_y", 1110))
     fs = int(cfg.get("caption_size", 140))
@@ -1244,7 +1295,14 @@ def write_ass(path, timeline, total):
              "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
              "MarginR, MarginV, Encoding",
              f"Style: W,{CAPTION_FONT},{fs},&H0034DFFF,&H0034DFFF,&H001A1A1A,&H78000000,0,0,0,0,100,100,0,0,1,10,6,5,40,40,0,1",
+             f"Style: H,{CAPTION_FONT},84,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,0,0,1,9,5,8,60,60,235,1",
+             f"Style: P,{CAPTION_FONT},54,&H00101010,&H00101010,&H0034DFFF,&H0034DFFF,0,0,0,0,100,100,1,0,3,14,0,8,70,70,0,1",
              "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    if headline:  # the hook, pinned at the top for the whole video (wraps to two lines)
+        lines.append(f"Dialogue: 1,{ass_time(0)},{ass_time(total + 1)},H,,0,0,0,,{{\\q0}}{headline.upper()}")
+    if part:
+        lines.append(f"Dialogue: 1,{ass_time(0)},{ass_time(total + 1)},P,,0,0,0,,{{\\pos(540,{520 if headline else 250})}}"
+                     f" PART {part} ")
     words = []
     for b in timeline:
         for w in b["words"]:
@@ -1544,7 +1602,15 @@ def check_story(story):
             errs.append(f"beat {i + 1}: speaker {b['who']} is not in cast")
     if story.get("mood") and story["mood"] not in MOODS:
         warns.append(f"mood {story['mood']} unknown (use {', '.join(MOODS)})")
-    lo, hi = load_cfg().get("words", [300, 560])
+    fmt = story.get("format", "short")
+    ranges = load_cfg().get("formats", {})
+    if fmt not in ranges:
+        errs.append(f"format {fmt} unknown (use {', '.join(ranges) or 'short'})")
+    lo, hi = ranges.get(fmt, load_cfg().get("words", [300, 560]))
+    if fmt == "huss" and "huss" not in " ".join((b.get("say") or "").lower() for b in beats):
+        warns.append("huss format: the narrator never says the huss breaths (\"Huss. Huss. Huss.\")")
+    if fmt in ("short", "part") and not story.get("headline"):
+        warns.append("no headline: add the hook rule as \"headline\" (pinned at the top of the video)")
     if words < lo:
         warns.append(f"only {words} words; aim for {lo}-{hi}")
     if words > hi:
@@ -1635,7 +1701,7 @@ def cmd_make(a):
     wav = work / f"{tag}.wav"
     ass = work / f"{tag}.ass"
     write_loud_wav(wav, mix_audio(story, voiced, timeline, plans, total, seed), float(load_cfg().get("lufs", -13)))
-    write_ass(ass, timeline, total)
+    write_ass(ass, timeline, total, story.get("headline"), story.get("part"))
     out_dir = Path(a.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -1673,6 +1739,7 @@ def cmd_make(a):
             "duration": round(total, 2), "words": words, "beats": len(story["beats"]),
             "sets": sorted({p["set"] for p in plans}), "series": story.get("series"), "part": story.get("part"),
             "caption_hint": story.get("caption", ""), "topic_tag": story.get("topic_tag", "#storytime"),
+            "format": story.get("format", "short"), "headline": story.get("headline"),
             "transcript": " ".join(spoken_text(b.get("say") or b.get("line") or "") for b in story["beats"]),
             "ai_generated": True, "render_minutes": round((time.time() - t0) / 60, 1), "shots_fixed": nfix}
     out.with_suffix(".json").write_text(json.dumps(side, indent=1))

@@ -12,26 +12,26 @@
    ],
    "required_text": [],
    "required_mentions": [],
-   "min_seconds": 45,
-   "max_seconds": 178,
+   "min_seconds": 12,
+   "max_seconds": 95,
    "voiceover_allowed": false,
    "caption_rules": [
-    "Line 1: the hook. Either the rule as a teaser ('One lie. My whole life.') or a question about it ('Would you answer the door?'). Under 60 characters, never the twist or the ending.",
+    "Line 1: the hook, under 60 characters, never the twist or the ending. Best: the rule itself as a teaser ('In this town, every lie darkens your shadow', 'Everybody copies Leo's homework. Except me') or a question about it ('Would you touch the water?').",
+    "Part 1 of a series ends its hook line with 'Part 2?'. A Part 2 starts with 'Part 2:'. Begging for likes or follows is never fine.",
     "These are original fiction with original characters: never say they're true, never name Roblox, a real person, brand or game, and never tag #roblox (the videos aren't made in Roblox).",
-    "For a story that ends on a cliffhanger, inviting a part 2 is fine ('Part 2?'), begging for likes or follows is not.",
     "isAiGenerated true on every platform (the narrator voice is synthetic)."
    ],
    "hashtags": {
     "always": [
-     "#storytime"
+     "#storytime",
+     "#inthistown"
     ],
     "core": [
      "#animation",
-     "#story",
-     "#whatif",
      "#3danimation",
+     "#story",
      "#storytelling",
-     "#fyi"
+     "#whatif"
     ],
     "by_topic": {
      "from the clip's sidecar": [
@@ -54,6 +54,12 @@
      ],
      "wholesome": [
       "#wholesome"
+     ],
+     "hype": [
+      "#huss"
+     ],
+     "huss format": [
+      "#huss"
      ]
     },
     "youtube_only": [
@@ -68,9 +74,9 @@
      "#robloxstory",
      "#robloxedit"
     ],
-    "researched": "2026-12-06"
+    "researched": "2026-12-09"
    },
-   "notes": "Since Dec 6, 2026. tools/block_story.py renders original blocky 3D animations (code-drawn characters and sets, Kokoro narrator voice, one-word pop captions, generated music) from story JSON written by the clip factory following tools/BLOCK_STORY_PROMPT.txt. Format researched Dec 6: 'In this town/world' rule stories, 1.5-3 min, fast narration, twist + loop ending (the last line 'Because in this town,' flows into the first). Long enough (>1 min) for TikTok Creator Rewards later."
+   "notes": "Since Dec 6, 2026. tools/block_story.py renders original blocky 3D animations (code-drawn characters and sets, Kokoro narrator voice, one-word pop captions, a pinned headline, generated music) from story JSON written by the clip factory following tools/BLOCK_STORY_PROMPT.txt. Reworked Dec 9 after the first 2-minute stories held viewers 13-18 s (12-19%): three formats, 'huss' (15-30 s 'everybody... except me' trend shorts), 'short' (45-75 s high-stakes rule stories) and 'part' (two-part series, 40-70 s each)."
   },
   "organic": {
    "active": true,

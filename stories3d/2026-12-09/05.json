@@ -1,0 +1,255 @@
+{
+ "title": "Everyone in my town sleepwalks at 3 AM (Part 2)",
+ "format": "part",
+ "series": "3am",
+ "part": 2,
+ "headline": "Everyone in my town sleepwalks at 3 AM",
+ "premise": "Part 2: Ivy joins Grandma at the tree line, sees dozens of tall things that all tilt their heads like Grandma, learns guardians who stay too long become them, and rings the 4 AM bell early so the whole town wakes up and stares them back.",
+ "theme": "sleepwalk-3am",
+ "mood": "horror",
+ "topic_tag": "#scarystories",
+ "caption": "Part 2 of the 3 AM town. Don't blink. 🌲",
+ "cast": {
+  "ivy": {
+   "skin": "#f1c27d",
+   "shirt": "#16a085",
+   "pants": "#2c2c38",
+   "hair": "short",
+   "hair_color": "#4a2f1d",
+   "size": 0.85,
+   "sleeves": true
+  },
+  "theo": {
+   "skin": "#f1c27d",
+   "shirt": "#27ae60",
+   "pants": "#27ae60",
+   "hair": "curly",
+   "hair_color": "#4a2f1d",
+   "size": 0.65
+  },
+  "grandma": {
+   "skin": "#f6d1b0",
+   "shirt": "#8e44ad",
+   "pants": "#5d6d7e",
+   "hair": "bun",
+   "hair_color": "#d0d0d0",
+   "extra": [
+    "glasses"
+   ],
+   "sleeves": true,
+   "voice": "af_sarah"
+  },
+  "grandma_glow": {
+   "skin": "#d9c8c0",
+   "shirt": "#5b2c6f",
+   "pants": "#4b5563",
+   "hair": "bun",
+   "hair_color": "#e8e8e8",
+   "extra": [
+    "glasses"
+   ],
+   "sleeves": true,
+   "voice": "af_sarah",
+   "speed": 0.9
+  },
+  "tall": {
+   "skin": "#151518",
+   "shirt": "#151518",
+   "pants": "#151518",
+   "shoes": "#151518",
+   "hair": "none",
+   "size": 1.9,
+   "voice": "af_sarah",
+   "speed": 0.85
+  }
+ },
+ "sets": {
+  "woods": {
+   "prefab": "forest",
+   "time": "night"
+  },
+  "street": {
+   "prefab": "street",
+   "time": "night",
+   "props": [
+    {
+     "type": "sign",
+     "at": "-6,-6",
+     "y": 5.5,
+     "text": "4 AM BELL",
+     "color": "#7f8c8d",
+     "size": 0.9
+    }
+   ]
+  },
+  "porch": {
+   "prefab": "street",
+   "time": "golden"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everyone sleepwalks to the forest at 3 AM. And now I know who's been guarding the trees.",
+   "set": "woods",
+   "cast": [
+    "crowd:10@center idle yaw:3.14",
+    "tall@deep idle glow"
+   ],
+   "shot": "crowd",
+   "fx": [],
+   "music": "down"
+  },
+  {
+   "say": "My grandma. For nine years.",
+   "cast": [
+    "grandma_glow@0,-6 idle glow yaw:3.14"
+   ],
+   "shot": "back:grandma_glow",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "Tonight, she asked me to stand next to her. Because she can't hold the line forever.",
+   "cast": [
+    "grandma_glow@0,-6 idle glow",
+    "ivy@3,-5 scared look:grandma_glow"
+   ],
+   "shot": "two:ivy,grandma_glow"
+  },
+  {
+   "line": "Don't blink. Whatever you hear behind you, don't turn around.",
+   "who": "grandma_glow",
+   "cast": [
+    "grandma_glow@0,-6 talk glow yaw:3.14",
+    "ivy@3,-5 scared yaw:3.14"
+   ],
+   "shot": "close:grandma_glow"
+  },
+  {
+   "say": "Then the trees started to move. Not one tall thing. *Dozens*.",
+   "cast": [
+    "crowd:7@deep idle glow as:tall"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "shake",
+    "dark"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "And every single one of them tilted its head. Exactly like Grandma does.",
+   "cast": [
+    "crowd:7@deep idle glow as:tall"
+   ],
+   "shot": "crowd",
+   "sfx": "crunch",
+   "music": "stop"
+  },
+  {
+   "say": "That's when I understood. They all used to be *guardians*. Stay too long... and you become one of them.",
+   "cast": [
+    "ivy@3,-5 shocked"
+   ],
+   "shot": "close:ivy"
+  },
+  {
+   "line": "I'm almost one of them, sweetheart. That's why I needed you.",
+   "who": "grandma_glow",
+   "cast": [
+    "grandma_glow@0,-6 sad glow look:ivy"
+   ],
+   "shot": "close:grandma_glow"
+  },
+  {
+   "say": "They can only move when nobody's looking. So I did something nobody in this town had ever tried.",
+   "cast": [
+    "ivy@3,-5 determined"
+   ],
+   "shot": "low:ivy",
+   "music": "up"
+  },
+  {
+   "say": "I ran for the bell. And rang it. At 3:30.",
+   "set": "street",
+   "cast": [
+    "ivy@-6,-4 run determined"
+   ],
+   "shot": "track:ivy",
+   "sfx": "bell"
+  },
+  {
+   "say": "Two thousand people woke up. All at once. All facing the trees.",
+   "set": "woods",
+   "cast": [
+    "crowd:14@center shocked yaw:3.14"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "flash"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "Two thousand pairs of eyes. Wide awake. *Staring*.",
+   "cast": [
+    "crowd:7@deep idle glow as:tall"
+   ],
+   "shot": "wide",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "The tall things couldn't move an inch. One by one, they backed into the dark.",
+   "cast": [
+    "tall@deep idle glow"
+   ],
+   "shot": "low:tall",
+   "fx": [
+    "fade_out"
+   ]
+  },
+  {
+   "say": "And Grandma walked out of the forest. For the first time in nine years.",
+   "set": "porch",
+   "cast": [
+    "grandma@center walk>front smile",
+    "ivy@right cry happy look:grandma"
+   ],
+   "shot": "two:grandma,ivy",
+   "fx": [
+    "hearts"
+   ],
+   "music": "up"
+  },
+  {
+   "line": "Nobody ever thought to just... wake everyone up.",
+   "who": "grandma",
+   "cast": [
+    "grandma@front laugh look:ivy",
+    "ivy@right happy look:grandma"
+   ],
+   "shot": "close:grandma"
+  },
+  {
+   "say": "Now the whole town takes turns. Every night, one family stays awake.",
+   "set": "street",
+   "cast": [
+    "crowd:8@center idle"
+   ],
+   "shot": "wide",
+   "music": "down"
+  },
+  {
+   "say": "Tonight it's our turn. And Theo just fell asleep.",
+   "set": "woods",
+   "cast": [
+    "theo@2,-3 sleep",
+    "ivy@-2,-3 scared look:theo",
+    "tall@deep idle glow"
+   ],
+   "shot": "two:ivy,theo",
+   "sfx": "heartbeat",
+   "music": "stop",
+   "hold": 0.6
+  }
+ ]
+}
