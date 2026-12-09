@@ -1,12 +1,13 @@
 {
- "_source": "The trend's 'Huss Huss Huss' sound (Myinstants soundboard button, uploaded by 'Wolfram'), supplied by the channel owner on Dec 9, 2026 as the exact sound to use. Two trios of breathy, unvoiced exhales cut from it; the renderer drops one trio on each 'Huss. Huss. Huss.' beat.",
+ "_source": "The trend's 'Huss Huss Huss' sound, clean version with no music ('Huss Huss Huss Sound Effect (No Music)', YouTube @N0va.N0xq), supplied by the channel owner on Dec 9, 2026 to replace an earlier copy that had music behind it. Two trios of breathy, unvoiced exhales; the renderer drops one trio on each 'Huss. Huss. Huss.' beat with the background music silent.",
+ "_onsets": "seconds from the start of each file where each huss starts (the attack)",
  "trios": [
   {
    "file": "huss_trio_a.wav",
    "onsets": [
     0.021,
-    0.245,
-    0.427
+    0.256,
+    0.437
    ]
   },
   {
@@ -17,6 +18,5 @@
     0.437
    ]
   }
- ],
- "_onsets": "seconds from the start of each file where each huss starts (the attack)"
+ ]
 }

@@ -1605,6 +1605,10 @@ def mix_audio(story, voiced, timeline, plans, total, seed):
             inten[a:b] = np.maximum(inten[a:b], 1.25)
         elif m == "down":
             inten[a:b] *= 0.5
+    if load_cfg().get("huss_music_off"):  # nothing under the huss: the music stays silent through the chant
+        for v, tl in zip(voiced, timeline):
+            if v.get("chant"):
+                inten[int(tl["start"] * INTEN_RES):int(math.ceil(tl["end"] * INTEN_RES))] = 0.0
     if climax:
         pass
     mus = music(story.get("mood", "mystery"), total + 1, seed, inten)[:n]

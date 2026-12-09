@@ -122,7 +122,7 @@
   "_formats_note": "Word ranges per story format (Dec 9 rework after 12-19% retention on 100-115 s stories): huss = the 'everybody... except me, huss huss huss' trend short (15-30 s); short = a high-stakes rule story (45-75 s); part = one half of a two-part series (40-70 s each); long = the old 2-minute format (avoid).",
   "profiles": {
    "huss": {
-    "_note": "Huss trend shorts (Dec 9, the user: match the trend's exact voice and cadence, ours sounded robotic). The trend narrators use a stock 'Adam' voice sped up 1.3-1.4x in CapCut with the pitch rising (median ~175 Hz, ~4.5 words/s, fast and deadpan). Our am_adam at natural speed played 1.33x faster scores 0.87 speaker similarity against the user's sample narrator (the old slow am_adam: 0.43). No slow punchlines, short pauses; 'Huss. Huss. Huss.' beats become a panted chant with each huss on the hype beat's 128 bpm grid. Dec 9 (2nd pass, the user: the huss itself still sounded robotic, monotonous and slow): each huss is now a short breathy exhale (the voice whispered through the same mouth shape, a little voice under it, a hard puff at the start, chest weight, clipped 's'), each one a little lower and different, panted in triplets (3 in 2 beats, ~0.31 s apart). Dec 9 (3rd pass): the user supplied the real trend sound; huss_sample plays its two trios (breathy, unvoiced, ~0.2 s apart), one per chant beat. The synthetic huss stays only as the fallback if the sample can't load.",
+    "_note": "Huss trend shorts (Dec 9, the user: match the trend's exact voice and cadence, ours sounded robotic). The trend narrators use a stock 'Adam' voice sped up 1.3-1.4x in CapCut with the pitch rising (median ~175 Hz, ~4.5 words/s, fast and deadpan). Our am_adam at natural speed played 1.33x faster scores 0.87 speaker similarity against the user's sample narrator (the old slow am_adam: 0.43). No slow punchlines, short pauses; 'Huss. Huss. Huss.' beats become a panted chant with each huss on the hype beat's 128 bpm grid. Dec 9 (2nd pass, the user: the huss itself still sounded robotic, monotonous and slow): each huss is now a short breathy exhale (the voice whispered through the same mouth shape, a little voice under it, a hard puff at the start, chest weight, clipped 's'), each one a little lower and different, panted in triplets (3 in 2 beats, ~0.31 s apart). Dec 9 (3rd pass): the user supplied the real trend sound; huss_sample plays its two trios (breathy, unvoiced, ~0.2 s apart), one per chant beat. The synthetic huss stays only as the fallback if the sample can't load. Dec 9 (4th pass, the user: the huss had weird music behind it): the clean 'No Music' huss replaced the first copy, and the background music is silent under every huss (huss_music_off).",
     "narrator": "am_adam",
     "speed": 1.0,
     "pitch_up": 1.33,
@@ -138,7 +138,8 @@
     "huss_voice": 0.35,
     "huss_len": 0.2,
     "huss_sample": "assets/sfx/huss.json",
-    "huss_gain": 0.9
+    "huss_gain": 0.9,
+    "huss_music_off": true
    }
   }
  }
