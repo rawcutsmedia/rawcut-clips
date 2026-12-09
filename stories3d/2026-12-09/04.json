@@ -107,8 +107,8 @@
    "say": "In this town, every lie you tell makes your shadow a little darker.",
    "set": "street",
    "cast": [
-    "neighbor@-1,2 talk smile",
-    "walker@2,-1 idle blank"
+    "neighbor@road talk smile",
+    "walker@2.5,-3 idle blank"
    ],
    "shot": "two:neighbor,walker"
   },

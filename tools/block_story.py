@@ -1737,7 +1737,7 @@ def cmd_make(a):
             "hook": spoken_text(story["beats"][0].get("say") or story["beats"][0].get("line") or ""),
             "theme": story.get("theme", ""), "mood": story.get("mood", "mystery"), "premise": story.get("premise", ""),
             "duration": round(total, 2), "words": words, "beats": len(story["beats"]),
-            "sets": sorted({p["set"] for p in plans}), "series": story.get("series"), "part": story.get("part"),
+            "sets": sorted({p["set"] for p in plans}), "series": story.get("series"), "part": story.get("part"), "part1_posted": story.get("part1_posted"),
             "caption_hint": story.get("caption", ""), "topic_tag": story.get("topic_tag", "#storytime"),
             "format": story.get("format", "short"), "headline": story.get("headline"),
             "transcript": " ".join(spoken_text(b.get("say") or b.get("line") or "") for b in story["beats"]),

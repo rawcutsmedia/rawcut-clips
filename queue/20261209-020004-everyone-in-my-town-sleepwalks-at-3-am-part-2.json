@@ -1,0 +1,29 @@
+{
+ "title": "Everyone in my town sleepwalks at 3 AM (Part 2)",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-09/05.json",
+ "hook": "In this town, everyone sleepwalks to the forest at 3 AM. And now I know who's been guarding the trees.",
+ "theme": "sleepwalk-3am",
+ "mood": "horror",
+ "premise": "Part 2: Ivy joins Grandma at the tree line, sees dozens of tall things that all tilt their heads like Grandma, learns guardians who stay too long become them, and rings the 4 AM bell early so the whole town wakes up and stares them back.",
+ "duration": 62.85,
+ "words": 211,
+ "beats": 17,
+ "sets": [
+  "porch",
+  "street",
+  "woods"
+ ],
+ "series": "3am",
+ "part": 2,
+ "caption_hint": "Part 2 of the 3 AM town. Don't blink. 🌲",
+ "topic_tag": "#scarystories",
+ "format": "part",
+ "headline": "Everyone in my town sleepwalks at 3 AM",
+ "transcript": "In this town, everyone sleepwalks to the forest at 3 AM. And now I know who's been guarding the trees. My grandma. For nine years. Tonight, she asked me to stand next to her. Because she can't hold the line forever. Don't blink. Whatever you hear behind you, don't turn around. Then the trees started to move. Not one tall thing. Dozens. And every single one of them tilted its head. Exactly like Grandma does. That's when I understood. They all used to be guardians. Stay too long... and you become one of them. I'm almost one of them, sweetheart. That's why I needed you. They can only move when nobody's looking. So I did something nobody in this town had ever tried. I ran for the bell. And rang it. At 3:30. Two thousand people woke up. All at once. All facing the trees. Two thousand pairs of eyes. Wide awake. Staring. The tall things couldn't move an inch. One by one, they backed into the dark. And Grandma walked out of the forest. For the first time in nine years. Nobody ever thought to just... wake everyone up. Now the whole town takes turns. Every night, one family stays awake. Tonight it's our turn. And Theo just fell asleep.",
+ "ai_generated": true,
+ "render_minutes": 6.0,
+ "shots_fixed": 0,
+ "part1_posted": "2026-12-07 https://tiktok.com/@mediarawcut/video/7716739508741344525"
+}

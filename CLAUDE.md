@@ -76,7 +76,8 @@ B2. Learn first: read `tools/BLOCK_STORY_PROMPT.txt` (the writing rules, WHAT WI
     need is 3 or more one two-part series (`part` 1 + `part` 2, both written and rendered this run,
     Part 1 first). If insights show one format clearly winning (watched % and views, 3+ posts), shift
     up to two thirds of the run to it. A Part 2 of one of our own recent posts that got the most views
-    or likes is always a good pick (it needs only one file: `part` 2 with a one-line recap).
+    or likes is always a good pick (it needs only one file: `part` 2 with a one-line recap, the same
+    `series` and `"part1_posted": "<date> <TikTok link>"` from the ledger).
 B3. Write `need` new stories as `stories3d/<YYYY-MM-DD>/<NN>.json` (NN continues the day's
     numbering). Every story a different premise and mood than the last few in the log, following the
     prompt's shape for its format (rule and price in the first line, a pinned `headline`, a named boy
@@ -190,7 +191,9 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
    - **Block stories** (`kind: "blockstory"`): oldest first, one per slot from `next_slots.py`, every
      TikTok post at least 2 hours from the next. YouTube's 2 a day go to the day's first 2 stories.
      Never post a Part 2 (sidecar `part: 2`) before its Part 1 (same `series`) has gone out or is in an
-     earlier slot the same day.
+     earlier slot the same day (a sequel to an older post names it in the sidecar's `part1_posted`).
+     YouTube only gets a Part 2 if its Part 1 went to YouTube; otherwise its YouTube slot goes to the
+     next story.
 5. Voiceover: only when `config.voiceover.enabled` is true **and** the campaign's `voiceover_allowed`
    is true. Write a spoken hook of 12 words or fewer that teases the clip without spoiling it.
    (Story videos already have narration; their campaign doesn't allow an extra voiceover.)

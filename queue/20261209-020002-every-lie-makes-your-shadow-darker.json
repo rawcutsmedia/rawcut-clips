@@ -1,0 +1,29 @@
+{
+ "title": "Every lie makes your shadow darker",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-09/04.json",
+ "hook": "In this town, every lie you tell makes your shadow a little darker.",
+ "theme": "shadow-lies",
+ "mood": "sad",
+ "premise": "Lies darken your shadow until it walks off with your voice; Max's dad's shadow is almost black because he's hiding that he lost his job. The truth brings it back. Then Mom comes home.",
+ "duration": 49.81,
+ "words": 168,
+ "beats": 18,
+ "sets": [
+  "home",
+  "night",
+  "park",
+  "street"
+ ],
+ "series": null,
+ "part": null,
+ "caption_hint": "Every lie makes your shadow darker. Dad's is almost black.",
+ "topic_tag": "#emotional",
+ "format": "short",
+ "headline": "In this town, every lie makes your shadow darker",
+ "transcript": "In this town, every lie you tell makes your shadow a little darker. And when it turns pitch black, it peels off the ground... and walks away. It takes your voice with it. Forever. I'm Max. I've never told a single lie. But my dad's shadow is almost black. Everything's fine, buddy. He says that every morning. And every morning, it gets darker. Yesterday, I found the letters. Dad lost his job. Three months ago. Every day he puts on his tie... and sits in the park until dinner. So I won't worry. Tonight, his shadow had one thin gray line left. Everything's fi... I stopped him. If lies make shadows darker... maybe the truth makes them lighter. I know about the job, Dad. I don't care. I just want my dad back. I'm scared, buddy. I'm really scared. And his shadow... got lighter. We're broke. But we're okay. And that's not a lie. Then Mom came home from work. Her shadow was blacker than Dad's ever was.",
+ "ai_generated": true,
+ "render_minutes": 4.4,
+ "shots_fixed": 0
+}
