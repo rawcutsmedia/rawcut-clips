@@ -82,7 +82,11 @@ B3. Write `need` new stories as `stories3d/<YYYY-MM-DD>/<NN>.json` (NN continues
     numbering). Every story a different premise and mood than the last few in the log, following the
     prompt's shape for its format (rule and price in the first line, a pinned `headline`, a named boy
     narrator for short/part: the narrator voice is fixed, `am_adam`, the closest match to the sample
-    the user picked, with the slower, emphasized delivery he asked for on Dec 7; a new turn every few
+    the user picked, with the slower, emphasized delivery he asked for on Dec 7; huss shorts instead
+    get the trend's own voice and cadence automatically (Dec 9, the user: the slow voice sounded robotic
+    there): the same voice sped up 1.33x with the pitch rising, fast and deadpan, and "Huss. Huss.
+    Huss." as a panted chant on the music's beat (`config.json` → `block_story.profiles.huss`; don't
+    change it); a new turn every few
     beats, a twist from a planted detail, a sting or cliffhanger). Run the prompt's self-check and
     `python tools/block_story.py check <file>` until there are no errors or warnings.
 B4. Physics first: `python tools/block_story.py physics <file>` (seconds). The renderer itself puts

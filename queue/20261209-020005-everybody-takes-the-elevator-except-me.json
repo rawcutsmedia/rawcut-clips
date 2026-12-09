@@ -7,7 +7,7 @@
  "theme": "elevator-stairs",
  "mood": "hype",
  "premise": "A town that takes the elevator even for one floor; one kid trains on the stairs, then the power goes out and he's the only delivery left.",
- "duration": 21.21,
+ "duration": 18.39,
  "words": 66,
  "beats": 10,
  "sets": [
@@ -16,12 +16,13 @@
  ],
  "series": null,
  "part": null,
+ "part1_posted": null,
  "caption_hint": "Everybody takes the elevator. Even one floor \ud83d\uded7",
  "topic_tag": "#huss",
  "format": "huss",
  "headline": "Everybody takes the elevator. Except me",
  "transcript": "In this town, everybody takes the elevator. Even for one floor. The mailman takes it to the second floor. My neighbor takes the elevator... to get to the elevator. The gym teacher takes it to the gym. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. Today, the power went out. Forty floors. Three hundred pizza orders. Guess who's the only delivery guy in town now.",
  "ai_generated": true,
- "render_minutes": 2.1,
+ "render_minutes": 1.6,
  "shots_fixed": 0
 }

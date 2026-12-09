@@ -55,11 +55,16 @@ SFX = ("huss", "whoosh", "ding", "thud", "crunch", "boom", "door", "alarm", "mag
 MOODS = ("mystery", "playful", "epic", "sad", "horror", "wholesome", "hype")
 
 
+_FORMAT = {"name": None}  # the story being made; its format's profile (config block_story.profiles) overrides the base
+
+
 def load_cfg():
     try:
-        return json.loads((ROOT / "config.json").read_text()).get("block_story", {})
+        cfg = json.loads((ROOT / "config.json").read_text()).get("block_story", {})
     except Exception:
         return {}
+    prof = cfg.get("profiles", {}).get(_FORMAT["name"] or "", {})
+    return {**cfg, **{k: v for k, v in prof.items() if not k.startswith("_")}} if prof else cfg
 
 
 def slug(s):
@@ -166,8 +171,17 @@ def voice_beats(story, narr, sm):
     default_speed = float(cfg.get("speed", 1.2))
     styles = {}
     out = []
+    pitch_up = float(cfg.get("pitch_up", 1.0))
+    nchant = 0
     for i, beat in enumerate(story["beats"]):
         text = beat.get("say") or beat.get("line") or ""
+        if cfg.get("huss_bpm") and HUSS_RE.match(text or "x"):
+            if default_voice not in styles:
+                styles[default_voice] = narr._voice(default_voice)
+            narr.style = styles[default_voice]
+            out.append(huss_chant(narr, text, cfg, nchant, default_voice))
+            nchant += 1
+            continue
         who = beat.get("who")
         member = story.get("cast", {}).get(who, {}) if who else {}
         voice = member.get("voice") if who and who != "narrator" and (beat.get("line") or beat.get("who")) else None
@@ -186,9 +200,11 @@ def voice_beats(story, narr, sm):
             out.append({"audio": np.zeros(int(SR * 0.6), np.float32), "words": [], "voice": voice})
             continue
         audio, times = take(narr, sm, tts, speed, styles, voice, cfg)
-        if narr.rate != SR:
-            n = int(len(audio) * SR / narr.rate)
-            audio = np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype(np.float32)
+        if narr.rate != SR or pitch_up != 1.0:
+            # pitch_up > 1 plays the take faster with the pitch rising, like the trend's narrators
+            # (the voice sped up 1.3-1.4x in an editor without "keep pitch")
+            audio = play_faster(audio, narr.rate, pitch_up)
+            times = [(float(a_) / pitch_up, float(b_) / pitch_up) for a_, b_ in times]
         # trim leading/trailing silence so beats flow straight into each other, like the format's narrators
         env = np.abs(audio)
         thr = max(env.max() * 0.01, 1e-4)
@@ -206,6 +222,94 @@ def voice_beats(story, narr, sm):
         out.append({"audio": audio, "words": words, "voice": voice, "speaker": who if voice != default_voice else None,
                     "n_tts": len(tt)})
     return out
+
+
+def play_faster(audio, rate, f=1.0):
+    """Resample `audio` (at `rate`) to SR as if played f times faster: tempo and pitch both rise by f."""
+    n = int(len(audio) * SR / (rate * f))
+    return np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype(np.float32)
+
+
+HUSS_RE = re.compile(r"^\s*(?:huss[.!,]?\s*)+$", re.I)
+_CHANT = {}
+
+
+def split_units(au, k):
+    """Cut a take of k quick words ("Huss! Huss! Huss!") into its k syllables: find the k vowels (low band),
+    then cut each gap after the hiss of the 's' (high band) and before the next 'h', so no unit loses a letter."""
+    from scipy.signal import butter, sosfilt
+    w = int(0.01 * SR)
+    sm_ = lambda x: np.sqrt(np.convolve(x ** 2, np.ones(w) / w, mode="same"))  # noqa: E731
+    lo = sm_(sosfilt(butter(4, [150, 1200], "bandpass", fs=SR, output="sos"), au))
+    hi = sm_(sosfilt(butter(4, 3500, "highpass", fs=SR, output="sos"), au))
+    tot = sm_(au)
+    on = lo > lo.max() * 0.3
+    segs, i = [], 0
+    while i < len(on):
+        if on[i]:
+            j = i
+            while j < len(on) and on[j]:
+                j += 1
+            if segs and i - segs[-1][1] < int(0.03 * SR):
+                segs[-1] = (segs[-1][0], j)
+            else:
+                segs.append((i, j))
+            i = j
+        else:
+            i += 1
+    segs = sorted(sorted(segs, key=lambda g: g[0] - g[1])[:k])
+    if len(segs) < k:  # fall back to equal parts
+        act = np.where(tot > tot.max() * 0.03)[0]
+        a0, a1 = (act[0], act[-1]) if len(act) else (0, len(au) - 1)
+        bounds = [(int(a0 + (a1 - a0) * j / k), int(a0 + (a1 - a0) * (j + 1) / k)) for j in range(k)]
+    else:  # each word = its breathy 'h' + vowel + the hiss of its 's', nothing of its neighbours
+        bounds, prev = [], 0
+        for j in range(k):
+            v0, v1 = segs[j]
+            lim = segs[j + 1][0] if j < k - 1 else len(au)
+            m = v1 + int(np.argmax(hi[v1:max(v1 + 1, min(lim, v1 + int(0.16 * SR)))]))
+            e = m
+            while e < lim - 1 and hi[e] > 0.15 * hi[m]:
+                e += 1
+            st = v0
+            while st > prev and (tot[st] > 0.03 * tot.max() or hi[st] > 0.08 * hi.max()):
+                st -= 1
+            bounds.append((st, min(len(au), e + int(0.01 * SR))))
+            prev = e
+    units = []
+    for j in range(k):
+        u = au[max(0, bounds[j][0] - int(0.005 * SR)):bounds[j][1]].copy()
+        if j == k - 1:
+            u = u[:int(0.42 * SR)]  # the last 's' can trail on; keep it a short hiss
+        f = min(len(u) // 2, int(0.008 * SR))
+        if f:
+            u[:f] *= np.linspace(0, 1, f)
+            u[-f:] *= np.linspace(1, 0, f)
+        units.append(u)
+    return units
+
+
+def huss_chant(narr, text, cfg, variant, voice):
+    """'Huss. Huss. Huss.' the way the trend does it: the narrator panting three times, each on the
+    music's beat (huss_bpm, the hype beat's tempo), instead of three slow spoken words."""
+    n_h = max(1, len(re.findall(r"huss", text, re.I)))
+    step = 60.0 / float(cfg.get("huss_bpm", 128))
+    f = float(cfg.get("pitch_up", 1.0))
+    sp = float(cfg.get("huss_speed", 1.2)) * (1.0, 0.96)[variant % 2]
+    if sp not in _CHANT:
+        au = narr.say("Huss! Huss! Huss!", speed=sp)
+        _CHANT[sp] = split_units(play_faster(au, narr.rate, f), 3)
+    units = _CHANT[sp]
+    gains = (1.0, 0.94, 1.1)
+    toks = clean_words(text) or ["Huss."] * n_h
+    out = np.zeros(int(((n_h - 1) * step + max(len(u) for u in units) / SR) * SR) + 1, np.float32)
+    words = []
+    for k in range(n_h):
+        u = units[k % 3] * gains[k % 3]
+        s0 = int(k * step * SR)
+        out[s0:s0 + len(u)] += u[:len(out) - s0]
+        words.append({"w": toks[min(k, len(toks) - 1)], "s": k * step, "e": k * step + len(u) / SR})
+    return {"audio": out, "words": words, "voice": voice, "speaker": None, "n_tts": n_h, "chant": step}
 
 
 _ASR = {"rec": None, "tried": False}
@@ -489,6 +593,9 @@ def chord_notes(root, q):
     return {"m": [0, 3, 7], "M": [0, 4, 7], "dim": [0, 3, 6]}[q]
 
 
+INTEN_RES = 10  # music energy points per second: a "stop" or "up" lands within 0.1 s of its beat
+
+
 def hype_beat(dur, seed, intensity):
     """Phonk-style training beat: 808 kick and slide bass, clap, rolling hats, a cowbell riff (minor)."""
     rng = np.random.default_rng(seed)
@@ -526,12 +633,12 @@ def hype_beat(dur, seed, intensity):
             cb = (np.sign(np.sin(2 * math.pi * midi_hz(m) * tt)) + np.sign(np.sin(2 * math.pi * midi_hz(m) * 1.48 * tt))) * 0.5
             cb = cb - lowpass(cb, 0.05)
             put(cb * _env(len(tt), 0.001, 0.06) * 0.05, t0)
-    ii = np.interp(np.arange(n) / SR, np.arange(len(intensity)), intensity)
+    ii = np.interp(np.arange(n) / SR, np.arange(len(intensity)) / INTEN_RES, intensity)
     return (out * ii).astype(np.float32)
 
 
 def music(mood, dur, seed, intensity):
-    """Procedural background score. intensity: array per second (0..1.5) to ride the energy."""
+    """Procedural background score. intensity: INTEN_RES values per second (0..1.5) to ride the energy."""
     if mood == "hype":
         return hype_beat(dur, seed, intensity)
     rng = np.random.default_rng(seed)
@@ -598,7 +705,7 @@ def music(mood, dur, seed, intensity):
         tt = np.arange(n) / SR
         out += np.sin(2 * math.pi * 41.2 * tt) * 0.05 * (0.6 + 0.4 * np.sin(tt * 0.3))
     # ride the energy curve
-    ii = np.interp(np.arange(n) / SR, np.arange(len(intensity)), intensity)
+    ii = np.interp(np.arange(n) / SR, np.arange(len(intensity)) / INTEN_RES, intensity)
     return (out * ii).astype(np.float32)
 
 
@@ -613,6 +720,16 @@ def build_timeline(story, voiced):
         hold = float(beat.get("hold", 0))
         if beat.get("pause"):
             hold += float(beat["pause"])
+        if v.get("chant"):  # land every huss on the music's beat; the next line starts on the beat after
+            step = v["chant"]
+            t = math.ceil((t - 0.04) / step) * step
+            start = t
+            end = t + max(dur + gap, v["n_tts"] * step) + hold
+            beats.append({"i": i, "start": start, "end": end, "voice_start": start, "dur": end - start,
+                          "words": [{"w": w["w"], "s": start + w["s"], "e": start + w["e"]} for w in v["words"]],
+                          "speaker": None})
+            t = end
+            continue
         start = t
         end = t + dur + gap + hold
         beats.append({"i": i, "start": start, "end": end, "voice_start": start, "dur": end - start,
@@ -1349,17 +1466,17 @@ def mix_audio(story, voiced, timeline, plans, total, seed):
         voice[s0:s0 + e] += a[:e]
     voice = voice_chain(voice)
     # energy curve: rises toward the climax, follows beat "music" marks
-    secs = int(total) + 2
+    secs = (int(total) + 2) * INTEN_RES
     inten = np.full(secs, 0.75, np.float32)
     climax = story.get("climax_at")
     for k in range(secs):
-        frac = k / max(1, total)
+        frac = k / INTEN_RES / max(1, total)
         inten[k] = 0.65 + 0.45 * frac ** 1.6
     for p in plans:
         m = p.get("music")
         if not m:
             continue
-        a, b = int(p["start"]), int(math.ceil(p["end"]))
+        a, b = int(p["start"] * INTEN_RES), int(math.ceil(p["end"] * INTEN_RES))
         if m == "stop":
             inten[a:b] = 0.0
         elif m == "up":
@@ -1377,6 +1494,20 @@ def mix_audio(story, voiced, timeline, plans, total, seed):
     env = env / (env.max() or 1)
     env = np.convolve(env, np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")
     mus = mus * (1 - 0.72 * np.clip(env * 2.2, 0, 1)) * float(load_cfg().get("music_gain", 0.32))
+    # huss chant: the beat pumps out of the way of every huss (sidechain), so the clap never masks the hiss
+    pump = np.ones(n, np.float32)
+    for v, tl in zip(voiced, timeline):
+        if not v.get("chant"):
+            continue
+        for w in tl["words"]:
+            a0, a1 = int((w["s"] - 0.02) * SR), int((w["e"] + 0.04) * SR)
+            if a0 < 0 or a1 >= n:
+                continue
+            dip = np.full(a1 - a0, float(load_cfg().get("huss_duck", 0.3)), np.float32)
+            r = min(len(dip), int(0.12 * SR))
+            dip[-r:] = np.linspace(dip[0], 1.0, r)  # release back into the groove
+            pump[a0:a1] = np.minimum(pump[a0:a1], dip)
+    mus = mus * pump
     fxbus = np.zeros(n, np.float32)
     rng = np.random.default_rng(seed)
     cut_times = sorted({round(s["start"], 3) for p in plans for s in p["segs"]})
@@ -1629,6 +1760,7 @@ def cmd_check(a):
 
 def prepare(story_path, res):
     story = load_story(story_path)
+    _FORMAT["name"] = story.get("format")
     errs, warns, _ = check_story(story)
     if errs:
         sys.exit("story has errors:\n" + "\n".join(errs))

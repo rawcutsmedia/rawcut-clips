@@ -7,7 +7,7 @@
  "theme": "hibernate-winter",
  "mood": "hype",
  "premise": "The whole town hibernates December to April; one kid shovels every driveway alone and bills them all in spring.",
- "duration": 21.83,
+ "duration": 17.24,
  "words": 51,
  "beats": 10,
  "sets": [
@@ -15,12 +15,13 @@
  ],
  "series": null,
  "part": null,
+ "part1_posted": null,
  "caption_hint": "Everybody hibernates in winter. Except me \ud83e\udd76",
  "topic_tag": "#huss",
  "format": "huss",
  "headline": "Everybody hibernates in winter. Except me",
  "transcript": "In this town, everybody hibernates in winter. The mailman hibernates on his truck. Grandma hibernates in her rocking chair. Outside. Forecast: snow. Forever. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. I shoveled every driveway in town. All winter. They wake up in April. They owe me eleven thousand dollars.",
  "ai_generated": true,
- "render_minutes": 2.4,
+ "render_minutes": 1.8,
  "shots_fixed": 1
 }

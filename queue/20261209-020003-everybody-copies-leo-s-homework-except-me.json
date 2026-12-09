@@ -7,7 +7,7 @@
  "theme": "homework-copy",
  "mood": "hype",
  "premise": "The whole town copies the smart kid's homework, even the principal; one kid studies alone and finds out Leo was copying him all along.",
- "duration": 20.4,
+ "duration": 17.0,
  "words": 52,
  "beats": 11,
  "sets": [
@@ -16,12 +16,13 @@
  ],
  "series": null,
  "part": null,
+ "part1_posted": null,
  "caption_hint": "Everybody copies Leo's homework. Except me \ud83d\udcda",
  "topic_tag": "#huss",
  "format": "huss",
  "headline": "Everybody copies Leo's homework. Except me",
  "transcript": "In this town, everybody copies Leo's homework. The whole class copies it. The teacher copies it. The principal copies it. Onto the report cards. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. Test day. Leo failed. Turns out Leo's been copying mine. For three years. The whole town failed. Except me.",
  "ai_generated": true,
- "render_minutes": 2.1,
+ "render_minutes": 1.9,
  "shots_fixed": 0
 }
