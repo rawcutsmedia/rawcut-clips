@@ -1,0 +1,31 @@
+{
+ "title": "Everybody sleeps through their alarm. Except me",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-09/06.json",
+ "hook": "In this town, everybody sleeps through their alarm.",
+ "theme": "alarm-election",
+ "mood": "hype",
+ "premise": "A town where everybody sleeps through every alarm, even the mayor through his own election; one kid trains at dawn and wins the election with the only vote.",
+ "duration": 15.25,
+ "words": 56,
+ "beats": 10,
+ "sets": [
+  "bedroom",
+  "class",
+  "dawn",
+  "hall",
+  "street"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Everybody sleeps through their alarm. Except me \u23f0",
+ "topic_tag": "#huss",
+ "format": "huss",
+ "headline": "Everybody sleeps through their alarm. Except me",
+ "transcript": "In this town, everybody sleeps through their alarm. The firefighters snooze the fire alarm. The teacher sleeps through her own test. The mayor slept through his own election. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. Election day. I was the only one awake. One vote. Mine. I'm the mayor now. Bedtime is at noon.",
+ "ai_generated": true,
+ "render_minutes": 0.7,
+ "shots_fixed": 0
+}

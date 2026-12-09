@@ -1,0 +1,268 @@
+{
+ "title": "Never be outside when the streetlights go off",
+ "format": "short",
+ "headline": "In this town, never be outside at lights out",
+ "premise": "If you're outside when the streetlights go off, the nine-foot Lamplighter takes you; Sam's sister Pia is in the park at 8:58, and Sam remembers Grandpa: it never takes anyone at home, so he pulls Pia under her cardboard playhouse. The next night the Lamplighter knocks, holding a cardboard house of his own.",
+ "theme": "lamplighter-home",
+ "mood": "horror",
+ "topic_tag": "#scarystories",
+ "caption": "Never be outside when the streetlights go off 🏮",
+ "cast": {
+  "sam": {
+   "skin": "#f1c27d",
+   "shirt": "#2e86de",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#6b4226",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#f1c40f"
+  },
+  "pia": {
+   "skin": "#f1c27d",
+   "shirt": "#f39c12",
+   "pants": "#2c3e50",
+   "hair": "ponytail",
+   "hair_color": "#6b4226",
+   "size": 0.65,
+   "outfit": "sweater",
+   "voice": "af_sky"
+  },
+  "grandpa": {
+   "skin": "#f1c27d",
+   "shirt": "#7f8c8d",
+   "pants": "#4b3b2a",
+   "hair": "short",
+   "hair_color": "#e5e5e5",
+   "extra": [
+    "glasses"
+   ],
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "bm_george"
+  },
+  "mom": {
+   "skin": "#f1c27d",
+   "shirt": "#c0392b",
+   "pants": "#2c3e50",
+   "hair": "long",
+   "hair_color": "#6b4226",
+   "outfit": "jacket",
+   "accent": "#ecf0f1"
+  },
+  "lamp": {
+   "skin": "#141418",
+   "shirt": "#1c1c22",
+   "pants": "#141418",
+   "shoes": "#0b0b0e",
+   "hat": "top_hat",
+   "hat_color": "#0b0b0e",
+   "outfit": "suit",
+   "accent": "#3a3a42",
+   "size": 2.0,
+   "sleeves": true
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "night"
+  },
+  "dusk": {
+   "prefab": "street",
+   "time": "sunset"
+  },
+  "park": {
+   "prefab": "park",
+   "time": "horror",
+   "props": [
+    {
+     "type": "house",
+     "at": "-5,4",
+     "size": 0.35,
+     "color": "#c8a06a"
+    }
+   ]
+  },
+  "morning": {
+   "prefab": "street",
+   "time": "golden"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor_dark",
+   "props": [
+    {
+     "type": "house",
+     "at": "3,-6",
+     "size": 0.3,
+     "color": "#c8a06a"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, if you're outside when the streetlights go off, the Lamplighter takes you.",
+   "set": "dusk",
+   "cast": [
+    "lamp@0,-6 idle glow hold:torch",
+    "sam@3,4 scared"
+   ],
+   "shot": [
+    "full:lamp",
+    "two:sam,lamp"
+   ],
+   "sfx": "heartbeat",
+   "music": "down"
+  },
+  {
+   "say": "I'm Sam. Lights out is at nine. Every night.",
+   "set": "street",
+   "cast": [
+    "sam@door worried"
+   ],
+   "shot": "medium:sam"
+  },
+  {
+   "say": "At 8:58, my little sister Pia ran out the door.",
+   "cast": [
+    "pia@road run>far scared"
+   ],
+   "shot": "track:pia",
+   "sfx": "door"
+  },
+  {
+   "line": "Sam! It only takes people outside. Never at home!",
+   "who": "grandpa",
+   "cast": [
+    "grandpa@door point worried"
+   ],
+   "shot": "medium:grandpa"
+  },
+  {
+   "say": "I grabbed Pia's cardboard playhouse. She drags it *everywhere*.",
+   "cast": [
+    "sam@road run>far determined"
+   ],
+   "shot": "track:sam"
+  },
+  {
+   "say": "I found her at the swings. Then the lights went off.",
+   "set": "park",
+   "cast": [
+    "pia@swing_l sit scared",
+    "sam@-3,3 worried"
+   ],
+   "shot": "wide",
+   "sfx": "zap",
+   "music": "stop"
+  },
+  {
+   "say": "Click. Click. Click. Every lamp in the park, one by one.",
+   "cast": [
+    "pia@swing_l sit scared",
+    "sam@-3,3 scared"
+   ],
+   "shot": "two:sam,pia",
+   "sfx": "tick"
+  },
+  {
+   "say": "Then, at the end of the path, one light came on.",
+   "cast": [
+    "lamp@back walk>0,-4 glow hold:torch"
+   ],
+   "shot": "wide",
+   "sfx": "footsteps",
+   "music": "down"
+  },
+  {
+   "line": "Sam. He's looking at us.",
+   "who": "pia",
+   "cast": [
+    "pia@0,4 scared"
+   ],
+   "shot": "close:pia"
+  },
+  {
+   "say": "He was *nine feet* tall. His face was the lantern.",
+   "cast": [
+    "lamp@0,-4 idle glow hold:torch"
+   ],
+   "shot": "full:lamp",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "Running was useless. He takes anyone outside.",
+   "cast": [
+    "sam@-3,3 scared"
+   ],
+   "shot": "close:sam"
+  },
+  {
+   "say": "*Outside.*",
+   "cast": [
+    "sam@-3,3 think"
+   ],
+   "shot": "extreme:sam",
+   "music": "stop",
+   "hold": 0.4
+  },
+  {
+   "say": "I pulled Pia down behind her playhouse. Its little door said HOME.",
+   "cast": [
+    "sam@-8,2 kneel determined",
+    "pia@-2,2 kneel scared"
+   ],
+   "shot": "two:sam,pia"
+  },
+  {
+   "say": "We weren't outside anymore. We were *home*.",
+   "cast": [
+    "lamp@0,-4 idle glow hold:torch"
+   ],
+   "shot": "over:lamp,sam"
+  },
+  {
+   "say": "He stopped. His lantern face tilted. Then he walked away.",
+   "cast": [
+    "lamp@0,-4 walk>back glow hold:torch"
+   ],
+   "shot": "wide",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "At sunrise, Mom was crying at the gate.",
+   "set": "morning",
+   "cast": [
+    "mom@door cry",
+    "pia@2,3 happy",
+    "sam@-3,3 smile"
+   ],
+   "shot": "two:mom,pia",
+   "fx": [
+    "hearts"
+   ],
+   "music": "up"
+  },
+  {
+   "say": "That night, someone knocked on our door.",
+   "set": "home",
+   "cast": [
+    "sam@center scared"
+   ],
+   "shot": "medium:sam",
+   "sfx": "knock",
+   "music": "down"
+  },
+  {
+   "say": "The Lamplighter. Holding a cardboard house of his *own*.",
+   "cast": [
+    "lamp@0,-4 idle glow hold:torch"
+   ],
+   "shot": "low:lamp",
+   "music": "stop",
+   "hold": 0.6
+  }
+ ]
+}

@@ -1,8 +1,8 @@
 {
- "run_at": "2026-12-08T08:43:19+00:00",
+ "run_at": "2026-12-09T08:29:10+00:00",
  "need": 6,
  "made": 6,
  "step_failed": null,
  "error": null,
- "note": "doctor first failed (libEGL.so not loaded); fixed by apt-get install libegl1 libegl-mesa0 libgl1-mesa-dri"
+ "note": "doctor first failed (libEGL missing in fresh workspace); fixed by apt-get install libegl1 libegl-mesa0 libgl1-mesa-dri. Sky series re-rendered once to reach the 40 s part minimum."
 }

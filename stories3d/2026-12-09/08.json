@@ -1,0 +1,160 @@
+{
+ "title": "Everybody skips gym class. Except me",
+ "format": "huss",
+ "headline": "Everybody skips gym class. Except me",
+ "premise": "Every kid in town has a note to skip gym, even the coach has one from his mom; one kid trains alone and beats the whole town at tug of war.",
+ "theme": "gym-notes",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Everybody skips gym class. Except me 💪",
+ "cast": {
+  "zane": {
+   "skin": "#f1c27d",
+   "shirt": "#e74c3c",
+   "pants": "#2c3e50",
+   "hair": "swoop",
+   "hair_color": "#2b1b10",
+   "size": 0.8,
+   "outfit": "tee",
+   "shirt_text": "7"
+  },
+  "kid": {
+   "skin": "#c68642",
+   "shirt": "#9b59b6",
+   "pants": "#2c3e50",
+   "hair": "curly",
+   "hair_color": "#1a1a1a",
+   "size": 0.75,
+   "outfit": "hoodie"
+  },
+  "coach": {
+   "skin": "#e0ac69",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hat": "cap",
+   "hat_color": "#e74c3c",
+   "outfit": "jacket",
+   "accent": "#e74c3c",
+   "voice": "am_onyx"
+  },
+  "coachmom": {
+   "skin": "#e0ac69",
+   "shirt": "#16a085",
+   "pants": "#5d6d7e",
+   "hair": "bun",
+   "hair_color": "#d8d8d8",
+   "extra": [
+    "glasses"
+   ],
+   "outfit": "sweater"
+  }
+ },
+ "sets": {
+  "park": {
+   "prefab": "park",
+   "time": "day"
+  },
+  "hall": {
+   "prefab": "hallway",
+   "time": "indoor"
+  },
+  "field": {
+   "prefab": "park",
+   "time": "golden",
+   "props": [
+    {
+     "type": "sign",
+     "at": "0,-10",
+     "y": 5,
+     "text": "FIELD DAY",
+     "color": "#27ae60",
+     "size": 1.1
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody skips gym class.",
+   "set": "park",
+   "cast": [
+    "crowd:10@center sit sleepy hold:phone"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "say": "Every kid has a note from their mom.",
+   "set": "hall",
+   "cast": [
+    "kid@mid hold:letter smirk"
+   ],
+   "shot": "close:kid"
+  },
+  {
+   "say": "The coach has a note from *his* mom.",
+   "cast": [
+    "coach@mid hold:letter nervous",
+    "coachmom@far idle smile"
+   ],
+   "shot": "two:coach,coachmom"
+  },
+  {
+   "line": "Gym is cancelled. Forever.",
+   "who": "coach",
+   "cast": [
+    "coach@mid talk sleepy"
+   ],
+   "shot": "close:coach"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "park",
+   "cast": [
+    "zane@center determined"
+   ],
+   "shot": "close:zane",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "zane@center push determined"
+   ],
+   "shot": "low:zane",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "zane@center jump determined"
+   ],
+   "shot": "full:zane"
+  },
+  {
+   "say": "Field day. Tug of war. Me against the whole town.",
+   "set": "field",
+   "cast": [
+    "zane@-8,0 grab determined",
+    "crowd:12@6,0 grab nervous"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "I won.",
+   "cast": [
+    "zane@-8,0 cheer happy"
+   ],
+   "shot": "close:zane",
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "They didn't even stand *up*.",
+   "cast": [
+    "zane@-8,0 smirk",
+    "crowd:12@6,0 lie sleepy"
+   ],
+   "shot": "crowd",
+   "music": "stop"
+  }
+ ]
+}
