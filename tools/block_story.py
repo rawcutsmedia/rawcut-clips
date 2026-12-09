@@ -221,6 +221,16 @@ def voice_beats(story, narr, sm):
         audio, words = emphasize(audio, words, cfg)
         out.append({"audio": audio, "words": words, "voice": voice, "speaker": who if voice != default_voice else None,
                     "n_tts": len(tt)})
+    # the sampled huss sits at the narrator's level (huss_gain x the median loudness of the spoken lines)
+    def act_rms(a):
+        act = a[np.abs(a) > 0.02 * (np.abs(a).max() or 1)]
+        return float(np.sqrt(np.mean(act ** 2))) if len(act) else 0.0
+    spoken = [act_rms(o["audio"]) for o in out if not o.get("chant") and len(o["audio"])]
+    if spoken:
+        ref = float(np.median(spoken)) * float(cfg.get("huss_gain", 0.9))
+        for o in out:
+            if o.get("sampled") and act_rms(o["audio"]) > 0:
+                o["audio"] = (o["audio"] * ref / act_rms(o["audio"])).astype(np.float32)
     return out
 
 
@@ -338,10 +348,64 @@ def panted(u, rng, breath, voice, pitch, length):
     return y
 
 
+_HUSS_SAMPLE = {}
+
+
+def huss_sample(cfg):
+    """The trend's real huss (config huss_sample -> assets/sfx/huss.json): trios of breathy exhales with
+    the time each huss starts. None when not set or not loadable (the synthetic huss is used instead)."""
+    p = cfg.get("huss_sample")
+    if not p:
+        return None
+    if p not in _HUSS_SAMPLE:
+        try:
+            import soundfile as sf
+            from math import gcd
+            from scipy.signal import resample_poly
+            meta = json.loads((ROOT / p).read_text())
+            trios = []
+            for t in meta["trios"]:
+                x, r = sf.read(str((ROOT / p).parent / t["file"]), dtype="float32")
+                x = x.mean(1) if x.ndim > 1 else x
+                g = gcd(int(r), SR)
+                trios.append((resample_poly(x, SR // g, int(r) // g).astype(np.float32), [float(o) for o in t["onsets"]]))
+            _HUSS_SAMPLE[p] = trios
+        except Exception as e:  # keep rendering with the synthetic huss
+            print(f"  (huss sample unavailable, using the synthetic huss: {e})", flush=True)
+            _HUSS_SAMPLE[p] = None
+    return _HUSS_SAMPLE[p]
+
+
+def sampled_chant(trios, text, cfg, variant, voice):
+    """One trio of the real huss per 'Huss. Huss. Huss.' beat, with its own fast rhythm (~0.2 s apart),
+    each trio starting on the music's beat and taking two beats; the next chant beat uses the other trio."""
+    n_h = max(1, len(re.findall(r"huss", text, re.I)))
+    beat = 60.0 / float(cfg.get("huss_bpm", 128))
+    toks = clean_words(text) or ["Huss."] * n_h
+    pieces, words = [], []
+    for k in range(n_h):
+        j, pos = divmod(k, 3)
+        x, on = trios[(variant + j) % len(trios)]
+        a0 = int(max(0.0, on[pos] - 0.012) * SR)
+        a1 = int((on[pos + 1] - 0.012) * SR) if pos + 1 < len(on) else len(x)
+        at = j * 2 * beat + (on[pos] - on[0])
+        pieces.append((at, x[a0:a1]))
+        words.append({"w": toks[min(k, len(toks) - 1)], "s": at, "e": at + (a1 - a0) / SR})
+    out = np.zeros(int(max(at + len(u) / SR for at, u in pieces) * SR) + 1, np.float32)
+    for at, u in pieces:
+        s0 = int(at * SR)
+        out[s0:s0 + len(u)] += u[:len(out) - s0]
+    return {"audio": out, "words": words, "voice": voice, "speaker": None, "n_tts": n_h, "chant": beat,
+            "spacing": beat * 2 / 3, "sampled": True}
+
+
 def huss_chant(narr, text, cfg, variant, voice):
     """'Huss. Huss. Huss.' the way the trend does it: short, breathy, chesty exhales, panted fast and
     tired (each one a little lower and different), locked to the music: huss_spacing "triplet" puts three
     in two beats of the hype beat, "eighth" three in one and a half."""
+    trios = huss_sample(cfg)
+    if trios:
+        return sampled_chant(trios, text, cfg, variant, voice)
     n_h = max(1, len(re.findall(r"huss", text, re.I)))
     beat = 60.0 / float(cfg.get("huss_bpm", 128))
     spacing = {"triplet": beat * 2 / 3, "eighth": beat / 2, "quarter": beat}.get(cfg.get("huss_spacing", "triplet"), beat * 2 / 3)

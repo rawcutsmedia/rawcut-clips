@@ -30,7 +30,7 @@ THE FORMATS (set "format" in the JSON; the factory mixes them, see CLAUDE.md)
    - Then: "Everybody. Except me." (close-up, determined, "music": "stop").
    - Then 2 beats of exactly "Huss. Huss. Huss." (the kid training: push, run, jump, reading, typing),
      "music": "up". Mood "hype" (the phonk training beat). Write them exactly like that: the renderer
-     turns them into the trend's panted chant, one huss on each beat of the music.
+     plays the trend's real huss sound on them (one breathy trio per beat, on the music's beat).
    - Voice: huss shorts are voiced like the trend (the narrator sped up with the pitch rising, fast
      and deadpan; config "profiles" -> "huss"), so write short, punchy sentences and no slow drama.
    - Last 1-3 beats: a deadpan payoff or mini twist that pays off the grind ("They wake up in April.
