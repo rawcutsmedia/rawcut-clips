@@ -1,0 +1,31 @@
+{
+ "title": "The gate counted one too many (Part 2)",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-10/05.json",
+ "hook": "In this town, the gate counts everyone. It counted five of us. And there were two of my sister.",
+ "theme": "gate-count",
+ "mood": "horror",
+ "premise": "Part 2: two identical Junes and masked guards ready to put the fake outside alone; Milo remembers June always crosses holding his sleeve with her eyes shut, walks to the gate, and the real one grabs his sleeve. Then Mom and Dad come home and the gate counts three.",
+ "duration": 43.74,
+ "words": 147,
+ "beats": 16,
+ "sets": [
+  "gatenight",
+  "home",
+  "last",
+  "twin",
+  "woods"
+ ],
+ "series": "gate",
+ "part": 2,
+ "part1_posted": null,
+ "caption_hint": "Part 2: which June would you take home?",
+ "topic_tag": "#scarystories",
+ "format": "part",
+ "headline": "In this town, the gate counts everyone",
+ "transcript": "In this town, the gate counts everyone. It counted five of us. And there were two of my sister. Milo, it's me! No, Milo, it's me! Same face. Same voice. Same sneakers. The guards said the fake goes back out tonight. Alone. Pick wrong, and my real sister spends the night in the woods. With that. Then I remembered how June crosses. She never walks through alone. She holds my sleeve. Eyes shut. Every step. So I walked up to the gate and said, come on, June. The first June walked right past me. Smiling. Eyes wide open. The second one grabbed my sleeve and squeezed her eyes shut. Got you. The guards walked the smiling one out. It waved the whole way. June didn't let go of my sleeve until we got home. Tonight, Mom and Dad came home from the market. The gate counted three.",
+ "ai_generated": true,
+ "render_minutes": 2.2,
+ "shots_fixed": 1
+}
