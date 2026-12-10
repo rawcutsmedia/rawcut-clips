@@ -1,0 +1,262 @@
+{
+ "title": "The gate counted one too many",
+ "format": "part",
+ "series": "gate",
+ "part": 1,
+ "headline": "In this town, the gate counts everyone",
+ "premise": "The town gate counts everyone who goes out and comes back; four kids go into the woods, something tall watches them, and the gate counts five coming back. Ends with two Junes.",
+ "theme": "gate-count",
+ "mood": "horror",
+ "topic_tag": "#scarystories",
+ "caption": "Four went out. Five came back. Part 2?",
+ "cast": {
+  "milo": {
+   "skin": "#c68642",
+   "shirt": "#16a085",
+   "pants": "#2c3e50",
+   "hair": "spiky",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "jacket",
+   "accent": "#ecf0f1",
+   "sleeves": true
+  },
+  "june": {
+   "skin": "#c68642",
+   "shirt": "#f1c40f",
+   "pants": "#2c3e50",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 0.7,
+   "outfit": "hoodie",
+   "accent": "#e67e22",
+   "voice": "af_bella"
+  },
+  "june2": {
+   "skin": "#c68642",
+   "shirt": "#f1c40f",
+   "pants": "#2c3e50",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 0.7,
+   "outfit": "hoodie",
+   "accent": "#e67e22",
+   "voice": "af_bella"
+  },
+  "ash": {
+   "skin": "#f1c27d",
+   "shirt": "#e74c3c",
+   "pants": "#1f3a60",
+   "hair": "short",
+   "hair_color": "#d4a017",
+   "size": 0.78,
+   "outfit": "tee"
+  },
+  "pip": {
+   "skin": "#8d5524",
+   "shirt": "#9b59b6",
+   "pants": "#2c3e50",
+   "hair": "afro",
+   "hair_color": "#1a1a1a",
+   "size": 0.75,
+   "outfit": "hoodie",
+   "extra": [
+    "glasses"
+   ]
+  },
+  "watcher": {
+   "skin": "#1c1c22",
+   "shirt": "#1c1c22",
+   "pants": "#1c1c22",
+   "shoes": "#1c1c22",
+   "hair": "none",
+   "size": 2.1,
+   "outfit": "plain"
+  },
+  "guard": {
+   "skin": "#e0ac69",
+   "shirt": "#5d6d7e",
+   "pants": "#2c3e50",
+   "extra": [
+    "mask"
+   ],
+   "outfit": "uniform",
+   "accent": "#c0392b",
+   "size": 1.1
+  }
+ },
+ "sets": {
+  "twin": {
+   "prefab": "wall_town",
+   "time": "overcast",
+   "props": [
+    {
+     "type": "screen",
+     "at": "7,-12",
+     "y": 9,
+     "text": "IN: 5",
+     "color": "#c0392b",
+     "size": 1.2
+    }
+   ]
+  },
+  "gate": {
+   "prefab": "wall_town",
+   "time": "day",
+   "props": [
+    {
+     "type": "screen",
+     "at": "7,-12",
+     "y": 9,
+     "text": "OUT: 4",
+     "color": "#c0392b",
+     "size": 1.2
+    }
+   ]
+  },
+  "woods": {
+   "prefab": "forest",
+   "time": "overcast"
+  },
+  "back": {
+   "prefab": "wall_town",
+   "time": "overcast",
+   "props": [
+    {
+     "type": "screen",
+     "at": "7,-12",
+     "y": 9,
+     "text": "IN: 5",
+     "color": "#c0392b",
+     "size": 1.2
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, the gate counts everyone. If the number comes back wrong, something came with you.",
+   "set": "twin",
+   "cast": [
+    "june@-2.3,4 smile",
+    "june2@2.3,4 smile"
+   ],
+   "shot": [
+    "two:june,june2",
+    "at:7,-12,9"
+   ],
+   "music": "down"
+  },
+  {
+   "say": "I'm Milo. Yesterday, four of us went past the gate. Me, my sister June, Ash and Pip.",
+   "set": "gate",
+   "cast": [
+    "milo@-4,4 wave happy",
+    "june@0,5 nervous",
+    "ash@4,3 smile",
+    "pip@8,4 smile"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "Pip's kite had flown over the wall that morning. Nobody else would go get it.",
+   "cast": [
+    "pip@8,4 sad",
+    "milo@-4,4 determined"
+   ],
+   "shot": "two:milo,pip"
+  },
+  {
+   "say": "The gate counted us. *Four*.",
+   "cast": [
+    "milo@-4,4 look_around neutral"
+   ],
+   "shot": "at:7,-12,9",
+   "sfx": "ding"
+  },
+  {
+   "say": "June held my sleeve the whole way. Eyes shut. Every step. She hates the woods.",
+   "set": "woods",
+   "cast": [
+    "milo@-2,2 walk determined",
+    "june@2,2 grab scared"
+   ],
+   "shot": "two:milo,june"
+  },
+  {
+   "line": "Milo, it's too quiet. Where are the birds?",
+   "who": "june",
+   "cast": [
+    "june@2,2 scared"
+   ],
+   "shot": "close:june",
+   "say": "June held my sleeve the whole way. Eyes shut. Every single step. She hates the woods more than anything."
+  },
+  {
+   "say": "Then I saw it. Something tall between the trees. Watching us.",
+   "cast": [
+    "watcher@deep idle glow"
+   ],
+   "shot": "full:watcher",
+   "sfx": "heartbeat",
+   "music": "stop"
+  },
+  {
+   "say": "We ran. All the way back to the gate.",
+   "cast": [
+    "milo@-2,2 run scared",
+    "june@2,2 run scared",
+    "ash@-6,0 run scared",
+    "pip@6,0 run scared"
+   ],
+   "shot": "track:milo",
+   "music": "up"
+  },
+  {
+   "say": "We ran. We didn't stop until we hit the gate.",
+   "set": "back",
+   "cast": [
+    "milo@-4,4 idle worried",
+    "ash@4,3 idle worried",
+    "pip@8,4 idle worried"
+   ],
+   "shot": "wide",
+   "sfx": "ding"
+  },
+  {
+   "say": "*Five*.",
+   "shot": "at:7,-12,9",
+   "sfx": "alarm",
+   "music": "stop"
+  },
+  {
+   "say": "Ash. Pip. Me.",
+   "cast": [
+    "milo@-4,4 shocked",
+    "ash@4,3 shocked",
+    "pip@8,4 shocked"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "And June. And *June*.",
+   "cast": [
+    "june@-2.3,4 smile",
+    "june2@2.3,4 smile"
+   ],
+   "shot": "two:june,june2",
+   "music": "stop",
+   "hold": 0.5
+  },
+  {
+   "line": "Milo. It's me.",
+   "who": "june2",
+   "cast": [
+    "june@-2.3,4 scared",
+    "june2@2.3,4 smile"
+   ],
+   "shot": "close:june2",
+   "hold": 0.7
+  }
+ ]
+}

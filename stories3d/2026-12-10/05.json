@@ -1,0 +1,277 @@
+{
+ "title": "The gate counted one too many (Part 2)",
+ "format": "part",
+ "series": "gate",
+ "part": 2,
+ "headline": "In this town, the gate counts everyone",
+ "premise": "Part 2: two identical Junes and masked guards ready to put the fake outside alone; Milo remembers June always crosses holding his sleeve with her eyes shut, walks to the gate, and the real one grabs his sleeve. Then Mom and Dad come home and the gate counts three.",
+ "theme": "gate-count",
+ "mood": "horror",
+ "topic_tag": "#scarystories",
+ "caption": "Part 2: which June would you take home?",
+ "cast": {
+  "milo": {
+   "skin": "#c68642",
+   "shirt": "#16a085",
+   "pants": "#2c3e50",
+   "hair": "spiky",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "jacket",
+   "accent": "#ecf0f1",
+   "sleeves": true
+  },
+  "june": {
+   "skin": "#c68642",
+   "shirt": "#f1c40f",
+   "pants": "#2c3e50",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 0.7,
+   "outfit": "hoodie",
+   "accent": "#e67e22",
+   "voice": "af_bella"
+  },
+  "june2": {
+   "skin": "#c68642",
+   "shirt": "#f1c40f",
+   "pants": "#2c3e50",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 0.7,
+   "outfit": "hoodie",
+   "accent": "#e67e22",
+   "voice": "af_bella"
+  },
+  "ash": {
+   "skin": "#f1c27d",
+   "shirt": "#e74c3c",
+   "pants": "#1f3a60",
+   "hair": "short",
+   "hair_color": "#d4a017",
+   "size": 0.78,
+   "outfit": "tee"
+  },
+  "pip": {
+   "skin": "#8d5524",
+   "shirt": "#9b59b6",
+   "pants": "#2c3e50",
+   "hair": "afro",
+   "hair_color": "#1a1a1a",
+   "size": 0.75,
+   "outfit": "hoodie",
+   "extra": [
+    "glasses"
+   ]
+  },
+  "watcher": {
+   "skin": "#1c1c22",
+   "shirt": "#1c1c22",
+   "pants": "#1c1c22",
+   "shoes": "#1c1c22",
+   "hair": "none",
+   "size": 2.1,
+   "outfit": "plain"
+  },
+  "guard": {
+   "skin": "#e0ac69",
+   "shirt": "#5d6d7e",
+   "pants": "#2c3e50",
+   "extra": [
+    "mask"
+   ],
+   "outfit": "uniform",
+   "accent": "#c0392b",
+   "size": 1.1
+  }
+ },
+ "sets": {
+  "twin": {
+   "prefab": "wall_town",
+   "time": "overcast",
+   "props": [
+    {
+     "type": "screen",
+     "at": "7,-12",
+     "y": 9,
+     "text": "IN: 5",
+     "color": "#c0392b",
+     "size": 1.2
+    }
+   ]
+  },
+  "woods": {
+   "prefab": "forest",
+   "time": "night"
+  },
+  "gatenight": {
+   "prefab": "wall_town",
+   "time": "night",
+   "props": [
+    {
+     "type": "screen",
+     "at": "7,-12",
+     "y": 9,
+     "text": "IN: 5",
+     "color": "#c0392b",
+     "size": 1.2
+    }
+   ]
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "last": {
+   "prefab": "wall_town",
+   "time": "night",
+   "props": [
+    {
+     "type": "screen",
+     "at": "7,-12",
+     "y": 9,
+     "text": "IN: 3",
+     "color": "#c0392b",
+     "size": 1.2
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, the gate counts everyone. It counted five of us. And there were two of my sister.",
+   "set": "twin",
+   "cast": [
+    "june@-2.3,4 scared",
+    "june2@2.3,4 scared"
+   ],
+   "shot": "two:june,june2",
+   "music": "down"
+  },
+  {
+   "line": "Milo, it's me!",
+   "who": "june",
+   "cast": [
+    "june@-2.3,4 cry"
+   ],
+   "shot": "close:june"
+  },
+  {
+   "line": "No, Milo, it's *me*!",
+   "who": "june2",
+   "cast": [
+    "june2@2.3,4 cry"
+   ],
+   "shot": "close:june2"
+  },
+  {
+   "say": "Same face. Same voice. Same sneakers.",
+   "cast": [
+    "milo@0,6 confused"
+   ],
+   "shot": "medium:milo"
+  },
+  {
+   "say": "The guards said the fake goes back out tonight. Alone.",
+   "cast": [
+    "guard@0,-6 point angry",
+    "crowd:4@back as:guard"
+   ],
+   "shot": "low:guard",
+   "sfx": "slam"
+  },
+  {
+   "say": "Pick wrong, and my real sister spends the night in the woods. With *that*.",
+   "set": "woods",
+   "cast": [
+    "watcher@deep idle glow"
+   ],
+   "shot": "full:watcher",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "Then I remembered how June crosses.",
+   "set": "gatenight",
+   "cast": [
+    "milo@0,5 think"
+   ],
+   "shot": "close:milo",
+   "music": "stop"
+  },
+  {
+   "say": "She never walks through alone. She holds my sleeve. Eyes shut. Every step.",
+   "cast": [
+    "milo@0,5 determined"
+   ],
+   "shot": "medium:milo",
+   "music": "up"
+  },
+  {
+   "say": "So I walked up to the gate and said, come on, June.",
+   "cast": [
+    "milo@0,5 walk>-5,-6 determined"
+   ],
+   "shot": "back:milo"
+  },
+  {
+   "say": "The first June walked right past me. Smiling. Eyes wide *open*.",
+   "cast": [
+    "milo@-5,-6 idle determined",
+    "june2@5,2 walk>3,-5 smile"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "The second one grabbed my sleeve and squeezed her eyes shut.",
+   "cast": [
+    "milo@-5,-6 idle determined",
+    "june@-1,-5 grab scared"
+   ],
+   "shot": "two:milo,june"
+  },
+  {
+   "say": "Got you.",
+   "cast": [
+    "milo@-5,-6 smirk"
+   ],
+   "shot": "close:milo",
+   "music": "stop"
+  },
+  {
+   "say": "The guards walked the smiling one out. It waved the whole way.",
+   "cast": [
+    "june2@3,-5 wave smile",
+    "guard@-2,-7 idle angry"
+   ],
+   "shot": "wide",
+   "music": "down"
+  },
+  {
+   "say": "June didn't let go of my sleeve until we got home.",
+   "set": "home",
+   "cast": [
+    "milo@left happy",
+    "june@right grab happy"
+   ],
+   "shot": "two:milo,june",
+   "fx": [
+    "hearts"
+   ]
+  },
+  {
+   "say": "Tonight, Mom and Dad came home from the market.",
+   "set": "last",
+   "cast": [
+    "milo@0,5 smile"
+   ],
+   "shot": "close:milo"
+  },
+  {
+   "say": "The gate counted *three*.",
+   "shot": "at:7,-12,9",
+   "sfx": "alarm",
+   "music": "stop",
+   "hold": 0.7
+  }
+ ]
+}

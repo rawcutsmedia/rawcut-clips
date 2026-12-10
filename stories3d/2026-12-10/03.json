@@ -1,0 +1,257 @@
+{
+ "title": "If the snow calls your name, don't answer",
+ "format": "short",
+ "headline": "If the snow calls your name, don't answer",
+ "premise": "If the snow calls your name and you answer, it keeps your voice; it took Eli's sister Nora's voice last winter. When it calls Eli with Nora's song, he makes the snow answer instead, and every voice it kept flies free. Then his snowman says his name.",
+ "theme": "snow-voice",
+ "mood": "horror",
+ "topic_tag": "#scarystories",
+ "caption": "Would you answer the snow? ❄️",
+ "cast": {
+  "eli": {
+   "skin": "#f1c27d",
+   "shirt": "#2980b9",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#6b4226",
+   "size": 0.8,
+   "outfit": "jacket",
+   "accent": "#ecf0f1",
+   "sleeves": true,
+   "hat": "beanie",
+   "hat_color": "#c0392b"
+  },
+  "nora": {
+   "skin": "#f1c27d",
+   "shirt": "#e84393",
+   "pants": "#2c3e50",
+   "hair": "ponytail",
+   "hair_color": "#6b4226",
+   "size": 0.72,
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_sky"
+  },
+  "winter": {
+   "skin": "#e8f0f8",
+   "shirt": "#dfe9f3",
+   "pants": "#c9d6e3",
+   "shoes": "#c9d6e3",
+   "hair": "none",
+   "size": 2.0,
+   "outfit": "plain",
+   "voice": "am_onyx",
+   "speed": 0.8
+  },
+  "echo": {
+   "voice": "af_sky",
+   "speed": 0.8
+  }
+ },
+ "sets": {
+  "snow": {
+   "prefab": "snow",
+   "time": "overcast"
+  },
+  "snownight": {
+   "prefab": "snow",
+   "time": "night"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "morning": {
+   "prefab": "snow",
+   "time": "day"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, if the snow calls your name and you answer, it keeps your voice.",
+   "set": "snow",
+   "cast": [
+    "winter@back idle glow",
+    "eli@-4,4 scared"
+   ],
+   "shot": [
+    "wide",
+    "low:winter"
+   ],
+   "fx": [
+    "snow"
+   ],
+   "music": "down"
+  },
+  {
+   "say": "I'm Eli. Last winter, it called my sister Nora.",
+   "set": "home",
+   "cast": [
+    "eli@left sad",
+    "nora@right sad"
+   ],
+   "shot": "two:eli,nora"
+  },
+  {
+   "say": "She answered. She hasn't said a word since.",
+   "cast": [
+    "nora@right sad"
+   ],
+   "shot": "close:nora",
+   "hold": 0.3
+  },
+  {
+   "say": "She used to sing me the moon song every night. Now she just taps the beat.",
+   "cast": [
+    "nora@right sad",
+    "eli@left sad"
+   ],
+   "shot": "over:eli,nora",
+   "sfx": "knock"
+  },
+  {
+   "say": "Tonight, the snow called *my* name.",
+   "set": "snownight",
+   "cast": [
+    "eli@center scared"
+   ],
+   "shot": "close:eli",
+   "fx": [
+    "snow"
+   ],
+   "sfx": "whoosh",
+   "music": "down"
+  },
+  {
+   "line": "Eli... Eli, come outside.",
+   "who": "echo",
+   "cast": [
+    "winter@back idle glow",
+    "eli@center scared yaw:3.14"
+   ],
+   "shot": "over:eli,winter"
+  },
+  {
+   "say": "It was *Nora's* voice. Singing the moon song.",
+   "cast": [
+    "winter@back idle glow"
+   ],
+   "shot": "low:winter",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "I bit my tongue. One word, and it keeps me too.",
+   "cast": [
+    "eli@center scared"
+   ],
+   "shot": "close:eli"
+  },
+  {
+   "say": "Then I saw them. Hundreds of voices, glowing inside it like fireflies.",
+   "cast": [
+    "winter@back idle glow"
+   ],
+   "shot": "full:winter",
+   "fx": [
+    "sparkle"
+   ]
+  },
+  {
+   "say": "Grandpa's laugh. The mailman's whistle. Nora's song.",
+   "shot": "medium:winter"
+  },
+  {
+   "say": "The rule says it keeps the voice of whoever *answers*.",
+   "cast": [
+    "eli@center think determined"
+   ],
+   "shot": "close:eli",
+   "music": "stop"
+  },
+  {
+   "say": "So I made the snow answer.",
+   "cast": [
+    "eli@center point determined"
+   ],
+   "shot": "low:eli",
+   "music": "up"
+  },
+  {
+   "say": "The snow never had a name. So I gave it one.",
+   "cast": [
+    "winter@back idle glow",
+    "eli@-4,4 point determined"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "I yelled: *Hey, Winter!*",
+   "cast": [
+    "eli@-4,4 point angry"
+   ],
+   "shot": "close:eli",
+   "sfx": "boom"
+  },
+  {
+   "line": "Yes?",
+   "who": "winter",
+   "cast": [
+    "winter@back talk glow"
+   ],
+   "shot": "low:winter",
+   "music": "stop"
+  },
+  {
+   "say": "It answered. And every voice inside it flew out.",
+   "shot": "wide",
+   "fx": [
+    "sparkle",
+    "flash"
+   ],
+   "sfx": "magic",
+   "music": "up"
+  },
+  {
+   "say": "I ran home. Nora was at the window, tapping the beat.",
+   "set": "home",
+   "cast": [
+    "nora@center happy",
+    "eli@left happy"
+   ],
+   "shot": "two:eli,nora"
+  },
+  {
+   "line": "Eli. You did it.",
+   "who": "nora",
+   "cast": [
+    "nora@center cry happy"
+   ],
+   "shot": "close:nora",
+   "fx": [
+    "hearts"
+   ]
+  },
+  {
+   "say": "The snow has been quiet ever since.",
+   "set": "morning",
+   "cast": [
+    "eli@center smile"
+   ],
+   "shot": "wide",
+   "music": "down"
+  },
+  {
+   "say": "But this morning, my snowman said my name.",
+   "cast": [
+    "eli@-1,3 shocked"
+   ],
+   "shot": [
+    "close:eli",
+    "at:snowman"
+   ],
+   "sfx": "glitch",
+   "music": "stop",
+   "hold": 0.7
+  }
+ ]
+}

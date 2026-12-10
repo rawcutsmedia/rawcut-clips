@@ -1,0 +1,163 @@
+{
+ "title": "Everybody is afraid of the dark. Except me",
+ "format": "huss",
+ "headline": "Everybody is afraid of the dark. Except me",
+ "premise": "A town so afraid of the dark the night guard goes home at 5 and bedtime is noon; one kid trains at night and wins hide and seek after dark, because nobody comes looking.",
+ "theme": "afraid-dark",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Everybody is afraid of the dark. Except me 🔦",
+ "cast": {
+  "ollie": {
+   "skin": "#c68642",
+   "shirt": "#f39c12",
+   "pants": "#2c3e50",
+   "hair": "swoop",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#2c3e50"
+  },
+  "kid": {
+   "skin": "#f1c27d",
+   "shirt": "#3498db",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#d4a017",
+   "size": 0.8,
+   "outfit": "tee"
+  },
+  "guard": {
+   "skin": "#8d5524",
+   "shirt": "#34495e",
+   "pants": "#2c3e50",
+   "hat": "police",
+   "hat_color": "#2c3e50",
+   "outfit": "uniform",
+   "accent": "#f1c40f"
+  },
+  "mayor": {
+   "skin": "#e0ac69",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a",
+   "outfit": "suit",
+   "accent": "#c0392b",
+   "extra": [
+    "beard"
+   ]
+  }
+ },
+ "sets": {
+  "night": {
+   "prefab": "street",
+   "time": "night"
+  },
+  "bedroom": {
+   "prefab": "room",
+   "time": "indoor"
+  },
+  "lobby": {
+   "prefab": "lobby",
+   "time": "indoor",
+   "number": "5 PM"
+  },
+  "square": {
+   "prefab": "town_square",
+   "time": "day"
+  },
+  "woods": {
+   "prefab": "forest",
+   "time": "night"
+  },
+  "park": {
+   "prefab": "park",
+   "time": "night"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody is afraid of the dark.",
+   "set": "night",
+   "cast": [
+    "crowd:10@center scared hold:flashlight"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "say": "Kids sleep with every light on.",
+   "set": "bedroom",
+   "cast": [
+    "kid@center scared hold:flashlight"
+   ],
+   "shot": "medium:kid"
+  },
+  {
+   "say": "The night guard goes home at five.",
+   "set": "lobby",
+   "cast": [
+    "guard@center wave nervous"
+   ],
+   "shot": "close:guard"
+  },
+  {
+   "say": "The mayor moved bedtime to *noon*.",
+   "set": "square",
+   "cast": [
+    "mayor@center point worried"
+   ],
+   "shot": "medium:mayor"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "night",
+   "cast": [
+    "ollie@center determined"
+   ],
+   "shot": "close:ollie",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "set": "woods",
+   "cast": [
+    "ollie@center run determined"
+   ],
+   "shot": "full:ollie",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "ollie@center push determined"
+   ],
+   "shot": "low:ollie"
+  },
+  {
+   "say": "Hide and seek. After dark. Me against the whole town.",
+   "set": "park",
+   "cast": [
+    "crowd:10@back scared hold:flashlight",
+    "ollie@slide_top smirk"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "I've been hiding since *Tuesday*.",
+   "cast": [
+    "ollie@slide_top smirk"
+   ],
+   "shot": "medium:ollie"
+  },
+  {
+   "say": "Nobody came looking.",
+   "cast": [
+    "ollie@slide_top sad"
+   ],
+   "shot": "close:ollie",
+   "music": "stop",
+   "hold": 0.5
+  }
+ ]
+}
