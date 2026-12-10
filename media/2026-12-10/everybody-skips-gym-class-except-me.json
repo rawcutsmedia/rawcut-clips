@@ -1,0 +1,33 @@
+{
+  "title": "Everybody skips gym class. Except me",
+  "campaign": "block-stories",
+  "kind": "blockstory",
+  "story": "stories3d/2026-12-09/08.json",
+  "hook": "In this town, everybody skips gym class.",
+  "theme": "gym-notes",
+  "mood": "hype",
+  "premise": "Every kid in town has a note to skip gym, even the coach has one from his mom; one kid trains alone and beats the whole town at tug of war.",
+  "duration": 14.45,
+  "words": 53,
+  "beats": 10,
+  "sets": [
+    "field",
+    "hall",
+    "park"
+  ],
+  "series": null,
+  "part": null,
+  "part1_posted": null,
+  "caption_hint": "Everybody skips gym class. Except me \ud83d\udcaa",
+  "topic_tag": "#huss",
+  "format": "huss",
+  "headline": "Everybody skips gym class. Except me",
+  "transcript": "In this town, everybody skips gym class. Every kid has a note from their mom. The coach has a note from his mom. Gym is cancelled. Forever. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. Field day. Tug of war. Me against the whole town. I won. They didn't even stand up.",
+  "ai_generated": true,
+  "render_minutes": 0.7,
+  "shots_fixed": 0,
+  "media_path": "media/2026-12-10/everybody-skips-gym-class-except-me.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-12-10/everybody-skips-gym-class-except-me.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-12-10T06:07:55-05:00"
+}
