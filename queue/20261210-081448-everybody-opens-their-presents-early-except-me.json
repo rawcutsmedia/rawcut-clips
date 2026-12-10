@@ -1,0 +1,30 @@
+{
+ "title": "Everybody opens their presents early. Except me",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-10/01.json",
+ "hook": "In this town, everybody opens their presents early.",
+ "theme": "presents-early",
+ "mood": "hype",
+ "premise": "A town that opens every present early, Grandma in July and the mailman on the porch; one kid guards his gift all December and gets the only surprise in town: socks.",
+ "duration": 16.42,
+ "words": 51,
+ "beats": 10,
+ "sets": [
+  "home",
+  "homenight",
+  "square",
+  "street"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Everybody opens their presents early. Except me \ud83c\udf81",
+ "topic_tag": "#huss",
+ "format": "huss",
+ "headline": "Everybody opens presents early. Except me",
+ "transcript": "In this town, everybody opens their presents early. Kids open them in November. Grandma opened hers in July. The mailman opens everybody's. On the porch. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. December twenty-fifth. Everybody else had empty boxes. I had the only surprise in town. It was socks.",
+ "ai_generated": true,
+ "render_minutes": 0.9,
+ "shots_fixed": 0
+}
