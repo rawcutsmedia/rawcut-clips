@@ -1,16 +1,14 @@
 # What's working (updated by the evening job; each section daily once there's data)
 
-## Block stories
-(Started Dec 6, 2026. Measured so far: 12 posts, all old 2-minute stories, 91-120 s, avg 92 views, 15% watched, 6.6% engagement. The new huss/short/part formats posted from Dec 9 have no views yet.)
-Old 2-min stories (counts per bucket are small, treat as hints): 2-minute length = ~15% watched, so people leave before the twist. Best views: horror 3am sleepwalk (211, only cliffhanger post), superpower (167), sad weather (88 avg, best engagement 9%). Lowest: floor-is-lava epic (50 avg, 9% watched).
-Caption style: question 145 avg views and 10% engagement (4 posts) vs teaser 66 and 4.9% (8 posts). Posting 17:00-20:00 averaged 132-154 views vs 12:00 68 and 07:00 66 (TikTok only).
-Hashtags: #3danimation 162 avg (3), #storytelling 106 (3), #whatif 105 (5), #funny 72 (5).
-Rules for the factory:
-1. Formats: huss (15-30 s), short (45-75 s), part 1/2. No more 2-minute stories.
-2. First line = the rule AND its price over a striking picture; personal stakes within ~10 s.
-3. A visible threat and a new turn every 5-8 s; scary or sad beats cute/whimsical; end Part 1 on a cliffhanger.
-4. Pin the hook as the headline; Part 1 asks "Part 2?".
-5. Re-check the huss/short/part split once those formats have 3+ posts each (due ~Dec 12).
+## Block stories (updated Dec 11, 2026; 18 measured posts, avg 102 views)
+- Format (TikTok): huss 3 posts avg 88 views but 40% watched (best retention); short 2 posts 125 views, 29% watched; part 1 post 146 views, 12% watched. Old 91-120s stories: 99 views, 15% watched.
+- Length: 16-25s keeps 40% watched; 36-60s 29%; 91-120s only 15%. Shorter holds viewers; views are still low everywhere (nothing past ~230).
+- Mood: hype 40% watched, sad 21%, playful 16%, horror 13%, epic 12% (epic and horror weakest).
+- Best themes (1 post each, weak evidence): homework-copy 230 views / 41% watched, 3am-ritual 211. Hibernate-winter huss: 17 views.
+- Caption: question 149 avg views vs teaser 79 (6 vs 12 posts). Post time: 17:00 avg 167 views, 20:00 165, 12:00 91, 07:00 50.
+- Hashtags: #storytelling 143 avg, #whatif 136, #3danimation 135; #inthistown and #huss show high watched % but low views.
+- YouTube shows 0 views on nearly all posts; the Dec 10 posts have no metrics yet.
+Rules for tomorrow: 1) keep huss at 15-25s with a hype mood, and make a few more shorts 36-60s; 2) use question captions more; 3) put posts at 17:00-20:00 rather than 07:00; 4) drop epic/floor-is-lava and long 90s+ stories; 5) retell the homework-copy and 3am-ritual premise families with new twists.
 
 ## Simulations (sim-battles on @mediarawcut, started Nov 27, 2026)
 - 48 measured posts (Dec 6): avg 178 views. Game-day 223 avg (22) vs evergreen 140 (26); median for sports is only 40, a few big college games carry it (Michigan-OSU 874 avg, Iron Bowl 461, SDSU-Boise 556).
