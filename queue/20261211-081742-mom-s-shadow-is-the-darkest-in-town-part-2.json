@@ -1,0 +1,30 @@
+{
+ "title": "Mom's shadow is the darkest in town (Part 2)",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-11/01.json",
+ "hook": "In this town, every lie makes your shadow darker. And my mom's is the darkest in town.",
+ "theme": "shadow-lies",
+ "mood": "sad",
+ "premise": "Part 2: Max follows Mom at midnight and finds her mopping hospital floors, a second job she hides with 'I'm not tired'; her shadow peels away, and Max asks the one question she can't lie to him about. Then his own shadow turns gray.",
+ "duration": 52.61,
+ "words": 176,
+ "beats": 18,
+ "sets": [
+  "home",
+  "hosp",
+  "night",
+  "road"
+ ],
+ "series": "shadow",
+ "part": 2,
+ "part1_posted": "2026-12-09 https://tiktok.com/@mediarawcut/video/7717358198759394574",
+ "caption_hint": "Part 2: Mom's shadow is the darkest in town",
+ "topic_tag": "#emotional",
+ "format": "part",
+ "headline": "In this town, every lie makes your shadow darker",
+ "transcript": "In this town, every lie makes your shadow darker. And my mom's is the darkest in town. I'm Max. If it turns pitch black, it walks away. With her voice. I'm not tired, sweetie. She says that every night. Then she yawns. And her shadow gets darker. At midnight, I heard the front door. I followed her across town. All the way to the hospital. She wasn't a nurse. She was mopping floors. Alone. Since Dad lost his job, she's been working two jobs. And sleeping none. Then her shadow peeled off the floor... and started walking away. Max?! I'm not ti... One more lie, and it was gone forever. So I asked the one question she could never lie to me about. Mom. Look at me. Are you tired? Yes. I'm so tired, baby. Her shadow stopped. Turned around. And came home... gray. Now Dad mops with her. We all do. Nobody in my house fakes being fine. Then I looked down. My own shadow had gone gray. Because I told Mom I was asleep.",
+ "ai_generated": true,
+ "render_minutes": 1.7,
+ "shots_fixed": 0
+}

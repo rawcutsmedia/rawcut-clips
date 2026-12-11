@@ -1,0 +1,281 @@
+{
+ "title": "Mom's shadow is the darkest in town (Part 2)",
+ "format": "part",
+ "series": "shadow",
+ "part": 2,
+ "part1_posted": "2026-12-09 https://tiktok.com/@mediarawcut/video/7717358198759394574",
+ "headline": "In this town, every lie makes your shadow darker",
+ "premise": "Part 2: Max follows Mom at midnight and finds her mopping hospital floors, a second job she hides with 'I'm not tired'; her shadow peels away, and Max asks the one question she can't lie to him about. Then his own shadow turns gray.",
+ "theme": "shadow-lies",
+ "mood": "sad",
+ "topic_tag": "#emotional",
+ "caption": "Part 2: Mom's shadow is the darkest in town",
+ "cast": {
+  "max": {
+   "skin": "#f1c27d",
+   "shirt": "#3498db",
+   "pants": "#1d1d22",
+   "hair": "spiky",
+   "hair_color": "#4a2f1d",
+   "size": 0.8,
+   "outfit": "hoodie"
+  },
+  "max_sh": {
+   "skin": "#3a3b40",
+   "shirt": "#3a3b40",
+   "pants": "#3a3b40",
+   "shoes": "#3a3b40",
+   "hair": "spiky",
+   "hair_color": "#3a3b40",
+   "size": 0.8,
+   "outfit": "plain"
+  },
+  "mom": {
+   "skin": "#f1c27d",
+   "shirt": "#c0392b",
+   "pants": "#2c3e50",
+   "hair": "long",
+   "hair_color": "#4a2f1d",
+   "outfit": "jacket",
+   "accent": "#ecf0f1",
+   "voice": "af_sarah"
+  },
+  "mom_sh": {
+   "skin": "#060607",
+   "shirt": "#060607",
+   "pants": "#060607",
+   "shoes": "#060607",
+   "hair": "long",
+   "hair_color": "#060607",
+   "outfit": "plain",
+   "size": 1.08
+  },
+  "mom_gray": {
+   "skin": "#6d6f75",
+   "shirt": "#6d6f75",
+   "pants": "#6d6f75",
+   "shoes": "#6d6f75",
+   "hair": "long",
+   "hair_color": "#6d6f75",
+   "outfit": "plain"
+  },
+  "dad": {
+   "skin": "#f1c27d",
+   "shirt": "#ecf0f1",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#4a2f1d",
+   "outfit": "shirt",
+   "extra": [
+    "tie"
+   ],
+   "voice": "am_michael"
+  }
+ },
+ "sets": {
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "night": {
+   "prefab": "living_room",
+   "time": "indoor_dark"
+  },
+  "road": {
+   "prefab": "street",
+   "time": "night"
+  },
+  "hosp": {
+   "prefab": "hospital",
+   "time": "indoor"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, every lie makes your shadow darker. And my mom's is the *darkest* in town.",
+   "set": "home",
+   "cast": [
+    "mom@-1,1 smile",
+    "mom_sh@2,-2 idle blank"
+   ],
+   "shot": [
+    "two:mom,mom_sh",
+    "medium:mom"
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "I'm Max. If it turns pitch black, it walks away. With her voice.",
+   "cast": [
+    "max@center worried"
+   ],
+   "shot": "close:max",
+   "music": "down"
+  },
+  {
+   "line": "I'm not tired, sweetie.",
+   "who": "mom",
+   "cast": [
+    "mom@center talk smile",
+    "mom_sh@2,-1.5 idle blank",
+    "max@right worried look:mom"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "She says that every night. Then she yawns. And her shadow gets *darker*.",
+   "cast": [
+    "mom@center sleepy",
+    "mom_sh@2,-1.5 idle blank"
+   ],
+   "shot": [
+    "two:mom,mom_sh",
+    "close:mom"
+   ]
+  },
+  {
+   "say": "At midnight, I heard the front door.",
+   "set": "night",
+   "cast": [
+    "mom@door walk>door",
+    "max@center sneak"
+   ],
+   "shot": "wide",
+   "sfx": "door"
+  },
+  {
+   "say": "I followed her across town. All the way to the *hospital*.",
+   "set": "road",
+   "cast": [
+    "mom@road walk>far",
+    "max@left sneak"
+   ],
+   "shot": "wide",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "She wasn't a nurse. She was mopping floors. Alone.",
+   "set": "hosp",
+   "cast": [
+    "mom@center push sad",
+    "mom_sh@2,-1.5 idle blank"
+   ],
+   "shot": "medium:mom",
+   "music": "down"
+  },
+  {
+   "say": "Since Dad lost his job, she's been working *two* jobs. And sleeping none.",
+   "cast": [
+    "mom@center sleepy",
+    "mom_sh@2,-1.5 idle blank"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "Then her shadow peeled off the floor... and started walking away.",
+   "cast": [
+    "mom@-1,1 sleepy",
+    "mom_sh@2,-1 walk>right blank"
+   ],
+   "shot": [
+    "two:mom,mom_sh",
+    "medium:mom"
+   ],
+   "fx": [
+    "shake"
+   ],
+   "sfx": "whoosh"
+  },
+  {
+   "line": "Max?! I'm not ti...",
+   "who": "mom",
+   "cast": [
+    "mom@center talk shocked",
+    "max@3,1 scared look:mom"
+   ],
+   "shot": "close:mom",
+   "music": "stop"
+  },
+  {
+   "say": "One more lie, and it was gone forever.",
+   "cast": [
+    "max@3,1 scared look:mom"
+   ],
+   "shot": "close:max",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "So I asked the one question she could never lie to *me* about.",
+   "cast": [
+    "max@3,1 determined look:mom",
+    "mom@center worried look:max"
+   ],
+   "shot": "two:max,mom"
+  },
+  {
+   "say": "Mom. Look at me. Are you *tired*?",
+   "cast": [
+    "max@3,1 talk determined look:mom",
+    "mom@center sad look:max"
+   ],
+   "shot": "over:mom,max"
+  },
+  {
+   "line": "Yes. I'm so tired, baby.",
+   "who": "mom",
+   "cast": [
+    "mom@center cry look:max",
+    "max@3,1 cry look:mom"
+   ],
+   "shot": "close:mom",
+   "music": "up"
+  },
+  {
+   "say": "Her shadow stopped. Turned around. And came home... *gray*.",
+   "cast": [
+    "mom@center cry",
+    "mom_gray@2,-1.5 idle blank"
+   ],
+   "shot": "two:mom,mom_gray",
+   "fx": [
+    "glow",
+    "sparkle"
+   ],
+   "sfx": "magic"
+  },
+  {
+   "say": "Now Dad mops with her. We all do. Nobody in my house fakes being fine.",
+   "cast": [
+    "dad@left push smile",
+    "mom@center push happy",
+    "max@right push happy"
+   ],
+   "shot": "wide",
+   "fx": [
+    "hearts"
+   ]
+  },
+  {
+   "say": "Then I looked down.",
+   "cast": [
+    "max@center worried"
+   ],
+   "shot": "close:max",
+   "music": "down"
+  },
+  {
+   "say": "My own shadow had gone gray. Because I told Mom I was *asleep*.",
+   "cast": [
+    "max@center shocked",
+    "max_sh@2,-1.5 idle blank"
+   ],
+   "shot": [
+    "two:max,max_sh",
+    "close:max"
+   ],
+   "sfx": "boom",
+   "music": "stop",
+   "hold": 0.6
+  }
+ ]
+}

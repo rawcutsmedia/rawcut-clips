@@ -1,0 +1,29 @@
+{
+ "title": "Never answer a knock at 3 AM",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-11/04.json",
+ "hook": "In this town, something knocks at 3 AM. If you open the door, it takes your place.",
+ "theme": "3am-door-swap",
+ "mood": "mystery",
+ "premise": "At 3 AM something knocks; whoever opens the door swaps places with what's outside. Jonah's sister Bea opened it and a left-handed copy came back; Jonah makes the copy open the door so the real Bea swaps back in. Next morning Dad drinks his coffee left-handed.",
+ "duration": 47.75,
+ "words": 158,
+ "beats": 16,
+ "sets": [
+  "dark",
+  "home",
+  "porch"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Would you open the door at 3 AM?",
+ "topic_tag": "#scarystories",
+ "format": "short",
+ "headline": "In this town, never answer a knock at 3 AM",
+ "transcript": "In this town, something knocks at 3 AM. If you open the door, it takes your place. I'm Jonah. Last week, my little sister Bea opened the door. The next morning, Bea was back. Smiling. Too much. Bea is right-handed. This Bea ate with her left. Good morning, brother. Mom and Dad didn't notice. Nobody in this town ever notices. That night, through the front door, I heard my sister. Crying. Jonah? I'm so cold. Please let me in. If I opened that door, the thing would take my place too. But the rule never says who has to open it. At 2:59, I woke up fake Bea. Someone's at the door. You get it. She opened it. And the rule worked. Whatever was outside took her place. Real Bea fell into my arms. Freezing. Right-handed. The fake one stood outside in the dark. It never knocked again. Next morning, Dad poured his coffee. With his left hand.",
+ "ai_generated": true,
+ "render_minutes": 1.7,
+ "shots_fixed": 0
+}

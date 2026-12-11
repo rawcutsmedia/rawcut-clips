@@ -1,0 +1,29 @@
+{
+ "title": "Everybody's dog ate their homework. Except me",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-11/02.json",
+ "hook": "In this town, everybody's dog ate their homework.",
+ "theme": "dog-homework",
+ "mood": "hype",
+ "premise": "The whole town blames the dog for missing homework, even the mayor for the town budget; one kid does all his work, then everyone points at the same dog: his.",
+ "duration": 16.42,
+ "words": 60,
+ "beats": 11,
+ "sets": [
+  "bedroom",
+  "class",
+  "square"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Everybody blames the dog. Except me \ud83d\udc36",
+ "topic_tag": "#huss",
+ "format": "huss",
+ "headline": "Everybody's dog ate their homework. Except me",
+ "transcript": "In this town, everybody's dog ate their homework. The whole class says it. The teacher says it. About our tests. The mayor says it. About the town budget. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. Today the teacher asked. Whose dog? Everybody pointed at the same dog. Mine. There's only one dog in this town. He's very full.",
+ "ai_generated": true,
+ "render_minutes": 0.6,
+ "shots_fixed": 0
+}

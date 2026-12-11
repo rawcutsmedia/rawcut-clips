@@ -1,0 +1,30 @@
+{
+ "title": "Everybody quits their resolution. Except me",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-11/03.json",
+ "hook": "In this town, everybody quits their New Year's resolution on January 2nd.",
+ "theme": "new-year-resolution",
+ "mood": "hype",
+ "premise": "A town that quits every New Year's resolution by January 2nd, even the mayor whose resolution was to stop quitting; one kid keeps his all year. It was to eat more cake.",
+ "duration": 16.32,
+ "words": 57,
+ "beats": 10,
+ "sets": [
+  "gym",
+  "party",
+  "snow",
+  "square"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Everybody quits by January 2nd. Except me \ud83c\udf82",
+ "topic_tag": "#huss",
+ "format": "huss",
+ "headline": "Everybody quits their resolution. Except me",
+ "transcript": "In this town, everybody quits their New Year's resolution on January 2nd. The gym closes by lunch. The coach quits by noon. The mayor quit his resolution. It was to stop quitting. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. December 31st. I kept it all year. My resolution was to eat more cake. Except me.",
+ "ai_generated": true,
+ "render_minutes": 0.6,
+ "shots_fixed": 1
+}

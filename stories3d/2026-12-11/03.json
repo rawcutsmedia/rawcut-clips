@@ -1,0 +1,169 @@
+{
+ "title": "Everybody quits their resolution. Except me",
+ "format": "huss",
+ "headline": "Everybody quits their resolution. Except me",
+ "premise": "A town that quits every New Year's resolution by January 2nd, even the mayor whose resolution was to stop quitting; one kid keeps his all year. It was to eat more cake.",
+ "theme": "new-year-resolution",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Everybody quits by January 2nd. Except me 🎂",
+ "cast": {
+  "kai": {
+   "skin": "#ffdbac",
+   "shirt": "#c0392b",
+   "pants": "#1d1d22",
+   "hair": "swoop",
+   "hair_color": "#d9a441",
+   "size": 0.85,
+   "outfit": "hoodie",
+   "hat": "beanie",
+   "hat_color": "#2980b9"
+  },
+  "coach": {
+   "skin": "#c68642",
+   "shirt": "#27ae60",
+   "pants": "#1f3a60",
+   "hair": "buzz",
+   "hair_color": "#1a1a1a",
+   "outfit": "tee",
+   "hat": "headband",
+   "hat_color": "#ecf0f1",
+   "pants_style": "sweats"
+  },
+  "mayor": {
+   "skin": "#f1c27d",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#888888",
+   "outfit": "suit",
+   "accent": "#f1c40f",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a"
+  }
+ },
+ "sets": {
+  "snow": {
+   "prefab": "snow",
+   "time": "day"
+  },
+  "gym": {
+   "prefab": "store",
+   "sign": "GYM",
+   "time": "indoor"
+  },
+  "square": {
+   "prefab": "town_square",
+   "time": "day"
+  },
+  "party": {
+   "prefab": "town_square",
+   "time": "night",
+   "props": [
+    {
+     "type": "table",
+     "at": "2.5,0"
+    },
+    {
+     "type": "cake",
+     "at": "2.5,0",
+     "y": 1
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody quits their New Year's resolution on January 2nd.",
+   "set": "snow",
+   "cast": [
+    "crowd:10@center sit sad"
+   ],
+   "shot": "wide",
+   "fx": [
+    "snow"
+   ]
+  },
+  {
+   "say": "The gym closes by lunch.",
+   "set": "gym",
+   "cast": [
+    "coach@counter shrug"
+   ],
+   "shot": "medium:coach"
+  },
+  {
+   "say": "The coach quits by noon.",
+   "cast": [
+    "coach@center lie sleepy"
+   ],
+   "shot": "high:coach"
+  },
+  {
+   "say": "The mayor quit his resolution. It was to *stop quitting*.",
+   "set": "square",
+   "cast": [
+    "mayor@center shrug smirk"
+   ],
+   "shot": "close:mayor"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "cast": [
+    "kai@center determined"
+   ],
+   "shot": "close:kai",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "set": "snow",
+   "cast": [
+    "kai@center push determined"
+   ],
+   "shot": "low:kai",
+   "music": "up",
+   "fx": [
+    "snow"
+   ]
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "kai@left run>right determined"
+   ],
+   "shot": "wide",
+   "fx": [
+    "snow"
+   ]
+  },
+  {
+   "say": "December 31st. I kept it all year.",
+   "set": "party",
+   "cast": [
+    "kai@-1.5,1 cheer happy"
+   ],
+   "shot": "medium:kai",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "My resolution was to eat *more cake*.",
+   "cast": [
+    "kai@-1.5,1 eat happy"
+   ],
+   "shot": "wide",
+   "music": "stop",
+   "sfx": "pop"
+  },
+  {
+   "say": "Except me.",
+   "cast": [
+    "kai@-1.5,1 grin"
+   ],
+   "shot": "close:kai"
+  }
+ ]
+}
