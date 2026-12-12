@@ -1,0 +1,29 @@
+{
+ "title": "Everybody cheats at board games. Except me",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-12/02.json",
+ "hook": "In this town, everybody cheats at board games.",
+ "theme": "board-game-cheat",
+ "mood": "hype",
+ "premise": "The whole town cheats at board games, Grandma hides cards in her sleeves and the mayor flips the table; one kid trains fair and wins the town game night. The prize is a board game. Grandma is already cheating at it.",
+ "duration": 17.16,
+ "words": 61,
+ "beats": 10,
+ "sets": [
+  "hall",
+  "home",
+  "room"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Everybody cheats at game night. Except me \ud83c\udfb2",
+ "topic_tag": "#huss",
+ "format": "huss",
+ "headline": "Everybody cheats at board games. Except me",
+ "transcript": "In this town, everybody cheats at board games. Grandma keeps cards up her sleeves. The mayor flips the table. Every time he loses. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. Town game night. Nobody could cheat their way past me. I won the trophy. Fair and square. The prize? A brand new board game. Grandma's already cheating at it.",
+ "ai_generated": true,
+ "render_minutes": 0.9,
+ "shots_fixed": 0
+}

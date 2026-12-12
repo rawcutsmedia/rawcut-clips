@@ -1,0 +1,29 @@
+{
+ "title": "Everybody's phone is on 1%. Except me",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-12/01.json",
+ "hook": "In this town, everybody's phone is on one percent.",
+ "theme": "phone-battery",
+ "mood": "hype",
+ "premise": "The whole town lives on 1% battery, even the fire chief mid-call; one kid trains on a pedal charger and ends up charging the whole town by the minute.",
+ "duration": 16.33,
+ "words": 57,
+ "beats": 10,
+ "sets": [
+  "garage",
+  "home",
+  "street"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Would you let your phone hit 1%? \ud83d\udd0b",
+ "topic_tag": "#huss",
+ "format": "huss",
+ "headline": "Everybody's phone is on 1%. Except me",
+ "transcript": "In this town, everybody's phone is on one percent. My mom. All day. Every day. The fire chief. Mid-call. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. I built a bike that charges phones. Now the whole town lines up at my garage. One dollar a minute. My legs are tired. My phone? One hundred percent.",
+ "ai_generated": true,
+ "render_minutes": 1.0,
+ "shots_fixed": 0
+}

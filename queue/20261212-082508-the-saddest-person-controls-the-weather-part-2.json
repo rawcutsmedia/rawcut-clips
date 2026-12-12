@@ -1,0 +1,30 @@
+{
+ "title": "The saddest person controls the weather (Part 2)",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-12/04.json",
+ "hook": "In this town, the weather copies the saddest person. And now it's raining on one house.",
+ "theme": "weather-mood",
+ "mood": "sad",
+ "premise": "Part 2: a gray cloud grows over old Mr. Hollis, who stares at the sea every day; Milo spots a carved boat in his window with the same name as Dad's boat and learns Hollis is Dad's father, his grandpa, sad alone for three years. Milo brings him to Mom's porch so they're sad together, and the cloud clears. Then a boat horn sounds out at sea.",
+ "duration": 48.81,
+ "words": 165,
+ "beats": 16,
+ "sets": [
+  "beach",
+  "gray",
+  "home",
+  "street"
+ ],
+ "series": "weather",
+ "part": 2,
+ "part1_posted": "2026-12-07 https://tiktok.com/@mediarawcut/video/7716615788123245838",
+ "caption_hint": "Part 2: Why is it only raining on his house?",
+ "topic_tag": "#emotional",
+ "format": "part",
+ "headline": "The saddest person controls the weather",
+ "transcript": "In this town, the weather copies the saddest person. And now it's raining on one house. Old Mr. Hollis. He stares at the sea every single day. I'm Milo. I fixed my mom's sadness. I could fix his. So I knocked on his door with pancakes. In his window was a tiny wooden boat. Its name was painted on the side. Milo. The same name as my dad's boat. I carved it for my son. Before he sailed. My dad was his son. Mr. Hollis is my grandpa. For three years, he's been sad alone. And Mom never knew. The rain isn't about being sad. It's about being sad alone. So I brought him home. To our porch. You have his eyes. Come sit with us. We sat together. We cried together. And the gray cloud broke apart. Grandpa smiled for the first time in three years. Then, far out on the sea, a boat horn sounded. Three short blasts. Just like Dad always promised.",
+ "ai_generated": true,
+ "render_minutes": 2.1,
+ "shots_fixed": 3
+}

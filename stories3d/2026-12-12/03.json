@@ -1,0 +1,247 @@
+{
+ "title": "When the bell rings twice, freeze",
+ "format": "short",
+ "headline": "In this town, when the bell rings twice, freeze",
+ "premise": "When the bell rings twice everyone must freeze or the giant Watcher turns them to stone; Ty's little brother Ben has the hiccups during a freeze, so Ty rings the bell twice himself, because the rule says everyone, and the Watcher freezes too. Then the bell rings twice, and nobody is near it.",
+ "theme": "freeze-bell",
+ "mood": "epic",
+ "topic_tag": "#scarystories",
+ "caption": "Could you stay frozen with the hiccups?",
+ "cast": {
+  "ty": {
+   "skin": "#8d5524",
+   "shirt": "#e67e22",
+   "pants": "#1f3a60",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "size": 0.82,
+   "outfit": "hoodie"
+  },
+  "ben": {
+   "skin": "#8d5524",
+   "shirt": "#3498db",
+   "pants": "#2c3e50",
+   "hair": "curly",
+   "hair_color": "#1a1a1a",
+   "size": 0.66,
+   "outfit": "sweater",
+   "voice": "am_echo"
+  },
+  "watcher": {
+   "skin": "#1b1d24",
+   "shirt": "#2c2c38",
+   "pants": "#121318",
+   "shoes": "#121318",
+   "hair": "none",
+   "size": 2.0,
+   "outfit": "plain"
+  },
+  "statue_man": {
+   "skin": "#95a5a6",
+   "shirt": "#95a5a6",
+   "pants": "#7f8c8d",
+   "shoes": "#7f8c8d",
+   "hair": "short",
+   "hair_color": "#95a5a6",
+   "outfit": "plain"
+  }
+ },
+ "sets": {
+  "square": {
+   "prefab": "town_square",
+   "time": "overcast",
+   "statue": false
+  },
+  "street": {
+   "prefab": "street",
+   "time": "overcast"
+  },
+  "tower": {
+   "prefab": "tower",
+   "time": "storm"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, when the bell rings twice, you freeze. Move, and the Watcher turns you to *stone*.",
+   "set": "square",
+   "cast": [
+    "watcher@center idle glow",
+    "crowd:10@back scared"
+   ],
+   "shot": "low:watcher",
+   "sfx": "bell"
+  },
+  {
+   "say": "The square is full of people who moved.",
+   "cast": [
+    "statue_man@left shocked blank",
+    "ty@right worried look:statue_man"
+   ],
+   "shot": "two:statue_man,ty",
+   "music": "down"
+  },
+  {
+   "say": "I'm Ty. And my little brother Ben has had the hiccups since breakfast.",
+   "set": "street",
+   "cast": [
+    "ty@-2,1 worried",
+    "ben@2,1 nervous"
+   ],
+   "shot": "two:ty,ben"
+  },
+  {
+   "line": "I can't *hic* stop!",
+   "who": "ben",
+   "cast": [
+    "ben@center scared"
+   ],
+   "shot": "close:ben"
+  },
+  {
+   "say": "Then the bell rang. *Once*. *Twice*.",
+   "set": "square",
+   "cast": [
+    "ty@-2,2 shocked",
+    "ben@2,2 scared",
+    "crowd:10@back idle scared"
+   ],
+   "shot": "wide",
+   "sfx": "bell",
+   "music": "stop"
+  },
+  {
+   "say": "Everyone froze. The Watcher came down the street.",
+   "cast": [
+    "watcher@left walk>-3,3 glow",
+    "ty@1,4 idle blank",
+    "ben@5,4 idle scared"
+   ],
+   "shot": "wide",
+   "sfx": "footsteps",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "say": "Every hiccup made Ben's shoulders jump.",
+   "cast": [
+    "ben@center scared"
+   ],
+   "shot": "close:ben",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "The Watcher stopped. It turned its head. Slowly. Toward Ben.",
+   "cast": [
+    "watcher@center idle glow look:ben",
+    "ben@3,2 scared"
+   ],
+   "shot": "wide",
+   "sfx": "glitch"
+  },
+  {
+   "say": "The rule says *everyone* freezes when the bell rings twice.",
+   "cast": [
+    "ty@center determined"
+   ],
+   "shot": "extreme:ty",
+   "music": "stop"
+  },
+  {
+   "say": "Everyone. Not just us.",
+   "cast": [
+    "ty@center determined"
+   ],
+   "shot": "close:ty"
+  },
+  {
+   "say": "I ran. Straight for the bell tower.",
+   "set": "tower",
+   "cast": [
+    "ty@base run determined"
+   ],
+   "shot": "medium:ty",
+   "music": "up",
+   "sfx": "whoosh"
+  },
+  {
+   "say": "Behind me, I heard the Watcher's footsteps. Getting faster.",
+   "cast": [
+    "watcher@back run glow"
+   ],
+   "shot": "low:watcher",
+   "sfx": "footsteps",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "say": "I grabbed the rope. And I rang it. Once. *Twice*.",
+   "cast": [
+    "ty@base grab determined"
+   ],
+   "shot": "low:ty",
+   "sfx": "bell",
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "say": "The Watcher froze. Mid-step. Its eyes went dark.",
+   "set": "square",
+   "cast": [
+    "watcher@center idle blank"
+   ],
+   "shot": "full:watcher",
+   "music": "stop",
+   "hold": 0.4
+  },
+  {
+   "say": "And it never moved again.",
+   "cast": [
+    "watcher@center idle blank",
+    "crowd:10@back cheer happy"
+   ],
+   "shot": "wide",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd",
+   "music": "up"
+  },
+  {
+   "line": "Ty! My hiccups are *gone*!",
+   "who": "ben",
+   "cast": [
+    "ben@center cheer happy"
+   ],
+   "shot": "close:ben"
+  },
+  {
+   "say": "Guess a good scare really does cure them.",
+   "cast": [
+    "ty@-2,1 laugh",
+    "ben@2,1 happy"
+   ],
+   "shot": "two:ty,ben"
+  },
+  {
+   "say": "That night, the bell rang twice again.",
+   "set": "tower",
+   "cast": [],
+   "shot": "wide",
+   "sfx": "bell",
+   "music": "down"
+  },
+  {
+   "say": "But nobody was standing near it.",
+   "cast": [
+    "ty@base scared look_around"
+   ],
+   "shot": "close:ty",
+   "music": "stop",
+   "hold": 0.6
+  }
+ ]
+}

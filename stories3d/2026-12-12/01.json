@@ -1,0 +1,143 @@
+{
+ "title": "Everybody's phone is on 1%. Except me",
+ "format": "huss",
+ "headline": "Everybody's phone is on 1%. Except me",
+ "premise": "The whole town lives on 1% battery, even the fire chief mid-call; one kid trains on a pedal charger and ends up charging the whole town by the minute.",
+ "theme": "phone-battery",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Would you let your phone hit 1%? 🔋",
+ "cast": {
+  "kai": {
+   "skin": "#e0ac69",
+   "shirt": "#27ae60",
+   "pants": "#1d1d22",
+   "hair": "spiky",
+   "hair_color": "#2b1b10",
+   "size": 0.82,
+   "outfit": "hoodie"
+  },
+  "mom": {
+   "skin": "#e0ac69",
+   "shirt": "#e84393",
+   "pants": "#2c3e50",
+   "hair": "long",
+   "hair_color": "#2b1b10",
+   "outfit": "sweater"
+  },
+  "chief": {
+   "skin": "#8d5524",
+   "shirt": "#c0392b",
+   "pants": "#2c3e50",
+   "hat": "cap",
+   "hat_color": "#c0392b",
+   "hair": "buzz",
+   "outfit": "uniform"
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "day"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "garage": {
+   "prefab": "room",
+   "time": "indoor",
+   "wall": "#7f8c8d"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody's phone is on one percent.",
+   "set": "street",
+   "cast": [
+    "crowd:8@center hold:phone worried"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "say": "My mom. All day. Every day.",
+   "set": "home",
+   "cast": [
+    "mom@center hold:phone nervous"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "The fire chief. *Mid-call*.",
+   "set": "street",
+   "cast": [
+    "chief@center hold:phone shocked"
+   ],
+   "shot": "low:chief",
+   "sfx": "zap"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "garage",
+   "cast": [
+    "kai@center determined"
+   ],
+   "shot": "close:kai",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "kai@center run determined"
+   ],
+   "shot": "low:kai",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "kai@center push determined"
+   ],
+   "shot": "medium:kai"
+  },
+  {
+   "say": "I built a bike that charges phones.",
+   "cast": [
+    "kai@center grin hold:phone"
+   ],
+   "shot": "medium:kai",
+   "sfx": "ding"
+  },
+  {
+   "say": "Now the whole town lines up at my garage.",
+   "set": "street",
+   "cast": [
+    "kai@front smirk",
+    "crowd:10@back hold:phone"
+   ],
+   "shot": "wide",
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "One dollar a *minute*.",
+   "cast": [
+    "kai@center hold:money grin"
+   ],
+   "shot": "close:kai",
+   "fx": [
+    "money"
+   ],
+   "sfx": "cash"
+  },
+  {
+   "say": "My legs are tired. My phone? One hundred percent.",
+   "set": "garage",
+   "cast": [
+    "kai@center hold:phone laugh"
+   ],
+   "shot": "close:kai",
+   "music": "stop",
+   "hold": 0.5
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "title": "When the bell rings twice, freeze",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-12/03.json",
+ "hook": "In this town, when the bell rings twice, you freeze. Move, and the Watcher turns you to stone.",
+ "theme": "freeze-bell",
+ "mood": "epic",
+ "premise": "When the bell rings twice everyone must freeze or the giant Watcher turns them to stone; Ty's little brother Ben has the hiccups during a freeze, so Ty rings the bell twice himself, because the rule says everyone, and the Watcher freezes too. Then the bell rings twice, and nobody is near it.",
+ "duration": 48.43,
+ "words": 152,
+ "beats": 19,
+ "sets": [
+  "square",
+  "street",
+  "tower"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Could you stay frozen with the hiccups?",
+ "topic_tag": "#scarystories",
+ "format": "short",
+ "headline": "In this town, when the bell rings twice, freeze",
+ "transcript": "In this town, when the bell rings twice, you freeze. Move, and the Watcher turns you to stone. The square is full of people who moved. I'm Ty. And my little brother Ben has had the hiccups since breakfast. I can't hic stop! Then the bell rang. Once. Twice. Everyone froze. The Watcher came down the street. Every hiccup made Ben's shoulders jump. The Watcher stopped. It turned its head. Slowly. Toward Ben. The rule says everyone freezes when the bell rings twice. Everyone. Not just us. I ran. Straight for the bell tower. Behind me, I heard the Watcher's footsteps. Getting faster. I grabbed the rope. And I rang it. Once. Twice. The Watcher froze. Mid-step. Its eyes went dark. And it never moved again. Ty! My hiccups are gone! Guess a good scare really does cure them. That night, the bell rang twice again. But nobody was standing near it.",
+ "ai_generated": true,
+ "render_minutes": 2.1,
+ "shots_fixed": 1
+}
