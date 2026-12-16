@@ -50,6 +50,10 @@ MOVES = ("push", "pull", "left", "right", "up", "down")
 FORMATS = ("one", "list", "myth", "compare", "scale")
 TITLE_FONT, BODY_FONT = "Anton-Regular.ttf", "Inter-SemiBold.ttf"
 INK = (8, 10, 16)
+LABEL = re.compile(r"^\s*\w+\s+(time|facts?|edition|trivia|explained|101)\s*$|\b(mind ?blown|wait for it|did you know|"
+                   r"fun fact|you won'?t believe|crazy fact|watch this)\b", re.I)  # headlines that name a topic, not a claim
+UI_BOTTOM = 1440       # TikTok/Reels interface starts below this line (video_qa draws it)
+CAPTION_HALF = 90      # caption band = caption_y +- this (140 px words with outline and shadow)
 OFF_LIMITS = re.compile(r"\b(election|elections|president|senator|congress|democrats?|republicans?|politic\w*|war|wars|"
                         r"terror\w*|shooting|murder\w*|suicide|massacre|genocide|religio\w*|bible|quran)\b", re.I)
 PROMO = re.compile(r"\b(my course|this course|complete course|auto-?post(ing)? machine|autopostmachine|link in (my )?bio|"
@@ -68,10 +72,22 @@ def fv_cfg():
         c = {}
     base = {"voice": "am_michael", "speed": 1.04, "sentence_pause": 0.3, "clause_pause": 0.1, "beat_gap": 0.1,
             "lead": 0.15, "tail": 0.7, "music_gain": 0.2, "lufs": -13, "retakes": True, "retake_below": 0.9,
+            "caption_y": 1290,
             "image_style": ("cinematic documentary photograph, dramatic natural lighting, rich color, sharp focus, "
-                            "shallow depth of field, vertical 9:16 composition with the subject in the middle third, "
-                            "no text, no letters, no watermark, no logo, no frame, no border")}
+                            "shallow depth of field, vertical 9:16 composition, the whole subject in the upper half of the "
+                            "frame (between about 18% and 55% of the height), clear empty margin around the subject on "
+                            "every side, calm simple uncluttered space below it, no text, no letters, no watermark, "
+                            "no logo, no frame, no border")}
     return {**base, **{k: v for k, v in c.items() if not k.startswith("_")}}
+
+
+def caption_y():
+    """Centre of the fact-video caption band; the whole band must stay above the interface line."""
+    y = int(fv_cfg()["caption_y"])
+    if not (700 <= y - CAPTION_HALF and y + CAPTION_HALF <= UI_BOTTOM):
+        sys.exit(f"config fact_video.caption_y {y}: the caption band ({y - CAPTION_HALF}-{y + CAPTION_HALF}) "
+                 f"must sit between y 700 and {UI_BOTTOM}")
+    return y
 
 
 def ffmpeg():
@@ -151,8 +167,14 @@ def check_spec(spec):
         errs.append(f"about {secs:.0f} s of narration ({words} words); aim for {lo}-{hi} s (~{int(lo * 2.7)}-{int(hi * 2.7)} words)")
     if beats and len(plain(beats[0].get("say", "")).split()) > 14:
         warns.append("the hook (beat 1) is over 14 words; the first line should land in about 3 seconds")
-    if spec.get("headline") and len(spec["headline"].split()) > 5:
-        errs.append("headline: 5 words max")
+    if spec.get("headline"):
+        hw = [w for w in spec["headline"].replace("*", "").split() if re.search(r"\w", w)]  # ">" etc. don't count
+        if not 2 <= len(hw) <= 4:
+            errs.append("headline: 2-4 words that state the surprising claim (FACT_VIDEO_PROMPT section 5)")
+        if LABEL.search(spec["headline"].replace("*", "")):
+            errs.append("headline: a topic label or empty teaser; state the claim itself ('1 DAY > 1 YEAR', '3 HEARTS')")
+    elif beats and not beats[0].get("callout"):
+        warns.append("no headline and no beat-1 callout: the hook won't read with the sound off")
     if spec.get("headline") and beats and beats[0].get("callout"):
         warns.append("beat 1 has both the headline and a callout; they cover the same moment, keep one")
     for k, s in enumerate(spec.get("sources", [])):
@@ -559,7 +581,7 @@ def cmd_stills(a):
     print(json.dumps({"sheet": str(out / "shots.jpg"), "frames": frames,
                       "models": sorted({m for _, m in pics.values()}),
                       "look_for": "wrong subject/species/era, extra limbs, melted faces, any text or letters, "
-                                  "the subject hidden under the captions (lower third) or the callout (upper middle)"}, indent=1))
+                                  f"the subject below y 1050 or under the caption band (y {caption_y() - CAPTION_HALF}-{caption_y() + CAPTION_HALF})"}, indent=1))
 
 
 def cmd_regen(a):
@@ -596,7 +618,7 @@ def cmd_make(a):
     tag = bs.slug(spec["title"])
     wav, ass = work() / f"{tag}.wav", work() / f"{tag}.ass"
     bs.write_loud_wav(wav, mix(spec, voiced, tl, total, shots), float(fv_cfg()["lufs"]))
-    bs.write_ass(ass, tl, total)
+    bs.write_ass(ass, tl, total, caption_y=caption_y())
     out_dir = Path(a.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-fact-{tag}.mp4"

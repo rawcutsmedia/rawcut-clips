@@ -1524,9 +1524,9 @@ def ass_time(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def write_ass(path, timeline, total, headline=None, part=None):
+def write_ass(path, timeline, total, headline=None, part=None, caption_y=None):
     cfg = load_cfg()
-    y = int(cfg.get("caption_y", 1110))
+    y = int(caption_y if caption_y is not None else cfg.get("caption_y", 1110))
     fs = int(cfg.get("caption_size", 140))
     lines = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {OUT_W}", f"PlayResY: {OUT_H}", "WrapStyle: 2", "",
              "[V4+ Styles]",

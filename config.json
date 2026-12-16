@@ -182,7 +182,7 @@
   }
  },
  "fact_video": {
-  "_note": "tools/fact_video.py (campaign facts). Voice: Kokoro (blends work, see story._note); retakes use the speech recogniser. max_per_run caps renders per factory run; pictures_per_video is the planning figure for the free picture allowance (python tools/ai_image.py budget).",
+  "_note": "tools/fact_video.py (campaign facts). Voice: Kokoro (blends work, see story._note); retakes use the speech recogniser. max_per_run caps renders per factory run; pictures_per_video is the planning figure for the free picture allowance (python tools/ai_image.py budget). caption_y = centre of the caption band (px at 1920); the band (caption_y +-90) must stay above y 1440, the TikTok interface. Pictures keep the subject at about y 350-1050 so captions and the lower interface never cover it.",
   "voice": "am_michael",
   "speed": 1.04,
   "sentence_pause": 0.3,
@@ -194,8 +194,9 @@
   "lufs": -13,
   "retakes": true,
   "retake_below": 0.9,
+  "caption_y": 1290,
   "max_per_run": 3,
   "pictures_per_video": 12,
-  "image_style": "cinematic documentary photograph, dramatic natural lighting, rich color, sharp focus, shallow depth of field, vertical 9:16 composition with the subject in the middle third, no text, no letters, no watermark, no logo, no frame, no border"
+  "image_style": "cinematic documentary photograph, dramatic natural lighting, rich color, sharp focus, shallow depth of field, vertical 9:16 composition, the whole subject in the upper half of the frame (between about 18% and 55% of the height), clear empty margin around the subject on every side, calm simple uncluttered space below it, no text, no letters, no watermark, no logo, no frame, no border"
  }
 }

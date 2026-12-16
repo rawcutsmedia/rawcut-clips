@@ -14,6 +14,8 @@ import re
 import subprocess
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+
 
 def ffmpeg():
     return "/usr/local/bin/ffmpeg" if Path("/usr/local/bin/ffmpeg").exists() else __import__("imageio_ffmpeg").get_ffmpeg_exe()
@@ -23,6 +25,21 @@ GUIDES = ("drawbox=x=0:y=ih*220/1920-3:w=iw:h=6:color=red@0.9:t=fill,"
           "drawbox=x=0:y=ih*1440/1920-3:w=iw:h=6:color=red@0.9:t=fill,"
           "drawbox=x=iw*940/1080-3:y=0:w=6:h=ih:color=red@0.9:t=fill,"
           "drawbox=x=iw*100/1080:y=ih*{cy}/1920:w=iw*880/1080:h=ih*{ch}/1920:color=yellow@0.9:t=4")
+
+
+def caption_band(video):
+    """(top, height) of the caption band for this video, from its sidecar's kind."""
+    try:
+        side = json.loads(Path(video).with_suffix(".json").read_text())
+    except Exception:
+        side = {}
+    if side.get("kind") == "fact":
+        try:
+            cy = int(json.loads((ROOT / "config.json").read_text())["fact_video"].get("caption_y", 1290))
+        except Exception:
+            cy = 1290
+        return cy - 90, 180  # matches fact_video.CAPTION_HALF
+    return 1040, 160
 
 
 def probe(path):
@@ -52,9 +69,14 @@ def main():
     ap.add_argument("video")
     ap.add_argument("--out", required=True)
     ap.add_argument("--target", type=float, help="intended length in seconds")
-    ap.add_argument("--caption-y", type=int, default=1040, help="top of the caption band (px at 1920)")
-    ap.add_argument("--caption-h", type=int, default=160)
+    ap.add_argument("--caption-y", type=int, help="top of the caption band (px at 1920); default: from the "
+                    "sidecar's kind (fact videos: config fact_video.caption_y), else 1040")
+    ap.add_argument("--caption-h", type=int)
     a = ap.parse_args()
+    if a.caption_y is None:
+        a.caption_y, h = caption_band(a.video)
+        a.caption_h = a.caption_h or h
+    a.caption_h = a.caption_h or 160
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     rep = probe(a.video)
@@ -78,6 +100,9 @@ def main():
         w.append(f"fps {rep['fps']}, expected 30")
     if a.target and abs(rep["duration_s"] - a.target) > 0.15 * a.target:
         w.append(f"duration {rep['duration_s']} s vs target {a.target} s")
+    if a.caption_y + a.caption_h > 1440:
+        w.append(f"caption band ends at y {a.caption_y + a.caption_h}, below the interface line (1440)")
+    rep["caption_band"] = [a.caption_y, a.caption_y + a.caption_h]
     if not rep["audio_codec"]:
         w.append("no audio")
     if rep["integrated_lufs"] is not None and not -16 <= rep["integrated_lufs"] <= -11:
