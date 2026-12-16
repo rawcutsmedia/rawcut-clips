@@ -21,8 +21,9 @@ are in `campaigns.json` → `facts`). Instagram `@autopostmachine.ai` stays the 
 The fact-video tool is here: `tools/fact_video.py` (renderer), `tools/FACT_VIDEO_PROMPT.txt` (writing rules
 and schema), `tools/ai_image.py` (free AI pictures), `tools/video_qa.py` (review), the skill
 `.claude/skills/rawcut-video/SKILL.md`, and the steps in "Fact factory" below.
-- Until the user switches, `facts` is `active: false` and nothing changes: block stories keep posting on
-  TikTok so it never goes quiet, and YouTube stays paused.
+- **Switched on Dec 16, 2026 (the user's call):** `facts` is active, `clips_per_day` 2, TikTok slots 17:30
+  and 20:30. The 12 block stories that were queued moved to `queue_paused/` (course reel footage only).
+  YouTube stays paused.
 - **Fewer, better videos (the user's call, Dec 16):** fact videos go to TikTok only, **2 a day at 17:30 and
   20:30** (the evening slots win in insights.md). YouTube stays paused. The free AI-picture allowance and the
   run time go into 2 strong videos a day instead of 4 weaker ones.
@@ -108,9 +109,9 @@ repo; change them only when the user asks.
   or the links won't exist.
 - `config.json` → `test_mode: true` means: create Buffer posts as **drafts** (`saveToDraft: true`)
   instead of scheduling them. Never change `test_mode` yourself.
-- `block-stories` (not paid; no #ad; `kind: "blockstory"`) is the **active** campaign since Dec 6,
-  2026. The clip factory job writes and renders the videos and the morning job posts them on TikTok
-  and YouTube Shorts (`clips_per_day` = 4). Nothing needs the user's laptop. The 8 old-style
+- `block-stories` (not paid; no #ad; `kind: "blockstory"`) ran on TikTok from Dec 6 to Dec 16, 2026; since
+  the switch to fact videos (Dec 16) the factory makes fact videos instead (factory step 2) and no new
+  block stories are made or queued. Nothing needs the user's laptop. The 8 old-style
   2-minute stories made before Dec 9 are parked in `queue_paused/` (not posted).
 - `course-autopost` (`kind: "course"`, not paid, no #ad: it's the user's own product) promotes the user's
   course "Auto-Post Machine: The Complete Course" with AI-made Reels on `instagram_course`,
@@ -487,7 +488,7 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
 3. List `queue/*.mp4`, oldest first (by filename). If there are none, stop and say so. If the
    `scary-stories` campaign has `paused: true` and there is nothing else to post, stop and say only
    "Stories are paused; nothing to post."
-4. Work out which clips are allowed, up to `clips_per_day` (currently 4, so one clip per slot;
+4. Work out which clips are allowed, up to `clips_per_day` (currently 2, so one clip per slot;
    every clip goes to every connected platform in its campaign's `platforms`). Never post a clip
    with sidecar `kind: "stream"` (retired GTA clipping).
    - The clip's sidecar `queue/<same name>.json` names a `campaign`. If the sidecar or the campaign
