@@ -75,9 +75,10 @@ def fv_cfg():
             "caption_y": 1290,
             "image_style": ("cinematic documentary photograph, dramatic natural lighting, rich color, sharp focus, "
                             "shallow depth of field, vertical 9:16 composition, the whole subject in the upper half of the "
-                            "frame (between about 18% and 55% of the height), clear empty margin around the subject on "
-                            "every side, calm simple uncluttered space below it, no text, no letters, no watermark, "
-                            "no logo, no frame, no border")}
+                            "frame (between about 18% and 55% of the height), clear margin around the subject on every "
+                            "side, the same scene continuing naturally down to the bottom edge of the frame (a "
+                            "soft-focus surface, floor, water or sky below the subject), never a blank band or empty "
+                            "panel, no text, no letters, no watermark, no logo, no frame, no border")}
     return {**base, **{k: v for k, v in c.items() if not k.startswith("_")}}
 
 

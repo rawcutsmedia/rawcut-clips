@@ -98,7 +98,8 @@ Each shot is an AI picture prompt (photographic by default; the style is added f
 - NEVER ask for text, numbers, labels, signs, diagrams with words, logos or real people; the model garbles
   them. Numbers go in a "callout"; words go in the captions.
 - Place the subject in the UPPER HALF of the frame (about y 350-1050 of 1920): ask for "the whole subject in the
-  upper half of the frame, clear margin on every side, calm empty space below it". The captions sit at about
+  upper half of the frame, clear margin on every side, the scene continuing naturally to the bottom edge".
+  Never ask for "empty space" below: the model then paints a blank band (seen Dec 16). The captions sit at about
   y 1200-1380 and the app's buttons and caption start below y 1440, so nothing important goes down there. The
   default style already says this; a top-level "style" must say it too.
 - Vary the shots: alternate close and wide, change the camera move each shot, include one "wow" scale shot.

@@ -1,13 +1,13 @@
 {
  "2026-12-16": {
-  "neurons": 3496.2,
-  "images": 34,
+  "neurons": 5684.4,
+  "images": 55,
   "by_tool": {
    "doctor": 161.8,
-   "facts": 3334.4
+   "facts": 5522.6
   },
   "models": {
-   "@cf/black-forest-labs/flux-2-klein-4b": 33,
+   "@cf/black-forest-labs/flux-2-klein-4b": 54,
    "@cf/black-forest-labs/flux-1-schnell": 1
   }
  }
