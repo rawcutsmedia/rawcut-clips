@@ -70,15 +70,15 @@ def fv_cfg():
         c = json.loads((ROOT / "config.json").read_text()).get("fact_video", {})
     except Exception:
         c = {}
-    base = {"voice": "am_michael", "speed": 1.04, "sentence_pause": 0.3, "clause_pause": 0.1, "beat_gap": 0.1,
+    base = {"voice": "af_heart", "speed": 0.98, "voice_mode": "whole", "sentence_pause": 0.3, "clause_pause": 0.1, "beat_gap": 0.1,
             "lead": 0.15, "tail": 0.7, "music_gain": 0.2, "lufs": -13, "retakes": True, "retake_below": 0.9,
             "caption_y": 1290,
             "image_style": ("cinematic documentary photograph, dramatic natural lighting, rich color, sharp focus, "
-                            "shallow depth of field, vertical 9:16 composition, the whole subject in the upper half of the "
-                            "frame (between about 18% and 55% of the height), clear margin around the subject on every "
-                            "side, the same scene continuing naturally down to the bottom edge of the frame (a "
-                            "soft-focus surface, floor, water or sky below the subject), never a blank band or empty "
-                            "panel, no text, no letters, no watermark, no logo, no frame, no border")}
+                            "shallow depth of field, vertical 9:16 composition, the whole subject in the middle of the "
+                            "frame (between about 35% and 60% of the height), clear margin around the subject on every "
+                            "side, the scene's own background (sky, wall, room, space) above it and the same scene "
+                            "continuing naturally down to the bottom edge (a soft-focus surface, floor, water or sky), "
+                            "never a blank band or empty panel, no text, no letters, no watermark, no logo, no frame, no border")}
     return {**base, **{k: v for k, v in c.items() if not k.startswith("_")}}
 
 
@@ -177,7 +177,7 @@ def check_spec(spec):
     elif beats and not beats[0].get("callout"):
         warns.append("no headline and no beat-1 callout: the hook won't read with the sound off")
     if spec.get("headline") and beats and beats[0].get("callout"):
-        warns.append("beat 1 has both the headline and a callout; they cover the same moment, keep one")
+        errs.append("beat 1 has both the headline and a callout; they share the top band, keep one")
     for k, s in enumerate(spec.get("sources", [])):
         if not str(s.get("url", "")).startswith("https://"):
             errs.append(f"source {k}: needs an https url")
@@ -208,31 +208,65 @@ def spoken_map(display):
     return " ".join(pieces), spans
 
 
+def beat_gap():
+    """Silence added between beats: none when the script is read in one pass (its own pauses stay)."""
+    c = fv_cfg()
+    return 0.0 if c.get("voice_mode", "whole") == "whole" else float(c["beat_gap"])
+
+
+def _trimmed(audio, times, toks, spans, a0=0.0, lead_cut=True, tail_cut=True):
+    """Trim a beat's silence (only the ends asked for) and map its display tokens to word times (times in seconds, a0 = audio start)."""
+    env = np.abs(audio)
+    nz = np.where(env > max(env.max() * 0.01, 1e-4))[0]
+    lead = max(0, (nz[0] if len(nz) else 0) - int(0.05 * SR)) if lead_cut else 0
+    tail = min(len(audio), (nz[-1] if len(nz) else len(audio)) + int(0.08 * SR)) if tail_cut else len(audio)
+    off = a0 + lead / SR
+    words = []
+    for tok, (a, z) in zip(toks, spans):
+        s = times[min(a, len(times) - 1)][0] if times else a0
+        e = times[min(z, len(times) - 1)][1] if times else a0 + len(audio) / SR
+        words.append({"w": tok, "s": max(0.0, s - off), "e": max(0.0, e - off)})
+    return {"audio": audio[lead:tail].astype(np.float32), "words": words}
+
+
 def voice(spec):
-    """Voice each beat -> [{"audio", "words": [{w, s, e}]}] (Kokoro, retaken if the recogniser can't follow it)."""
+    """Voice the script -> ([{"audio", "words": [{w, s, e}]} per beat], voice name).
+    voice_mode "whole" (default) reads the whole script in one pass, so the pitch and rhythm flow from line
+    to line like a person telling it, then cuts it into beats in the pauses; "beat" voices each beat on its
+    own. Either way the recogniser retakes a slurred read."""
     import story_maker as sm
     c = fv_cfg()
     narr = sm.KokoroNarrator(c["voice"], float(c["speed"]), float(c["sentence_pause"]), float(c["clause_pause"]))
     styles = {c["voice"]: narr.style}
-    out = []
-    for b in spec["beats"]:
-        disp = b["say"].strip()
-        tts, spans = spoken_map(disp)
-        speed = float(c["speed"]) * (0.92 if len(disp.split()) <= 5 else 1.0)  # short punchlines land slower
+    beats = [(b["say"].strip(), *spoken_map(b["say"].strip())) for b in spec["beats"]]
+
+    def read(tts, speed):
         audio, times = bs.take(narr, sm, tts, speed, styles, c["voice"], c)
         if narr.rate != SR:
             audio = bs.play_faster(audio, narr.rate, 1.0)
-        env = np.abs(audio)
-        nz = np.where(env > max(env.max() * 0.01, 1e-4))[0]
-        lead = max(0, (nz[0] if len(nz) else 0) - int(0.05 * SR))
-        tail = min(len(audio), (nz[-1] if len(nz) else len(audio)) + int(0.08 * SR))
-        audio, off = audio[lead:tail], lead / SR
-        words = []
-        for tok, (a, z) in zip(disp.split(), spans):
-            s = times[min(a, len(times) - 1)][0] if times else 0.0
-            e = times[min(z, len(times) - 1)][1] if times else len(audio) / SR
-            words.append({"w": tok, "s": max(0.0, s - off), "e": max(0.0, e - off)})
-        out.append({"audio": audio.astype(np.float32), "words": words})
+        return audio, times
+
+    if c.get("voice_mode", "whole") == "whole":
+        full = " ".join(t for _, t, _ in beats)
+        audio, times = read(full, float(c["speed"]))
+        counts = [len(t.split()) for _, t, _ in beats]
+        if times and len(times) == sum(counts):
+            first = np.cumsum([0] + counts[:-1])
+            last = first + np.array(counts) - 1
+            cuts = [0.0] + [(times[last[i - 1]][1] + times[first[i]][0]) / 2 for i in range(1, len(beats))] + [len(audio) / SR]
+            out = []
+            for i, (disp, _, spans) in enumerate(beats):
+                a0, a1 = cuts[i], cuts[i + 1]
+                seg = audio[int(a0 * SR):int(a1 * SR)]
+                bt = times[first[i]:last[i] + 1]
+                out.append(_trimmed(seg, bt, disp.split(), spans, a0, i == 0, i == len(beats) - 1))  # keep the pauses
+            return out, narr.name
+        print("  (one-pass word times didn't line up; voicing beat by beat)", flush=True)
+    out = []
+    for disp, tts, spans in beats:
+        speed = float(c["speed"]) * (0.92 if len(disp.split()) <= 5 else 1.0)  # short punchlines land slower
+        audio, times = read(tts, speed)
+        out.append(_trimmed(audio, times, disp.split(), spans))
     return out, narr.name
 
 
@@ -242,8 +276,8 @@ def timeline_of(spec, voiced):
     for v in voiced:
         d = len(v["audio"]) / SR
         tl.append({"start": t, "end": t + d, "words": [{**w, "s": w["s"] + t, "e": w["e"] + t} for w in v["words"]]})
-        t += d + float(c["beat_gap"])
-    total = math.ceil((t - float(c["beat_gap"]) + float(c["tail"])) * FPS) / FPS
+        t += d + beat_gap()
+    total = math.ceil((t - beat_gap() + float(c["tail"])) * FPS) / FPS
     return tl, total
 
 
@@ -270,8 +304,8 @@ def shot_plan(spec, tl, total):
     """Each shot's start/end: a beat's shots share its time; the first shot starts at 0 and the last runs to the end."""
     plan = []
     for bi, (b, t) in enumerate(zip(spec["beats"], tl)):
-        a = 0.0 if bi == 0 else t["start"] - float(fv_cfg()["beat_gap"]) / 2
-        z = total if bi == len(tl) - 1 else tl[bi + 1]["start"] - float(fv_cfg()["beat_gap"]) / 2
+        a = 0.0 if bi == 0 else t["start"] - beat_gap() / 2
+        z = total if bi == len(tl) - 1 else tl[bi + 1]["start"] - beat_gap() / 2
         n = len(b["shots"])
         # cut on word boundaries close to equal splits, so a cut never lands mid-word
         cuts = [a]
@@ -424,8 +458,8 @@ class Overlay:
         for i, b in enumerate(spec["beats"]):
             c = b.get("callout")
             if c:
-                big = outlined(str(c.get("big", "")), TITLE_FONT, 300, self.acc, 12) if c.get("big") else None
-                small = outlined(str(c.get("small", "")).upper(), TITLE_FONT, 96, (255, 255, 255), 9) if c.get("small") else None
+                big = outlined(str(c.get("big", "")), TITLE_FONT, 230, self.acc, 10) if c.get("big") else None
+                small = outlined(str(c.get("small", "")).upper(), TITLE_FONT, 84, (255, 255, 255), 8) if c.get("small") else None
                 self.calls[i] = (big, small)
         self.chips = {}
         for i, b in enumerate(spec["beats"]):
@@ -453,11 +487,11 @@ class Overlay:
             blit_c(surf, self.head, 385, pop(t - 0.05, 0.14), fade)
         if bi in self.calls:
             big, small = self.calls[bi]
-            k = 0.1
+            k = 0.1  # top band (y ~360-690), where the headline sits on beat 1, above the picture's subject
             if big:
-                blit_c(surf, big, 700, pop(lt - k, 0.13))
+                blit_c(surf, big, 480, pop(lt - k, 0.13))
             if small:
-                blit_c(surf, small, 900 if big else 760, pop(lt - k - 0.12, 0.12))
+                blit_c(surf, small, 645 if big else 470, pop(lt - k - 0.12, 0.12))
         cl = lt - (0.35 if bi == 1 and self.head else 0.0)  # wait for the headline to fade out
         if bi in self.chips and 0 <= cl < min(3.2, b["end"] - b["start"] + 0.4):
             a = int(255 * min(1.0, max(0.0, cl / 0.2)))
@@ -582,7 +616,7 @@ def cmd_stills(a):
     print(json.dumps({"sheet": str(out / "shots.jpg"), "frames": frames,
                       "models": sorted({m for _, m in pics.values()}),
                       "look_for": "wrong subject/species/era, extra limbs, melted faces, any text or letters, "
-                                  f"the subject below y 1050 or under the caption band (y {caption_y() - CAPTION_HALF}-{caption_y() + CAPTION_HALF})"}, indent=1))
+                                  f"the subject outside y 650-1150 (under the callouts above or the caption band (y {caption_y() - CAPTION_HALF}-{caption_y() + CAPTION_HALF}))"}, indent=1))
 
 
 def cmd_regen(a):

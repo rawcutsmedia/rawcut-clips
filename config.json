@@ -179,9 +179,10 @@
   }
  },
  "fact_video": {
-  "_note": "tools/fact_video.py (campaign facts). Voice: Kokoro (blends work, see story._note); retakes use the speech recogniser. max_per_run caps renders per factory run; pictures_per_video is the planning figure for the free picture allowance (python tools/ai_image.py budget). caption_y = centre of the caption band (px at 1920); the band (caption_y +-90) must stay above y 1440, the TikTok interface. Pictures keep the subject at about y 350-1050 so captions and the lower interface never cover it.",
-  "voice": "am_michael",
-  "speed": 1.04,
+  "_note": "tools/fact_video.py (campaign facts). Voice: Kokoro af_heart, its most natural voice (blends work, see story._note); voice_mode whole reads the whole script in one pass so the cadence flows like a person telling it (beat_gap then unused; \"beat\" voices beat by beat); retakes use the speech recogniser. The Gemini voice is refused for this project's key (HTTP 403, Dec 16, 2026). max_per_run caps renders per factory run; pictures_per_video is the planning figure for the free picture allowance (python tools/ai_image.py budget). caption_y = centre of the caption band (px at 1920); the band (caption_y +-90) must stay above y 1440, the TikTok interface. Pictures keep the subject at about y 650-1150: the headline and callouts sit above it (y ~300-690), the captions below.",
+  "voice": "af_heart",
+  "voice_mode": "whole",
+  "speed": 0.98,
   "sentence_pause": 0.3,
   "clause_pause": 0.1,
   "beat_gap": 0.1,
@@ -194,6 +195,6 @@
   "caption_y": 1290,
   "max_per_run": 3,
   "pictures_per_video": 12,
-  "image_style": "cinematic documentary photograph, dramatic natural lighting, rich color, sharp focus, shallow depth of field, vertical 9:16 composition, the whole subject in the upper half of the frame (between about 18% and 55% of the height), clear margin around the subject on every side, the same scene continuing naturally down to the bottom edge of the frame (a soft-focus surface, floor, water or sky below the subject), never a blank band or empty panel, no text, no letters, no watermark, no logo, no frame, no border"
+  "image_style": "cinematic documentary photograph, dramatic natural lighting, rich color, sharp focus, shallow depth of field, vertical 9:16 composition, the whole subject in the middle of the frame (between about 35% and 60% of the height), clear margin around the subject on every side, the scene's own background (sky, wall, room, space) above it and the same scene continuing naturally down to the bottom edge (a soft-focus surface, floor, water or sky), never a blank band or empty panel, no text, no letters, no watermark, no logo, no frame, no border"
  }
 }
