@@ -1,0 +1,94 @@
+FACT VIDEO WRITING RULES AND SCHEMA (tools/fact_video.py; campaign `facts`, TikTok @mediarawcut)
+
+The goal: a viewer says "wait, what?" in the first two seconds, learns one true thing they will repeat to
+someone today, and watches to the end. Every fact is checked on real source pages in the same run.
+
+---------------------------------------------------------------- 1. PICK THE FACT
+- One surprising, TRUE, visual fact per video (format "one"), or a tight list of 3 on one theme ("list").
+- Good facts are specific and checkable: a number, a mechanism, a comparison. "Octopuses have 3 hearts and
+  one stops when they swim" beats "octopuses are amazing".
+- Rotate topics from the campaign's niche list; never repeat a fact or a hook from facts/log.jsonl.
+- Off limits (the check refuses some automatically): politics, elections, religion, wars, attacks, disasters,
+  real tragedies, medical/legal/financial advice, real people's likeness or invented quotes, anything aimed
+  at scaring. Kid-safe amazement only. Never mention the course or Auto-Post Machine.
+
+---------------------------------------------------------------- 2. VERIFY (before writing a word)
+- Open and read at least two independent reliable pages per fact (science agencies, museums, universities,
+  encyclopedias, major news). Wikipedia is a map to sources, not a source. Two pages copying the same
+  original count as one.
+- Use the sources' exact numbers and hedges ("about", "up to", "on average"). If good sources disagree or
+  you can't confirm it, cut the fact. Popular viral "facts" are often myths: check them hardest.
+- Put every page in "sources" and map each claim to them in "facts".
+
+---------------------------------------------------------------- 3. WRITE THE SCRIPT (40-110 words, 15-40 s)
+Hook (beat 1, max 12 words, ~3 s): the most surprising true statement, flat and confident, or a sharp
+question. No "Did you know", no "Here's a fun fact", no "You won't believe". Examples:
+  "An octopus has three hearts."          "Bananas are radioactive. Slightly."
+  "Your body makes a new skeleton about every ten years."   "Which planet has the longest day?"
+Beat 2 must pay off or sharpen the hook immediately (no throat-clearing, no "so basically").
+Middle: the how/why in plain words, one idea per beat, concrete images ("as long as a school bus").
+Open loop for lists: "The last one is the strangest." Re-hook around 12-15 s: "And here's the strange part."
+Ending: land the payoff or a twist in the last beat, then stop. No "follow for more", no question to the
+viewer at the end (the caption does that). The last line should make the loop back to the hook feel natural.
+Voice: conversational, short sentences, contractions, numbers as digits with units ("3 hearts", "10 km").
+*Starred* words get leaned on and shown highlighted; use 0-1 per beat on the key word.
+Fit the insights: read `## Fact videos` in insights.md first and follow its rules for length, hook style,
+topics and moods.
+
+---------------------------------------------------------------- 4. PLAN THE PICTURES
+Every beat has 1-3 shots; aim for a new picture every 2-3 seconds (a 6-word beat = 1 shot, 15 words = 2).
+Each shot is an AI picture prompt (photographic by default; the style is added for you):
+- Describe the SUBJECT precisely (species, era, place, scale), the ACTION, the SETTING, the LIGHT and the
+  CAMERA (macro, aerial, wide, close-up). "A common octopus (Octopus vulgaris) jetting through open blue water,
+  arms trailing behind, sunlight rays from above, wide shot".
+- Accuracy is the job: the picture must match the fact (right animal, right planet, right century).
+- NEVER ask for text, numbers, labels, signs, diagrams with words, logos or real people; the model garbles
+  them. Numbers go in a "callout"; words go in the captions.
+- Keep the subject in the middle third (the top has the headline/callout, the lower third the captions).
+- Vary the shots: alternate close and wide, change the camera move each shot, include one "wow" scale shot.
+- Inside the body, space, microscopic and deep-time subjects: ask for a cinematic scientific illustration
+  ("cinematic 3D medical illustration of ...", "NASA-style space art of ...") instead of a photo.
+- Moves: push (slow zoom in, for reveals), pull (zoom out, for scale), left/right (pans, for landscapes and
+  motion), up/down (tilts, for tall things). Never the same move twice in a row.
+
+---------------------------------------------------------------- 5. ON-SCREEN EXTRAS
+- "headline": 2-4 words pinned over beat 1 (the hook's punch, e.g. "THREE *HEARTS*"); optional. Use either a
+  headline or a callout on beat 1, not both (they'd say the same thing at the same moment).
+- "callout": {"big": "3", "small": "hearts"} on the beat with the key number or word (big <= 7 characters,
+  small <= 22). 1-3 per video; the moment the number is spoken.
+- "source": index of the main source for the beat that states a fact; a small "SOURCE · NOAA" chip shows for
+  ~3 s. Put it on the beat with the central claim (1-2 per video).
+- "sfx": optional, one of block_story's sounds (e.g. "riser" before a reveal, "ding" on a payoff). Sparing.
+- "accent": the colour of the progress bar, callouts and highlights; rotate per video (teal, amber, violet,
+  coral, lime, sky, pink). "mood": music (mystery, wholesome, playful, epic, hype...).
+
+---------------------------------------------------------------- 6. SCHEMA (facts/<YYYY-MM-DD>/<NN>.json)
+{
+ "title": "Octopuses have three hearts",          // short, for the files and the log
+ "topic": "animals",                               // one of the campaign's hashtag topics
+ "format": "one",                                  // one | list | myth | compare | scale
+ "headline": "THREE *HEARTS*",                     // optional, <= 5 words
+ "caption": "Why octopuses have 3 hearts",         // the post's hook line (< 70 chars), per caption_rules
+ "caption_style": "question",                      // tease | question (alternate; recorded in features)
+ "mood": "mystery",
+ "accent": "teal",
+ "beats": [
+  {"say": "An octopus has *three* hearts.",
+   "callout": {"big": "3", "small": "hearts"},
+   "shots": [{"image": "close-up of a common octopus on a dark rocky reef, tentacles curling toward the camera",
+              "move": "push"}]},
+  {"say": "Two of them pump blood through the gills, where it picks up oxygen.", "source": 0,
+   "shots": [{"image": "...", "move": "right"}, {"image": "...", "move": "push"}]}
+ ],
+ "sources": [{"url": "https://ocean.si.edu/...", "publisher": "Smithsonian Ocean"},
+             {"url": "https://www.britannica.com/...", "publisher": "Britannica"}],
+ "facts": [{"claim": "Octopuses have three hearts ...", "sources": [0, 1]}]
+}
+Shot ids are b<beat>s<shot> (b2s1 = beat 2, first shot); `regen` takes them. An optional "seed" per shot is
+set by `regen`. "style" (top level) replaces the default picture style for this video only.
+
+---------------------------------------------------------------- 7. QUALITY BAR (check before `make`)
+- Hook works with the sound off (headline/callout) and with the sound on (the spoken line).
+- Every number on screen or spoken is in "facts" with its sources.
+- Every picture shows the right subject, no text, no extra limbs or melted faces, subject not under captions.
+- Total 15-40 s unless insights say otherwise; new picture every 2-3 s; 1-3 callouts.

@@ -153,7 +153,7 @@
   }
  },
  "course_reel": {
-  "_note": "tools/course_reel.py info reels (course-autopost). Voice: Gemini TTS (the cloud proxy adds the key), the 'smooth' prebuilt voice Algieba at a natural pace; if Gemini can't be reached, Kokoro af_heart (Kokoro's best-rated voice) at speed 1.0. Pictures: the first image model that answers, 9:16, in the course cover colours, no text in the picture (titles and captions are drawn on top).",
+  "_note": "tools/course_reel.py info reels (course-autopost). Voice: Gemini TTS (the cloud proxy adds the key), the 'smooth' prebuilt voice Algieba at a natural pace; if Gemini can't be reached, Kokoro af_heart (Kokoro's best-rated voice) at speed 1.0. Pictures: free Cloudflare FLUX first (tools/ai_image.py, config ai_images), then the Gemini image models below (paid on the Gemini API) as a fallback; the first that answers, 9:16, in the course cover colours, no text in the picture (titles and captions are drawn on top).",
   "tts_voice": "Algieba",
   "tts_style": "Smooth, warm, natural conversational narrator for a short social video. Relaxed, confident, steady medium pace, clear and friendly. Never robotic, monotone or over-excited.",
   "tts_model": null,
@@ -164,6 +164,38 @@
    "gemini-2.5-flash-image"
   ],
   "image_style": "Modern clean 3D illustration, cinematic soft studio lighting, deep navy (#0E1220) background with lime green (#C6F432) accent lights, minimal and premium, vertical 9:16 composition with the subject in the upper two thirds. No text, no letters, no numbers, no words, no logos, no brand marks, no real people, no faces, no blocky toy characters.",
-  "music_gain": 0.16
+  "music_gain": 0.16,
+  "cloudflare_first": true
+ },
+ "ai_images": {
+  "_note": "tools/ai_image.py: free AI pictures from Cloudflare Workers AI (10,000 free neurons a day, resets 00:00 UTC; on the free Workers plan a request over the allowance fails instead of charging). Secrets CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN live in the cloud environment, never in this repo; the environment must allow api.cloudflare.com. Usage per UTC day is counted in log/ai_images.json. reserve = neurons held back for a tool until it has used them (course info reels).",
+  "models": [
+   "@cf/black-forest-labs/flux-2-klein-4b",
+   "@cf/black-forest-labs/flux-1-schnell"
+  ],
+  "width": 768,
+  "height": 1344,
+  "steps": 4,
+  "daily_neurons": 9500,
+  "reserve": {
+   "course": 2000
+  }
+ },
+ "fact_video": {
+  "_note": "tools/fact_video.py (campaign facts). Voice: Kokoro (blends work, see story._note); retakes use the speech recogniser. max_per_run caps renders per factory run; pictures_per_video is the planning figure for the free picture allowance (python tools/ai_image.py budget).",
+  "voice": "am_michael",
+  "speed": 1.04,
+  "sentence_pause": 0.3,
+  "clause_pause": 0.1,
+  "beat_gap": 0.1,
+  "lead": 0.15,
+  "tail": 0.7,
+  "music_gain": 0.2,
+  "lufs": -13,
+  "retakes": true,
+  "retake_below": 0.9,
+  "max_per_run": 3,
+  "pictures_per_video": 12,
+  "image_style": "cinematic documentary photograph, dramatic natural lighting, rich color, sharp focus, shallow depth of field, vertical 9:16 composition with the subject in the middle third, no text, no letters, no watermark, no logo, no frame, no border"
  }
 }

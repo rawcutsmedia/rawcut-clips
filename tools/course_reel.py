@@ -8,7 +8,8 @@ A reel is a JSON spec (course/<YYYY-MM-DD>/<NN>.json). Two looks, which the fact
   numbers; music and sound effects, no voice. Blocky explainers ("style": "blocky_explainer") are rendered by
   tools/block_story.py, then get this tool's end card.
 - info: an informational reel, a smooth AI voiceover (Gemini TTS; Kokoro af_heart if Gemini can't be
-  reached) over AI-generated pictures (a Gemini image model, config course_reel), one per beat, with
+  reached) over AI-generated pictures (free Cloudflare FLUX via tools/ai_image.py, then the Gemini image
+  models in config course_reel as a fallback), one per beat, with
   slow camera moves, the beat's title on top and captions below, in the course cover style.
 Every reel must say the course includes the entire skill files to copy and paste into Claude (check
 refuses one that doesn't) and must not promise results (check refuses "guaranteed", "passive income"...).
@@ -566,13 +567,20 @@ def find_inline(node):
 
 
 def gemini_image(prompt, cfg):
-    """One 9:16 picture from a Gemini image model (the cloud proxy adds the API key; a GEMINI_API_KEY
-    variable works too), trying config course_reel.image_models in order. Cached by prompt, so a re-render
-    costs nothing. Returns (png path, model)."""
+    """One 9:16 picture. First the free Cloudflare FLUX models (tools/ai_image.py, the shared free daily
+    allowance), then the Gemini image models in config course_reel.image_models (paid on the Gemini API; the
+    cloud proxy adds the key). Cached by prompt, so a re-render costs nothing. Returns (png path, model)."""
     import base64
     import hashlib
     import urllib.error
     import urllib.request
+    errors = []
+    if cfg.get("cloudflare_first", True):
+        import ai_image
+        try:
+            return ai_image.generate(prompt, tool="course", style=cfg.get("image_style", ""))
+        except ai_image.ImageError as e:  # includes QuotaError: fall through to Gemini, then the blocky reel
+            errors.append(f"cloudflare: {e}")
     full = f"{prompt.rstrip(' .')}. {cfg.get('image_style', '')}".strip()
     cache = work_dir() / "img"
     cache.mkdir(exist_ok=True)
@@ -585,7 +593,6 @@ def gemini_image(prompt, cfg):
         headers["x-goog-api-key"] = os.environ["GEMINI_API_KEY"]
     body = {"contents": [{"parts": [{"text": full}]}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "9:16"}}}
-    errors = []
     for model in cfg.get("image_models", []):
         req = urllib.request.Request(GEMINI_IMG.format(model=model), data=json.dumps(body).encode(), headers=headers,
                                      method="POST")
@@ -904,7 +911,8 @@ def encode_raw(surfaces, audio, out, preset, title, lufs=-12.0):
     bs.write_loud_wav(wav, audio, lufs)
     proc = subprocess.Popen([ffmpeg(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                              "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", preset, "-crf", "21", "-pix_fmt", "yuv420p",
-                             "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest", "-movflags", "+faststart", str(out)],
+                             "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-shortest",
+                             "-movflags", "+faststart", str(out)],
                             stdin=subprocess.PIPE)
     for surf in surfaces:
         proc.stdin.write(pygame.image.tobytes(surf, "RGB"))

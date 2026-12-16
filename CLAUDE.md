@@ -15,23 +15,30 @@ runs (the "clip factory job", the "morning job" and the "evening job") follow th
 choice, and report what you did in the final message and the email.
 
 ## Rebrand to fact videos (planned Dec 16, 2026; the user's call)
-TikTok `@mediarawcut` and YouTube are switching from blocky stories to **informational fun-fact videos**
-(campaign `facts`, `kind: "fact"`, mixed topics: space, animals, the human body, history, science and
-more; its rules are in `campaigns.json` → `facts`). Instagram `@autopostmachine.ai` stays the course
-promo page. The fact-video tool is being built in another session and will arrive as skill files.
-- Until then `facts` is `active: false` and nothing changes: block stories keep posting on TikTok so it
-  never goes quiet, and YouTube stays paused.
-- The switch happens only when the user says the fact videos are ready: they set `facts.active` true
-  (and turn YouTube back on). From then on the factory makes fact videos instead of block stories
-  (factory step 2), and the morning job posts fact videos on TikTok, one per slot, and on YouTube, 2 a
-  day, with captions from the `facts` caption rules. Block stories still in `queue/` move to
-  `queue_paused/` (they stay usable as course reel footage). Never mention the course on TikTok or YouTube.
+TikTok `@mediarawcut` is switching from blocky stories to **informational fun-fact videos** (campaign
+`facts`, `kind: "fact"`, mixed topics: space, animals, the human body, history, science and more; its rules
+are in `campaigns.json` → `facts`). Instagram `@autopostmachine.ai` stays the course promo page.
+The fact-video tool is here: `tools/fact_video.py` (renderer), `tools/FACT_VIDEO_PROMPT.txt` (writing rules
+and schema), `tools/ai_image.py` (free AI pictures), `tools/video_qa.py` (review), the skill
+`.claude/skills/rawcut-video/SKILL.md`, and the steps in "Fact factory" below.
+- Until the user switches, `facts` is `active: false` and nothing changes: block stories keep posting on
+  TikTok so it never goes quiet, and YouTube stays paused.
+- **Fewer, better videos (the user's call, Dec 16):** fact videos go to TikTok only, **2 a day at 17:30 and
+  20:30** (the evening slots win in insights.md). YouTube stays paused. The free AI-picture allowance and the
+  run time go into 2 strong videos a day instead of 4 weaker ones.
+- The switch happens only when the user says the fact videos are ready (they set `facts.active` true, or
+  ask a session to). Then, in the same commit: `clips_per_day` 2 and `slots.tiktok` ["17:30", "20:30"] in
+  `config.json`. From then on the factory makes fact videos instead of block stories (factory step 2) and
+  the morning job posts them on TikTok, one per slot, with captions from the `facts` caption rules. Block
+  stories still in `queue/` move to `queue_paused/` (they stay usable as course reel footage). Never mention
+  the course on TikTok or YouTube.
 - Every fact must be verified on a source page opened in the same run, with the URLs in the sidecar's
   `sources` (`facts.fact_rules`). A fact that can't be confirmed is cut.
-- Fact video sidecars carry `"campaign": "facts", "kind": "fact"`, `title`, `hook`, `topic`, `duration`
-  and `sources`, so posting and learning work unchanged; the ledger features are `{"format": "<the
-  tool's format>", "topic": "<topic>", "seconds": n, "post_time": "HH:MM", "caption_style":
-  "<tease|question>"}` and the evening job learns with `ledger.py learn --kind fact`.
+- Fact video sidecars carry `"campaign": "facts", "kind": "fact"`, `title`, `hook`, `topic`, `format`,
+  `caption_style`, `duration` and `sources`, so posting and learning work unchanged; the ledger features
+  are `{"format": "<sidecar format>", "topic": "<topic>", "seconds": n, "post_time": "HH:MM",
+  "caption_style": "<tease|question>", "accent": "<sidecar accent>"}` and the evening job learns with
+  `ledger.py learn --kind fact`, writing a `## Fact videos` section in insights.md.
 
 ## Setup outside this repo (decided with the user in chat, Dec 2026; written down Dec 16)
 Claude Code is now the only place this system is managed. These live in the user's accounts, not in the
@@ -228,12 +235,10 @@ Goal: keep at least `factory.min_queue_days` × `clips_per_day` videos in `queue
    still do S2 and make the game-day videos for the next 2 days first).
    **Always leave a trace:** before finishing, whatever happened (success, "Queue is full", or a
    failure at any step), write `log/factory_last.json` = `{"run_at": "<ISO time>", "need": n, "made": n,
-   "course_need": n, "course_made": n, "step_failed": "<B1..B8, C1..C7 or null>", "error": "<the exact error text or null>"}` and commit and push it
+   "course_need": n, "course_made": n, "step_failed": "<F1..F9, B1..B8, C1..C7 or null>", "error": "<the exact error text or null>"}` and commit and push it
    (with the videos when there are any). A failed run must still push this file so the problem can be
    seen and fixed.
-2. If `facts` is active, make fact videos with the fact-video tool and its skill (steps to be added with
-   it; until they exist, record "facts active but no fact factory steps yet" in the trace and make block
-   stories instead). Otherwise, if `block-stories` is active, make block stories (steps B1–B8). Otherwise, if `sim-battles` is
+2. If `facts` is active, make fact videos (steps F1–F9 in "Fact factory"). Otherwise, if `block-stories` is active, make block stories (steps B1–B8). Otherwise, if `sim-battles` is
    active, make simulations (steps S1–S5). Otherwise, if `scary-stories` is active and not paused,
    follow "Story factory" below. If none, stop and say "No active campaign to make videos for."
 3. Then, separately, if `course-autopost` is active, make course reels (steps C1–C7). A full Rawcut queue
@@ -301,6 +306,37 @@ B7. Append one line per story to `stories3d/log.jsonl`: `{"date": "...", "file":
 B8. `git add queue stories3d && git commit -m "Factory: <n> block stories" && git push origin HEAD:main`.
     Final message: stories added (title, mood, length) and the queue total with days covered.
 
+### Fact factory (while `facts` is active)
+The how-to lives in the skill `.claude/skills/rawcut-video/SKILL.md` (read it first); these are the steps.
+F1. Set up: the B1 pip line plus `pillow`, and `export CLIPKIT_WORK=$HOME/rawcut-work` (no OpenGL needed).
+    `python tools/ai_image.py budget` shows today's free pictures. If the Cloudflare secrets are missing or
+    the first picture fails, run `python tools/ai_image.py doctor` and put its exact output in the trace
+    (`step_failed: "F1"`); make no fact videos this run (the queue holds 3 days, so posting continues).
+F2. need = `factory.min_queue_days` × `clips_per_day` − `queue_clips`, at most `fact_video.max_per_run`
+    (3) and at most `pictures_left_for.facts` ÷ `fact_video.pictures_per_video`. If need is 0, skip to F9.
+F3. Learn first: read `campaigns.json` → `facts` in full, `## Fact videos` in insights.md (if there is one),
+    `tools/FACT_VIDEO_PROMPT.txt` and the last 60 lines of `facts/log.jsonl` (topics, facts, hooks, accents
+    already used: never repeat a fact or a hook; rotate topics and accents).
+F4. Research: for each video pick a topic the log hasn't used lately and 3-4 candidate facts. Verify each
+    candidate on at least two reliable pages opened now (WebFetch). If the Agent tool is available, spawn one
+    research subagent per candidate in parallel with the "Research" prompt in the skill; otherwise do it
+    yourself. Keep only facts confirmed by two independent sources; take the most surprising.
+F5. Write `facts/<YYYY-MM-DD>/<NN>.json` (NN continues the day's numbering) per FACT_VIDEO_PROMPT.txt, then
+    `python tools/fact_video.py check <file>` until it says ok (fix warnings about text in prompts).
+F6. Pictures: `python tools/fact_video.py stills <file> --out $CLIPKIT_WORK/stills/<NN>` and LOOK at
+    shots.jpg and every beat frame. Wrong subject, text or letters, extra limbs, melted faces, or the subject
+    under the captions → `python tools/fact_video.py regen <file> b3s1 ...` (or `--prompt` with a better
+    description for one shot). At most 2 regens per shot, then rewrite that beat's picture idea.
+    Exit code 3 = today's free pictures are used up: stop making fact videos this run (record it).
+F7. Render: `python tools/fact_video.py make <file> --out queue` (about 2-4 min per video).
+F8. Review: `python tools/video_qa.py <video> --out $CLIPKIT_WORK/qa/<NN> --target <seconds>` and look at
+    grid.jpg and hook.jpg; if the Agent tool is available, also spawn a fresh "Verifier" subagent (skill) on
+    them. Fix any failure (regen a shot, edit the spec) and make again; max 2 remakes, else delete that video
+    from queue/ and record why. Never queue a video made with `AI_IMAGE_MOCK`.
+F9. Append one line per queued video to `facts/log.jsonl`: `{"date", "file", "video", "topic", "format",
+    "title", "hook", "facts": [claims], "accent", "mood", "shots", "image_models"}`. Commit and push the
+    specs, `facts/log.jsonl`, `log/ai_images.json` and the queue files with the trace.
+
 ### Course factory (while `course-autopost` is active)
 Reels promoting the user's course on `instagram_course`. They sell one idea, never a single format: use
 AI to manage your social media accounts, one system that makes and posts AI content every day on
@@ -341,7 +377,9 @@ C4. Write the reel as `course/<YYYY-MM-DD>/<NN>.json` (NN continues the day's nu
       (80-140 words, 30-50 s; `course/2026-12-14/03.json` is the pattern). Teach one useful thing about
       letting AI make and post your videos, in plain words, then the course and the skill files. Image
       prompts describe objects and scenes (phones, calendars, dashboards, production lines, documents),
-      never text, logos, real people or blocky characters; the cover colours are added for you. The
+      never text, logos, real people or blocky characters; the cover colours are added for you. Pictures come
+      from the free Cloudflare allowance first (`tools/ai_image.py`; course has 2000 neurons reserved a day,
+      about 19 pictures), then Gemini. The
       voice is Gemini's smooth "Algieba" at a natural pace (config `course_reel`); if Gemini's voice is
       unreachable it falls back to Kokoro af_heart, and the sidecar's `voice` says which. If the AI
       pictures can't be made (the error names each model), make a `blocky` reel instead and record the
@@ -693,7 +731,17 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
   depend on those links), and never delete `assets/`.
 - Never commit anything from `$CLIPKIT_WORK` (finished videos written to `queue/` are the one
   exception).
-- Never put API keys, emails or tokens in this repo. It's public.
+- Never put API keys, emails or tokens in this repo. It's public. Never write the user's name, email,
+  computer paths (`C:\Users\<name>`, `/Users/<name>`, OneDrive folders), town or any other personal detail into
+  any file, commit message, log, caption or spec. Use placeholders like `%USERPROFILE%` and `~`.
+- **Before every commit and push**, run `python scripts/privacy_scan.py`. If it exits 1, remove or replace
+  every finding (never copy a finding into the commit, the trace or a log) and run it again; push only
+  when it says clean. The twice-daily privacy audit (a separate scheduled task) also checks every branch.
+- Never push to a `claude/` branch: old branches keep old files public even after main is cleaned, and
+  sessions can't delete branches (only the user can, on GitHub). If the Sunday squash prints a NOTE about
+  `claude/*` branches, put that line in the evening email so the user can delete them.
+- Never write the private search terms (the user's name, email and so on) into the repo, not even into
+  the scanner or a test; they live only in the environment and the audit's private settings.
 - Never retry a failed Buffer call more than once. Log it and move on.
 - Never present a story as true, as a real Reddit post, or as about a real person.
 - Never delete or move files on the user's computer.
