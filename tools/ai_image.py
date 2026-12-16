@@ -172,11 +172,12 @@ def _decode(status, ctype, raw):
 
 def _call(model, prompt, w, h, steps, seed):
     acct, tok = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
-    if not acct or not tok:
-        raise ImageError("CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN are not set in this environment "
-                         "(add them as secrets in the cloud environment; never commit them)")
+    if not acct:
+        raise ImageError("CLOUDFLARE_ACCOUNT_ID is not set in this environment "
+                         "(add it to the cloud environment; never commit it)")
     url = API.format(account=acct, model=model)
-    head = {"Authorization": f"Bearer {tok}"}
+    # No token variable: the cloud proxy adds the Authorization header for api.cloudflare.com (CLAUDE.md).
+    head = {"Authorization": f"Bearer {tok}"} if tok else {}
     if "flux-2" in model:
         fields = {"prompt": prompt, "width": w, "height": h}
         if seed is not None:
@@ -184,9 +185,7 @@ def _call(model, prompt, w, h, steps, seed):
         body, ctype = _multipart(fields)
         head["Content-Type"] = ctype
     else:
-        payload = {"prompt": prompt, "steps": min(8, int(steps))}
-        if seed is not None:
-            payload["seed"] = seed
+        payload = {"prompt": prompt, "steps": min(8, int(steps))}  # flux-1-schnell rejects "seed"
         body = json.dumps(payload).encode()
         head["Content-Type"] = "application/json"
     last = None
@@ -275,8 +274,9 @@ def cmd_doctor(a):
     rep = {"account_id_set": bool(os.environ.get("CLOUDFLARE_ACCOUNT_ID")),
            "api_token_set": bool(os.environ.get("CLOUDFLARE_API_TOKEN")),
            "models": c["models"], "today_used_neurons": used_today(), "daily_neurons": c["daily_neurons"]}
-    if not (rep["account_id_set"] and rep["api_token_set"]):
-        rep["fix"] = "Add CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN as secrets in the cloud environment."
+    if not rep["account_id_set"]:
+        rep["fix"] = ("Add CLOUDFLARE_ACCOUNT_ID to the cloud environment, and the API token as a variable or as a "
+                      "network secret for api.cloudflare.com.")
         print(json.dumps(rep, indent=1))
         sys.exit(1)
     results = {}

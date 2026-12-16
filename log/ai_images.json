@@ -1,0 +1,14 @@
+{
+ "2026-12-16": {
+  "neurons": 1829.0,
+  "images": 18,
+  "by_tool": {
+   "doctor": 161.8,
+   "facts": 1667.2
+  },
+  "models": {
+   "@cf/black-forest-labs/flux-2-klein-4b": 17,
+   "@cf/black-forest-labs/flux-1-schnell": 1
+  }
+ }
+}
