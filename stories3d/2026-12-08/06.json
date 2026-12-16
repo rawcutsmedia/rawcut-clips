@@ -1,0 +1,440 @@
+{
+ "title": "The sun only rises if Grandpa rings the bell",
+ "premise": "The sun only rises when the tower bell is rung at dawn; Grandpa falls ill, the rope snaps in a storm, and Theo learns the sun answers Grandpa's three-note hum, not the bell.",
+ "theme": "sunrise-bell",
+ "mood": "epic",
+ "topic_tag": "#animation",
+ "caption": "No bell, no sunrise. Grandpa is sick. 🔔",
+ "cast": {
+  "theo": {
+   "skin": "#c68642",
+   "shirt": "#e67e22",
+   "pants": "#2f3640",
+   "hair": "spiky",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "jacket",
+   "accent": "#f1c40f"
+  },
+  "grandpa": {
+   "skin": "#c68642",
+   "shirt": "#8e6e53",
+   "pants": "#3d3d3d",
+   "hair": "short",
+   "hair_color": "#dddddd",
+   "outfit": "sweater",
+   "extra": [
+    "beard",
+    "glasses"
+   ],
+   "voice": "bm_george",
+   "speed": 0.9
+  },
+  "mayor": {
+   "skin": "#f1c27d",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "none",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a",
+   "outfit": "suit",
+   "accent": "#c0392b",
+   "voice": "am_michael"
+  },
+  "nia": {
+   "skin": "#8d5524",
+   "shirt": "#9b59b6",
+   "pants": "#34495e",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 0.75,
+   "outfit": "hoodie",
+   "voice": "af_bella"
+  }
+ },
+ "sets": {
+  "tower": {
+   "prefab": "tower",
+   "time": "golden"
+  },
+  "tower_storm": {
+   "prefab": "tower",
+   "time": "storm"
+  },
+  "square": {
+   "prefab": "town_square",
+   "time": "golden",
+   "shops": [
+    "BAKERY",
+    "BOOKS",
+    "TOYS",
+    "CAFE",
+    "SHOES",
+    "BELLS"
+   ]
+  },
+  "square_night": {
+   "prefab": "town_square",
+   "time": "night",
+   "shops": [
+    "BAKERY",
+    "BOOKS",
+    "TOYS",
+    "CAFE",
+    "SHOES",
+    "BELLS"
+   ]
+  },
+  "bedroom": {
+   "prefab": "room",
+   "time": "indoor_dark",
+   "wall": "#8a7560"
+  },
+  "top": {
+   "prefab": "sky_island",
+   "time": "storm",
+   "props": [
+    {
+     "type": "orb",
+     "at": "center",
+     "y": 6,
+     "size": 1.6,
+     "color": "#d4a017"
+    }
+   ]
+  },
+  "top_dawn": {
+   "prefab": "sky_island",
+   "time": "sunset",
+   "props": [
+    {
+     "type": "orb",
+     "at": "center",
+     "y": 6,
+     "size": 1.6,
+     "color": "#d4a017"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "the sun doesn't rise on its own. Somebody has to *ring it up*.",
+   "set": "tower",
+   "cast": [
+    "grandpa@base idle smile"
+   ],
+   "shot": "low:grandpa",
+   "sfx": "bell"
+  },
+  {
+   "say": "Every morning at six, someone climbs the old tower and rings the big brass bell. And the sun comes up.",
+   "set": "square",
+   "cast": [
+    "crowd:16@center cheer happy"
+   ],
+   "shot": "wide",
+   "fx": [
+    "glow"
+   ]
+  },
+  {
+   "say": "Miss it, and the night just keeps going. People still talk about the year it was dark for three days.",
+   "set": "square_night",
+   "cast": [
+    "crowd:12@center scared"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "dark"
+   ],
+   "music": "down"
+  },
+  {
+   "say": "For fifty years, the bell ringer has been my grandpa.",
+   "set": "tower",
+   "cast": [
+    "grandpa@base wave happy"
+   ],
+   "shot": "medium:grandpa",
+   "music": "up"
+  },
+  {
+   "say": "I'm Theo. I'm twelve. And every morning I climb up with him.",
+   "cast": [
+    "theo@left wave happy",
+    "grandpa@base smile"
+   ],
+   "shot": "two:theo,grandpa"
+  },
+  {
+   "say": "Before every ring, Grandpa *hums*. The same three notes. Every single day. I always thought it was just for luck.",
+   "cast": [
+    "grandpa@base think smile"
+   ],
+   "shot": "close:grandpa",
+   "sfx": "magic"
+  },
+  {
+   "say": "Then one night, Grandpa got sick. Too weak to climb.",
+   "set": "bedroom",
+   "cast": [
+    "grandpa@bed sit sad"
+   ],
+   "shot": "close:grandpa",
+   "music": "down"
+  },
+  {
+   "line": "Theo. It has to be you tomorrow. Don't be late.",
+   "who": "grandpa",
+   "cast": [
+    "grandpa@bed sit talk",
+    "theo@bedside worried"
+   ],
+   "shot": "close:grandpa"
+  },
+  {
+   "say": "And that night, the biggest storm in years rolled in.",
+   "set": "tower_storm",
+   "cast": [],
+   "shot": "up",
+   "fx": [
+    "rain",
+    "shake"
+   ],
+   "sfx": "boom",
+   "music": "up"
+  },
+  {
+   "say": "Five forty-five. Wind slamming the tower. Rain like rocks.",
+   "set": "tower_storm",
+   "cast": [
+    "theo@left run determined"
+   ],
+   "shot": "track:theo",
+   "fx": [
+    "rain"
+   ],
+   "sfx": "footsteps"
+  },
+  {
+   "say": "Two hundred steps. My legs were *shaking*. I didn't stop.",
+   "cast": [
+    "theo@base run determined"
+   ],
+   "shot": "low:theo",
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "say": "I made it to the top at five fifty-nine. I grabbed the rope. I pulled.",
+   "set": "top",
+   "cast": [
+    "theo@left grab determined"
+   ],
+   "shot": "medium:theo",
+   "fx": [
+    "rain"
+   ],
+   "sfx": "riser"
+  },
+  {
+   "say": "And the rope *snapped*.",
+   "cast": [
+    "theo@left shocked"
+   ],
+   "shot": "close:theo",
+   "fx": [
+    "shake",
+    "flash"
+   ],
+   "sfx": "crunch",
+   "music": "stop"
+  },
+  {
+   "say": "Six o'clock. No bell. And the sky stayed black.",
+   "set": "square_night",
+   "cast": [
+    "crowd:14@center look_around scared"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "dark",
+    "rain"
+   ],
+   "music": "down"
+  },
+  {
+   "say": "Down in the square, people were holding flashlights. Waiting. Looking up at me.",
+   "cast": [
+    "nia@front hold:flashlight worried",
+    "crowd:12@back scared"
+   ],
+   "shot": "close:nia"
+  },
+  {
+   "line": "Theo! Is it broken? Is the sun broken?",
+   "who": "nia",
+   "cast": [
+    "nia@front talk scared"
+   ],
+   "shot": "close:nia",
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "say": "Six ten. Six twenty. Still dark. I tried hitting the bell with my fists. Nothing.",
+   "set": "top",
+   "cast": [
+    "theo@left push cry"
+   ],
+   "shot": "high:theo",
+   "fx": [
+    "rain"
+   ],
+   "sfx": "thud"
+  },
+  {
+   "say": "The mayor shouted up through the storm.",
+   "set": "square_night",
+   "cast": [
+    "mayor@front angry"
+   ],
+   "shot": "low:mayor"
+  },
+  {
+   "line": "Ring it, boy! Or we're in the dark for good!",
+   "who": "mayor",
+   "cast": [
+    "mayor@front point angry"
+   ],
+   "shot": "close:mayor",
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "say": "I sat down in the rain. And without thinking, I started to hum. Grandpa's *three notes*.",
+   "set": "top",
+   "cast": [
+    "theo@left sit sad"
+   ],
+   "shot": "close:theo",
+   "music": "stop"
+  },
+  {
+   "say": "The bell started to glow. Without anyone touching it.",
+   "cast": [
+    "theo@left sit shocked"
+   ],
+   "shot": "close:theo",
+   "fx": [
+    "glow"
+   ],
+   "sfx": "magic"
+  },
+  {
+   "say": "It was never the bell. The sun had been listening to Grandpa's *song*. For fifty years.",
+   "cast": [
+    "theo@left determined"
+   ],
+   "shot": "low:theo",
+   "music": "up"
+  },
+  {
+   "say": "So I stood up and hummed it as loud as I could.",
+   "cast": [
+    "theo@left cheer determined"
+   ],
+   "shot": "orbit:theo",
+   "sfx": "riser"
+  },
+  {
+   "say": "And the sun *came up*. Right through the storm clouds.",
+   "set": "top_dawn",
+   "cast": [
+    "theo@left cheer happy"
+   ],
+   "shot": "wide",
+   "fx": [
+    "flash",
+    "sparkle"
+   ],
+   "sfx": "bell"
+  },
+  {
+   "say": "The whole town cheered. Nia was jumping. Even the mayor took off his hat.",
+   "set": "square",
+   "cast": [
+    "nia@front jump happy",
+    "mayor@left cheer happy",
+    "crowd:16@back cheer happy"
+   ],
+   "shot": "wide",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "And in the window of our house, Grandpa was smiling. *Humming along*.",
+   "set": "bedroom",
+   "cast": [
+    "grandpa@bed sit happy"
+   ],
+   "shot": "close:grandpa",
+   "music": "down"
+  },
+  {
+   "line": "Took you long enough.",
+   "who": "grandpa",
+   "cast": [
+    "grandpa@bed sit laugh"
+   ],
+   "shot": "close:grandpa"
+  },
+  {
+   "say": "Now we climb up together. He hums the first note. I hum the rest.",
+   "set": "tower",
+   "cast": [
+    "theo@left smile",
+    "grandpa@base smile"
+   ],
+   "shot": "two:theo,grandpa"
+  },
+  {
+   "say": "But this morning, before either of us hummed a thing, the sun rose anyway.",
+   "cast": [
+    "theo@left shocked",
+    "grandpa@base shocked"
+   ],
+   "shot": [
+    "two:theo,grandpa",
+    "close:grandpa"
+   ],
+   "fx": [
+    "glow"
+   ],
+   "music": "stop"
+  },
+  {
+   "say": "Somebody else out there knows the song.",
+   "cast": [
+    "theo@left suspicious look_around"
+   ],
+   "shot": "close:theo",
+   "sfx": "heartbeat",
+   "music": "stop"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "theo@left suspicious"
+   ],
+   "shot": "close:theo",
+   "music": "stop"
+  }
+ ]
+}

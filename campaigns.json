@@ -1,0 +1,771 @@
+{
+ "_how_to_use": "Each clip in queue/ must name a campaign key from this file (in its .json sidecar, field 'campaign'). Clips with no valid, active campaign are NOT posted. Add one entry per Whop/Vyro campaign you join. 'organic' is only for content you own or have explicit permission to post.",
+ "campaigns": {
+  "block-stories": {
+   "active": true,
+   "kind": "blockstory",
+   "name": "Blocky 3D storyline videos ('In this town...' stories, original, rendered in the cloud)",
+   "paid": false,
+   "platforms": [
+    "tiktok",
+    "youtube"
+   ],
+   "required_text": [],
+   "required_mentions": [],
+   "min_seconds": 12,
+   "max_seconds": 95,
+   "voiceover_allowed": false,
+   "caption_rules": [
+    "Line 1: the hook, under 60 characters, never the twist or the ending. Best: the rule itself as a teaser ('In this town, every lie darkens your shadow', 'Everybody copies Leo's homework. Except me') or a question about it ('Would you touch the water?').",
+    "Part 1 of a series ends its hook line with 'Part 2?'. A Part 2 starts with 'Part 2:'. Begging for likes or follows is never fine.",
+    "These are original fiction with original characters: never say they're true, never name Roblox, a real person, brand or game, and never tag #roblox (the videos aren't made in Roblox).",
+    "isAiGenerated true on every platform (the narrator voice is synthetic)."
+   ],
+   "hashtags": {
+    "always": [
+     "#storytime",
+     "#inthistown"
+    ],
+    "core": [
+     "#animation",
+     "#3danimation",
+     "#story",
+     "#storytelling",
+     "#whatif"
+    ],
+    "by_topic": {
+     "from the clip's sidecar": [
+      "use the sidecar's topic_tag (e.g. #funny, #scarystories, #superpower, #mystery)"
+     ],
+     "playful": [
+      "#funny"
+     ],
+     "sad": [
+      "#emotional"
+     ],
+     "horror": [
+      "#scarystories"
+     ],
+     "epic": [
+      "#adventure"
+     ],
+     "mystery": [
+      "#mystery"
+     ],
+     "wholesome": [
+      "#wholesome"
+     ],
+     "hype": [
+      "#huss"
+     ],
+     "huss format": [
+      "#huss"
+     ]
+    },
+    "youtube_only": [
+     "#shorts"
+    ],
+    "avoid": [
+     "#fyp",
+     "#foryou",
+     "#viral",
+     "#ad",
+     "#roblox",
+     "#robloxstory",
+     "#robloxedit"
+    ],
+    "researched": "2026-12-09"
+   },
+   "notes": "Being replaced by 'facts' on TikTok and YouTube (Dec 16, 2026); keeps posting until the fact videos are ready. Since Dec 6, 2026. tools/block_story.py renders original blocky 3D animations (code-drawn characters and sets, Kokoro narrator voice, one-word pop captions, a pinned headline, generated music) from story JSON written by the clip factory following tools/BLOCK_STORY_PROMPT.txt. Reworked Dec 9 after the first 2-minute stories held viewers 13-18 s (12-19%): three formats, 'huss' (15-30 s 'everybody... except me' trend shorts), 'short' (45-75 s high-stakes rule stories) and 'part' (two-part series, 40-70 s each)."
+  },
+  "organic": {
+   "active": true,
+   "name": "Organic (no paid campaign)",
+   "paid": false,
+   "platforms": [
+    "tiktok",
+    "youtube",
+    "instagram"
+   ],
+   "required_text": [],
+   "voiceover_allowed": true,
+   "notes": "Only for content you own or have explicit permission to post. No #ad."
+  },
+  "example-whop-campaign": {
+   "active": false,
+   "name": "Example: Whop campaign name",
+   "paid": true,
+   "submit_where": "Whop Content Rewards dashboard",
+   "rate_per_1k": 1.0,
+   "platforms": [
+    "tiktok",
+    "youtube",
+    "instagram"
+   ],
+   "required_text": [
+    "#ad"
+   ],
+   "required_mentions": [],
+   "min_seconds": 8,
+   "max_seconds": 59,
+   "voiceover_allowed": false,
+   "notes": "Copy the campaign's rules here (required sound, tags, banned edits). Set active to true once you've joined."
+  },
+  "boxabl": {
+   "active": false,
+   "name": "Boxabl Official Clipping (Clip Farm, Whop Content Rewards)",
+   "paid": true,
+   "submit_where": "contentrewards.com -> Boxabl Official Clipping -> Submit clip",
+   "rate_per_1k": 0.5,
+   "min_payout_per_post": 1.0,
+   "max_payout_per_post": 500.0,
+   "platforms": [
+    "tiktok",
+    "youtube",
+    "instagram"
+   ],
+   "required_text": [
+    "#ad"
+   ],
+   "required_mentions": [
+    "@boxabl"
+   ],
+   "min_seconds": 12,
+   "max_seconds": 59,
+   "voiceover_allowed": true,
+   "caption_rules": [
+    "Tag @boxabl in every caption (TikTok, Instagram, YouTube).",
+    "Caption must be about Boxabl: the Casita, foldable homes, or the factory.",
+    "Spell the brand BOXABL correctly (all caps is fine).",
+    "Positive tone toward Boxabl, its product and featured talent.",
+    "Never mention Boxabl stock, shares, investing in Boxabl, or any ticker symbol.",
+    "No engagement bait, no politics or controversy."
+   ],
+   "clip_rules": [
+    "Only Boxabl-approved footage (sources.json). Never use clips of Kanye.",
+    "Show the whole Boxabl home at some point, not only close-up details.",
+    "Brand must be clear: the on-screen hook title must contain the word BOXABL (or Boxabl must be said in the clip).",
+    "Hook in the first 2 seconds; bold captions for muted viewing (ClipKit adds these).",
+    "Real edits only (captions, cuts, hooks) - never a raw rip. Vary moments; never repeat the same moment.",
+    "Positive moments only: the unfolding, the space, the price/value wow, the factory scale, celebrity reactions.",
+    "No other brands' watermarks; avoid moments dominated by another brand's logo or sponsor read."
+   ],
+   "payment_notes": "Pays only if at least 40% of the clip's audience is US/UK/CA/AUS. 'Share audience demographics' is required when submitting. Up to $500 per clip.",
+   "notes": "Optional: Boxabl affiliate program at boxabl.com/affiliate.",
+   "caption_fixes": "boxable=BOXABL,boxal=BOXABL,boxbool=BOXABL,box ball=BOXABL,box bable=BOXABL,box book=BOXABL,box school=BOXABL,bucks will=BOXABL,box full=BOXABL,box flexible=BOXABL,cita=Casita,casino=Casita,galliano=Galiano,box w=BOXABL,ca=Casita,boxall=BOXABL",
+   "hashtags": {
+    "always": [
+     "#ad",
+     "#boxabl"
+    ],
+    "core": [
+     "#tinyhouse",
+     "#tinyhome",
+     "#tinyliving",
+     "#tinyhousemovement",
+     "#adu"
+    ],
+    "by_topic": {
+     "home tour / inside the Casita": [
+      "#hometour",
+      "#tinyhousedesign"
+     ],
+     "price / value / affordability": [
+      "#affordablehousing",
+      "#realestate"
+     ],
+     "factory / how it's built": [
+      "#factorytour",
+      "#howitsmade"
+     ],
+     "folding / unfolding / shipping": [
+      "#prefabhome",
+      "#modularhome"
+     ],
+     "Elon Musk moments": [
+      "#elonmusk"
+     ],
+     "housing crisis / big vision": [
+      "#housingcrisis"
+     ],
+     "design / finishes / kitchen / bathroom": [
+      "#homedesign",
+      "#interiordesign"
+     ]
+    },
+    "youtube_only": [
+     "#shorts"
+    ],
+    "avoid": [
+     "#fyp",
+     "#foryou",
+     "#viral",
+     "#boxable"
+    ],
+    "researched": "2026-10-19"
+   }
+  },
+  "scary-stories": {
+   "active": false,
+   "name": "Scary stories (original, AI-narrated, Minecraft parkour background)",
+   "paid": false,
+   "platforms": [
+    "tiktok",
+    "youtube",
+    "instagram"
+   ],
+   "required_text": [],
+   "required_mentions": [],
+   "min_seconds": 45,
+   "max_seconds": 170,
+   "voiceover_allowed": false,
+   "caption_rules": [
+    "Line 1 hooks with the story's scariest unanswered question or the wrong detail from the title. Never spoil the ending.",
+    "It's fiction: never say 'true story', 'this really happened', or that it came from Reddit or a real person.",
+    "End the caption with the clip's gameplay credit exactly as given in `credit` (e.g. 'Gameplay: Orbital - No Copyright Gameplay').",
+    "No gore words, no real people, brands or real tragedies."
+   ],
+   "hashtags": {
+    "always": [
+     "#scarystories"
+    ],
+    "core": [
+     "#horrorstory",
+     "#creepy",
+     "#horrortok",
+     "#scary",
+     "#creepypasta",
+     "#storytime"
+    ],
+    "by_topic": {
+     "ghost, haunting, presence": [
+      "#paranormal",
+      "#ghoststory"
+     ],
+     "neighbors, strangers, home, devices": [
+      "#creepyencounters"
+     ],
+     "woods, camping, roads": [
+      "#horrorstories"
+     ],
+     "night shift, rules, jobs": [
+      "#nightshift"
+     ],
+     "gameplay background": [
+      "#minecraftparkour"
+     ]
+    },
+    "youtube_only": [
+     "#shorts"
+    ],
+    "avoid": [
+     "#fyp",
+     "#foryou",
+     "#viral",
+     "#truestory",
+     "#reddit",
+     "#redditstories"
+    ],
+    "researched": "2026-10-28"
+   },
+   "notes": "Fully automated: the nightly factory writes original stories (tools/STORY_PROMPT.txt) and renders them with tools/story_maker.py. Not a paid campaign: income comes from TikTok Creator Rewards / YouTube Partner Program once the accounts qualify.",
+   "paused": true,
+   "paused_note": "Paused 2026-11-17 by the user to focus on the Clix GTA VI campaign (@mediarawcut should look like a GTA/Clix clip page, and Reach bans AI content). Finished story videos stay in queue/. Set active true and paused false to resume."
+  },
+  "gta6-template": {
+   "active": false,
+   "name": "TEMPLATE: GTA VI streamer campaign (copy to gta6-<streamer>, fill in from the campaign page)",
+   "kind": "stream",
+   "paid": true,
+   "streamer": "Streamer display name",
+   "twitch": "twitch_login_name",
+   "campaign_url": "https://contentrewards.com/c/campaigns/...",
+   "submit_where": "contentrewards.com -> the campaign -> Submit (within the campaign's time limit after posting)",
+   "rate_per_1k": 1.0,
+   "min_payout_per_post": null,
+   "max_payout_per_post": null,
+   "platforms": [
+    "tiktok"
+   ],
+   "required_text": [
+    "#ad"
+   ],
+   "required_mentions": [],
+   "min_seconds": 8,
+   "max_seconds": 60,
+   "voiceover_allowed": false,
+   "facecam": null,
+   "disclosure_badge": "",
+   "game_filter": "Grand Theft Auto VI",
+   "caption_rules": [
+    "Tag the streamer's handle and say where they stream (e.g. 'live on Twitch').",
+    "No story spoilers in the hook or the first second.",
+    "Copy any other caption rule from the campaign page here."
+   ],
+   "clip_rules": [
+    "Only this streamer's own stream clips (the brief is the permission).",
+    "Only GTA VI gameplay moments unless the brief allows other content.",
+    "Reject clips that are mostly in-game radio music, menus, loading screens or other creators' content.",
+    "Copy any other clip rule from the campaign page here (length, layout, banned edits)."
+   ],
+   "hashtags": {
+    "always": [
+     "#ad",
+     "#gta6"
+    ],
+    "core": [
+     "#gtavi",
+     "#gta",
+     "#gaming",
+     "#twitch",
+     "#streamer",
+     "#gtaclips"
+    ],
+    "by_topic": {
+     "funny / fail": [
+      "#gamingfunny"
+     ],
+     "chase / police": [
+      "#gta6gameplay"
+     ],
+     "reaction": [
+      "#twitchclips"
+     ]
+    },
+    "youtube_only": [
+     "#shorts"
+    ],
+    "avoid": [
+     "#fyp",
+     "#foryou",
+     "#viral",
+     "#gta6leak",
+     "#gta6free"
+    ],
+    "researched": "2026-11-16"
+   },
+   "notes": "Delete fields you don't need. 'twitch' is the channel login the PC downloader uses. 'facecam' is X,Y,W,H in the source video (set by the GTA clip job the first time it sees the stream layout)."
+  },
+  "gta6-clix": {
+   "active": false,
+   "name": "Clix GTA VI Marathon Pool ($5,000, Reach on Content Rewards)",
+   "kind": "stream",
+   "paid": true,
+   "streamer": "Clix",
+   "twitch": "clix",
+   "campaign_url": "https://contentrewards.com/c/campaigns/985dc674-c75e-44fc-ac87-1b1506324389",
+   "submit_where": "contentrewards.com -> the campaign -> Submit (within the campaign's time limit after posting)",
+   "rate_per_1k": null,
+   "min_payout_per_post": null,
+   "max_payout_per_post": null,
+   "platforms": [
+    "tiktok"
+   ],
+   "required_text": [
+    "#ad",
+    "#Clix"
+   ],
+   "required_mentions": [],
+   "min_seconds": 10,
+   "max_seconds": 45,
+   "voiceover_allowed": false,
+   "facecam": [
+    2,
+    2,
+    316,
+    176
+   ],
+   "disclosure_badge": "",
+   "game_filter": "Grand Theft Auto VI",
+   "caption_rules": [
+    "The on-screen hook AND the caption must both say 'Clix' by name.",
+    "The caption must include #Clix (and #ad for the paid disclosure).",
+    "English only, US-friendly wording, no slang from outside the US/UK/CA/AU/NZ. Tag a US location only if the clip is about one.",
+    "Never portray Clix negatively, never 'hate farm' or invent a negative story about him.",
+    "No GTA VI story spoilers in the hook or first second.",
+    "Caption = #ad + one short GTA 6 > GTA 5 hot take (8 words or fewer) naming Clix, then the hashtags. The debate is about the games only; never about Clix, other creators or any group of people."
+   ],
+   "clip_rules": [
+    "Only footage from Clix's GTA VI marathon (began Nov 18, 2026): his stream, videos or clips.",
+    "Clix must be the primary focus of the clip (his webcam, voice or reaction carries it).",
+    "No AI-generated content of any kind: no AI voiceover, AI images or AI-made video. These clips are real stream footage plus captions only. Set isAiGenerated false. ONE STRIKE BANS THE ACCOUNT FROM EVERY REACH CAMPAIGN.",
+    "No logos or watermarks added. No on-screen #AD badge (disclosure goes in the caption).",
+    "Never post the same clip twice, never collab-post, never anything that could look like boosting views.",
+    "Never submit a scary-story video to this campaign."
+   ],
+   "hashtags": {
+    "always": [
+     "#ad",
+     "#Clix",
+     "#gta6"
+    ],
+    "core": [
+     "#gtavi",
+     "#gta6gameplay",
+     "#gamingclips",
+     "#twitchclips"
+    ],
+    "by_topic": {
+     "funny / fail / glitch": [
+      "#gamingfunny"
+     ],
+     "chase / police / crash / action": [
+      "#gamingmoments"
+     ],
+     "reaction / rage / hype": [
+      "#streamer"
+     ]
+    },
+    "youtube_only": [
+     "#shorts"
+    ],
+    "avoid": [
+     "#fyp",
+     "#foryou",
+     "#viral",
+     "#gta6leak",
+     "#gta6free",
+     "#gta6leaks"
+    ],
+    "how_to_use": "5 tags: all of always + 1 core (rotate) + 1 by_topic. Keep #Clix capitalised exactly; others lowercase.",
+    "researched": "2026-11-17"
+   },
+   "notes": "User joined 2026-11-17 and chose to post on the main @mediarawcut TikTok (scary-stories account). Reach may reject clips from an account in a different niche; accepted risk. Whop must have @mediarawcut connected (Settings -> Connected Accounts) for payouts.",
+   "rules_url": "https://reachclipping.com/ClixGTA",
+   "pay": "pool: $5,000 split by each clipper's share of approved views; a clipper needs at least 400,000 approved views in total to count; paid when the campaign ends",
+   "joined": "2026-11-17",
+   "ends": "when Clix's GTA VI marathon ends",
+   "submit_platforms_allowed": [
+    "tiktok",
+    "instagram",
+    "youtube",
+    "x"
+   ],
+   "submit_within_minutes": 30,
+   "min_total_views_to_count": 400000,
+   "facecam_note": "GTA marathon layout (seen 2026-11-19): webcam top-left, 1280x720 source. Earlier desk layout was [6,198,316,173]. Crop only the camera image, never overlays or logos.",
+   "paused_note": "Paused 2026-11-27: the account switched to simulation battles (the laptop-based clipping job kept stalling and clips got 44-91 views). Set active true to resume."
+  },
+  "sim-battles": {
+   "active": false,
+   "kind": "sim",
+   "name": "Simulation battles & races (original, code-generated, no AI voice)",
+   "paid": false,
+   "platforms": [
+    "tiktok",
+    "youtube"
+   ],
+   "required_text": [],
+   "required_mentions": [],
+   "min_seconds": 12,
+   "max_seconds": 50,
+   "voiceover_allowed": false,
+   "caption_rules": [
+    "Line 1: a short take that makes people pick a side, 8 words or fewer, naming the sides (e.g. 'GTA 6 fans, this one's for you', 'Pineapple on pizza... the balls have spoken?'). A question is fine; begging for comments is not.",
+    "Never reveal who wins in the caption or title.",
+    "Current topics only. Real people: names only, no insults or fake quotes; political ones balanced and never framed as a poll or prediction. Never wars, tragedies, religion or ethnic groups.",
+    "Say nothing false: the winner is decided by the physics, so never claim it's rigged, 'scientific' or predicted."
+   ],
+   "hashtags": {
+    "always": [
+     "#simulation"
+    ],
+    "core": [
+     "#satisfying",
+     "#ballsimulation",
+     "#oddlysatisfying",
+     "#physics",
+     "#ballbattle"
+    ],
+    "by_topic": {
+     "from the clip's sidecar": [
+      "use the sidecar's topic_tag (e.g. #gta6, #nfl, #politics, #dunesday)"
+     ]
+    },
+    "youtube_only": [
+     "#shorts"
+    ],
+    "avoid": [
+     "#fyp",
+     "#foryou",
+     "#viral",
+     "#ad"
+    ],
+    "researched": "2026-11-27"
+   },
+   "notes": "Fully automated in the cloud: tools/sim_maker.py renders original physics simulations with synthesized sound from sims/matchups.json. Winners are random (physics + seed). Income later from TikTok Creator Rewards / YouTube Partner Program once the account qualifies (Creator Rewards needs videos over 1 minute, so these short loops are for growth). PAUSED Dec 6, 2026 (the user's call: switch to blocky 3D storyline videos). Finished sims are parked in queue_paused/.",
+   "paused": true
+  },
+  "course-autopost": {
+   "active": true,
+   "kind": "course",
+   "name": "Auto-Post Machine: The Complete Course (promo reels on Instagram @autopostmachine.ai only)",
+   "paid": false,
+   "own_product": true,
+   "product": {
+    "name": "Auto-Post Machine: The Complete Course",
+    "format": "19-page watermarked PDF",
+    "store": "Payhip",
+    "price_usd": 19,
+    "checkout_url": null,
+    "checkout_note": "The Payhip link lives in the Instagram bio. Captions never contain a URL; they say 'Link in bio'. Set checkout_url only from the user.",
+    "seller_name": "Auto-Post Machine",
+    "buyers_need": "A paid Claude plan (Pro or higher), plus free Buffer and GitHub accounts.",
+    "covers": [
+     "account setup",
+     "the daily loop (make, post, learn)",
+     "picking a content style",
+     "the copy-paste build prompt with add-ons for different video types",
+     "the entire skill files, ready to copy and paste into Claude",
+     "making videos people watch to the end",
+     "scheduled tasks that run on their own",
+     "a learning loop that checks views and improves the next videos",
+     "troubleshooting and account-safety rules",
+     "bonuses: clipping, and promoting your own product"
+    ],
+    "cover_style": "navy #0E1220 background, lime #C6F432 accent, white text, Space Grotesk headings, Inter body. Headline: 'AI makes your videos. AI posts them. Every day.' (tools/course_reel.py uses it)"
+   },
+   "offer": {
+    "active": true,
+    "what": "Launch offer: the first 50 buyers get 25% off (about $14.25) with code MACHINE.",
+    "code": "MACHINE",
+    "uses_cap": 50,
+    "ends": "2027-01-24",
+    "how": "People DM @autopostmachine.ai for the code; the user sends it by hand. Never automate DMs.",
+    "note": "The offer is real and may be stated as is ('first 50', 'ends Jan 24'). It applies to posts whose dueAt local date is on or before 'ends' while active is true. The user sets active false if the 50 codes run out sooner."
+   },
+   "cta": {
+    "offer": "First 50 get 25% off. DM MACHINE for the code (ends Jan 24)",
+    "link_in_bio": "Step-by-step course. Link in bio.",
+    "price_link": "The complete course is $19. Link in bio.",
+    "rule": "While the offer applies, alternate 'offer' and 'link_in_bio' post by post (the opposite of the last course post's cta in the ledger; vary the wording a little, keeping every fact). After the offer ends (dueAt date after offer.ends, or offer.active false): always 'price_link', never the discount or the code. The CTA is the caption's last line. Record which one in the ledger features as cta."
+   },
+   "course_doc": "https://claude.ai/artifact/G7pxayLnvcTMiQaf2NfDQW",
+   "platforms": [
+    "instagram_course"
+   ],
+   "posts_per_day": 2,
+   "min_queue_days": 3,
+   "min_seconds": 12,
+   "max_seconds": 60,
+   "voiceover_allowed": false,
+   "pitch": "AI makes your videos. AI posts them. Every day. Use AI to manage your social media accounts: one system that makes and posts AI content for you every day on autopilot, whatever the niche: story animations, physics simulations, AI-narrated stories, faceless explainers, clips. You pick the content type, Claude builds the machine, and it posts to TikTok, YouTube and Instagram on a schedule while you sleep, then learns from its own views.",
+   "styles": {
+    "hooks": "Fast text-on-screen hooks over our own example videos of different content types, then the course card (tools/course_reel.py, 15-30 s).",
+    "sleep": "'Here's what runs while I sleep' walkthrough: the queue filling up, posts scheduling themselves, the daily report, all from this repo's real data (tools/course_reel.py, 15-30 s).",
+    "info": "Informational reel: a smooth AI voiceover over AI-generated pictures (no blocky characters), with titles and captions in the cover style (tools/course_reel.py, 30-50 s). Gemini voice and images in the cloud.",
+    "blocky_explainer": "Animated blocky-character explainer from tools/block_story.py (format 'explainer', 30-60 s, our narrator voice). Spec: course/<date>/<NN>.json.",
+    "howitruns": "'How it really runs' 3D explainer (tools/explainer.py, format 'explainer'): one continuous camera journey through clean, toy-like blue/white 3D stations following one video, opening title, monospace labels with leader lines, fact badges, captions with the key word in a blue box, calm narrator. 40-55 s plus the end card. The main course format since Dec 14, 2026 (the user: 'make that the highest used theme'): every other course post.",
+    "reveal": "Story first, reveal last (tools/course_reel.py, 25-45 s; the user's call, Dec 15, 2026): one of our real block stories plays 10-25 s with its own sound and no overlay, then the turn ('Wait. Nobody made this. AI wrote it, animated it, voiced it and posted it while I slept.'), the real queue/schedule panels as proof, the skill-files line, the end card. About a third of course posts."
+   },
+   "true_claims": [
+    "The machine has three daily jobs: overnight it makes videos, each morning it schedules the day's posts through Buffer, each evening it collects views and emails a report.",
+    "After setup it runs on its own: no editing, no uploading, no laptop left on.",
+    "Setup takes about 2 hours; then about 5 minutes a week. Costs about $20 a month (a paid Claude plan; GitHub and Buffer free plans).",
+    "It learns: after 8+ measured posts the evening job writes insights.md and the next videos follow it.",
+    "Our own account: posts have gone out through the machine since Oct 19, 2026 (log/posts.jsonl); none uploaded by hand. Quote counts and views only from the ledger.",
+    "The course is a 19-page PDF, 'Auto-Post Machine: The Complete Course', $19 on Payhip (launch offer: see offer).",
+    "Buyers need a paid Claude plan (Pro or higher), plus free Buffer and GitHub accounts.",
+    "The course includes the entire skill files, ready to copy and paste into Claude. Every reel says so."
+   ],
+   "caption_rules": [
+    "Line 1: the hook, under 80 characters (the reel's hook or a close variant).",
+    "Then 1-2 short lines of the pitch, using only true_claims and product.covers. The message: AI makes your videos and posts them every day; AI manages your social media account. Name a few content types; never center one format.",
+    "Honest claims only: no income, follower or view promises, no 'guaranteed', 'passive income' or get-rich language. Results vary, so don't imply results; leave views out (no promises, no disclaimers). Any number must come from our own ledger.",
+    "No fake reviews or testimonials, no invented buyers or students (the FTC fake-reviews rule bans AI-written testimonials). Only real quotes, with the person's permission, given by the user.",
+    "The offer may be stated as is ('First 50 get 25% off', 'ends Jan 24'). Never invent urgency ('only 3 left', 'ends tonight', 'almost gone') or claim how many spots remain: we can't see how many codes were used.",
+    "It's our own product: never #ad, never 'sponsored'.",
+    "Never claim affiliation with TikTok, YouTube, Instagram, Buffer or Anthropic (naming them as tools is fine).",
+    "The user stays anonymous: never a real name, personal email or face; the seller is 'Auto-Post Machine'.",
+    "Then the hashtags on their own line, then the CTA as the very last line (see cta.rule).",
+    "isAiGenerated true on every post (Instagram's AI label: every reel has AI voice or AI-made visuals)."
+   ],
+   "clip_rules": [
+    "Only our own videos as examples: block stories, course explainers, and sims whose matchup is in example_sources.sim_matchups_ok. Never streamer clips, third-party gameplay, or sims with real teams, brands, games, people or politics (tools/course_reel.py enforces this).",
+    "Show a variety of content types; no reel is about a single format (no huss-trend focus).",
+    "Panels with numbers (queue, schedule, report) use the real data course_reel.py reads at render time; never type numbers into a spec.",
+    "No real people, no logos of other companies, no fake app screenshots. Platform names as text are fine.",
+    "No price, code, offer or link on screen (queued reels would go stale); the end card shows the cover headline, the course name, @autopostmachine.ai and 'Link in bio'.",
+    "Never the user's real name, personal email or face anywhere in a reel. Explainers get the course end card (course_reel.py endcard).",
+    "Every reel says the course includes the entire skill files, ready to copy and paste into Claude (spoken where there is a voice, on screen otherwise)."
+   ],
+   "example_sources": {
+    "sim_matchups_ok": [
+     "pc-vs-console"
+    ],
+    "note": "Sims allowed as examples in the ad: only matchups with no real teams, brands, games, people or politics. Add more only when they qualify."
+   },
+   "hashtags": {
+    "always": [
+     "#aiautomation"
+    ],
+    "core": [
+     "#contentautomation",
+     "#facelesscontent",
+     "#aitools",
+     "#automation",
+     "#contentcreation",
+     "#aicontent"
+    ],
+    "by_topic": {
+     "explainer": [
+      "#aianimation"
+     ],
+     "hooks": [
+      "#facelessvideo"
+     ],
+     "sleep": [
+      "#workflowautomation"
+     ],
+     "info": [
+      "#aitips"
+     ]
+    },
+    "avoid": [
+     "#fyp",
+     "#foryou",
+     "#viral",
+     "#ad",
+     "#sponsored",
+     "#sidehustle",
+     "#passiveincome",
+     "#makemoneyonline",
+     "#getrichquick",
+     "#roblox",
+     "#claudeai",
+     "#anthropic"
+    ],
+    "how_to_use": "4-5 tags: all of always + 2 core (rotate) + 1 by_topic for the reel's style. All lowercase.",
+    "researched": "2026-12-14"
+   },
+   "notes": "Added 2026-12-14; course live Dec 14, 2026 ('Auto-Post Machine: The Complete Course', $19 on Payhip). Promotes the user's own course on the Instagram account autopostmachine.ai (config.json buffer.channels.instagram_course). Only this campaign may post to instagram_course; Rawcut videos never go there. The clip factory makes the reels (CLAUDE.md, course factory) and the morning job posts them (posts_per_day, on top of clips_per_day). DMs are answered by the user by hand.",
+   "looks": {
+    "blocky": [
+     "blocky_explainer",
+     "hooks",
+     "sleep"
+    ],
+    "info": [
+     "info",
+     "howitruns"
+    ],
+    "rule": "See mix: How it really runs every other post; reveal about a third of all posts; the rest alternate blocky and info.",
+    "story": [
+     "reveal"
+    ]
+   },
+   "approved": "2026-12-14: the user approved the blocky explainer and hooks samples and started posting.",
+   "howitruns_approved": true,
+   "formats": {
+    "explainer": [
+     "howitruns"
+    ],
+    "promo": [
+     "blocky_explainer",
+     "hooks",
+     "sleep",
+     "info"
+    ],
+    "rule": "Every course post records its format ('explainer' or 'promo') so the learning loop can compare them."
+   },
+   "mix": {
+    "howitruns": 0.5,
+    "blocky": 0.25,
+    "info": 0.25,
+    "rule": "Every other course post is a How it really runs episode (format explainer); the posts in between alternate a blocky reel and an info promo reel."
+   }
+  },
+  "facts": {
+   "active": false,
+   "kind": "fact",
+   "name": "Informational fun-fact videos (mixed topics) for TikTok @mediarawcut and YouTube",
+   "paid": false,
+   "platforms": [
+    "tiktok",
+    "youtube"
+   ],
+   "required_text": [],
+   "required_mentions": [],
+   "min_seconds": 15,
+   "max_seconds": 75,
+   "voiceover_allowed": false,
+   "niche": "Mixed fun facts (the user's call, Dec 16, 2026): space, animals and nature, the human body, history, science, oceans, geography, food, inventions and everyday things. Rotate topics; one clear fact or tight list per video.",
+   "fact_rules": [
+    "Every fact and number must be true: verify each one on a reliable source page opened and read in the same run (encyclopedias, science agencies, museums, universities, major news), and save the URLs in the sidecar's 'sources'. If two good sources disagree or none confirms it, cut the fact.",
+    "Say numbers exactly with units and the right hedging ('about', 'up to'); never round a claim into something false.",
+    "No 'everyone gets this wrong' myths unless a source says so; no fake 'facts' that went viral but aren't true.",
+    "No medical, legal or financial advice; health facts stay general and educational.",
+    "No politics, religion, wars, attacks, disasters or real tragedies for shock value; no real people's likeness or invented quotes.",
+    "Only our own visuals and sounds (generated or drawn by our tools); no clips, images or music from others.",
+    "Kid-safe and friendly in tone; amazement, not fear.",
+    "The AI label stays on (isAiGenerated true): the voice and visuals are synthetic."
+   ],
+   "caption_rules": [
+    "ONE hook line under 70 characters that makes the viewer want the answer, without giving it away ('Your body glows. You just can't see it.', 'Why octopuses have 3 hearts'), then the hashtags.",
+    "Alternate two styles and record which in the features: 'tease' (the surprising claim, flatly) and 'question' ('Which planet rains diamonds?').",
+    "No engagement bait, no claims the video is shocking or that 'nobody knows this'.",
+    "Never mention the course or Auto-Post Machine on these channels."
+   ],
+   "hashtags": {
+    "always": [
+     "#facts",
+     "#didyouknow"
+    ],
+    "core": [
+     "#funfacts",
+     "#learnontiktok",
+     "#todayilearned",
+     "#science",
+     "#interestingfacts"
+    ],
+    "by_topic": {
+     "space": [
+      "#space"
+     ],
+     "animals": [
+      "#animals"
+     ],
+     "nature": [
+      "#nature"
+     ],
+     "human body": [
+      "#humanbody"
+     ],
+     "history": [
+      "#history"
+     ],
+     "science": [
+      "#science"
+     ],
+     "ocean": [
+      "#ocean"
+     ],
+     "geography": [
+      "#geography"
+     ],
+     "food": [
+      "#foodfacts"
+     ],
+     "inventions": [
+      "#inventions"
+     ],
+     "everyday": [
+      "#lifefacts"
+     ]
+    },
+    "youtube_only": [
+     "#shorts"
+    ],
+    "avoid": [
+     "#fyp",
+     "#foryou",
+     "#viral",
+     "#ad",
+     "#roblox"
+    ],
+    "researched": "2026-12-16"
+   },
+   "notes": "Rebrand planned Dec 16, 2026 (the user's call): TikTok and YouTube switch from blocky stories to fact videos; Instagram @autopostmachine.ai stays the course promo page. The fact-video tool is being built in another session and will arrive as skill files; turn this on (active true) only when the user says it's ready. See CLAUDE.md 'Rebrand to fact videos'."
+  }
+ }
+}

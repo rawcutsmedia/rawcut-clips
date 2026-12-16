@@ -1,0 +1,32 @@
+{
+ "title": "NBA Ball Race: Which team wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "nba-race",
+ "category": "sports",
+ "sides": [
+  "Lakers",
+  "Mavericks",
+  "Nuggets",
+  "Bulls",
+  "Knicks",
+  "Bucks",
+  "Heat",
+  "Warriors"
+ ],
+ "winner": "Knicks",
+ "round": 1,
+ "series": {
+  "Knicks": 1
+ },
+ "seed": 309749584,
+ "duration": 26.32,
+ "winner_at": 23.72,
+ "topic_tag": "#nba",
+ "post_on": null,
+ "kickoff": null,
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

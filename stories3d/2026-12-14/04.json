@@ -1,0 +1,269 @@
+{
+ "title": "Never be outside when the streetlights go off (Part 2)",
+ "format": "part",
+ "series": "lamplighter",
+ "part": 2,
+ "part1_posted": "2026-12-11 https://tiktok.com/@mediarawcut/video/7718014920184401182",
+ "headline": "In this town, never be outside at lights out",
+ "premise": "Part 2: the Lamplighter knocks holding a cardboard house; Grandpa, who has left the porch light on for sixty years, walks out after lights out and calls him Walt: his big brother, the first kid ever caught outside, who became the Lamplighter. Sam opens the door and invites him home, the rule can't touch anyone at home, and Walt turns back into an old man. Sting: at nine a new light comes on at the end of the street.",
+ "theme": "lamplighter-brother",
+ "mood": "horror",
+ "topic_tag": "#scarystories",
+ "caption": "Part 2: Why does he want a house? 🏮",
+ "cast": {
+  "sam": {
+   "skin": "#f1c27d",
+   "shirt": "#2e86de",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#6b4226",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#f1c40f"
+  },
+  "pia": {
+   "skin": "#f1c27d",
+   "shirt": "#f39c12",
+   "pants": "#2c3e50",
+   "hair": "ponytail",
+   "hair_color": "#6b4226",
+   "size": 0.65,
+   "outfit": "sweater",
+   "voice": "af_sky"
+  },
+  "grandpa": {
+   "skin": "#f1c27d",
+   "shirt": "#7f8c8d",
+   "pants": "#4b3b2a",
+   "hair": "short",
+   "hair_color": "#e5e5e5",
+   "extra": [
+    "glasses"
+   ],
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "bm_george"
+  },
+  "lamp": {
+   "skin": "#141418",
+   "shirt": "#1c1c22",
+   "pants": "#141418",
+   "shoes": "#0b0b0e",
+   "hat": "top_hat",
+   "hat_color": "#0b0b0e",
+   "outfit": "suit",
+   "accent": "#3a3a42",
+   "size": 2.0,
+   "sleeves": true
+  },
+  "walt": {
+   "skin": "#f1c27d",
+   "shirt": "#34495e",
+   "pants": "#2c2c38",
+   "hair": "short",
+   "hair_color": "#d0d0d0",
+   "outfit": "jacket",
+   "accent": "#7f8c8d",
+   "sleeves": true,
+   "voice": "am_fenrir",
+   "speed": 0.85
+  },
+  "lamp2": {
+   "skin": "#141418",
+   "shirt": "#1c1c22",
+   "pants": "#141418",
+   "shoes": "#0b0b0e",
+   "hat": "cap",
+   "hat_color": "#1c1c22",
+   "outfit": "suit",
+   "accent": "#3a3a42",
+   "size": 1.6,
+   "sleeves": true
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "night",
+   "props": [
+    {
+     "type": "house",
+     "at": "3,-1",
+     "size": 0.3,
+     "color": "#c8a06a"
+    },
+    {
+     "type": "lamp",
+     "at": "-4,-2"
+    }
+   ]
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor_dark"
+  },
+  "warm": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "late": {
+   "prefab": "street",
+   "time": "night"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, if you're outside when the streetlights go off, the Lamplighter takes you.",
+   "set": "street",
+   "cast": [
+    "lamp@0,-4 idle glow hold:torch"
+   ],
+   "shot": "full:lamp",
+   "sfx": "heartbeat",
+   "music": "down"
+  },
+  {
+   "say": "And last night, he knocked on *our* door. Holding a little cardboard house.",
+   "cast": [
+    "lamp@0,-4 idle glow hold:torch"
+   ],
+   "shot": "wide",
+   "sfx": "knock"
+  },
+  {
+   "say": "I'm Sam. My little sister Pia hid behind me.",
+   "set": "home",
+   "cast": [
+    "sam@-2.5,2 scared",
+    "pia@2.5,0 scared"
+   ],
+   "shot": "two:sam,pia"
+  },
+  {
+   "line": "Sam, why does he want a house?",
+   "who": "pia",
+   "cast": [
+    "pia@2.5,0 scared"
+   ],
+   "shot": "close:pia"
+  },
+  {
+   "say": "Grandpa leaves our porch light on every night. Sixty years. He's *never* missed one.",
+   "cast": [
+    "grandpa@door sad"
+   ],
+   "shot": "medium:grandpa",
+   "music": "down"
+  },
+  {
+   "say": "The Lamplighter just stood there. Staring at that porch light.",
+   "set": "street",
+   "cast": [
+    "lamp@0,-4 idle glow hold:torch"
+   ],
+   "shot": "low:lamp",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "Then Grandpa walked *outside*. After lights out.",
+   "cast": [
+    "grandpa@door walk>road worried"
+   ],
+   "shot": "wide",
+   "sfx": "door",
+   "music": "stop"
+  },
+  {
+   "line": "I kept the light on for you, Walt. Every night.",
+   "who": "grandpa",
+   "cast": [
+    "grandpa@road sad",
+    "lamp@0,-4 idle glow hold:torch"
+   ],
+   "shot": "two:grandpa,lamp"
+  },
+  {
+   "say": "Walt. Grandpa's big brother. The first kid ever caught outside at lights out.",
+   "cast": [
+    "lamp@0,-4 idle glow hold:torch"
+   ],
+   "shot": "full:lamp",
+   "sfx": "glitch"
+  },
+  {
+   "say": "He didn't come to take us. He came to come *home*.",
+   "cast": [
+    "grandpa@road cry"
+   ],
+   "shot": "close:grandpa",
+   "music": "down"
+  },
+  {
+   "say": "It never takes anyone at home. So I opened the door wide.",
+   "cast": [
+    "sam@door determined"
+   ],
+   "shot": "medium:sam",
+   "sfx": "door"
+  },
+  {
+   "say": "Come in, Walt. You're *home*.",
+   "cast": [
+    "sam@door determined"
+   ],
+   "shot": "close:sam",
+   "music": "stop"
+  },
+  {
+   "say": "He ducked inside. And his lantern went *out*.",
+   "set": "warm",
+   "cast": [
+    "lamp@center idle blank"
+   ],
+   "shot": "full:lamp",
+   "fx": [
+    "flash"
+   ],
+   "sfx": "magic"
+  },
+  {
+   "say": "Standing in our living room was an old man. With Grandpa's eyes.",
+   "cast": [
+    "grandpa@-2.5,1 cry",
+    "walt@2.5,1 smile"
+   ],
+   "shot": "two:grandpa,walt",
+   "fx": [
+    "hearts"
+   ],
+   "music": "up"
+  },
+  {
+   "line": "Sixty years. You still leave it on.",
+   "who": "walt",
+   "cast": [
+    "walt@2.5,1 cry"
+   ],
+   "shot": "close:walt"
+  },
+  {
+   "say": "At nine, the streetlights went off. Like always.",
+   "set": "late",
+   "cast": [
+    "sam@door worried"
+   ],
+   "shot": "medium:sam",
+   "sfx": "zap",
+   "music": "down"
+  },
+  {
+   "say": "And at the end of the street, a *new* light came on.",
+   "cast": [
+    "lamp2@0,-6 idle glow hold:torch"
+   ],
+   "shot": "full:lamp2",
+   "music": "stop",
+   "hold": 0.6
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "title": "If the snow calls your name, don't answer (Part 2)",
+ "format": "part",
+ "series": "snowvoice",
+ "part": 2,
+ "part1_posted": "2026-12-12 https://tiktok.com/@mediarawcut/video/7718471356924366093",
+ "headline": "If the snow calls your name, don't answer",
+ "premise": "Part 2: Eli's snowman calls his name in Mom's voice, then Nora's, then his own. Nora fogs the window and writes: make it answer. Eli asks the snowman its name; it answers, so the snow keeps the snowman's own voice and it crumbles. Nora sings the moon song again. Sting: a hundred snowmen across the street, all facing their house.",
+ "theme": "snow-voice-snowman",
+ "mood": "horror",
+ "topic_tag": "#scarystories",
+ "caption": "Part 2: Never answer your snowman ⛄",
+ "cast": {
+  "eli": {
+   "skin": "#f1c27d",
+   "shirt": "#2980b9",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#6b4226",
+   "size": 0.8,
+   "outfit": "jacket",
+   "accent": "#ecf0f1",
+   "sleeves": true,
+   "hat": "beanie",
+   "hat_color": "#c0392b"
+  },
+  "nora": {
+   "skin": "#f1c27d",
+   "shirt": "#e84393",
+   "pants": "#2c3e50",
+   "hair": "ponytail",
+   "hair_color": "#6b4226",
+   "size": 0.72,
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_sky"
+  },
+  "frost": {
+   "skin": "#f4f8fc",
+   "shirt": "#eef3f8",
+   "pants": "#e3ebf3",
+   "shoes": "#e3ebf3",
+   "hair": "none",
+   "hat": "top_hat",
+   "hat_color": "#111111",
+   "size": 1.5,
+   "outfit": "plain",
+   "voice": "am_onyx",
+   "speed": 0.8
+  },
+  "frost_mom": {
+   "voice": "af_bella",
+   "speed": 0.8
+  },
+  "frost_eli": {
+   "voice": "am_eric",
+   "speed": 0.8
+  }
+ },
+ "sets": {
+  "yard": {
+   "prefab": "snow",
+   "time": "night"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor_dark"
+  },
+  "morning": {
+   "prefab": "snow",
+   "time": "day"
+  },
+  "street": {
+   "prefab": "street",
+   "time": "overcast"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, if the snow calls your name and you answer, it keeps your voice. And my *snowman* just said my name.",
+   "set": "yard",
+   "cast": [
+    "frost@center idle glow",
+    "eli@-4,4 shocked"
+   ],
+   "shot": [
+    "low:frost",
+    "close:eli"
+   ],
+   "sfx": "heartbeat",
+   "music": "down"
+  },
+  {
+   "line": "Eli. Come inside, sweetie.",
+   "who": "frost_mom",
+   "cast": [
+    "frost@center idle glow"
+   ],
+   "shot": "close:frost"
+  },
+  {
+   "say": "That was Mom's voice. Mom was *asleep*.",
+   "cast": [
+    "eli@-4,4 scared"
+   ],
+   "shot": "close:eli",
+   "music": "stop"
+  },
+  {
+   "say": "Then it used Nora's. Then it used *mine*.",
+   "cast": [
+    "frost@center idle glow"
+   ],
+   "shot": "full:frost",
+   "sfx": "glitch"
+  },
+  {
+   "line": "Eli. Just say yes.",
+   "who": "frost_eli",
+   "cast": [
+    "frost@center talk glow"
+   ],
+   "shot": "low:frost"
+  },
+  {
+   "say": "I ran inside and locked the door. It was already at the *window*.",
+   "set": "home",
+   "cast": [
+    "eli@-3,2 scared",
+    "nora@3,2 scared"
+   ],
+   "shot": "two:eli,nora",
+   "sfx": "knock"
+  },
+  {
+   "say": "Nora still can't talk. So she breathed on the glass and wrote three words.",
+   "cast": [
+    "nora@3,2 think"
+   ],
+   "shot": "close:nora"
+  },
+  {
+   "say": "Make it *answer*.",
+   "cast": [
+    "nora@3,2 point determined"
+   ],
+   "shot": "medium:nora",
+   "music": "stop"
+  },
+  {
+   "say": "The rule takes the voice of whoever answers. Even a snowman's.",
+   "cast": [
+    "eli@front think determined"
+   ],
+   "shot": "close:eli"
+  },
+  {
+   "say": "So I opened the door and asked it one question.",
+   "set": "yard",
+   "cast": [
+    "eli@-4,4 determined",
+    "frost@center idle glow"
+   ],
+   "shot": "over:eli,frost",
+   "music": "up"
+  },
+  {
+   "line": "What's *your* name?",
+   "who": "eli",
+   "cast": [
+    "eli@-4,4 point angry"
+   ],
+   "shot": "close:eli"
+  },
+  {
+   "line": "Frost.",
+   "who": "frost",
+   "cast": [
+    "frost@center talk glow"
+   ],
+   "shot": "low:frost",
+   "sfx": "zap"
+  },
+  {
+   "say": "It answered. The snow took its voice. And it *crumbled*.",
+   "cast": [
+    "frost@center fall dead"
+   ],
+   "shot": "wide",
+   "fx": [
+    "shake",
+    "snow"
+   ],
+   "sfx": "crunch"
+  },
+  {
+   "say": "The next morning, Nora sang the moon song. Out loud.",
+   "set": "morning",
+   "cast": [
+    "nora@-2,3 happy",
+    "eli@2,3 cry happy"
+   ],
+   "shot": "two:eli,nora",
+   "fx": [
+    "sparkle"
+   ],
+   "music": "down"
+  },
+  {
+   "say": "Then I looked across the street.",
+   "set": "street",
+   "cast": [
+    "eli@front scared yaw:3.14"
+   ],
+   "shot": "back:eli",
+   "music": "stop"
+  },
+  {
+   "say": "A *hundred* snowmen. All facing our house.",
+   "cast": [
+    "crowd:20@far idle glow as:frost"
+   ],
+   "shot": "crowd",
+   "sfx": "heartbeat",
+   "music": "stop",
+   "hold": 0.6
+  }
+ ]
+}

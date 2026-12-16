@@ -1,0 +1,177 @@
+{
+ "title": "Everybody slips on the ice. Except me",
+ "format": "huss",
+ "headline": "Everybody slips on the ice. Except me",
+ "premise": "The whole town slips on the ice all winter, Dad on the driveway, the mailman sliding past every house and the mayor riding the parade on his back; one kid trains his balance and becomes the town's only crossing guard, on skates.",
+ "theme": "ice-slipping",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Not one fall all winter ⛸️",
+ "cast": {
+  "theo": {
+   "skin": "#c68642",
+   "shirt": "#27ae60",
+   "pants": "#1d1d22",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "jacket",
+   "accent": "#f1c40f",
+   "hat": "beanie",
+   "hat_color": "#2980b9",
+   "sleeves": true
+  },
+  "dad": {
+   "skin": "#c68642",
+   "shirt": "#c0392b",
+   "pants": "#2c3e50",
+   "hair": "buzz",
+   "hair_color": "#1a1a1a",
+   "outfit": "sweater",
+   "sleeves": true
+  },
+  "mailman": {
+   "skin": "#f1c27d",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#6b4226",
+   "hat": "cap",
+   "hat_color": "#2c3e50",
+   "outfit": "uniform",
+   "extra": [
+    "backpack"
+   ]
+  },
+  "mayor": {
+   "skin": "#e0ac69",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#7f8c8d",
+   "outfit": "suit",
+   "accent": "#c0392b",
+   "hat": "top_hat",
+   "hat_color": "#111111",
+   "sleeves": true
+  }
+ },
+ "sets": {
+  "snow": {
+   "prefab": "snow",
+   "time": "day"
+  },
+  "street": {
+   "prefab": "street",
+   "time": "overcast"
+  },
+  "square": {
+   "prefab": "town_square",
+   "time": "golden",
+   "props": [
+    {
+     "type": "sign",
+     "at": "0,-3",
+     "text": "WINTER PARADE"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody slips on the *ice*.",
+   "set": "square",
+   "cast": [
+    "crowd:12@center fall shocked"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "snow"
+   ],
+   "sfx": "thud"
+  },
+  {
+   "say": "My dad falls on the driveway. Every *morning*.",
+   "set": "street",
+   "cast": [
+    "dad@-2,2 fall shocked"
+   ],
+   "shot": "full:dad",
+   "sfx": "thud"
+  },
+  {
+   "say": "The mailman slides past every house. He never *stops*.",
+   "cast": [
+    "mailman@-3,3 walk>3,3 surprised hold:letter"
+   ],
+   "shot": "wide",
+   "sfx": "whoosh"
+  },
+  {
+   "say": "The mayor rode the whole parade on his *back*.",
+   "set": "square",
+   "cast": [
+    "mayor@front lie shocked",
+    "crowd:10@back laugh"
+   ],
+   "shot": "high:mayor",
+   "sfx": "crunch"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "snow",
+   "cast": [
+    "theo@front determined"
+   ],
+   "shot": "close:theo",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "theo@front jump determined"
+   ],
+   "shot": "low:theo",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "theo@front spin determined"
+   ],
+   "shot": "full:theo"
+  },
+  {
+   "say": "Ninety days. Zero *falls*.",
+   "cast": [
+    "theo@front cheer grin"
+   ],
+   "shot": "close:theo",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": "ding"
+  },
+  {
+   "say": "Now I'm the only crossing guard in town.",
+   "set": "street",
+   "cast": [
+    "theo@road salute grin",
+    "crowd:6@back idle"
+   ],
+   "shot": "wide",
+   "fx": [
+    "snow"
+   ]
+  },
+  {
+   "say": "On *skates*.",
+   "cast": [
+    "theo@road smirk"
+   ],
+   "shot": "close:theo",
+   "music": "stop",
+   "hold": 0.5
+  }
+ ]
+}

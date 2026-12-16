@@ -1,0 +1,186 @@
+{
+ "title": "Everybody sleeps through their alarm. Except me",
+ "format": "huss",
+ "headline": "Everybody sleeps through their alarm. Except me",
+ "premise": "A town where everybody sleeps through every alarm, even the mayor through his own election; one kid trains at dawn and wins the election with the only vote.",
+ "theme": "alarm-election",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Everybody sleeps through their alarm. Except me ⏰",
+ "cast": {
+  "ollie": {
+   "skin": "#e0ac69",
+   "shirt": "#27ae60",
+   "pants": "#2c3e50",
+   "hair": "spiky",
+   "hair_color": "#3b2414",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ffffff"
+  },
+  "ollie_mayor": {
+   "skin": "#e0ac69",
+   "shirt": "#27ae60",
+   "pants": "#2c3e50",
+   "hair": "spiky",
+   "hair_color": "#3b2414",
+   "size": 0.8,
+   "outfit": "suit",
+   "accent": "#e74c3c",
+   "hat": "crown",
+   "hat_color": "#f1c40f",
+   "extra": [
+    "tie"
+   ]
+  },
+  "firefighter": {
+   "skin": "#c68642",
+   "shirt": "#c0392b",
+   "pants": "#2c2c2c",
+   "hat": "helmet",
+   "hat_color": "#e74c3c",
+   "outfit": "jacket",
+   "accent": "#f1c40f"
+  },
+  "teacher": {
+   "skin": "#f1c27d",
+   "shirt": "#8e44ad",
+   "pants": "#34495e",
+   "hair": "bun",
+   "hair_color": "#6b4226",
+   "extra": [
+    "glasses"
+   ],
+   "outfit": "sweater",
+   "sleeves": true
+  },
+  "mayor": {
+   "skin": "#f5c9a0",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "swoop",
+   "hair_color": "#bdc3c7",
+   "outfit": "suit",
+   "accent": "#e74c3c",
+   "extra": [
+    "tie"
+   ]
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "day"
+  },
+  "class": {
+   "prefab": "classroom",
+   "time": "indoor",
+   "board": "TEST TODAY"
+  },
+  "hall": {
+   "prefab": "stage",
+   "time": "indoor",
+   "banner": "ELECTION DAY"
+  },
+  "bedroom": {
+   "prefab": "room",
+   "time": "indoor"
+  },
+  "dawn": {
+   "prefab": "street",
+   "time": "golden"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody sleeps through their alarm.",
+   "set": "street",
+   "cast": [
+    "crowd:10@center lie sleepy"
+   ],
+   "shot": "crowd",
+   "sfx": "alarm"
+  },
+  {
+   "say": "The firefighters snooze the fire alarm.",
+   "cast": [
+    "firefighter@center lie sleepy"
+   ],
+   "shot": "full:firefighter",
+   "fx": [
+    "smoke"
+   ],
+   "sfx": "alarm"
+  },
+  {
+   "say": "The teacher sleeps through her own test.",
+   "set": "class",
+   "cast": [
+    "teacher@center sit sleepy"
+   ],
+   "shot": "medium:teacher"
+  },
+  {
+   "say": "The mayor slept through his own election.",
+   "set": "hall",
+   "cast": [
+    "mayor@stage_left lie sleepy"
+   ],
+   "shot": "high:mayor"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "bedroom",
+   "cast": [
+    "ollie@center determined"
+   ],
+   "shot": "close:ollie",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "ollie@center push determined"
+   ],
+   "shot": "low:ollie",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "set": "dawn",
+   "cast": [
+    "ollie@-6,4 run>6,-2 determined"
+   ],
+   "shot": "track:ollie"
+  },
+  {
+   "say": "Election day. I was the only one awake.",
+   "set": "hall",
+   "cast": [
+    "ollie@stage_right wave happy",
+    "mayor@stage_left lie sleepy",
+    "crowd:8@audience lie sleepy"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "One vote. *Mine.*",
+   "cast": [
+    "ollie@stage_right smirk"
+   ],
+   "shot": "close:ollie",
+   "sfx": "ding"
+  },
+  {
+   "say": "I'm the mayor now. Bedtime is at *noon*.",
+   "cast": [
+    "ollie_mayor@stage_right cheer grin"
+   ],
+   "shot": "low:ollie_mayor",
+   "fx": [
+    "confetti"
+   ],
+   "music": "stop"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "title": "Forgotten names fade away",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-14/03.json",
+ "hook": "In this town, if fewer than ten people say your name in a day, you fade away. Forever.",
+ "theme": "fading-names",
+ "mood": "sad",
+ "premise": "If fewer than ten people say your name in a day you fade away; Nico's baker grandpa is fading because everyone calls him Baker. Nico remembers his best roll is called the Walter and gives them away free if you ask by name, so the whole town says Walter. Sting: nobody said Nico's name all day.",
+ "duration": 52.23,
+ "words": 167,
+ "beats": 17,
+ "sets": [
+  "bakery",
+  "home",
+  "room",
+  "street"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Would you remember Grandpa's name? \ud83e\udd50",
+ "topic_tag": "#storytime",
+ "format": "short",
+ "headline": "In this town, forgotten names fade away",
+ "transcript": "In this town, if fewer than ten people say your name in a day, you fade away. Forever. I'm Nico. And my grandpa is fading. Grandma used to say his name a hundred times a day. Now it's just me and Mom. At the bakery, everyone calls him Baker. Nobody says Walter. His best cinnamon roll is called the Walter. Nobody remembers why. By Friday, I could see the oven through him. Don't be sad, kiddo. Everybody fades sometime. Me and Mom said it every morning. That's two. He needed ten. Ten people. Saying Walter. So I made a sign. Free rolls today. One rule: ask for them by name. One Walter, please! Then another. And another. The whole town said his name. Forty Walters. Fifty. Grandpa got brighter with every one. Nobody's called me that in years. By closing time, he was solid again. And he wouldn't let go of me. That night, I looked down at my hands. Nobody had said my name all day.",
+ "ai_generated": true,
+ "render_minutes": 1.6,
+ "shots_fixed": 0
+}

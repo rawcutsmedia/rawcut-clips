@@ -1,0 +1,156 @@
+{
+ "title": "Everybody's always late. Except me",
+ "format": "huss",
+ "headline": "Everybody's always late. Except me",
+ "premise": "The whole town is always late, the school bus comes on Thursday and the teacher arrives at lunch; one kid trains to be first at school at 6:45 and finds it locked, because it's Saturday.",
+ "theme": "always-late",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Would you show up early in this town? ⏰",
+ "cast": {
+  "ben": {
+   "skin": "#f1c27d",
+   "shirt": "#e67e22",
+   "pants": "#2c3e50",
+   "hair": "swoop",
+   "hair_color": "#d9a441",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "extra": [
+    "backpack"
+   ]
+  },
+  "driver": {
+   "skin": "#c68642",
+   "shirt": "#f1c40f",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "hat": "cap",
+   "hat_color": "#2c3e50",
+   "outfit": "uniform"
+  },
+  "teacher": {
+   "skin": "#e0ac69",
+   "shirt": "#27ae60",
+   "pants": "#34495e",
+   "hair": "long",
+   "hair_color": "#6b4226",
+   "outfit": "sweater",
+   "extra": [
+    "glasses"
+   ],
+   "sleeves": true
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "day"
+  },
+  "class": {
+   "prefab": "classroom",
+   "time": "indoor",
+   "board": "12:15 GOOD MORNING"
+  },
+  "square": {
+   "prefab": "town_square",
+   "time": "golden"
+  },
+  "dawn": {
+   "prefab": "street",
+   "time": "sunset"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody is *late*.",
+   "set": "square",
+   "cast": [
+    "crowd:12@center run worried"
+   ],
+   "shot": "crowd",
+   "sfx": "tick"
+  },
+  {
+   "say": "The school bus comes on *Thursday*.",
+   "set": "street",
+   "cast": [
+    "driver@road wave grin"
+   ],
+   "shot": "medium:driver",
+   "sfx": "pop"
+  },
+  {
+   "say": "My teacher shows up at *lunch*.",
+   "set": "class",
+   "cast": [
+    "teacher@teacher shrug smile"
+   ],
+   "shot": "medium:teacher",
+   "sfx": "bell"
+  },
+  {
+   "say": "Even the rooster sleeps in.",
+   "set": "square",
+   "cast": [
+    "crowd:10@center idle sleepy"
+   ],
+   "shot": "crowd",
+   "sfx": "crunch"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "street",
+   "cast": [
+    "ben@front determined"
+   ],
+   "shot": "close:ben",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "ben@front run determined"
+   ],
+   "shot": "full:ben",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "ben@front jump determined"
+   ],
+   "shot": "low:ben"
+  },
+  {
+   "say": "Six forty five. Backpack on. *First* one there.",
+   "set": "dawn",
+   "cast": [
+    "ben@door cheer grin"
+   ],
+   "shot": "medium:ben",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": "ding"
+  },
+  {
+   "say": "The school was locked.",
+   "cast": [
+    "ben@door confused"
+   ],
+   "shot": "wide",
+   "music": "stop"
+  },
+  {
+   "say": "It was *Saturday*.",
+   "cast": [
+    "ben@door facepalm"
+   ],
+   "shot": "close:ben",
+   "music": "stop",
+   "hold": 0.5
+  }
+ ]
+}

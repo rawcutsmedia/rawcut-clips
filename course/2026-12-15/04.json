@@ -1,0 +1,49 @@
+{
+ "title": "Nobody made this knock-at-3-AM story by hand",
+ "style": "reveal",
+ "theme": "story-reveal",
+ "mood": "hype",
+ "caption": "Never answer a knock at 3 AM. Nobody made this story by hand: AI wrote, animated, voiced and posted it.",
+ "scenes": [
+  {
+   "type": "story",
+   "bg": "media/2026-12-13/never-answer-a-knock-at-3-am.mp4",
+   "start": 0,
+   "dur": 19
+  },
+  {
+   "type": "reveal",
+   "text": "Wait. *Nobody* made this.",
+   "sub": "AI wrote it, animated it, voiced it and posted it.",
+   "bg": "media/2026-12-13/never-answer-a-knock-at-3-am.mp4",
+   "start": 19,
+   "say": "Wait. Nobody made this. AI wrote it, animated it, voiced it, and posted it while I slept.",
+   "dur": 3.0
+  },
+  {
+   "type": "queue",
+   "text": "Every night it *makes* new ones",
+   "say": "Every night it makes new ones.",
+   "dur": 3.0
+  },
+  {
+   "type": "schedule",
+   "text": "Every morning they *schedule* themselves",
+   "say": "Every morning they schedule themselves.",
+   "dur": 3.2
+  },
+  {
+   "type": "text",
+   "text": "I include the entire *skill files*.",
+   "sub": "Copy, paste into Claude.",
+   "bg": "media/2026-12-14/when-the-bell-rings-twice-freeze.mp4",
+   "start": 10,
+   "say": "And I include the entire skill files, ready to copy and paste into Claude.",
+   "dur": 3.0
+  },
+  {
+   "type": "end",
+   "dur": 2.6
+  }
+ ]
+}

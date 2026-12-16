@@ -1,0 +1,33 @@
+{
+ "title": "AI Chatbot Race: Which AI wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "ai-race",
+ "category": "tech",
+ "sides": [
+  "ChatGPT",
+  "Claude",
+  "Gemini",
+  "Grok",
+  "Meta AI",
+  "Copilot",
+  "DeepSeek",
+  "Perplexity"
+ ],
+ "winner": "ChatGPT",
+ "round": 3,
+ "series": {
+  "Meta AI": 1,
+  "ChatGPT": 2
+ },
+ "seed": 793652896,
+ "duration": 23.42,
+ "winner_at": 20.82,
+ "topic_tag": "#ai",
+ "post_on": null,
+ "kickoff": null,
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

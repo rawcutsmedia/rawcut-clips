@@ -1,0 +1,254 @@
+{
+ "title": "How it really runs: one video through the machine",
+ "style": "howitruns",
+ "format": "explainer",
+ "series": "How it really runs",
+ "kicker": "HOW IT REALLY RUNS",
+ "word": "Auto-posting",
+ "theme": "one-video-through-the-machine",
+ "mood": "wholesome",
+ "caption": "Nobody uploaded this video. A machine did.",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "cloud",
+   "kind": "server",
+   "at": 0.05
+  },
+  {
+   "id": "script",
+   "kind": "script",
+   "at": 0.15
+  },
+  {
+   "id": "render",
+   "kind": "renderer",
+   "at": 0.26
+  },
+  {
+   "id": "voice",
+   "kind": "voice",
+   "at": 0.37
+  },
+  {
+   "id": "folder",
+   "kind": "folder",
+   "at": 0.48
+  },
+  {
+   "id": "buffer",
+   "kind": "scheduler",
+   "at": 0.62
+  },
+  {
+   "id": "phones",
+   "kind": "phones",
+   "at": 0.73
+  },
+  {
+   "id": "chart",
+   "kind": "chart",
+   "at": 0.85
+  }
+ ],
+ "beats": [
+  {
+   "say": "Nobody uploaded this video. A *machine* did.",
+   "at": 0.0,
+   "cam": "front",
+   "fact": "Course reels are scheduled by the morning job through Buffer and published by Buffer (CLAUDE.md, Morning job)."
+  },
+  {
+   "say": "Let's follow one video through *it*.",
+   "at": 0.02,
+   "cam": "behind"
+  },
+  {
+   "say": "Around 3 AM, a scheduled task wakes up in the *cloud*.",
+   "at": 0.045,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "SCHEDULED TASK",
+     "on": "cloud"
+    }
+   ],
+   "badge": {
+    "text": "≈ 3:00 AM",
+    "color": "yellow"
+   },
+   "fact": "The clip factory runs as a scheduled cloud task; its commits land at 3:16-3:18 AM New York time (git log, Dec 13-14, 2026)."
+  },
+  {
+   "say": "*Claude* reads what got views, then writes a new script.",
+   "at": 0.14,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "SCRIPT",
+     "on": "script"
+    }
+   ],
+   "fact": "Factory step B2 reads insights.md (what gets views) before writing the stories (CLAUDE.md)."
+  },
+  {
+   "say": "The *renderer* builds every scene in code.",
+   "at": 0.25,
+   "cam": "behind",
+   "labels": [
+    {
+     "text": "RENDERER",
+     "on": "render"
+    }
+   ],
+   "badge": {
+    "text": "1080 × 1920 · 30 FPS",
+    "color": "blue"
+   },
+   "fact": "tools/block_story.py: OUT_W, OUT_H = 1080, 1920 and FPS = 30; scenes are drawn with moderngl in tools/blockworld.py."
+  },
+  {
+   "say": "A voice reads it, and a *speech checker* listens back.",
+   "at": 0.36,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "SPEECH CHECK",
+     "on": "voice"
+    }
+   ],
+   "badge": {
+    "text": "UNDER 90% HEARD → RETAKE",
+    "color": "yellow"
+   },
+   "fact": "config.json block_story.retakes true, retake_below 0.9; tools/block_story.py take() re-records a line the recogniser hears under 90%."
+  },
+  {
+   "say": "The finished file lands in a *GitHub* folder.",
+   "at": 0.47,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "QUEUE/",
+     "on": "folder"
+    }
+   ],
+   "badge": {
+    "text": "≈ 3–12 MB",
+    "color": "blue"
+   },
+   "fact": "Videos are pushed to queue/ in the GitHub repo; the 22 videos in queue/ and media/ on Dec 12-14, 2026 were 2.7-11.5 MB."
+  },
+  {
+   "say": "So what? Nobody has to be *awake* for any of this.",
+   "at": 0.54,
+   "cam": "high"
+  },
+  {
+   "say": "Around 6 AM, it hands the day's posts to *Buffer*.",
+   "at": 0.61,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "SCHEDULER",
+     "on": "buffer"
+    }
+   ],
+   "badge": {
+    "text": "≈ 6:00 AM",
+    "color": "yellow"
+   },
+   "fact": "The morning job schedules posts with the Buffer connector; its 'Stage clips' commits land at 6:10 AM New York time (git log, Dec 13-14, 2026)."
+  },
+  {
+   "say": "Out it goes: TikTok, YouTube Shorts, Instagram *Reels*.",
+   "at": 0.72,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "TIKTOK",
+     "on": "phones:0"
+    },
+    {
+     "text": "SHORTS",
+     "on": "phones:1"
+    },
+    {
+     "text": "REELS",
+     "on": "phones:2"
+    }
+   ],
+   "fact": "config.json buffer.channels: tiktok, youtube (Shorts) and instagram_course (Reels)."
+  },
+  {
+   "say": "At night, the *views* flow back into a log.",
+   "at": 0.84,
+   "cam": "behind",
+   "labels": [
+    {
+     "text": "VIEW LOG",
+     "on": "chart"
+    }
+   ],
+   "badge": {
+    "text": "10:47 PM",
+    "color": "blue"
+   },
+   "fact": "The evening job runs at 10:47 PM (config.json gta._note; course doc schedule) and stores Buffer's metrics in log/posts.jsonl."
+  },
+  {
+   "say": "After 8 measured posts, it writes its own *rules*.",
+   "at": 0.9,
+   "cam": "side",
+   "badge": {
+    "text": "8+ POSTS → NEW RULES",
+    "color": "yellow"
+   },
+   "fact": "scripts/ledger.py learn reports enough_data at 8+ posts; the evening job then rewrites insights.md with rules for the factory (CLAUDE.md, Evening job step 6)."
+  },
+  {
+   "say": "The course gives you the entire *skill files*, ready to paste into Claude.",
+   "at": 0.95,
+   "cam": "high",
+   "fact": "The user: the course includes the entire skill files, ready to copy and paste into Claude (campaigns.json true_claims)."
+  },
+  {
+   "say": "That's the *machine*. You just set it up once.",
+   "at": 0.99,
+   "cam": "wide"
+  }
+ ]
+}

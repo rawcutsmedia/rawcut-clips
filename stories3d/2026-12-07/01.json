@@ -1,0 +1,379 @@
+{
+ "title": "The saddest person controls the weather",
+ "premise": "The weather copies the saddest person in town; a kid hunts for them and finds it's his own mom.",
+ "theme": "weather-mood",
+ "mood": "sad",
+ "topic_tag": "#storytime",
+ "cast": {
+  "milo": {
+   "skin": "#f1c27d",
+   "shirt": "#f2b134",
+   "pants": "#1f3a60",
+   "hair": "spiky",
+   "hair_color": "#4a2f1d",
+   "size": 0.85,
+   "sleeves": true
+  },
+  "mom": {
+   "skin": "#f1c27d",
+   "shirt": "#8e44ad",
+   "pants": "#2c2c38",
+   "hair": "long",
+   "hair_color": "#2b1b10",
+   "voice": "af_heart"
+  },
+  "mayor": {
+   "skin": "#e0ac69",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a",
+   "extra": [
+    "tie",
+    "beard"
+   ],
+   "hair_color": "#888888",
+   "sleeves": true
+  },
+  "baker": {
+   "skin": "#c68642",
+   "shirt": "#ecf0f1",
+   "pants": "#5d6d7e",
+   "hat": "chef",
+   "hair": "buzz"
+  },
+  "hollis": {
+   "skin": "#f6d1b0",
+   "shirt": "#5d4037",
+   "pants": "#34495e",
+   "hat": "beanie",
+   "hat_color": "#7f8c8d",
+   "extra": [
+    "beard"
+   ],
+   "hair_color": "#d0d0d0",
+   "sleeves": true
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "storm"
+  },
+  "square": {
+   "prefab": "town_square",
+   "time": "overcast"
+  },
+  "bedroom": {
+   "prefab": "room",
+   "time": "night",
+   "wall": "#9fb3c8"
+  },
+  "sunny": {
+   "prefab": "street",
+   "time": "golden"
+  },
+  "beach": {
+   "prefab": "beach",
+   "time": "golden"
+  }
+ },
+ "beats": [
+  {
+   "say": "the weather always copies the mood of the *saddest* person in town.",
+   "set": "street",
+   "cast": [
+    "crowd:10@back sad"
+   ],
+   "shot": "wide",
+   "fx": [
+    "rain"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "A little down? It drizzles. Heartbroken? It storms.",
+   "cast": [
+    "milo@center sad"
+   ],
+   "shot": "medium:milo",
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "say": "And right now, it has been raining for *three* years straight.",
+   "shot": "close:milo",
+   "fx": [
+    "rain"
+   ],
+   "sfx": "thud"
+  },
+  {
+   "say": "Nobody knows who the saddest person is. So the mayor made a rule.",
+   "set": "square",
+   "cast": [
+    "mayor@fountain talk evil",
+    "crowd:12@back neutral"
+   ],
+   "shot": "low:mayor",
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "say": "Everyone must smile in public. All day. Every day. Frown, and you pay a fine.",
+   "cast": [
+    "crowd:14@center grin"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "rain"
+   ],
+   "sfx": "cash"
+  },
+  {
+   "say": "It didn't work. Everyone just got really good at fake smiles. And the rain kept falling.",
+   "cast": [
+    "milo@center grin",
+    "mayor@right point grin"
+   ],
+   "shot": "two:milo,mayor",
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "say": "I'm Milo. I'm twelve. And last week, I decided I would find the saddest person in town, and *fix* them.",
+   "set": "street",
+   "cast": [
+    "milo@center determined"
+   ],
+   "shot": "low:milo",
+   "fx": [
+    "rain"
+   ],
+   "music": "up"
+  },
+  {
+   "say": "First, Mr. Pratt, who lost his bakery. I gave him my whole allowance.",
+   "set": "square",
+   "cast": [
+    "milo@left hold",
+    "baker@right cry look:milo"
+   ],
+   "shot": "two:milo,baker",
+   "fx": [
+    "rain"
+   ],
+   "sfx": "cash"
+  },
+  {
+   "say": "He cried happy tears. The rain didn't stop.",
+   "cast": [
+    "milo@left worried",
+    "baker@right happy"
+   ],
+   "shot": "close:baker",
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "say": "I tried everyone. The kid with no friends. The lady who talks to pigeons. The man under the bridge.",
+   "set": "street",
+   "cast": [
+    "milo@left walk>right determined"
+   ],
+   "shot": "track:milo",
+   "fx": [
+    "rain"
+   ],
+   "sfx": "footsteps"
+  },
+  {
+   "say": "Every one of them got happier. And every single day, it rained *harder*.",
+   "cast": [
+    "milo@right sad"
+   ],
+   "shot": "high:milo",
+   "fx": [
+    "rain",
+    "dark"
+   ]
+  },
+  {
+   "say": "Then one night, the thunder was so loud the windows shook.",
+   "set": "bedroom",
+   "cast": [
+    "milo@bed lie scared"
+   ],
+   "shot": "high:milo",
+   "fx": [
+    "shake",
+    "flash"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "And through my wall, I heard something. Someone crying. Quietly. Like they didn't want anyone to know.",
+   "cast": [
+    "milo@center sneak>door scared"
+   ],
+   "shot": "medium:milo",
+   "fx": [
+    "dark"
+   ],
+   "music": "down"
+  },
+  {
+   "say": "It was coming from my mom's room.",
+   "cast": [
+    "milo@door shocked"
+   ],
+   "shot": "extreme:milo",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "My mom. The one who makes pancakes every morning. The one with the biggest smile in town.",
+   "cast": [
+    "mom@center smile",
+    "milo@left neutral look:mom"
+   ],
+   "shot": "medium:mom"
+  },
+  {
+   "say": "She was sitting on her bed, holding a picture of my dad.",
+   "cast": [
+    "mom@bed sit cry hold:letter"
+   ],
+   "shot": "close:mom",
+   "music": "down"
+  },
+  {
+   "say": "Dad left on a fishing boat three years ago. He never came back. Three years. The same as the rain.",
+   "set": "beach",
+   "cast": [
+    "mom@shore sad",
+    "milo@left sad"
+   ],
+   "shot": "back:mom",
+   "fx": [
+    "fade_in"
+   ]
+  },
+  {
+   "line": "Milo! I'm fine, sweetie. Go back to bed.",
+   "who": "mom",
+   "set": "bedroom",
+   "cast": [
+    "mom@bed sit smile",
+    "milo@center worried look:mom"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "But the window behind her was flashing with lightning.",
+   "shot": "at:window,5",
+   "fx": [
+    "flash"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "I sat down next to her, and I said the one thing nobody in this town is allowed to say.",
+   "cast": [
+    "mom@bed_l sit sad",
+    "milo@bed_r sit sad look:mom"
+   ],
+   "shot": "two:mom,milo"
+  },
+  {
+   "line": "You don't have to smile, Mom. You can be sad with me.",
+   "who": "milo",
+   "shot": "close:milo",
+   "music": "stop"
+  },
+  {
+   "say": "She looked at me for a long time. And then she cried. Really cried. And so did I.",
+   "cast": [
+    "mom@bed_l sit cry",
+    "milo@bed_r sit cry"
+   ],
+   "shot": "two:mom,milo",
+   "music": "up"
+  },
+  {
+   "say": "We cried until the sun came up. And then the sun *actually* came up.",
+   "set": "sunny",
+   "cast": [
+    "crowd:12@back cheer"
+   ],
+   "shot": "up",
+   "fx": [
+    "flash"
+   ],
+   "sfx": "magic"
+  },
+  {
+   "say": "For the first time in three years, the clouds broke open. The whole town ran outside, dancing in the puddles.",
+   "cast": [
+    "crowd:16@center dance happy"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "confetti"
+   ]
+  },
+  {
+   "say": "Even the mayor forgot to fake his smile. He was too busy *really* smiling.",
+   "cast": [
+    "mayor@center cheer happy"
+   ],
+   "shot": "medium:mayor"
+  },
+  {
+   "say": "And Mom held my hand on the porch, and smiled. A real one.",
+   "cast": [
+    "mom@center happy",
+    "milo@left happy look:mom"
+   ],
+   "shot": "two:mom,milo",
+   "fx": [
+    "sparkle"
+   ]
+  },
+  {
+   "say": "That's when I got it. The rain was never about being sad. It was about being sad *alone*.",
+   "cast": [
+    "milo@center smile"
+   ],
+   "shot": "close:milo"
+  },
+  {
+   "say": "But then I noticed old Mr. Hollis at the end of the street. Not dancing. Just staring at the sea.",
+   "cast": [
+    "hollis@far sad"
+   ],
+   "shot": "full:hollis",
+   "music": "down"
+  },
+  {
+   "say": "And right above his house, one small gray cloud was starting to form.",
+   "cast": [
+    "hollis@far sad",
+    "milo@center determined look:hollis"
+   ],
+   "shot": "back:milo",
+   "sfx": "thud"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "milo@center determined"
+   ],
+   "shot": "close:milo",
+   "music": "stop"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "title": "Never let the scarecrows face your house (Part 2)",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-16/04.json",
+ "hook": "In this town, if the scarecrows face your house, someone inside is gone by morning. And Dad's was walking to our door.",
+ "theme": "scarecrow-field",
+ "mood": "horror",
+ "premise": "Part 2: Cal beats Dad's scarecrow to the porch, but it turns its back to the house and pushes every other scarecrow away, just like Dad guarding the porch in storms. Cal realizes the scarecrows only take someone inside, so he brings Mom and Rosie out to the porch until sunrise. Rosie hugs the scarecrow and it hugs back. Sting: in the morning it's gone, Dad's orange hat is on the porch, and the door is locked from the inside.",
+ "duration": 43.36,
+ "words": 150,
+ "beats": 15,
+ "sets": [
+  "dawn",
+  "field",
+  "porch"
+ ],
+ "series": "scarecrows",
+ "part": 2,
+ "part1_posted": null,
+ "caption_hint": "Part 2: Dad's scarecrow reached our door",
+ "topic_tag": "#scarystories",
+ "format": "part",
+ "headline": "In this town, the scarecrows choose who goes",
+ "transcript": "In this town, if the scarecrows face your house, someone inside is gone by morning. And Dad's was walking to our door. I beat it to the porch and held up my flashlight. It stopped at the steps. Then it turned around. Its back to our house. Facing the field. Every scarecrow that came toward us, it pushed back. Just like Dad, standing guard on the porch in a storm. But there were too many. They kept coming. Then I remembered the rule. Someone inside is gone by morning. So nobody stayed inside. I woke up Mom and Rosie, and we sat on the porch till sunrise. Is that Daddy's hat? When the sun came up, the field went still. Rosie hugged the scarecrow. It hugged her back. In the morning, it was gone. Dad's orange hat sat on the porch. And our front door was locked. From the inside.",
+ "ai_generated": true,
+ "render_minutes": 1.6,
+ "shots_fixed": 1
+}

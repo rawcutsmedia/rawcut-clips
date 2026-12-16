@@ -1,0 +1,441 @@
+{
+ "title": "Your height depends on who believes you",
+ "premise": "Everyone's size matches how many people believe them; a tiny boy exposes the giant mayor's fake rain machine.",
+ "theme": "belief-height",
+ "mood": "playful",
+ "topic_tag": "#funny",
+ "caption": "Nobody believed me. So I'm 6 inches tall 📏",
+ "cast": {
+  "kit": {
+   "skin": "#f5c542",
+   "shirt": "#3a7bd5",
+   "pants": "#1d1d22",
+   "hair": "spiky",
+   "hair_color": "#5a2e1a",
+   "size": 0.5,
+   "outfit": "hoodie"
+  },
+  "kit_mid": {
+   "skin": "#f5c542",
+   "shirt": "#3a7bd5",
+   "pants": "#1d1d22",
+   "hair": "spiky",
+   "hair_color": "#5a2e1a",
+   "size": 0.7,
+   "outfit": "hoodie"
+  },
+  "kit_big": {
+   "skin": "#f5c542",
+   "shirt": "#3a7bd5",
+   "pants": "#1d1d22",
+   "hair": "spiky",
+   "hair_color": "#5a2e1a",
+   "size": 1.15,
+   "outfit": "hoodie"
+  },
+  "grand": {
+   "skin": "#f1c27d",
+   "shirt": "#3b2a4a",
+   "pants": "#2b2233",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a",
+   "extra": [
+    "beard"
+   ],
+   "hair_color": "#777777",
+   "size": 2.6,
+   "outfit": "suit",
+   "accent": "#c0392b",
+   "voice": "am_onyx"
+  },
+  "grand_tiny": {
+   "skin": "#f1c27d",
+   "shirt": "#3b2a4a",
+   "pants": "#2b2233",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a",
+   "extra": [
+    "beard"
+   ],
+   "hair_color": "#777777",
+   "size": 0.5,
+   "outfit": "suit",
+   "accent": "#c0392b",
+   "voice": "am_onyx",
+   "speed": 1.3
+  },
+  "mom": {
+   "skin": "#f5c542",
+   "shirt": "#e77fb3",
+   "pants": "#2f5fa8",
+   "hair": "long",
+   "hair_color": "#5a2e1a",
+   "outfit": "sweater",
+   "voice": "af_heart"
+  },
+  "ava": {
+   "skin": "#c68642",
+   "shirt": "#f39c12",
+   "pants": "#1d1d22",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 0.85,
+   "outfit": "jacket",
+   "accent": "#ffffff",
+   "voice": "af_bella"
+  },
+  "ava_big": {
+   "skin": "#c68642",
+   "shirt": "#f39c12",
+   "pants": "#1d1d22",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 2.0,
+   "outfit": "jacket",
+   "accent": "#ffffff",
+   "voice": "af_bella"
+  }
+ },
+ "sets": {
+  "square": {
+   "prefab": "town_square",
+   "time": "golden",
+   "statue": false,
+   "shops": [
+    "BAKERY",
+    "TOWN HALL",
+    "CANDY",
+    "CAFE",
+    "FARM SHOP",
+    "TOYS"
+   ]
+  },
+  "tower": {
+   "prefab": "tower",
+   "time": "golden",
+   "tower_color": "#8a6fb0"
+  },
+  "inside": {
+   "prefab": "lab",
+   "screen": "RAIN MACHINE",
+   "tube": "#6fd6ff"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "day",
+   "sofa": "#e07a5f"
+  },
+  "night": {
+   "prefab": "street",
+   "time": "storm"
+  }
+ },
+ "beats": [
+  {
+   "say": "your height depends on how many people believe you.",
+   "set": "square",
+   "cast": [
+    "crowd:14@back happy"
+   ],
+   "shot": "wide",
+   "sfx": "magic"
+  },
+  {
+   "say": "Tell the truth and people trust you? You grow. Get caught in a lie? You *shrink*.",
+   "cast": [
+    "crowd:12@back neutral"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "say": "That's why Mayor Grand is forty feet tall. The whole town believes every word he says.",
+   "cast": [
+    "grand@fountain talk smile",
+    "crowd:12@back cheer"
+   ],
+   "shot": "full:grand",
+   "sfx": "boom"
+  },
+  {
+   "say": "Every Sunday he climbs into his tower, and an hour later, it rains on the farms.",
+   "set": "tower",
+   "cast": [
+    "grand@base smile"
+   ],
+   "shot": [
+    "wide",
+    "low:grand"
+   ],
+   "fx": [
+    "sparkle"
+   ]
+  },
+  {
+   "say": "And me? I'm Kit. I'm eleven. And I'm the size of a cereal box.",
+   "set": "square",
+   "cast": [
+    "kit@center sad"
+   ],
+   "shot": "high:kit",
+   "music": "stop"
+  },
+  {
+   "say": "Two years ago, I told everyone I saw the mayor carry a *watering can* into his tower.",
+   "cast": [
+    "kit@center talk worried",
+    "crowd:10@back laugh"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "say": "Nobody believed me. I shrank so fast my shoes fell off.",
+   "cast": [
+    "kit@center shocked"
+   ],
+   "shot": "close:kit",
+   "sfx": "pop"
+  },
+  {
+   "say": "Now people step over me. Birds think I'm a snack. My own mom loses me in the couch.",
+   "set": "home",
+   "cast": [
+    "mom@center look_around worried",
+    "kit@sofa sit sad"
+   ],
+   "shot": "two:mom,kit"
+  },
+  {
+   "line": "Kit? Honey, are you in the cushions again?",
+   "who": "mom",
+   "cast": [
+    "mom@center talk worried",
+    "kit@sofa sit facepalm"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "But I know what I saw. And this Sunday, I was going to *prove* it.",
+   "set": "square",
+   "cast": [
+    "kit@center determined"
+   ],
+   "shot": "low:kit",
+   "music": "up"
+  },
+  {
+   "say": "Being tiny has one good thing. Nobody notices you.",
+   "cast": [
+    "kit@-2,2 sneak>2,-3 determined"
+   ],
+   "shot": "track:kit",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "So I hid in the mayor's coat pocket during his Sunday speech, and rode right into his tower.",
+   "set": "tower",
+   "cast": [
+    "grand@base smirk"
+   ],
+   "shot": [
+    "wide",
+    "full:grand"
+   ],
+   "sfx": "door"
+  },
+  {
+   "say": "Inside, there was no rain machine. No lightning. No clouds.",
+   "set": "inside",
+   "cast": [
+    "kit@center shocked"
+   ],
+   "shot": "wide",
+   "fx": [
+    "dark"
+   ],
+   "music": "down"
+  },
+  {
+   "say": "Just a giant hose hooked to the town's water pipes. And a *sprinkler* on the roof.",
+   "cast": [
+    "kit@center shocked"
+   ],
+   "shot": "at:tube,5",
+   "sfx": "splash"
+  },
+  {
+   "say": "He wasn't making rain. He was watering the farms with our water, and charging us for it.",
+   "cast": [
+    "grand@left laugh evil",
+    "kit@right angry"
+   ],
+   "shot": "full:grand",
+   "sfx": "cash"
+  },
+  {
+   "say": "I needed the town to see. But who would believe the cereal box kid?",
+   "cast": [
+    "kit@center sad"
+   ],
+   "shot": "high:kit"
+  },
+  {
+   "say": "Then I remembered Ava. My best friend. The only person who never stopped believing me.",
+   "set": "square",
+   "cast": [
+    "ava@center smile",
+    "kit@right smile look:ava"
+   ],
+   "shot": "two:ava,kit",
+   "music": "up"
+  },
+  {
+   "line": "I believe you, Kit. I always have.",
+   "who": "ava",
+   "cast": [
+    "ava@center talk smile",
+    "kit@right happy look:ava"
+   ],
+   "shot": "close:ava"
+  },
+  {
+   "say": "And with one person believing me, I *grew*. Just enough to reach the tower's light switch.",
+   "set": "inside",
+   "cast": [
+    "kit_mid@center cheer happy"
+   ],
+   "shot": "low:kit_mid",
+   "fx": [
+    "sparkle",
+    "flash"
+   ],
+   "sfx": "magic"
+  },
+  {
+   "say": "I flipped on every light and threw open the big front doors.",
+   "set": "tower",
+   "cast": [
+    "kit_mid@center point determined",
+    "crowd:14@0,12 shocked yaw:3.14"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "flash"
+   ],
+   "sfx": "slam"
+  },
+  {
+   "say": "The whole town saw the hose. The sprinkler. And the mayor, frozen, holding a watering can.",
+   "cast": [
+    "grand@base shocked hold:cup",
+    "crowd:14@0,12 shocked yaw:3.14"
+   ],
+   "shot": "low:grand",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "And then, slowly, Mayor Grand started to shrink.",
+   "shot": "full:grand",
+   "fx": [
+    "shake"
+   ],
+   "sfx": "riser"
+  },
+  {
+   "say": "Forty feet. Twenty. Ten. He stopped at exactly my old size. *Cereal box*.",
+   "cast": [
+    "grand_tiny@base shocked"
+   ],
+   "shot": "high:grand_tiny",
+   "sfx": "pop",
+   "music": "stop"
+  },
+  {
+   "say": "And me? Every person in that crowd believed me now. I grew so fast I bonked my head on the door.",
+   "cast": [
+    "kit_big@center cheer happy",
+    "crowd:14@back cheer"
+   ],
+   "shot": [
+    "full:kit_big",
+    "crowd"
+   ],
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd",
+   "music": "up",
+   "set": "square"
+  },
+  {
+   "say": "Turns out the farms never needed magic rain. Just fair water. Which, now, is free.",
+   "set": "square",
+   "cast": [
+    "crowd:16@center dance happy"
+   ],
+   "shot": "wide",
+   "fx": [
+    "confetti"
+   ]
+  },
+  {
+   "say": "The new mayor is Ava. Everybody believes her. She's eleven feet tall and very bad at doors.",
+   "cast": [
+    "ava_big@fountain wave happy",
+    "kit_big@right laugh"
+   ],
+   "shot": "low:ava_big",
+   "sfx": "thud"
+  },
+  {
+   "say": "The old mayor lives in my old shoebox now. He's actually pretty nice when he's tiny.",
+   "set": "home",
+   "cast": [
+    "grand_tiny@center wave smile",
+    "kit_big@left smile look:grand_tiny"
+   ],
+   "shot": "close:grand_tiny"
+  },
+  {
+   "say": "But last night, he told me something I really didn't want to believe.",
+   "cast": [
+    "kit_big@left worried"
+   ],
+   "shot": "close:kit_big",
+   "music": "down"
+  },
+  {
+   "line": "Kit. It really does rain on Sundays. Go look at the tower.",
+   "who": "grand_tiny",
+   "cast": [
+    "grand_tiny@center talk worried"
+   ],
+   "shot": "close:grand_tiny",
+   "music": "stop"
+  },
+  {
+   "say": "And right then, I heard thunder.",
+   "set": "night",
+   "cast": [
+    "kit_big@center scared"
+   ],
+   "shot": "low:kit_big",
+   "fx": [
+    "flash",
+    "rain",
+    "shake"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "kit_big@center determined"
+   ],
+   "shot": "close:kit_big",
+   "fx": [
+    "rain"
+   ],
+   "music": "stop"
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "format": "part",
+ "series": "sky",
+ "headline": "If you float 3 seconds, the sky keeps you",
+ "theme": "sky-keeps",
+ "mood": "epic",
+ "topic_tag": "#storytime",
+ "title": "If you float 3 seconds, the sky keeps you",
+ "part": 1,
+ "premise": "If your feet leave the ground for three seconds the sky keeps you, so everyone wears iron boots; the sky took Kai's dad three years ago, and in a windstorm his little brother Remy's boot buckle snaps. Ends as Remy starts to rise.",
+ "caption": "The sky took my dad. Now it wants my brother. Part 2?",
+ "cast": {
+  "kai": {
+   "skin": "#c68642",
+   "shirt": "#16a085",
+   "pants": "#2c3e50",
+   "hair": "spiky",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "jacket",
+   "accent": "#f1c40f",
+   "shoes": "#4d5656",
+   "sleeves": true
+  },
+  "remy": {
+   "skin": "#c68642",
+   "shirt": "#f1c40f",
+   "pants": "#2c3e50",
+   "hair": "curly",
+   "hair_color": "#1a1a1a",
+   "size": 0.65,
+   "outfit": "tee",
+   "shoes": "#4d5656",
+   "voice": "af_sky"
+  },
+  "mom": {
+   "skin": "#c68642",
+   "shirt": "#8e44ad",
+   "pants": "#2c3e50",
+   "hair": "long",
+   "hair_color": "#1a1a1a",
+   "outfit": "sweater",
+   "shoes": "#4d5656",
+   "voice": "af_nicole"
+  },
+  "dad": {
+   "skin": "#c68642",
+   "shirt": "#e67e22",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "outfit": "jacket",
+   "accent": "#ecf0f1",
+   "sleeves": true
+  },
+  "floater": {
+   "skin": "#f1c27d",
+   "shirt": "#e74c3c",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#6b4226",
+   "size": 0.75,
+   "outfit": "hoodie"
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "day",
+   "props": [
+    {
+     "type": "sign",
+     "at": "-6,-6",
+     "y": 5.5,
+     "text": "KEEP YOUR BOOTS ON",
+     "color": "#7f8c8d",
+     "size": 0.9
+    }
+   ]
+  },
+  "park": {
+   "prefab": "park",
+   "time": "golden"
+  },
+  "storm": {
+   "prefab": "street",
+   "time": "storm"
+  },
+  "after": {
+   "prefab": "street",
+   "time": "golden"
+  },
+  "bedroom": {
+   "prefab": "room",
+   "time": "night"
+  },
+  "night": {
+   "prefab": "street",
+   "time": "night"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, if your feet leave the ground for three seconds, the sky keeps you.",
+   "set": "street",
+   "cast": [
+    "floater@center fly scared y:6",
+    "kai@-6,4 shocked"
+   ],
+   "shot": [
+    "wide",
+    "low:floater"
+   ],
+   "sfx": "whoosh",
+   "music": "down"
+  },
+  {
+   "say": "That's why everybody wears iron boots. Even babies. Even in the bath.",
+   "cast": [
+    "crowd:10@center stomp"
+   ],
+   "shot": "crowd",
+   "sfx": "thud"
+  },
+  {
+   "say": "I'm Kai. Three years ago, my dad jumped to catch my kite.",
+   "set": "park",
+   "cast": [
+    "kai@center sad"
+   ],
+   "shot": "close:kai"
+  },
+  {
+   "say": "One. Two. Three.",
+   "cast": [
+    "dad@center fly shocked y:5"
+   ],
+   "shot": "wide",
+   "sfx": "tick"
+  },
+  {
+   "say": "He just kept going up. He never came *down*.",
+   "cast": [
+    "kai@center sad"
+   ],
+   "shot": "high:kai",
+   "music": "stop",
+   "hold": 0.4
+  },
+  {
+   "say": "Now I watch my little brother Remy. And Remy loves jumping.",
+   "cast": [
+    "kai@-3,2 worried",
+    "remy@3,1 jump happy"
+   ],
+   "shot": "two:kai,remy",
+   "music": "up"
+  },
+  {
+   "line": "Two seconds! Watch, Kai! Only two!",
+   "who": "remy",
+   "cast": [
+    "remy@3,1 jump laugh",
+    "kai@-3,2 worried"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "Every day. Two seconds. Never *three*.",
+   "cast": [
+    "kai@-3,2 worried"
+   ],
+   "shot": "medium:kai"
+  },
+  {
+   "say": "Mom says I worry too much. Mom didn't see Dad's face going up.",
+   "cast": [
+    "kai@-3,2 sad",
+    "remy@3,1 jump happy"
+   ],
+   "shot": "over:kai,remy"
+  },
+  {
+   "say": "Today, the wind came.",
+   "set": "storm",
+   "cast": [
+    "crowd:8@back scared"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "dust"
+   ],
+   "sfx": "whoosh",
+   "music": "down"
+  },
+  {
+   "say": "Real wind. The kind that pulls on your boots and drags the mailboxes down the street.",
+   "cast": [
+    "kai@-3,2 scared",
+    "remy@3,1 scared"
+   ],
+   "shot": "two:kai,remy",
+   "fx": [
+    "dust"
+   ]
+  },
+  {
+   "line": "Everybody, hold on to something!",
+   "who": "mom",
+   "cast": [
+    "mom@door point scared"
+   ],
+   "shot": "medium:mom"
+  },
+  {
+   "say": "I grabbed the fence. Remy grabbed my hand.",
+   "cast": [
+    "kai@-3,2 grab determined",
+    "remy@3,1 grab scared"
+   ],
+   "shot": "two:kai,remy",
+   "fx": [
+    "dust"
+   ]
+  },
+  {
+   "say": "Then his boot buckle *snapped*.",
+   "cast": [
+    "remy@3,1 shocked"
+   ],
+   "shot": "close:remy",
+   "sfx": "crunch",
+   "music": "stop"
+  },
+  {
+   "say": "And Remy started to rise.",
+   "cast": [
+    "remy@center float scared y:2"
+   ],
+   "shot": "low:remy",
+   "fx": [
+    "dust"
+   ],
+   "hold": 0.7
+  }
+ ]
+}

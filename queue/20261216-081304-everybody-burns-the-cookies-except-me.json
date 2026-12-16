@@ -1,0 +1,30 @@
+{
+ "title": "Everybody burns the cookies. Except me",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-16/01.json",
+ "hook": "In this town, everybody burns the cookies.",
+ "theme": "burnt-cookies",
+ "mood": "hype",
+ "premise": "The whole town burns its holiday cookies, Dad sets off the smoke alarm before the oven is on and Grandma's cookies are the town hockey pucks; one kid trains at baking and makes one perfect batch, and now the fire chief waits outside his kitchen with the hose.",
+ "duration": 18.73,
+ "words": 67,
+ "beats": 11,
+ "sets": [
+  "home",
+  "rink",
+  "square",
+  "street"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Not one burnt cookie this year \ud83c\udf6a",
+ "topic_tag": "#huss",
+ "format": "huss",
+ "headline": "Everybody burns the cookies. Except me",
+ "transcript": "In this town, everybody burns the cookies. My dad sets off the smoke alarm. Before the oven's on. Grandma's cookies are the town's hockey pucks. The fire chief burned his. At the fire station. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. Three weeks. One perfect cookie. The whole town lined up to taste it. Now the fire chief waits outside my kitchen. With the hose.",
+ "ai_generated": true,
+ "render_minutes": 0.8,
+ "shots_fixed": 0
+}

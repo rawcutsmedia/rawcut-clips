@@ -1,0 +1,207 @@
+{
+ "title": "Everybody eats dessert first. Except me",
+ "format": "huss",
+ "headline": "Everybody eats dessert first. Except me",
+ "premise": "A town that eats dessert first at every meal, even the dentist; one kid trains on broccoli and wins the apple-biting contest because nobody else has teeth left.",
+ "theme": "dessert-teeth",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Everybody eats dessert first. Except me 🥦",
+ "cast": {
+  "milo": {
+   "skin": "#8d5524",
+   "shirt": "#2980b9",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "tee"
+  },
+  "dad": {
+   "skin": "#f1c27d",
+   "shirt": "#e67e22",
+   "pants": "#3d3d3d",
+   "hair": "short",
+   "hair_color": "#6b4226",
+   "extra": [
+    "beard"
+   ],
+   "outfit": "sweater"
+  },
+  "dentist": {
+   "skin": "#f6d1b0",
+   "shirt": "#ecf0f1",
+   "pants": "#5dade2",
+   "hair": "short",
+   "hair_color": "#2c2c2c",
+   "extra": [
+    "glasses"
+   ],
+   "outfit": "jacket",
+   "sleeves": true
+  },
+  "patient": {
+   "skin": "#c68642",
+   "shirt": "#e84393",
+   "pants": "#2c3e50",
+   "hair": "ponytail",
+   "hair_color": "#2b1b10",
+   "size": 0.75,
+   "outfit": "tee"
+  },
+  "lunchlady": {
+   "skin": "#e0ac69",
+   "shirt": "#f8c471",
+   "pants": "#7f8c8d",
+   "hair": "bun",
+   "hair_color": "#3b2414",
+   "hat": "chef",
+   "hat_color": "#ffffff",
+   "outfit": "shirt",
+   "voice": "af_bella"
+  }
+ },
+ "sets": {
+  "kitchen": {
+   "prefab": "living_room",
+   "time": "indoor",
+   "props": [
+    {
+     "type": "table",
+     "at": "0,1"
+    },
+    {
+     "type": "cake",
+     "at": "0,1",
+     "color": "#f5b7b1"
+    }
+   ]
+  },
+  "clinic": {
+   "prefab": "hospital",
+   "time": "indoor"
+  },
+  "lunch": {
+   "prefab": "cafeteria",
+   "time": "indoor",
+   "props": [
+    {
+     "type": "cake",
+     "at": "-6,-3",
+     "color": "#d98880"
+    },
+    {
+     "type": "cake",
+     "at": "6,-3",
+     "color": "#aed6f1"
+    }
+   ]
+  },
+  "fair": {
+   "prefab": "town_square",
+   "time": "day",
+   "statue": false,
+   "props": [
+    {
+     "type": "sign",
+     "at": "0,-9",
+     "y": 5,
+     "text": "APPLE BITING",
+     "color": "#c0392b",
+     "size": 1.1
+    },
+    {
+     "type": "trophy",
+     "at": "4,-2"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody eats dessert first.",
+   "set": "lunch",
+   "cast": [
+    "crowd:12@center eat happy"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "say": "Breakfast is cake.",
+   "set": "kitchen",
+   "cast": [
+    "dad@-3,-2 eat happy"
+   ],
+   "shot": "medium:dad"
+  },
+  {
+   "say": "The dentist eats candy. During the checkup.",
+   "set": "clinic",
+   "cast": [
+    "dentist@center eat hold:candy grin"
+   ],
+   "shot": "medium:dentist"
+  },
+  {
+   "line": "Frosting? Or frosting?",
+   "who": "lunchlady",
+   "set": "lunch",
+   "cast": [
+    "lunchlady@back talk smile"
+   ],
+   "shot": "close:lunchlady"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "kitchen",
+   "cast": [
+    "milo@center determined"
+   ],
+   "shot": "close:milo",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "milo@center eat determined"
+   ],
+   "shot": "low:milo",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "set": "fair",
+   "cast": [
+    "milo@-6,4 run>5,-1 determined"
+   ],
+   "shot": "track:milo"
+  },
+  {
+   "say": "Then came the town apple-biting contest.",
+   "cast": [
+    "milo@center determined",
+    "crowd:8@back cheer happy"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "Nobody else had any teeth left.",
+   "cast": [
+    "milo@center smirk",
+    "crowd:8@back shocked"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "say": "Undefeated. Since *kindergarten*.",
+   "cast": [
+    "milo@4,-2 cheer grin"
+   ],
+   "shot": "low:milo",
+   "fx": [
+    "confetti"
+   ],
+   "music": "stop"
+  }
+ ]
+}

@@ -1,0 +1,304 @@
+{
+ "title": "Never let the new snowman see your face",
+ "format": "short",
+ "headline": "In this town, never let a snowman see you",
+ "premise": "If a snowman appears in your yard overnight and sees your face, you become a snowman by morning; it took Finn's brother Owen last winter. A snowman in Owen's red scarf shows up and turns out to be Owen warning him about the real one behind him; Finn holds up Mom's mirror so the monster sees its own face, it crumbles and Owen is freed. Sting: the street now has one more snowman than yesterday.",
+ "theme": "snowman-curse",
+ "mood": "horror",
+ "topic_tag": "#scary",
+ "caption": "Would you look out the window? ☃️",
+ "cast": {
+  "finn": {
+   "skin": "#ffdbac",
+   "shirt": "#2c3e50",
+   "pants": "#1f3a60",
+   "hair": "curly",
+   "hair_color": "#8b3a1a",
+   "size": 0.8,
+   "outfit": "jacket",
+   "hat": "beanie",
+   "hat_color": "#16a085"
+  },
+  "owen": {
+   "skin": "#ffdbac",
+   "shirt": "#c0392b",
+   "pants": "#1f3a60",
+   "hair": "short",
+   "hair_color": "#8b3a1a",
+   "size": 0.9,
+   "outfit": "jacket",
+   "voice": "am_echo"
+  },
+  "owen_snow": {
+   "skin": "#f5f7fa",
+   "shirt": "#f5f7fa",
+   "pants": "#f5f7fa",
+   "shoes": "#f5f7fa",
+   "hair": "none",
+   "accent": "#c0392b",
+   "outfit": "plain",
+   "size": 1.0,
+   "hat": "beanie",
+   "hat_color": "#c0392b",
+   "voice": "am_echo",
+   "speed": 0.85
+  },
+  "snowman": {
+   "skin": "#dfe6ee",
+   "shirt": "#dfe6ee",
+   "pants": "#dfe6ee",
+   "shoes": "#dfe6ee",
+   "hair": "none",
+   "hat": "top_hat",
+   "hat_color": "#111111",
+   "outfit": "plain",
+   "size": 1.9,
+   "voice": "am_onyx",
+   "speed": 0.8
+  },
+  "mom": {
+   "skin": "#ffdbac",
+   "shirt": "#8e44ad",
+   "pants": "#2c3e50",
+   "hair": "long",
+   "hair_color": "#8b3a1a",
+   "outfit": "sweater",
+   "voice": "af_sarah"
+  }
+ },
+ "sets": {
+  "yard": {
+   "prefab": "snow",
+   "time": "night"
+  },
+  "yard_day": {
+   "prefab": "snow",
+   "time": "overcast"
+  },
+  "room": {
+   "prefab": "room",
+   "time": "indoor_dark",
+   "window": true
+  },
+  "street": {
+   "prefab": "street",
+   "time": "overcast",
+   "props": [
+    {
+     "type": "statue",
+     "at": "left",
+     "color": "#f5f7fa"
+    },
+    {
+     "type": "statue",
+     "at": "right",
+     "color": "#f5f7fa"
+    },
+    {
+     "type": "statue",
+     "at": "far",
+     "color": "#f5f7fa"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, if a snowman shows up in your yard overnight, never let it see your face. Or you're next.",
+   "set": "yard",
+   "cast": [
+    "snowman@center idle glow"
+   ],
+   "shot": "low:snowman",
+   "fx": [
+    "snow"
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "I'm Finn. Last winter, it saw my big brother Owen.",
+   "set": "room",
+   "cast": [
+    "finn@center sad"
+   ],
+   "shot": "close:finn",
+   "music": "down"
+  },
+  {
+   "say": "By morning, Owen was a snowman. Still wearing his *red scarf*.",
+   "set": "yard_day",
+   "cast": [
+    "owen_snow@center idle blank"
+   ],
+   "shot": "medium:owen_snow",
+   "fx": [
+    "snow"
+   ]
+  },
+  {
+   "say": "In spring, he melted. Mom cried for a month.",
+   "set": "room",
+   "cast": [
+    "mom@center cry"
+   ],
+   "shot": "high:mom"
+  },
+  {
+   "say": "Then last night, I heard snow crunching under my window.",
+   "set": "room",
+   "cast": [
+    "finn@window scared yaw:3.14"
+   ],
+   "shot": "back:finn",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "A snowman. In our yard. Wearing a red scarf.",
+   "set": "yard",
+   "cast": [
+    "owen_snow@center idle blank"
+   ],
+   "shot": "medium:owen_snow",
+   "fx": [
+    "snow"
+   ],
+   "music": "stop"
+  },
+  {
+   "say": "I hid under my blanket. But it *tapped* on the glass.",
+   "set": "room",
+   "cast": [
+    "finn@bed lie scared"
+   ],
+   "shot": "high:finn",
+   "sfx": "knock"
+  },
+  {
+   "line": "Finn. Don't look at me. Look *behind* you.",
+   "who": "owen_snow",
+   "set": "yard",
+   "cast": [
+    "owen_snow@center talk worried"
+   ],
+   "shot": "close:owen_snow",
+   "sfx": "glitch"
+  },
+  {
+   "say": "It was Owen. And behind our house stood the *real* one.",
+   "cast": [
+    "owen_snow@front worried",
+    "snowman@back idle glow"
+   ],
+   "shot": "wide",
+   "fx": [
+    "shake"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Taller than the roof. Eyes like hot coals. Turning toward me.",
+   "cast": [
+    "snowman@center walk>front glow"
+   ],
+   "shot": "low:snowman",
+   "sfx": "heartbeat"
+  },
+  {
+   "line": "Let me see your *face*.",
+   "who": "snowman",
+   "cast": [
+    "snowman@center talk glow"
+   ],
+   "shot": "close:snowman",
+   "fx": [
+    "red"
+   ]
+  },
+  {
+   "say": "The rule says it can't see your face. Nobody ever said it can't see *its own*.",
+   "cast": [
+    "finn@front determined hold:book"
+   ],
+   "shot": "close:finn",
+   "music": "stop"
+  },
+  {
+   "say": "I held up Mom's mirror.",
+   "cast": [
+    "finn@front push determined hold:book",
+    "snowman@back shocked glow"
+   ],
+   "shot": "over:finn,snowman",
+   "sfx": "zap",
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "say": "It saw itself. And crumbled into a pile of snow.",
+   "cast": [
+    "snowman@back fall dead"
+   ],
+   "shot": "wide",
+   "fx": [
+    "smoke",
+    "shake"
+   ],
+   "sfx": "crunch"
+  },
+  {
+   "say": "And out of the snow stepped Owen. *Real* Owen.",
+   "set": "yard_day",
+   "cast": [
+    "owen@center smile",
+    "finn@left cry"
+   ],
+   "shot": "two:owen,finn",
+   "music": "up"
+  },
+  {
+   "line": "Took you long enough, little bro.",
+   "who": "owen",
+   "cast": [
+    "owen@center laugh",
+    "finn@left happy"
+   ],
+   "shot": "close:owen",
+   "fx": [
+    "sparkle"
+   ]
+  },
+  {
+   "say": "Mom hugged us both until her coffee went cold.",
+   "cast": [
+    "mom@center cry",
+    "owen@right happy",
+    "finn@left happy"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "But this morning I counted the snowmen on our street.",
+   "set": "street",
+   "cast": [
+    "finn@center worried"
+   ],
+   "shot": "medium:finn",
+   "music": "down"
+  },
+  {
+   "say": "Yesterday there were three. Today there are *four*.",
+   "cast": [
+    "snowman@back idle glow",
+    "finn@front scared"
+   ],
+   "shot": "low:snowman",
+   "music": "stop",
+   "fx": [
+    "red"
+   ],
+   "sfx": "heartbeat",
+   "hold": 0.7
+  }
+ ]
+}

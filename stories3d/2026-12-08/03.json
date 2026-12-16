@@ -1,0 +1,346 @@
+{
+ "title": "Every Friday, kids and grown-ups swap lives",
+ "premise": "Every Friday kids go to work and adults go to school; the kid mayor signs a law making every day Friday, slipped in by his school-loving grandpa.",
+ "theme": "friday-swap",
+ "mood": "playful",
+ "topic_tag": "#funny",
+ "caption": "Kids run the town every Friday 🏫",
+ "cast": {
+  "sam": {
+   "skin": "#f5c542",
+   "shirt": "#27ae60",
+   "pants": "#1d1d22",
+   "hair": "swoop",
+   "hair_color": "#2b1b10",
+   "size": 0.85,
+   "outfit": "hoodie"
+  },
+  "sam_mayor": {
+   "skin": "#f5c542",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "swoop",
+   "hair_color": "#2b1b10",
+   "size": 0.85,
+   "outfit": "suit",
+   "accent": "#e74c3c",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a"
+  },
+  "dad": {
+   "skin": "#f5c542",
+   "shirt": "#7f8c8d",
+   "pants": "#2f5fa8",
+   "hair": "short",
+   "hair_color": "#4a2f1d",
+   "outfit": "shirt",
+   "extra": [
+    "beard"
+   ],
+   "voice": "am_michael"
+  },
+  "lily": {
+   "skin": "#8d5524",
+   "shirt": "#9b59b6",
+   "pants": "#1d1d22",
+   "hair": "bun",
+   "hair_color": "#1a1a1a",
+   "size": 0.85,
+   "outfit": "jacket",
+   "accent": "#ffffff",
+   "extra": [
+    "glasses"
+   ],
+   "voice": "af_nicole"
+  },
+  "grandpa": {
+   "skin": "#f6d1b0",
+   "shirt": "#d35400",
+   "pants": "#4b3b2a",
+   "hair": "buzz",
+   "hair_color": "#e0e0e0",
+   "outfit": "sweater",
+   "extra": [
+    "glasses"
+   ],
+   "voice": "bm_george"
+  }
+ },
+ "sets": {
+  "school": {
+   "prefab": "classroom",
+   "board": "FRIDAY: GROWN-UPS ONLY"
+  },
+  "hall": {
+   "prefab": "office",
+   "time": "day"
+  },
+  "square": {
+   "prefab": "town_square",
+   "time": "golden",
+   "statue": false,
+   "shops": [
+    "COOKIES",
+    "TOWN HALL",
+    "TOYS",
+    "CANDY",
+    "BUS STOP",
+    "CAFE"
+   ]
+  },
+  "cafe": {
+   "prefab": "cafeteria",
+   "sign": "LUNCH"
+  }
+ },
+ "beats": [
+  {
+   "say": "every Friday, the kids and the grown-ups swap. Kids go to work. Grown-ups go to school.",
+   "set": "square",
+   "cast": [
+    "crowd:14@back happy"
+   ],
+   "shot": "wide",
+   "sfx": "bell"
+  },
+  {
+   "say": "Kids drive the buses, slowly. Kids run the bakery, mostly cookies. And grown-ups squeeze into tiny desks to do fractions.",
+   "set": "school",
+   "cast": [
+    "dad@desk2 sit confused",
+    "grandpa@desk1 sit happy",
+    "crowd:6@-4,6 sit neutral yaw:3.14"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "My grandpa never misses a school Friday. He's been retired for twenty years, and he still packs a lunchbox.",
+   "cast": [
+    "grandpa@desk1 sit hold:cup happy"
+   ],
+   "shot": "close:grandpa"
+  },
+  {
+   "say": "This Friday, I got the best job in town. *Mayor*.",
+   "set": "square",
+   "cast": [
+    "sam_mayor@fountain cheer happy",
+    "crowd:14@center cheer yaw:3.14"
+   ],
+   "shot": "low:sam_mayor",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd",
+   "music": "up"
+  },
+  {
+   "say": "I'm Sam. I'm eleven. And for one whole day, I'm in charge of everything.",
+   "cast": [
+    "sam_mayor@fountain smirk"
+   ],
+   "shot": "close:sam_mayor"
+  },
+  {
+   "say": "My first law: recess is now four hours. My second law: broccoli is *illegal*.",
+   "set": "hall",
+   "cast": [
+    "sam_mayor@boss point happy",
+    "crowd:8@center cheer yaw:3.14"
+   ],
+   "shot": "crowd",
+   "sfx": "ding"
+  },
+  {
+   "say": "Meanwhile, my dad was in my classroom, getting told off by my best friend Lily. She was the teacher today.",
+   "set": "school",
+   "cast": [
+    "lily@teacher point angry",
+    "dad@desk2 sit nervous"
+   ],
+   "shot": [
+    "close:lily",
+    "close:dad"
+   ]
+  },
+  {
+   "line": "Mister Carter. Is that gum?",
+   "who": "lily",
+   "cast": [
+    "lily@teacher talk suspicious",
+    "dad@desk2 sit nervous"
+   ],
+   "shot": "close:lily"
+  },
+  {
+   "say": "Dad got detention. For gum. He's still not over it.",
+   "cast": [
+    "dad@desk2 sit sad"
+   ],
+   "shot": "high:dad",
+   "sfx": "thud"
+  },
+  {
+   "say": "Then, at the end of the day, I made a mistake. A big one.",
+   "set": "hall",
+   "cast": [
+    "sam_mayor@center sleepy hold:letter"
+   ],
+   "shot": [
+    "medium:sam_mayor"
+   ],
+   "music": "stop"
+  },
+  {
+   "say": "I signed a pile of papers without reading them. One of them said: Every day is Friday. *Forever*.",
+   "cast": [
+    "sam_mayor@center shocked hold:letter"
+   ],
+   "shot": [
+    "close:sam_mayor",
+    "extreme:sam_mayor"
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "The next morning was Friday. So was the next. And the next.",
+   "set": "square",
+   "cast": [
+    "crowd:12@back confused look_around"
+   ],
+   "shot": "wide",
+   "sfx": "bell"
+  },
+  {
+   "say": "At first it was amazing. No homework. Cookies for breakfast. Four hours of recess.",
+   "cast": [
+    "crowd:14@center dance happy"
+   ],
+   "shot": [
+    "crowd"
+   ],
+   "fx": [
+    "confetti"
+   ],
+   "music": "up"
+  },
+  {
+   "say": "But by day nine, the buses were lost, the bakery ran out of flour, and every kid in town was exhausted.",
+   "cast": [
+    "crowd:12@center sad sleepy"
+   ],
+   "shot": "crowd",
+   "music": "down"
+  },
+  {
+   "say": "Being a grown-up is hard. Who knew *taxes* were real?",
+   "set": "hall",
+   "cast": [
+    "sam_mayor@center facepalm"
+   ],
+   "shot": "close:sam_mayor",
+   "sfx": "pop"
+  },
+  {
+   "say": "And the grown-ups? They loved school. Naps. Snacks. Finger painting. Nobody wanted to go back.",
+   "set": "school",
+   "cast": [
+    "dad@center dance happy",
+    "grandpa@left dance happy",
+    "crowd:6@-4,6 cheer happy"
+   ],
+   "shot": "two:dad,grandpa"
+  },
+  {
+   "say": "I had to find out who wrote that law. At the very bottom of the page, in tiny shaky handwriting, it was signed.",
+   "set": "hall",
+   "cast": [
+    "sam_mayor@center hold:letter suspicious"
+   ],
+   "shot": [
+    "close:sam_mayor",
+    "medium:sam_mayor"
+   ]
+  },
+  {
+   "say": "*Grandpa*.",
+   "cast": [
+    "sam_mayor@center shocked hold:letter"
+   ],
+   "shot": "extreme:sam_mayor",
+   "fx": [
+    "zoom"
+   ],
+   "sfx": "boom",
+   "music": "stop"
+  },
+  {
+   "say": "He'd slipped it into my pile while I was busy eating cookies.",
+   "set": "school",
+   "cast": [
+    "grandpa@desk1 sit smirk",
+    "sam@center angry look:grandpa"
+   ],
+   "shot": "two:grandpa,sam"
+  },
+  {
+   "line": "Sam, I've been retired for twenty years. Do you know how boring that is? School has *friends*.",
+   "who": "grandpa",
+   "cast": [
+    "grandpa@desk1 sit talk sad",
+    "sam@center neutral look:grandpa"
+   ],
+   "shot": "close:grandpa"
+  },
+  {
+   "say": "So we made a deal. Every day goes back to normal. But Grandpa can come to school whenever he wants. Forever.",
+   "cast": [
+    "grandpa@desk1 sit cheer happy",
+    "sam@center smile"
+   ],
+   "shot": "two:grandpa,sam",
+   "music": "up"
+  },
+  {
+   "say": "So now there's a seventy-eight-year-old man in my class. Front row. Always raising his hand.",
+   "cast": [
+    "grandpa@desk1 sit wave happy",
+    "lily@teacher facepalm neutral"
+   ],
+   "shot": "medium:grandpa"
+  },
+  {
+   "say": "He got an A in art. A D in math. And he still takes his nap at two o'clock.",
+   "cast": [
+    "grandpa@desk1 sit sleepy"
+   ],
+   "shot": "close:grandpa",
+   "sfx": "tick"
+  },
+  {
+   "say": "As for me, I'm not mayor anymore. I got a new Friday job.",
+   "set": "cafe",
+   "cast": [
+    "sam@table neutral"
+   ],
+   "shot": "medium:sam"
+  },
+  {
+   "say": "Lunch lady. Grandpa already asked for extra pudding.",
+   "cast": [
+    "sam@table facepalm",
+    "grandpa@left happy hold:cup"
+   ],
+   "shot": "two:sam,grandpa",
+   "sfx": "pop"
+  },
+  {
+   "say": "Because in this town,",
+   "cast": [
+    "sam@table smirk"
+   ],
+   "shot": "close:sam",
+   "music": "stop"
+  }
+ ]
+}

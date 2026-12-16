@@ -1,0 +1,152 @@
+{
+ "title": "Everybody cheats at board games. Except me",
+ "format": "huss",
+ "headline": "Everybody cheats at board games. Except me",
+ "premise": "The whole town cheats at board games, Grandma hides cards in her sleeves and the mayor flips the table; one kid trains fair and wins the town game night. The prize is a board game. Grandma is already cheating at it.",
+ "theme": "board-game-cheat",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Everybody cheats at game night. Except me 🎲",
+ "cast": {
+  "remy": {
+   "skin": "#c68642",
+   "shirt": "#2980b9",
+   "pants": "#1d1d22",
+   "hair": "curly",
+   "hair_color": "#1a1a1a",
+   "size": 0.82,
+   "outfit": "tee"
+  },
+  "grandma": {
+   "skin": "#c68642",
+   "shirt": "#8e44ad",
+   "pants": "#5d4037",
+   "hair": "bun",
+   "hair_color": "#d0d0d0",
+   "outfit": "sweater",
+   "extra": [
+    "glasses"
+   ],
+   "sleeves": true
+  },
+  "mayor": {
+   "skin": "#f1c27d",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#888888",
+   "outfit": "suit",
+   "accent": "#c0392b",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a"
+  }
+ },
+ "sets": {
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "hall": {
+   "prefab": "stage",
+   "time": "indoor",
+   "banner": "GAME NIGHT"
+  },
+  "room": {
+   "prefab": "room",
+   "time": "night",
+   "wall": "#5d6d7e"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody cheats at board games.",
+   "set": "home",
+   "cast": [
+    "grandma@center smirk hold:candy"
+   ],
+   "shot": "medium:grandma"
+  },
+  {
+   "say": "Grandma keeps cards up her *sleeves*.",
+   "cast": [
+    "grandma@center evil"
+   ],
+   "shot": "close:grandma",
+   "sfx": "whoosh"
+  },
+  {
+   "say": "The mayor flips the table. Every time he loses.",
+   "set": "hall",
+   "cast": [
+    "mayor@center angry stomp"
+   ],
+   "shot": "low:mayor",
+   "fx": [
+    "shake"
+   ],
+   "sfx": "slam"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "room",
+   "cast": [
+    "remy@center determined"
+   ],
+   "shot": "close:remy",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "remy@center hold:book determined"
+   ],
+   "shot": "low:remy",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "remy@center think determined"
+   ],
+   "shot": "high:remy"
+  },
+  {
+   "say": "Town game night. Nobody could cheat their way past me.",
+   "set": "hall",
+   "cast": [
+    "remy@center determined",
+    "crowd:10@audience shocked"
+   ],
+   "shot": "crowd",
+   "sfx": "riser"
+  },
+  {
+   "say": "I won the trophy. Fair and *square*.",
+   "cast": [
+    "remy@center cheer hold:book"
+   ],
+   "shot": "close:remy",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "The prize? A brand new board game.",
+   "set": "home",
+   "cast": [
+    "remy@center smile"
+   ],
+   "shot": "medium:remy"
+  },
+  {
+   "say": "Grandma's *already* cheating at it.",
+   "cast": [
+    "grandma@center grin hold:candy"
+   ],
+   "shot": "close:grandma",
+   "music": "stop",
+   "hold": 0.5
+  }
+ ]
+}

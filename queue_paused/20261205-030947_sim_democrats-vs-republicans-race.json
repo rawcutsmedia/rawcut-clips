@@ -1,0 +1,27 @@
+{
+ "title": "Democrats vs Republicans: Which side wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "dems-vs-reps",
+ "category": "politics",
+ "sides": [
+  "Democrats",
+  "Republicans"
+ ],
+ "winner": "Democrats",
+ "round": 3,
+ "series": {
+  "Democrats": 2,
+  "Republicans": 1
+ },
+ "seed": 912531075,
+ "duration": 20.17,
+ "winner_at": 17.57,
+ "topic_tag": "#politics",
+ "post_on": null,
+ "kickoff": null,
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

@@ -1,0 +1,179 @@
+{
+ "title": "Everybody loses their gloves. Except me",
+ "format": "huss",
+ "headline": "Everybody loses their gloves. Except me",
+ "premise": "The whole town loses its gloves, Dad before breakfast and the mayor gives his speech in socks; one kid has kept the same pair since kindergarten and now rents out his left glove for snowball fights.",
+ "theme": "lost-gloves",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Same gloves since kindergarten 🧤",
+ "cast": {
+  "kai": {
+   "skin": "#8d5524",
+   "shirt": "#2980b9",
+   "pants": "#1d1d22",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "size": 0.82,
+   "outfit": "jacket",
+   "accent": "#f1c40f",
+   "hat": "beanie",
+   "hat_color": "#e74c3c",
+   "sleeves": true
+  },
+  "dad": {
+   "skin": "#8d5524",
+   "shirt": "#16a085",
+   "pants": "#2c3e50",
+   "hair": "buzz",
+   "hair_color": "#1a1a1a",
+   "outfit": "sweater",
+   "sleeves": true
+  },
+  "grandma": {
+   "skin": "#8d5524",
+   "shirt": "#9b59b6",
+   "pants": "#34495e",
+   "hair": "bun",
+   "hair_color": "#dcdcdc",
+   "outfit": "sweater",
+   "extra": [
+    "glasses"
+   ],
+   "sleeves": true
+  },
+  "mayor": {
+   "skin": "#f1c27d",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#7f8c8d",
+   "outfit": "suit",
+   "accent": "#c0392b",
+   "hat": "top_hat",
+   "hat_color": "#111111",
+   "sleeves": true
+  }
+ },
+ "sets": {
+  "snow": {
+   "prefab": "snow",
+   "time": "day"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "square": {
+   "prefab": "town_square",
+   "time": "overcast",
+   "props": [
+    {
+     "type": "sign",
+     "at": "0,-3",
+     "text": "TOWN SPEECH"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody loses their *gloves*.",
+   "set": "snow",
+   "cast": [
+    "crowd:10@center confused"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "snow"
+   ]
+  },
+  {
+   "say": "My dad loses both. Before *breakfast*.",
+   "set": "home",
+   "cast": [
+    "dad@front shrug worried"
+   ],
+   "shot": "medium:dad",
+   "sfx": "pop"
+  },
+  {
+   "say": "Grandma knits a new pair. Every *hour*.",
+   "cast": [
+    "grandma@sofa sit happy"
+   ],
+   "shot": "medium:grandma",
+   "sfx": "ding"
+  },
+  {
+   "say": "The mayor gave his speech with socks on his *hands*.",
+   "set": "square",
+   "cast": [
+    "mayor@front talk nervous",
+    "crowd:10@back laugh"
+   ],
+   "shot": "medium:mayor",
+   "sfx": "crunch"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "snow",
+   "cast": [
+    "kai@front determined"
+   ],
+   "shot": "close:kai",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "kai@front push determined"
+   ],
+   "shot": "low:kai",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "kai@front run determined"
+   ],
+   "shot": "full:kai"
+  },
+  {
+   "say": "Same two gloves. Since *kindergarten*.",
+   "cast": [
+    "kai@front grin"
+   ],
+   "shot": "close:kai",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": "ding"
+  },
+  {
+   "say": "Saturday was the big snowball fight. Nobody else could hold a snowball.",
+   "cast": [
+    "kai@front cheer happy",
+    "crowd:10@back shocked"
+   ],
+   "shot": "wide",
+   "fx": [
+    "snow"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "Now I rent out my left glove. Five dollars an *hour*.",
+   "cast": [
+    "kai@front smirk hold:money"
+   ],
+   "shot": "close:kai",
+   "fx": [
+    "money"
+   ],
+   "sfx": "cash",
+   "music": "stop",
+   "hold": 0.5
+  }
+ ]
+}

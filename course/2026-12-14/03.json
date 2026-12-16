@@ -1,0 +1,33 @@
+{
+ "title": "Let AI run your social media",
+ "style": "info",
+ "theme": "ai-runs-your-socials",
+ "mood": "wholesome",
+ "caption": "AI makes your videos. AI posts them. Every day.",
+ "beats": [
+  {"say": "You can have AI make a video and post it for you, every single day.",
+   "title": "AI makes your videos",
+   "image": "A sleek smartphone floating above a dark desk at night, glowing vertical video cards flying out of its screen into the air"},
+  {"say": "Pick any niche: story animations, physics simulations, AI-narrated stories, or faceless explainers.",
+   "title": "Pick any niche",
+   "image": "A floating grid of glowing rounded video cards, each showing a different abstract scene: a tiny toy town, bouncing coloured balls, a misty forest, a chalkboard diagram"},
+  {"say": "Every night, the machine makes the next few days of videos.",
+   "title": "Overnight: it makes them",
+   "image": "A small futuristic production line at night producing glowing video tiles on a conveyor belt, moonlight through a large window"},
+  {"say": "Every morning, it schedules the day's posts to TikTok, YouTube and Instagram.",
+   "title": "Morning: posts schedule themselves",
+   "image": "A floating 3D calendar whose time slots fill up one by one with small glowing orbs, soft sunrise light"},
+  {"say": "Every evening, it checks how the videos did, and changes what it makes next.",
+   "title": "Evening: it learns",
+   "image": "An abstract glowing dashboard with rising line charts and a lightbulb above it"},
+  {"say": "No editing, no uploading, and no laptop left on.",
+   "title": "No editing. No uploading.",
+   "image": "A closed laptop on a tidy desk in a calm dark room, a phone beside it lighting up with a soft notification glow"},
+  {"say": "The course walks you through the whole setup, step by step.",
+   "title": "Step-by-step course",
+   "image": "An open glowing guidebook with simple step icons floating above its pages"},
+  {"say": "And I include the entire skill files, ready to copy and paste into Claude.",
+   "title": "Copy-paste skill files included",
+   "image": "Glowing document files lifting out of one floating window and sliding into another, with a clipboard shape between them"}
+ ]
+}

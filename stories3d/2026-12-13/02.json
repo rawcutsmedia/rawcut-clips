@@ -1,0 +1,130 @@
+{
+ "title": "Everybody's scared of the dentist. Except me",
+ "format": "huss",
+ "headline": "Everybody fears the dentist. Except me",
+ "premise": "The whole town is scared of the dentist, Dad hides in the car and even the dentist cancels his own checkup; one kid trains at brushing, gets zero cavities, and now the dentist hides behind him.",
+ "theme": "dentist-fear",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Everybody hides from the dentist. Except me 🦷",
+ "cast": {
+  "nico": {
+   "skin": "#f1c27d",
+   "shirt": "#2980b9",
+   "pants": "#1d1d22",
+   "hair": "swoop",
+   "hair_color": "#6b4423",
+   "size": 0.82,
+   "outfit": "tee"
+  },
+  "dad": {
+   "skin": "#f1c27d",
+   "shirt": "#e67e22",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#6b4423",
+   "outfit": "jacket"
+  },
+  "dentist": {
+   "skin": "#8d5524",
+   "shirt": "#ecf0f1",
+   "pants": "#bdc3c7",
+   "hair": "buzz",
+   "hair_color": "#1a1a1a",
+   "outfit": "shirt",
+   "extra": [
+    "glasses"
+   ],
+   "sleeves": true
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "day"
+  },
+  "clinic": {
+   "prefab": "hospital",
+   "time": "indoor"
+  },
+  "bath": {
+   "prefab": "room",
+   "time": "indoor",
+   "wall": "#aee1f5"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody is *terrified* of the dentist.",
+   "set": "clinic",
+   "cast": [
+    "crowd:7@back scared"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "say": "My dad hides in the car. For three hours.",
+   "set": "street",
+   "cast": [
+    "dad@car scared"
+   ],
+   "shot": "medium:dad",
+   "sfx": "door"
+  },
+  {
+   "say": "The dentist cancels his *own* checkup.",
+   "set": "clinic",
+   "cast": [
+    "dentist@center nervous hold:phone"
+   ],
+   "shot": "close:dentist",
+   "sfx": "pop"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "bath",
+   "cast": [
+    "nico@center determined"
+   ],
+   "shot": "close:nico",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "nico@center push determined"
+   ],
+   "shot": "low:nico",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "nico@center run determined"
+   ],
+   "shot": "medium:nico"
+  },
+  {
+   "say": "Zero cavities. Five years straight.",
+   "set": "clinic",
+   "cast": [
+    "nico@center grin"
+   ],
+   "shot": "close:nico",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": "ding"
+  },
+  {
+   "say": "Now the dentist hides *behind me*.",
+   "cast": [
+    "nico@center smirk",
+    "dentist@2.5,-2 scared"
+   ],
+   "shot": "two:nico,dentist",
+   "music": "stop",
+   "hold": 0.5
+  }
+ ]
+}

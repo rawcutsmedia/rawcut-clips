@@ -1,0 +1,329 @@
+{
+ "title": "If your house clock stops, your family freezes",
+ "format": "short",
+ "headline": "In this town, if the clock stops, you freeze",
+ "premise": "If a house clock stops, everyone inside freezes until it ticks again; Ben comes home to his family frozen at dinner. The clockmaker says the clock needs a new spring, and nobody has one. Ben gives it the spring from Grandpa's broken pocket watch he always carries; his family unfreezes mid-sentence. Sting: the empty pocket watch starts ticking.",
+ "theme": "frozen-clock",
+ "mood": "sad",
+ "topic_tag": "#storytime",
+ "caption": "Would you give up Grandpa's watch? ⏱️",
+ "cast": {
+  "ben": {
+   "skin": "#e0ac69",
+   "shirt": "#2e86de",
+   "pants": "#2c3e50",
+   "hair": "curly",
+   "hair_color": "#3b2414",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ecf0f1"
+  },
+  "mom": {
+   "skin": "#e0ac69",
+   "shirt": "#c0392b",
+   "pants": "#2c3e50",
+   "hair": "long",
+   "hair_color": "#3b2414",
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_heart"
+  },
+  "dad": {
+   "skin": "#e0ac69",
+   "shirt": "#16a085",
+   "pants": "#34495e",
+   "hair": "short",
+   "hair_color": "#3b2414",
+   "outfit": "shirt",
+   "sleeves": true
+  },
+  "sis": {
+   "skin": "#e0ac69",
+   "shirt": "#e84393",
+   "pants": "#2c3e50",
+   "hair": "ponytail",
+   "hair_color": "#3b2414",
+   "size": 0.7,
+   "outfit": "sweater",
+   "sleeves": true
+  },
+  "mom_ice": {
+   "skin": "#cfe3f2",
+   "shirt": "#a9cbe6",
+   "pants": "#8fb4d4",
+   "shoes": "#8fb4d4",
+   "hair": "long",
+   "hair_color": "#dbeaf6",
+   "outfit": "sweater",
+   "sleeves": true
+  },
+  "dad_ice": {
+   "skin": "#cfe3f2",
+   "shirt": "#a9cbe6",
+   "pants": "#8fb4d4",
+   "shoes": "#8fb4d4",
+   "hair": "short",
+   "hair_color": "#dbeaf6",
+   "outfit": "shirt",
+   "sleeves": true
+  },
+  "sis_ice": {
+   "skin": "#cfe3f2",
+   "shirt": "#a9cbe6",
+   "pants": "#8fb4d4",
+   "shoes": "#8fb4d4",
+   "hair": "ponytail",
+   "hair_color": "#dbeaf6",
+   "size": 0.7,
+   "outfit": "sweater",
+   "sleeves": true
+  },
+  "clockmaker": {
+   "skin": "#f1c27d",
+   "shirt": "#6d4c41",
+   "pants": "#3e2723",
+   "hair": "short",
+   "hair_color": "#ececec",
+   "outfit": "jacket",
+   "accent": "#f1c40f",
+   "extra": [
+    "glasses",
+    "beard"
+   ],
+   "sleeves": true,
+   "voice": "bm_george",
+   "speed": 0.9
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "sunset",
+   "props": [
+    {
+     "type": "screen",
+     "at": "0,-4",
+     "y": 3,
+     "text": "7:14",
+     "color": "#2c3e50"
+    }
+   ]
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor_dark",
+   "props": [
+    {
+     "type": "table",
+     "at": "0,0"
+    },
+    {
+     "type": "screen",
+     "at": "0,-6",
+     "y": 3,
+     "text": "7:14",
+     "color": "#2c3e50"
+    }
+   ]
+  },
+  "shop": {
+   "prefab": "store",
+   "time": "indoor",
+   "sign": "CLOCKS",
+   "props": [
+    {
+     "type": "screen",
+     "at": "-4,-5",
+     "y": 3,
+     "text": "12:00",
+     "color": "#6d4c41"
+    }
+   ]
+  },
+  "homelit": {
+   "prefab": "living_room",
+   "time": "indoor",
+   "props": [
+    {
+     "type": "table",
+     "at": "0,0"
+    },
+    {
+     "type": "screen",
+     "at": "0,-6",
+     "y": 3,
+     "text": "7:15",
+     "color": "#2c3e50"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, if your house clock stops, everyone inside *freezes*.",
+   "set": "home",
+   "cast": [
+    "mom_ice@-3,1 talk surprised",
+    "dad_ice@3,1 idle blank"
+   ],
+   "shot": "two:mom_ice,dad_ice",
+   "fx": [
+    "glow"
+   ],
+   "sfx": "tick",
+   "music": "down"
+  },
+  {
+   "say": "I'm Ben. Last night I came home late. My whole family was *frozen*.",
+   "cast": [
+    "ben@front shocked",
+    "mom_ice@-3,-1 talk surprised",
+    "dad_ice@3,-1 idle blank"
+   ],
+   "shot": "medium:ben",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "Mom was mid-sentence. My sister was mid-*sneeze*.",
+   "cast": [
+    "sis_ice@front shocked"
+   ],
+   "shot": "close:sis_ice"
+  },
+  {
+   "say": "The clock on the wall said seven fourteen. It didn't *move*.",
+   "cast": [
+    "ben@front scared yaw:3.14"
+   ],
+   "shot": "back:ben",
+   "sfx": "tick"
+  },
+  {
+   "say": "If nobody fixes it by sunrise, they stay frozen. *Forever*.",
+   "cast": [
+    "ben@front cry"
+   ],
+   "shot": "close:ben",
+   "music": "stop"
+  },
+  {
+   "say": "I always carry Grandpa's pocket watch. It hasn't worked in years.",
+   "cast": [
+    "ben@front sad hold:orb"
+   ],
+   "shot": "high:ben"
+  },
+  {
+   "say": "I ran the whole clock to the clockmaker.",
+   "set": "street",
+   "cast": [
+    "ben@road run>far scared"
+   ],
+   "shot": "track:ben",
+   "sfx": "footsteps"
+  },
+  {
+   "line": "The spring is broken. Nobody makes these springs anymore.",
+   "who": "clockmaker",
+   "set": "shop",
+   "cast": [
+    "clockmaker@cashier think",
+    "ben@0,3 worried"
+   ],
+   "shot": "medium:clockmaker"
+  },
+  {
+   "line": "Unless you have one just like it.",
+   "who": "clockmaker",
+   "cast": [
+    "clockmaker@cashier point"
+   ],
+   "shot": "close:clockmaker"
+  },
+  {
+   "say": "I looked down at Grandpa's watch. Same *maker*.",
+   "cast": [
+    "ben@0,3 shocked hold:orb"
+   ],
+   "shot": "close:ben",
+   "music": "stop"
+  },
+  {
+   "say": "It was the last thing he gave me.",
+   "cast": [
+    "ben@0,3 cry hold:orb"
+   ],
+   "shot": "high:ben",
+   "music": "down"
+  },
+  {
+   "say": "The rule says they freeze until the clock ticks *again*.",
+   "cast": [
+    "ben@0,3 think determined"
+   ],
+   "shot": "close:ben"
+  },
+  {
+   "say": "So I gave it Grandpa's spring.",
+   "cast": [
+    "clockmaker@cashier smile",
+    "ben@0,3 determined"
+   ],
+   "shot": "medium:clockmaker",
+   "sfx": "ding"
+  },
+  {
+   "say": "Tick.",
+   "set": "homelit",
+   "cast": [
+    "mom@-3,1 talk happy",
+    "dad@3,1 laugh happy"
+   ],
+   "shot": "two:mom,dad",
+   "fx": [
+    "flash"
+   ],
+   "sfx": "tick",
+   "music": "up"
+  },
+  {
+   "line": "And that's why we don't stay out late, Ben.",
+   "who": "mom",
+   "cast": [
+    "mom@-3,1 talk smile"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "My sister finally sneezed. Then everyone was *hugging* me.",
+   "cast": [
+    "ben@front cry happy",
+    "sis@-3,1 laugh",
+    "mom@3,1 happy"
+   ],
+   "shot": "wide",
+   "fx": [
+    "hearts"
+   ]
+  },
+  {
+   "say": "That night, I put Grandpa's empty watch under my pillow.",
+   "set": "home",
+   "cast": [
+    "ben@front sad hold:orb"
+   ],
+   "shot": "close:ben",
+   "music": "down"
+  },
+  {
+   "say": "And it started *ticking*.",
+   "cast": [
+    "ben@front shocked hold:orb"
+   ],
+   "shot": "extreme:ben",
+   "sfx": "tick",
+   "music": "stop",
+   "hold": 0.6
+  }
+ ]
+}

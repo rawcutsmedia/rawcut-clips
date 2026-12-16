@@ -1,0 +1,181 @@
+{
+ "title": "Everybody hibernates in winter. Except me",
+ "format": "huss",
+ "headline": "Everybody hibernates in winter. Except me",
+ "premise": "The whole town hibernates December to April; one kid shovels every driveway alone and bills them all in spring.",
+ "theme": "hibernate-winter",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Everybody hibernates in winter. Except me 🥶",
+ "cast": {
+  "jay": {
+   "skin": "#c68642",
+   "shirt": "#e74c3c",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "hat": "beanie",
+   "hat_color": "#f1c40f",
+   "size": 0.85,
+   "outfit": "jacket",
+   "accent": "#ffffff",
+   "sleeves": true
+  },
+  "mailman": {
+   "skin": "#f1c27d",
+   "shirt": "#2e5c9a",
+   "pants": "#1f2f4a",
+   "hat": "cap",
+   "hat_color": "#2e5c9a",
+   "outfit": "uniform",
+   "extra": [
+    "badge"
+   ]
+  },
+  "grandma": {
+   "skin": "#f6d1b0",
+   "shirt": "#8e44ad",
+   "pants": "#5d6d7e",
+   "hair": "bun",
+   "hair_color": "#d8d8d8",
+   "extra": [
+    "glasses"
+   ],
+   "outfit": "sweater",
+   "sleeves": true
+  },
+  "weatherman": {
+   "skin": "#f5c542",
+   "shirt": "#34495e",
+   "pants": "#2c3e50",
+   "hair": "swoop",
+   "hair_color": "#6b4226",
+   "outfit": "suit",
+   "accent": "#e74c3c",
+   "voice": "am_onyx",
+   "speed": 0.85
+  }
+ },
+ "sets": {
+  "town": {
+   "prefab": "snow",
+   "time": "day",
+   "props": [
+    {
+     "type": "car",
+     "at": "0,-7",
+     "color": "#e9e9e9"
+    },
+    {
+     "type": "chair",
+     "at": "-11,-3",
+     "color": "#8a5a35"
+    },
+    {
+     "type": "sign",
+     "at": "3,-12",
+     "y": 5,
+     "text": "WEATHER",
+     "color": "#2e86de",
+     "size": 1.1
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody hibernates in winter.",
+   "set": "town",
+   "cast": [
+    "crowd:9@center sleep"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "snow"
+   ]
+  },
+  {
+   "say": "The mailman hibernates on his truck.",
+   "cast": [
+    "mailman@0,-7 sleep y:3.7"
+   ],
+   "shot": "full:mailman",
+   "fx": [
+    "snow"
+   ]
+  },
+  {
+   "say": "Grandma hibernates in her rocking chair. Outside.",
+   "cast": [
+    "grandma@-11,-3 sit sleepy"
+   ],
+   "shot": "close:grandma",
+   "fx": [
+    "snow"
+   ]
+  },
+  {
+   "line": "Forecast: snow. Forever.",
+   "who": "weatherman",
+   "cast": [
+    "weatherman@3,-9 talk sleepy"
+   ],
+   "shot": "medium:weatherman"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "cast": [
+    "jay@center determined"
+   ],
+   "shot": "close:jay",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "jay@center push determined"
+   ],
+   "shot": "low:jay",
+   "fx": [
+    "snow"
+   ],
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "jay@-4,5 run>5,-3 determined"
+   ],
+   "shot": "track:jay"
+  },
+  {
+   "say": "I shoveled every driveway in town. All winter.",
+   "cast": [
+    "jay@snowman cheer happy"
+   ],
+   "shot": "wide",
+   "fx": [
+    "snow"
+   ]
+  },
+  {
+   "say": "They wake up in April.",
+   "cast": [
+    "jay@center smirk"
+   ],
+   "shot": "medium:jay"
+  },
+  {
+   "say": "They owe me *eleven thousand* dollars.",
+   "cast": [
+    "jay@center hold:money smirk"
+   ],
+   "shot": "close:jay",
+   "fx": [
+    "money"
+   ],
+   "sfx": "cash",
+   "music": "stop"
+  }
+ ]
+}

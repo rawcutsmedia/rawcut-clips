@@ -1,0 +1,82 @@
+{
+ "title": "Pick any AI niche. This posts it for you every day",
+ "style": "hooks",
+ "theme": "any-niche",
+ "mood": "hype",
+ "caption": "Pick any AI niche. This posts it for you every day.",
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Pick *any* AI niche.",
+   "sub": "This posts it for you every day.",
+   "bg": "media/2026-12-14/everybody-s-phone-is-on-1-except-me.mp4",
+   "start": 3,
+   "dur": 2.6
+  },
+  {
+   "type": "example",
+   "label": "STORY ANIMATIONS",
+   "bg": "queue/20261213-081336-never-let-the-new-snowman-see-your-face.mp4",
+   "start": 6,
+   "dur": 1.7
+  },
+  {
+   "type": "example",
+   "label": "PHYSICS SIMULATIONS",
+   "bg": "queue_paused/20261130-190008_sim_pc-vs-console-escape.mp4",
+   "start": 4,
+   "dur": 1.7
+  },
+  {
+   "type": "example",
+   "label": "AI-NARRATED STORIES",
+   "bg": "media/2026-12-13/never-answer-a-knock-at-3-am.mp4",
+   "start": 10,
+   "dur": 1.7
+  },
+  {
+   "type": "text",
+   "text": "Faceless explainers. Clips. *Your* niche.",
+   "bg": "queue/20261214-081303-forgotten-names-fade-away.mp4",
+   "start": 8,
+   "dur": 2.2
+  },
+  {
+   "type": "text",
+   "text": "You pick the content type. *Claude* builds the machine.",
+   "bg": "media/2026-12-12/the-gate-counted-one-too-many.mp4",
+   "start": 5,
+   "dur": 2.4
+  },
+  {
+   "type": "text",
+   "text": "AI runs your *social media* account.",
+   "bg": "media/2026-12-13/everybody-quits-their-resolution-except-me.mp4",
+   "start": 4,
+   "dur": 2.2
+  },
+  {
+   "type": "schedule",
+   "text": "Then it *schedules* every post",
+   "dur": 3.4
+  },
+  {
+   "type": "report",
+   "text": "And *learns* from its own views",
+   "lesson": "evening posts beat morning ones (207 vs 58 average views)",
+   "dur": 3.6
+  },
+  {
+   "type": "text",
+   "text": "I include the entire *skill files*.",
+   "sub": "Copy, paste into Claude.",
+   "bg": "media/2026-12-14/when-the-bell-rings-twice-freeze.mp4",
+   "start": 12,
+   "dur": 2.4
+  },
+  {
+   "type": "end",
+   "dur": 2.6
+  }
+ ]
+}

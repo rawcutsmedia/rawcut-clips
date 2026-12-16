@@ -1,0 +1,33 @@
+{
+ "title": "How it really runs: the scheduled task that works while you sleep",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "howitruns",
+ "look": "info",
+ "format": "explainer",
+ "series": "How it really runs",
+ "spec": "course/2026-12-15/01.json",
+ "hook": "My laptop can stay off. The videos still get made.",
+ "theme": "scheduled-task-while-you-sleep",
+ "caption_hint": "My laptop can stay off. The videos still get made.",
+ "duration": 42.85,
+ "words": 126,
+ "voice": "kokoro:af_heart",
+ "transcript": "My laptop can stay off. The videos still get made. Here's what a scheduled task does at night. A timer fires around three in the morning. A fresh computer starts up in the cloud. It reads one instruction file. Every rule is written down. It counts the queue. The goal is three days ahead. Short on videos? It writes and renders the missing ones. Before it stops, it leaves a note. Even if something broke. So what? Nobody has to wake up for any of this. Around six, a second task hands the posts to Buffer. At night, a third one collects the views. The course gives you the entire skill files, ready to paste into Claude. Three tasks. Zero alarms. You set it up once.",
+ "facts": [
+  "CLAUDE.md: the factory renders entirely in the cloud; 'Nothing needs the user's laptop.'",
+  "CLAUDE.md: the factory renders entirely in the cloud; 'Nothing needs the user's laptop.'",
+  "Today's clip factory trigger fired at 08:07 UTC (3:07 AM New York time) on Dec 15, 2026; factory commits land at 3:16-3:18 AM New York time (git log, Dec 13-14, 2026).",
+  "CLAUDE.md factory step B1 installs the tools each run because a fresh workspace lacks them.",
+  "routines/morning.md and the factory prompt say: follow the matching section of CLAUDE.md exactly.",
+  "CLAUDE.md Clip factory job: keep min_queue_days x clips_per_day videos in queue/ (3 x 4 = 12); config.json factory.min_queue_days 3, clips_per_day 4.",
+  "config.json block_story.max_per_run is 6; CLAUDE.md factory step 1.",
+  "CLAUDE.md factory step 1: always write log/factory_last.json with the failed step and error, and push it.",
+  "The morning job's 'Stage clips' commits land at 6:10 AM New York time (git log, Dec 13-14, 2026).",
+  "The evening job's 'Evening report' commits land at 10:51 PM New York time (git log, Dec 13-15, 2026).",
+  "The user: the course includes the entire skill files, ready to copy and paste into Claude (campaigns.json true_claims)."
+ ],
+ "ai_generated": true,
+ "render_minutes": 1.4,
+ "endcard": true
+}

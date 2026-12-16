@@ -1,0 +1,33 @@
+{
+  "title": "Everybody wraps presents terribly. Except me",
+  "campaign": "block-stories",
+  "kind": "blockstory",
+  "story": "stories3d/2026-12-13/01.json",
+  "hook": "In this town, everybody wraps presents terribly.",
+  "theme": "present-wrapping",
+  "mood": "hype",
+  "premise": "The whole town wraps presents terribly, Dad uses a whole roll of tape and Grandma wraps the dog; one kid trains at wrapping and opens a ten-dollar wrapping shop, but Grandma still wraps the dog.",
+  "duration": 15.61,
+  "words": 52,
+  "beats": 10,
+  "sets": [
+    "home",
+    "shop",
+    "street"
+  ],
+  "series": null,
+  "part": null,
+  "part1_posted": null,
+  "caption_hint": "Would you trust Grandma to wrap your gift? \ud83c\udf81",
+  "topic_tag": "#huss",
+  "format": "huss",
+  "headline": "Everybody wraps presents terribly. Except me",
+  "transcript": "In this town, everybody wraps presents terribly. My dad. One present. A whole roll of tape. Grandma wraps the dog. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. Perfect corners. Zero tape showing. Now I run the only wrapping shop in town. Ten dollars a box. Grandma still wraps the dog.",
+  "ai_generated": true,
+  "render_minutes": 0.9,
+  "shots_fixed": 0,
+  "media_path": "media/2026-12-15/everybody-wraps-presents-terribly-except-me.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-12-15/everybody-wraps-presents-terribly-except-me.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-12-15T06:10:19-05:00"
+}

@@ -1,0 +1,225 @@
+{
+ "title": "I got the worst superpower in town (Part 2)",
+ "format": "part",
+ "series": "door-power",
+ "part": 2,
+ "part1_posted": "2026-12-07 https://tiktok.com/@mediarawcut/video/7716693175640804621",
+ "headline": "I got the worst superpower in town",
+ "premise": "Part 2: Jay's bedroom door says his talk-to-doors gumball wasn't an accident; the machine's coin door explains it gives the power the town will need. That night a fog thing that copies voices knocks on every door; Jay tells every door in town not to open for anyone, the doors obey only him, and the thing leaves at sunrise. Sting: the coin door says that was only the first one.",
+ "theme": "superpower",
+ "mood": "mystery",
+ "topic_tag": "#storytime",
+ "caption": "Part 2: Why did the doors pick him?",
+ "cast": {
+  "jay": {
+   "skin": "#e0ac69",
+   "shirt": "#3a6fd8",
+   "pants": "#2c2c38",
+   "hair": "swoop",
+   "hair_color": "#2b1b10",
+   "size": 0.85,
+   "sleeves": true
+  },
+  "max": {
+   "skin": "#f6d1b0",
+   "shirt": "#d84a3a",
+   "pants": "#1f3a60",
+   "hair": "spiky",
+   "hair_color": "#d9a441",
+   "size": 0.85,
+   "voice": "am_echo"
+  },
+  "fog": {
+   "skin": "#3d4450",
+   "shirt": "#2a2f38",
+   "pants": "#2a2f38",
+   "shoes": "#1c1f26",
+   "hair": "none",
+   "outfit": "plain",
+   "size": 2.0,
+   "voice": "am_onyx",
+   "speed": 0.8
+  },
+  "bedroomdoor": {
+   "voice": "af_nicole"
+  },
+  "coindoor": {
+   "voice": "bm_george"
+  }
+ },
+ "sets": {
+  "room": {
+   "prefab": "room",
+   "time": "night"
+  },
+  "square": {
+   "prefab": "town_square",
+   "time": "golden",
+   "props": [
+    {
+     "type": "orb",
+     "at": "center",
+     "y": 2.5,
+     "size": 1.6,
+     "color": "#f1c40f"
+    }
+   ]
+  },
+  "street": {
+   "prefab": "street",
+   "time": "horror"
+  },
+  "dawn": {
+   "prefab": "town_square",
+   "time": "sunset"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, a gumball gives you a superpower. Mine is talking to doors. And last night my door said it *wasn't an accident*.",
+   "set": "room",
+   "cast": [
+    "jay@door shocked"
+   ],
+   "shot": "close:jay",
+   "sfx": "glitch"
+  },
+  {
+   "line": "Ask the machine, Jay.",
+   "who": "bedroomdoor",
+   "cast": [
+    "jay@door scared"
+   ],
+   "shot": "medium:jay"
+  },
+  {
+   "say": "So I asked the tiny coin door on the gumball machine.",
+   "set": "square",
+   "cast": [
+    "jay@front think"
+   ],
+   "shot": "medium:jay",
+   "sfx": "ding"
+  },
+  {
+   "line": "The machine gives each kid the power this town will need. And soon it will need *yours*.",
+   "who": "coindoor",
+   "cast": [
+    "jay@front worried"
+   ],
+   "shot": "low:jay",
+   "music": "down"
+  },
+  {
+   "say": "That night, a thick fog rolled into town.",
+   "set": "street",
+   "cast": [
+    "fog@far idle glow"
+   ],
+   "shot": "wide",
+   "fx": [
+    "smoke"
+   ],
+   "sfx": "whoosh"
+  },
+  {
+   "say": "Something tall walked inside it. Knocking on every door.",
+   "cast": [
+    "fog@road idle glow"
+   ],
+   "shot": "full:fog",
+   "sfx": "knock"
+  },
+  {
+   "line": "Max, it's Mom. Open up, sweetie.",
+   "who": "fog",
+   "cast": [
+    "fog@door talk glow"
+   ],
+   "shot": "full:fog",
+   "fx": [
+    "red"
+   ]
+  },
+  {
+   "say": "It was using *Max's mom's* voice. And Max was reaching for the handle.",
+   "cast": [
+    "max@center walk>door scared"
+   ],
+   "shot": "medium:max",
+   "music": "stop",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "Then I remembered. Doors listen to me.",
+   "cast": [
+    "jay@front determined"
+   ],
+   "shot": "close:jay",
+   "music": "up"
+  },
+  {
+   "say": "So I shouted to every door in town: *don't open for anyone*.",
+   "cast": [
+    "jay@front point angry"
+   ],
+   "shot": "medium:jay",
+   "fx": [
+    "shake"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Max pulled. His door wouldn't budge. Not one door opened all night.",
+   "cast": [
+    "max@door push shocked"
+   ],
+   "shot": "medium:max",
+   "sfx": "slam"
+  },
+  {
+   "say": "At sunrise, the fog thing gave up and melted into the river.",
+   "set": "dawn",
+   "cast": [
+    "fog@center fall dead"
+   ],
+   "shot": "full:fog",
+   "fx": [
+    "smoke"
+   ]
+  },
+  {
+   "line": "Okay. Talking to doors is the best power ever.",
+   "who": "max",
+   "cast": [
+    "max@left laugh",
+    "jay@right grin"
+   ],
+   "shot": "two:max,jay",
+   "fx": [
+    "confetti"
+   ]
+  },
+  {
+   "say": "Then the coin door whispered one more thing.",
+   "cast": [
+    "jay@front worried"
+   ],
+   "shot": "close:jay",
+   "music": "down"
+  },
+  {
+   "line": "Good. Now get ready for the *second* one.",
+   "who": "coindoor",
+   "cast": [
+    "jay@front scared"
+   ],
+   "shot": "extreme:jay",
+   "music": "stop",
+   "fx": [
+    "red"
+   ],
+   "hold": 0.7
+  }
+ ]
+}

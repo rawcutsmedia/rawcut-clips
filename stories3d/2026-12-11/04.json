@@ -1,0 +1,238 @@
+{
+ "title": "Never answer a knock at 3 AM",
+ "format": "short",
+ "headline": "In this town, never answer a knock at 3 AM",
+ "premise": "At 3 AM something knocks; whoever opens the door swaps places with what's outside. Jonah's sister Bea opened it and a left-handed copy came back; Jonah makes the copy open the door so the real Bea swaps back in. Next morning Dad drinks his coffee left-handed.",
+ "theme": "3am-door-swap",
+ "mood": "mystery",
+ "topic_tag": "#scarystories",
+ "caption": "Would you open the door at 3 AM?",
+ "cast": {
+  "jonah": {
+   "skin": "#c68642",
+   "shirt": "#2980b9",
+   "pants": "#1d1d22",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "hoodie"
+  },
+  "bea": {
+   "skin": "#c68642",
+   "shirt": "#f1c40f",
+   "pants": "#8e44ad",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 0.68,
+   "outfit": "sweater",
+   "voice": "af_sky"
+  },
+  "bea_fake": {
+   "skin": "#c68642",
+   "shirt": "#f1c40f",
+   "pants": "#8e44ad",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 0.68,
+   "outfit": "sweater",
+   "voice": "af_sky",
+   "speed": 0.8
+  },
+  "knocker": {
+   "skin": "#1b1d24",
+   "shirt": "#1b1d24",
+   "pants": "#121318",
+   "shoes": "#121318",
+   "hair": "none",
+   "size": 1.9,
+   "outfit": "plain"
+  },
+  "mom": {
+   "skin": "#c68642",
+   "shirt": "#16a085",
+   "pants": "#2c3e50",
+   "hair": "bun",
+   "hair_color": "#1a1a1a",
+   "outfit": "sweater"
+  },
+  "dad": {
+   "skin": "#c68642",
+   "shirt": "#ecf0f1",
+   "pants": "#2c3e50",
+   "hair": "buzz",
+   "hair_color": "#1a1a1a",
+   "outfit": "shirt",
+   "voice": "am_onyx"
+  }
+ },
+ "sets": {
+  "porch": {
+   "prefab": "street",
+   "time": "night"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "dark": {
+   "prefab": "living_room",
+   "time": "indoor_dark"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, something knocks at 3 AM. If you open the door, it takes your place.",
+   "set": "porch",
+   "cast": [
+    "knocker@door idle glow"
+   ],
+   "shot": "low:knocker",
+   "sfx": "knock"
+  },
+  {
+   "say": "I'm Jonah. Last week, my little sister Bea opened the door.",
+   "set": "home",
+   "cast": [
+    "jonah@center worried"
+   ],
+   "shot": "close:jonah",
+   "music": "down"
+  },
+  {
+   "say": "The next morning, Bea was back. Smiling. Too much.",
+   "cast": [
+    "bea_fake@center grin"
+   ],
+   "shot": "close:bea_fake",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "Bea is right-handed. This Bea ate with her *left*.",
+   "cast": [
+    "bea_fake@-1,1 eat smile",
+    "jonah@3,1 suspicious look:bea_fake"
+   ],
+   "shot": "two:bea_fake,jonah"
+  },
+  {
+   "line": "Good morning, brother.",
+   "who": "bea_fake",
+   "cast": [
+    "bea_fake@center talk smile look:jonah"
+   ],
+   "shot": "close:bea_fake",
+   "music": "stop"
+  },
+  {
+   "say": "Mom and Dad didn't notice. Nobody in this town ever notices.",
+   "cast": [
+    "mom@left smile",
+    "dad@right smile hold:cup"
+   ],
+   "shot": "two:mom,dad",
+   "music": "down"
+  },
+  {
+   "say": "That night, through the front door, I heard my sister. Crying.",
+   "set": "dark",
+   "cast": [
+    "jonah@center scared look_around"
+   ],
+   "shot": "medium:jonah",
+   "sfx": "knock"
+  },
+  {
+   "line": "Jonah? I'm so cold. Please let me in.",
+   "who": "bea",
+   "set": "porch",
+   "cast": [
+    "bea@road cry",
+    "knocker@-4,-4 idle glow"
+   ],
+   "shot": "close:bea"
+  },
+  {
+   "say": "If I opened that door, the thing would take *my* place too.",
+   "set": "dark",
+   "cast": [
+    "jonah@door scared"
+   ],
+   "shot": "close:jonah",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "But the rule never says *who* has to open it.",
+   "cast": [
+    "jonah@center determined"
+   ],
+   "shot": "close:jonah",
+   "music": "stop"
+  },
+  {
+   "say": "At 2:59, I woke up fake Bea. Someone's at the door. You get it.",
+   "cast": [
+    "jonah@2,1 talk determined look:bea_fake",
+    "bea_fake@-1,1 sleepy"
+   ],
+   "shot": "two:jonah,bea_fake",
+   "sfx": "tick"
+  },
+  {
+   "say": "She opened it.",
+   "cast": [
+    "bea_fake@door idle smile yaw:3.14"
+   ],
+   "shot": "back:bea_fake",
+   "sfx": "door",
+   "fx": [
+    "flash"
+   ],
+   "music": "stop"
+  },
+  {
+   "say": "And the rule worked. Whatever was outside took her place.",
+   "cast": [
+    "bea@door scared",
+    "jonah@center shocked"
+   ],
+   "shot": "wide",
+   "sfx": "whoosh",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "say": "Real Bea fell into my arms. Freezing. Right-handed.",
+   "cast": [
+    "bea@-1,1 cry look:jonah",
+    "jonah@2,1 grab cry look:bea"
+   ],
+   "shot": "two:jonah,bea",
+   "fx": [
+    "sparkle"
+   ],
+   "music": "up"
+  },
+  {
+   "say": "The fake one stood outside in the dark. It never knocked again.",
+   "set": "porch",
+   "cast": [
+    "bea_fake@road idle blank",
+    "knocker@-4,-4 idle glow"
+   ],
+   "shot": "wide",
+   "music": "down"
+  },
+  {
+   "say": "Next morning, Dad poured his coffee. With his *left* hand.",
+   "set": "home",
+   "cast": [
+    "dad@center smile hold:cup"
+   ],
+   "shot": "close:dad",
+   "sfx": "boom",
+   "music": "stop",
+   "hold": 0.6
+  }
+ ]
+}

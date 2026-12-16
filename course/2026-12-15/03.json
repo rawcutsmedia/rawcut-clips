@@ -1,0 +1,17 @@
+{
+ "title": "Here's what runs while I sleep",
+ "style": "sleep",
+ "theme": "what-runs-while-i-sleep",
+ "mood": "wholesome",
+ "caption": "Here's what runs while I sleep.",
+ "scenes": [
+  {"type": "hook", "text": "Here's what runs while I *sleep*.", "sub": "AI makes the videos. AI posts them.", "bg": "media/2026-12-14/the-saddest-person-controls-the-weather-part-2.mp4", "start": 6, "dur": 2.8},
+  {"type": "queue", "text": "Overnight, it *makes* the videos", "dur": 3.4},
+  {"type": "schedule", "text": "At sunrise, posts *schedule* themselves", "dur": 3.4},
+  {"type": "report", "text": "At night, it *learns* what worked", "lesson": "Evening beats morning clearly.", "dur": 3.6},
+  {"type": "example", "label": "STORY ANIMATIONS", "bg": "media/2026-12-14/everybody-cheats-at-board-games-except-me.mp4", "start": 3, "dur": 1.8},
+  {"type": "example", "label": "AI-NARRATED STORIES", "bg": "media/2026-12-13/mom-s-shadow-is-the-darkest-in-town-part-2.mp4", "start": 9, "dur": 1.8},
+  {"type": "text", "text": "I include the entire *skill files*.", "sub": "Copy, paste into Claude.", "bg": "media/2026-12-14/when-the-bell-rings-twice-freeze.mp4", "start": 20, "dur": 2.4},
+  {"type": "end", "dur": 2.6}
+ ]
+}

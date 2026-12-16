@@ -1,0 +1,244 @@
+{
+ "title": "How it really runs: the scheduled task that works while you sleep",
+ "style": "howitruns",
+ "format": "explainer",
+ "series": "How it really runs",
+ "kicker": "HOW IT REALLY RUNS",
+ "word": "While you sleep",
+ "theme": "scheduled-task-while-you-sleep",
+ "mood": "wholesome",
+ "caption": "My laptop can stay off. The videos still get made.",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "laptop",
+   "kind": "laptop",
+   "at": 0.04
+  },
+  {
+   "id": "clock",
+   "kind": "clock",
+   "at": 0.13
+  },
+  {
+   "id": "cloud",
+   "kind": "server",
+   "at": 0.23
+  },
+  {
+   "id": "script",
+   "kind": "script",
+   "at": 0.34
+  },
+  {
+   "id": "folder",
+   "kind": "folder",
+   "at": 0.45
+  },
+  {
+   "id": "render",
+   "kind": "renderer",
+   "at": 0.56
+  },
+  {
+   "id": "note",
+   "kind": "lock",
+   "at": 0.67
+  },
+  {
+   "id": "buffer",
+   "kind": "scheduler",
+   "at": 0.79
+  },
+  {
+   "id": "chart",
+   "kind": "chart",
+   "at": 0.89
+  }
+ ],
+ "beats": [
+  {
+   "say": "My laptop can stay *off*. The videos still get made.",
+   "at": 0.0,
+   "cam": "front",
+   "fact": "CLAUDE.md: the factory renders entirely in the cloud; 'Nothing needs the user's laptop.'"
+  },
+  {
+   "say": "Here's what a *scheduled task* does at night.",
+   "at": 0.04,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "LAPTOP: NOT NEEDED",
+     "on": "laptop"
+    }
+   ],
+   "fact": "CLAUDE.md: the factory renders entirely in the cloud; 'Nothing needs the user's laptop.'"
+  },
+  {
+   "say": "A timer fires around three in the *morning*.",
+   "at": 0.12,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "TRIGGER",
+     "on": "clock"
+    }
+   ],
+   "badge": {
+    "text": "≈ 3:00 AM",
+    "color": "yellow"
+   },
+   "fact": "Today's clip factory trigger fired at 08:07 UTC (3:07 AM New York time) on Dec 15, 2026; factory commits land at 3:16-3:18 AM New York time (git log, Dec 13-14, 2026)."
+  },
+  {
+   "say": "A fresh computer starts up in the *cloud*.",
+   "at": 0.22,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "FRESH WORKSPACE",
+     "on": "cloud"
+    }
+   ],
+   "fact": "CLAUDE.md factory step B1 installs the tools each run because a fresh workspace lacks them."
+  },
+  {
+   "say": "It reads one instruction file. Every rule is *written* down.",
+   "at": 0.33,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "CLAUDE.MD",
+     "on": "script"
+    }
+   ],
+   "fact": "routines/morning.md and the factory prompt say: follow the matching section of CLAUDE.md exactly."
+  },
+  {
+   "say": "It counts the queue. The goal is three days *ahead*.",
+   "at": 0.44,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "QUEUE/",
+     "on": "folder"
+    }
+   ],
+   "badge": {
+    "text": "TARGET: 12 VIDEOS",
+    "color": "blue"
+   },
+   "fact": "CLAUDE.md Clip factory job: keep min_queue_days x clips_per_day videos in queue/ (3 x 4 = 12); config.json factory.min_queue_days 3, clips_per_day 4."
+  },
+  {
+   "say": "Short on videos? It writes and *renders* the missing ones.",
+   "at": 0.55,
+   "cam": "behind",
+   "labels": [
+    {
+     "text": "RENDERER",
+     "on": "render"
+    }
+   ],
+   "badge": {
+    "text": "UP TO 6 PER RUN",
+    "color": "yellow"
+   },
+   "fact": "config.json block_story.max_per_run is 6; CLAUDE.md factory step 1."
+  },
+  {
+   "say": "Before it stops, it leaves a note. Even if something *broke*.",
+   "at": 0.66,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "RUN LOG",
+     "on": "note"
+    }
+   ],
+   "fact": "CLAUDE.md factory step 1: always write log/factory_last.json with the failed step and error, and push it."
+  },
+  {
+   "say": "So what? Nobody has to *wake up* for any of this.",
+   "at": 0.72,
+   "cam": "high"
+  },
+  {
+   "say": "Around six, a second task hands the posts to *Buffer*.",
+   "at": 0.78,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "MORNING TASK",
+     "on": "buffer"
+    }
+   ],
+   "badge": {
+    "text": "≈ 6:10 AM",
+    "color": "yellow"
+   },
+   "fact": "The morning job's 'Stage clips' commits land at 6:10 AM New York time (git log, Dec 13-14, 2026)."
+  },
+  {
+   "say": "At night, a third one collects the *views*.",
+   "at": 0.88,
+   "cam": "behind",
+   "labels": [
+    {
+     "text": "EVENING TASK",
+     "on": "chart"
+    }
+   ],
+   "badge": {
+    "text": "≈ 10:50 PM",
+    "color": "blue"
+   },
+   "fact": "The evening job's 'Evening report' commits land at 10:51 PM New York time (git log, Dec 13-15, 2026)."
+  },
+  {
+   "say": "The course gives you the entire *skill files*, ready to paste into Claude.",
+   "at": 0.95,
+   "cam": "high",
+   "fact": "The user: the course includes the entire skill files, ready to copy and paste into Claude (campaigns.json true_claims)."
+  },
+  {
+   "say": "Three tasks. Zero *alarms*. You set it up once.",
+   "at": 0.99,
+   "cam": "wide"
+  }
+ ]
+}

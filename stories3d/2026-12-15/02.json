@@ -1,0 +1,171 @@
+{
+ "title": "Everybody forgets their password. Except me",
+ "format": "huss",
+ "headline": "Everybody forgets their password. Except me",
+ "premise": "The whole town forgets every password, Dad gets locked out of the fridge, Grandma out of her own house and the bank manager out of the bank; one kid trains his memory, so now the whole town's password is his birthday, and nobody remembers that either.",
+ "theme": "forgotten-passwords",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Locked out of the fridge again 🔒",
+ "cast": {
+  "milo": {
+   "skin": "#f1c27d",
+   "shirt": "#8e44ad",
+   "pants": "#2c3e50",
+   "hair": "swoop",
+   "hair_color": "#3b2414",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ecf0f1",
+   "extra": [
+    "glasses"
+   ]
+  },
+  "dad": {
+   "skin": "#f1c27d",
+   "shirt": "#2980b9",
+   "pants": "#34495e",
+   "hair": "short",
+   "hair_color": "#3b2414",
+   "outfit": "shirt",
+   "sleeves": true
+  },
+  "grandma": {
+   "skin": "#f1c27d",
+   "shirt": "#e67e22",
+   "pants": "#34495e",
+   "hair": "bun",
+   "hair_color": "#dcdcdc",
+   "outfit": "sweater",
+   "extra": [
+    "glasses"
+   ],
+   "sleeves": true
+  },
+  "banker": {
+   "skin": "#8d5524",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "outfit": "suit",
+   "accent": "#f1c40f",
+   "sleeves": true
+  }
+ },
+ "sets": {
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "street": {
+   "prefab": "street",
+   "time": "day"
+  },
+  "bank": {
+   "prefab": "lobby",
+   "time": "indoor",
+   "number": "BANK"
+  },
+  "room": {
+   "prefab": "room",
+   "time": "night",
+   "poster": "MEMORY"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody forgets their *password*.",
+   "set": "street",
+   "cast": [
+    "crowd:12@center confused"
+   ],
+   "shot": "crowd",
+   "sfx": "glitch"
+  },
+  {
+   "say": "My dad got locked out of the *fridge*.",
+   "set": "home",
+   "cast": [
+    "dad@front facepalm"
+   ],
+   "shot": "medium:dad",
+   "sfx": "thud"
+  },
+  {
+   "say": "Grandma got locked out of her own *house*.",
+   "set": "street",
+   "cast": [
+    "grandma@door confused"
+   ],
+   "shot": "medium:grandma",
+   "sfx": "knock"
+  },
+  {
+   "say": "The bank manager is locked out of the *bank*.",
+   "set": "bank",
+   "cast": [
+    "banker@doors shrug worried"
+   ],
+   "shot": "full:banker",
+   "sfx": "alarm"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "room",
+   "cast": [
+    "milo@front determined"
+   ],
+   "shot": "close:milo",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "milo@front type determined"
+   ],
+   "shot": "medium:milo",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "milo@front jump determined"
+   ],
+   "shot": "low:milo"
+  },
+  {
+   "say": "Four hundred passwords. All in my *head*.",
+   "cast": [
+    "milo@front cheer grin"
+   ],
+   "shot": "close:milo",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": "ding"
+  },
+  {
+   "say": "So now the whole town's password is my *birthday*.",
+   "set": "street",
+   "cast": [
+    "milo@front grin",
+    "crowd:10@back cheer"
+   ],
+   "shot": "wide",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "Nobody remembers that *either*.",
+   "cast": [
+    "milo@front facepalm"
+   ],
+   "shot": "close:milo",
+   "music": "stop",
+   "hold": 0.5
+  }
+ ]
+}

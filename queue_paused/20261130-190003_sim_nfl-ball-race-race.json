@@ -1,0 +1,32 @@
+{
+ "title": "NFL Ball Race: Which team wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "nfl-race",
+ "category": "sports",
+ "sides": [
+  "Eagles",
+  "Dolphins",
+  "Bills",
+  "Packers",
+  "Bears",
+  "Cowboys",
+  "Seahawks",
+  "Chiefs"
+ ],
+ "winner": "Dolphins",
+ "round": 1,
+ "series": {
+  "Dolphins": 1
+ },
+ "seed": 893475718,
+ "duration": 26.0,
+ "winner_at": 23.4,
+ "topic_tag": "#nfl",
+ "post_on": null,
+ "kickoff": null,
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

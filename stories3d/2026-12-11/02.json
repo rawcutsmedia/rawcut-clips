@@ -1,0 +1,153 @@
+{
+ "title": "Everybody's dog ate their homework. Except me",
+ "format": "huss",
+ "headline": "Everybody's dog ate their homework. Except me",
+ "premise": "The whole town blames the dog for missing homework, even the mayor for the town budget; one kid does all his work, then everyone points at the same dog: his.",
+ "theme": "dog-homework",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Everybody blames the dog. Except me 🐶",
+ "cast": {
+  "nate": {
+   "skin": "#8d5524",
+   "shirt": "#e67e22",
+   "pants": "#1d1d22",
+   "hair": "afro",
+   "hair_color": "#1a1a1a",
+   "size": 0.85,
+   "outfit": "hoodie"
+  },
+  "teacher": {
+   "skin": "#ffdbac",
+   "shirt": "#8e44ad",
+   "pants": "#2c3e50",
+   "hair": "bun",
+   "hair_color": "#b5651d",
+   "outfit": "sweater",
+   "extra": [
+    "glasses"
+   ]
+  },
+  "mayor": {
+   "skin": "#f1c27d",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#888888",
+   "outfit": "suit",
+   "accent": "#c0392b",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a"
+  }
+ },
+ "sets": {
+  "class": {
+   "prefab": "classroom",
+   "board": "HOMEWORK DUE"
+  },
+  "square": {
+   "prefab": "town_square",
+   "time": "day"
+  },
+  "bedroom": {
+   "prefab": "room",
+   "time": "night",
+   "wall": "#6c7a99"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody's dog ate their homework.",
+   "set": "class",
+   "cast": [
+    "teacher@teacher angry",
+    "crowd:6@back shrug"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "The whole class says it.",
+   "cast": [
+    "crowd:6@back shrug"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "say": "The teacher says it. About our tests.",
+   "cast": [
+    "teacher@teacher shrug smirk"
+   ],
+   "shot": "close:teacher"
+  },
+  {
+   "say": "The mayor says it. About the town budget.",
+   "set": "square",
+   "cast": [
+    "mayor@center shrug smirk"
+   ],
+   "shot": "medium:mayor"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "bedroom",
+   "cast": [
+    "nate@center determined"
+   ],
+   "shot": "close:nate",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "nate@center type determined"
+   ],
+   "shot": "low:nate",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "nate@center hold:book determined"
+   ],
+   "shot": "high:nate"
+  },
+  {
+   "say": "Today the teacher asked. Whose dog?",
+   "set": "class",
+   "cast": [
+    "teacher@teacher point suspicious",
+    "nate@center smile hold:book"
+   ],
+   "shot": "close:teacher",
+   "sfx": "tick"
+  },
+  {
+   "say": "Everybody pointed at the same dog.",
+   "cast": [
+    "crowd:6@back point",
+    "nate@center confused"
+   ],
+   "shot": "wide",
+   "sfx": "thud"
+  },
+  {
+   "say": "*Mine*.",
+   "cast": [
+    "nate@center shocked"
+   ],
+   "shot": "extreme:nate",
+   "music": "stop"
+  },
+  {
+   "say": "There's only one dog in this town. He's *very* full.",
+   "cast": [
+    "nate@center facepalm"
+   ],
+   "shot": "close:nate",
+   "fx": [
+    "stuff"
+   ],
+   "sfx": "crunch"
+  }
+ ]
+}

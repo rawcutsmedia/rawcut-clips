@@ -1,0 +1,26 @@
+{
+ "title": "Cowboys vs Seahawks: Who wins Monday night?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "cowboys-vs-seahawks-2026-12-07",
+ "category": "sports",
+ "sides": [
+  "Cowboys",
+  "Seahawks"
+ ],
+ "winner": "Seahawks",
+ "round": 1,
+ "series": {
+  "Seahawks": 1
+ },
+ "seed": 992967962,
+ "duration": 22.72,
+ "winner_at": 20.12,
+ "topic_tag": "#nfl",
+ "post_on": "2026-12-07",
+ "kickoff": "20:15",
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}

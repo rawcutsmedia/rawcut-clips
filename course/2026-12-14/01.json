@@ -1,0 +1,282 @@
+{
+ "title": "I haven't uploaded a video by hand in weeks",
+ "style": "blocky_explainer",
+ "format": "explainer",
+ "headline": "I haven't uploaded a video by hand in weeks",
+ "premise": "A blocky creator shows the machine that makes and posts his videos every day: content types, scheduling, sleeping while posts go out, learning from views, AI managing his social media accounts, then the course name.",
+ "theme": "while-i-sleep",
+ "mood": "hype",
+ "topic_tag": "#aiautomation",
+ "caption": "I haven't uploaded a video by hand in weeks",
+ "cast": {
+  "me": {
+   "skin": "#e0ac69",
+   "shirt": "#2d6cdf",
+   "pants": "#1f2a3a",
+   "hair": "ponytail",
+   "hair_color": "#3b2416",
+   "outfit": "hoodie",
+   "accent": "#f5c542",
+   "extra": [
+    "headphones"
+   ],
+   "size": 0.95
+  },
+  "kid": {
+   "skin": "#8d5524",
+   "shirt": "#c0392b",
+   "pants": "#2c3e50",
+   "hair": "curly",
+   "hair_color": "#1b1b1b",
+   "outfit": "jacket",
+   "size": 0.75
+  }
+ },
+ "sets": {
+  "hq": {
+   "prefab": "control_room",
+   "screens": [
+    "POSTED",
+    "QUEUE: 12",
+    "TIKTOK",
+    "NEXT 7:00",
+    "YOUTUBE",
+    "REPORT",
+    "INSTAGRAM",
+    "POSTED"
+   ]
+  },
+  "town": {
+   "prefab": "town_square",
+   "time": "golden"
+  },
+  "sim": {
+   "prefab": "stage",
+   "time": "magic",
+   "banner": "BALL RACE",
+   "props": [
+    {
+     "type": "orb",
+     "at": "-6,-2",
+     "y": 4,
+     "color": "#ff4d4d"
+    },
+    {
+     "type": "orb",
+     "at": "-2,-2",
+     "y": 6,
+     "color": "#4dd2ff"
+    },
+    {
+     "type": "orb",
+     "at": "2,-2",
+     "y": 3.5,
+     "color": "#ffd34d"
+    },
+    {
+     "type": "orb",
+     "at": "6,-2",
+     "y": 5.5,
+     "color": "#7dff6b"
+    }
+   ]
+  },
+  "woods": {
+   "prefab": "forest",
+   "time": "night"
+  },
+  "class": {
+   "prefab": "classroom",
+   "board": "HOW IT WORKS"
+  },
+  "lab": {
+   "prefab": "lab",
+   "screen": "VIEWS: CHECKED"
+  },
+  "bedroom": {
+   "prefab": "living_room",
+   "time": "night",
+   "tv": true
+  },
+  "morning": {
+   "prefab": "room",
+   "time": "day"
+  },
+  "street": {
+   "prefab": "street",
+   "time": "day"
+  },
+  "end": {
+   "prefab": "void",
+   "time": "golden"
+  },
+  "files": {
+   "prefab": "control_room",
+   "screens": [
+    "SKILL FILES",
+    "COPY",
+    "PASTE",
+    "CLAUDE",
+    "SKILL FILES",
+    "READY",
+    "COPY",
+    "PASTE"
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "I haven't uploaded a video by hand in *weeks*.",
+   "set": "hq",
+   "cast": [
+    "me@center idle smirk"
+   ],
+   "shot": "medium:me",
+   "sfx": "whoosh"
+  },
+  {
+   "say": "Every night, a machine I built with Claude makes the next three days of videos.",
+   "cast": [
+    "me@console type"
+   ],
+   "shot": [
+    "back:me",
+    "wide"
+   ]
+  },
+  {
+   "say": "Story animations.",
+   "set": "town",
+   "cast": [
+    "kid@center cheer happy",
+    "crowd:12@back cheer happy"
+   ],
+   "shot": "wide",
+   "sfx": "pop"
+  },
+  {
+   "say": "Physics simulations.",
+   "set": "sim",
+   "cast": [],
+   "shot": "wide",
+   "sfx": "pop"
+  },
+  {
+   "say": "AI-narrated stories.",
+   "set": "woods",
+   "cast": [
+    "kid@center scared hold:flashlight"
+   ],
+   "shot": "close:kid",
+   "sfx": "pop"
+  },
+  {
+   "say": "Faceless explainers.",
+   "set": "class",
+   "cast": [
+    "me@teacher point talk"
+   ],
+   "shot": "medium:me",
+   "sfx": "pop"
+  },
+  {
+   "say": "You pick the content type. Claude builds the *machine*.",
+   "set": "lab",
+   "cast": [
+    "me@center think"
+   ],
+   "shot": [
+    "medium:me",
+    "wide"
+   ]
+  },
+  {
+   "say": "Every morning, it schedules the day's posts.",
+   "set": "morning",
+   "cast": [
+    "me@center hold:phone smile"
+   ],
+   "shot": "close:me",
+   "sfx": "ding"
+  },
+  {
+   "say": "TikTok. YouTube. Instagram.",
+   "set": "hq",
+   "cast": [
+    "me@center point happy"
+   ],
+   "shot": "wide",
+   "sfx": "ding"
+  },
+  {
+   "say": "Then they go out on time, while I *sleep*.",
+   "set": "bedroom",
+   "cast": [
+    "me@sofa sit sleepy"
+   ],
+   "shot": "medium:me"
+  },
+  {
+   "say": "Every evening, it checks the views,",
+   "set": "lab",
+   "cast": [
+    "me@center look_around suspicious"
+   ],
+   "shot": "medium:me"
+  },
+  {
+   "say": "and changes what it makes *next*.",
+   "cast": [
+    "me@center point grin"
+   ],
+   "shot": "close:me",
+   "fx": "sparkle",
+   "sfx": "magic"
+  },
+  {
+   "say": "AI runs my social media accounts *now*.",
+   "set": "street",
+   "cast": [
+    "me@center idle smirk"
+   ],
+   "shot": "close:me",
+   "music": "stop"
+  },
+  {
+   "say": "Making, scheduling, posting. Every single day.",
+   "cast": [
+    "me@center cheer happy"
+   ],
+   "shot": "full:me",
+   "music": "up"
+  },
+  {
+   "say": "I put the whole setup into a step-by-step course.",
+   "set": "class",
+   "cast": [
+    "me@teacher hold:book smile"
+   ],
+   "shot": "medium:me"
+  },
+  {
+   "say": "And I include the entire skill files, ready to copy and paste into Claude.",
+   "set": "files",
+   "cast": [
+    "me@center point happy"
+   ],
+   "shot": "medium:me",
+   "sfx": "ding"
+  },
+  {
+   "say": "It's called *Auto-Post Machine*.",
+   "set": "end",
+   "cast": [
+    "me@center salute grin"
+   ],
+   "shot": "full:me",
+   "fx": "confetti",
+   "sfx": "boom",
+   "hold": 0.8
+  }
+ ]
+}

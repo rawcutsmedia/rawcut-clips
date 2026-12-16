@@ -1,0 +1,210 @@
+{
+ "title": "How it really runs: how the machine picks the next video",
+ "style": "howitruns",
+ "format": "explainer",
+ "series": "How it really runs",
+ "kicker": "HOW IT REALLY RUNS",
+ "word": "Learning",
+ "theme": "learning-loop",
+ "mood": "wholesome",
+ "caption": "My videos get rewritten by their own numbers.",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "phones",
+   "kind": "phones",
+   "at": 0.05
+  },
+  {
+   "id": "chart",
+   "kind": "chart",
+   "at": 0.17
+  },
+  {
+   "id": "folder",
+   "kind": "folder",
+   "at": 0.29
+  },
+  {
+   "id": "clock",
+   "kind": "clock",
+   "at": 0.41
+  },
+  {
+   "id": "script",
+   "kind": "script",
+   "at": 0.55
+  },
+  {
+   "id": "cloud",
+   "kind": "server",
+   "at": 0.68
+  },
+  {
+   "id": "render",
+   "kind": "renderer",
+   "at": 0.8
+  }
+ ],
+ "beats": [
+  {
+   "say": "My next video is planned by my last video's *numbers*.",
+   "at": 0.0,
+   "cam": "front",
+   "fact": "CLAUDE.md factory step B2: read insights.md (what gets views) before writing; it overrides the writing prompt when it has data."
+  },
+  {
+   "say": "Here's how the *learning loop* works.",
+   "at": 0.03,
+   "cam": "behind"
+  },
+  {
+   "say": "Every post goes out, and every post gets *measured*.",
+   "at": 0.05,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "TIKTOK",
+     "on": "phones:0"
+    },
+    {
+     "text": "SHORTS",
+     "on": "phones:1"
+    },
+    {
+     "text": "REELS",
+     "on": "phones:2"
+    }
+   ],
+   "fact": "The evening job reads Buffer's metrics for every post sent in the last 7 days (CLAUDE.md, Evening job step 4)."
+  },
+  {
+   "say": "Each night, the views, likes and *watch time* come back.",
+   "at": 0.16,
+   "cam": "behind",
+   "labels": [
+    {
+     "text": "METRICS",
+     "on": "chart"
+    }
+   ],
+   "fact": "CLAUDE.md Evening job step 4 stores every metric Buffer returns (views, likes, comments, shares) with ledger.py update."
+  },
+  {
+   "say": "They land in one log, next to what each video *tried*.",
+   "at": 0.28,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "POSTS.JSONL",
+     "on": "folder"
+    }
+   ],
+   "badge": {
+    "text": "FORMAT · MOOD · LENGTH · TIME",
+    "color": "blue"
+   },
+   "fact": "Morning job step 11 records features per block story (format, mood, seconds, post_time and more) in log/posts.jsonl."
+  },
+  {
+   "say": "It waits for enough data. No guessing from one *lucky* post.",
+   "at": 0.4,
+   "cam": "station",
+   "badge": {
+    "text": "8+ POSTS",
+    "color": "yellow"
+   },
+   "fact": "scripts/ledger.py learn reports enough_data at 8+ posts at least a day old (CLAUDE.md, Evening job step 6)."
+  },
+  {
+   "say": "Then it writes the lessons down in plain *words*.",
+   "at": 0.54,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "INSIGHTS.MD",
+     "on": "script"
+    }
+   ],
+   "fact": "The evening job rewrites the matching section of insights.md (12 lines or fewer) with rules for the factory (CLAUDE.md, Evening job step 6)."
+  },
+  {
+   "say": "On our account, viewers watched *more than twice* as much of the short trend videos.",
+   "at": 0.6,
+   "cam": "high",
+   "badge": {
+    "text": "41% vs 18% WATCHED",
+    "color": "yellow"
+   },
+   "fact": "insights.md Block stories (Dec 15, 2026): huss 41% watched (15 posts) vs short 18% (7 posts). 41/18 = 2.3x the share of each video watched."
+  },
+  {
+   "say": "So what? The next morning, the factory *reads* those rules first.",
+   "at": 0.67,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "FACTORY",
+     "on": "cloud"
+    }
+   ],
+   "fact": "CLAUDE.md factory step B2 'Learn first': insights.md is read before any story is written."
+  },
+  {
+   "say": "More of what works. Less of what *doesn't*.",
+   "at": 0.79,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "RENDERER",
+     "on": "render"
+    }
+   ],
+   "fact": "CLAUDE.md B2: if insights show one format clearly winning, shift up to two thirds of the run to it."
+  },
+  {
+   "say": "The course gives you the entire *skill files*, ready to paste into Claude.",
+   "at": 0.94,
+   "cam": "high",
+   "fact": "The user: the course includes the entire skill files, ready to copy and paste into Claude (campaigns.json true_claims)."
+  },
+  {
+   "say": "That's the loop. It gets a little *sharper* every night.",
+   "at": 0.99,
+   "cam": "wide"
+  }
+ ]
+}

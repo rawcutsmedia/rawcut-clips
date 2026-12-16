@@ -1,0 +1,276 @@
+{
+ "title": "On the longest night, keep every light on",
+ "format": "short",
+ "headline": "In this town, the longest night takes you",
+ "premise": "On the longest night of the year every light must stay on till sunrise, or the dark takes whoever is nearest. At 2 AM the power dies and glowing eyes fill Arlo's room beside his little sister Ivy. He remembers Grandpa's old bike with the light that glows when you pedal, flips it upside down and pedals till dawn; the whole street hears and pedals too. Sting: in the morning Ivy's shadow is gone; it stayed in the dark.",
+ "theme": "longest-night",
+ "mood": "horror",
+ "topic_tag": "#scarystories",
+ "caption": "Would you keep pedaling till sunrise?",
+ "cast": {
+  "arlo": {
+   "skin": "#c68642",
+   "shirt": "#2980b9",
+   "pants": "#2c3e50",
+   "hair": "curly",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ecf0f1"
+  },
+  "ivy": {
+   "skin": "#c68642",
+   "shirt": "#f39c12",
+   "pants": "#8e44ad",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 0.65,
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_sky"
+  },
+  "grandpa": {
+   "skin": "#c68642",
+   "shirt": "#7f8c8d",
+   "pants": "#4a4a4a",
+   "hair": "short",
+   "hair_color": "#d0d0d0",
+   "outfit": "sweater",
+   "sleeves": true,
+   "extra": [
+    "glasses",
+    "beard"
+   ],
+   "voice": "am_michael"
+  },
+  "dark": {
+   "skin": "#111114",
+   "shirt": "#111114",
+   "pants": "#111114",
+   "shoes": "#111114",
+   "hair": "none",
+   "size": 1.9,
+   "outfit": "plain"
+  },
+  "ivy_sh": {
+   "skin": "#151518",
+   "shirt": "#151518",
+   "pants": "#151518",
+   "shoes": "#151518",
+   "hair": "ponytail",
+   "hair_color": "#151518",
+   "size": 0.65,
+   "outfit": "plain"
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "night"
+  },
+  "room": {
+   "prefab": "room",
+   "time": "indoor_dark",
+   "props": [
+    {
+     "type": "lamp",
+     "at": "bedside"
+    }
+   ]
+  },
+  "garage": {
+   "prefab": "room",
+   "time": "indoor_dark",
+   "props": [
+    {
+     "type": "light",
+     "at": "-3,-2",
+     "color": "#ffd27a"
+    }
+   ]
+  },
+  "morning": {
+   "prefab": "room",
+   "time": "indoor"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, on the longest night, if your lights go out, the dark takes whoever's *nearest*.",
+   "set": "street",
+   "cast": [
+    "dark@center idle glow",
+    "crowd:6@back scared yaw:3.14"
+   ],
+   "shot": "full:dark",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "So every house glows till sunrise. Every lamp. Every porch.",
+   "cast": [],
+   "shot": "wide"
+  },
+  {
+   "say": "I'm Arlo. My little sister Ivy is scared of the dark.",
+   "set": "room",
+   "cast": [
+    "arlo@bed_l smile",
+    "ivy@bed_r worried"
+   ],
+   "shot": "two:arlo,ivy"
+  },
+  {
+   "line": "Promise you'll stay awake?",
+   "who": "ivy",
+   "cast": [
+    "ivy@bed_r worried"
+   ],
+   "shot": "close:ivy"
+  },
+  {
+   "say": "I promised. Then, at two in the morning, the power *died*.",
+   "cast": [
+    "arlo@bed_l shocked",
+    "ivy@bed_r scared"
+   ],
+   "shot": "wide",
+   "fx": [
+    "dark"
+   ],
+   "sfx": "zap",
+   "music": "stop"
+  },
+  {
+   "say": "Every light on the street went black at once.",
+   "set": "street",
+   "cast": [
+    "crowd:6@back scared"
+   ],
+   "shot": "wide",
+   "fx": [
+    "dark"
+   ]
+  },
+  {
+   "say": "Then two eyes opened in the corner of our room.",
+   "set": "room",
+   "cast": [
+    "dark@back idle glow",
+    "arlo@left scared",
+    "ivy@right scared"
+   ],
+   "shot": "full:dark",
+   "sfx": "heartbeat",
+   "music": "down"
+  },
+  {
+   "say": "It leaned toward Ivy. She was *nearest*.",
+   "cast": [
+    "dark@-1,-5 grab glow",
+    "ivy@right cry"
+   ],
+   "shot": "close:ivy",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "say": "Then I remembered Grandpa's old bike in the garage.",
+   "set": "garage",
+   "cast": [
+    "grandpa@center smile"
+   ],
+   "shot": "medium:grandpa"
+  },
+  {
+   "line": "Pedal, and the light comes on. No wires needed.",
+   "who": "grandpa",
+   "cast": [
+    "grandpa@center point smile"
+   ],
+   "shot": "close:grandpa"
+  },
+  {
+   "say": "I dragged it in, flipped it upside down, and pedaled with my *hands*.",
+   "set": "room",
+   "cast": [
+    "arlo@front push determined",
+    "ivy@right scared"
+   ],
+   "shot": "low:arlo",
+   "fx": [
+    "glow"
+   ],
+   "music": "up"
+  },
+  {
+   "say": "The little light flickered. The eyes pulled back.",
+   "cast": [
+    "dark@back idle glow",
+    "arlo@front push determined"
+   ],
+   "shot": "back:arlo",
+   "fx": [
+    "glow"
+   ]
+  },
+  {
+   "say": "My arms burned. If I stopped, it came closer.",
+   "cast": [
+    "arlo@front push worried"
+   ],
+   "shot": "close:arlo",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "Then I heard it outside. *Clicking*. Every kid on our street was pedaling too.",
+   "set": "street",
+   "cast": [
+    "crowd:10@center push determined"
+   ],
+   "shot": "crowd",
+   "fx": [
+    "glow"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "The whole street glowed till the sun came up.",
+   "cast": [
+    "crowd:10@center cheer happy"
+   ],
+   "shot": "wide",
+   "fx": [
+    "sparkle"
+   ]
+  },
+  {
+   "say": "Ivy was still in her bed. I cried a little.",
+   "set": "morning",
+   "cast": [
+    "arlo@bed_l cry",
+    "ivy@bed_r happy"
+   ],
+   "shot": "two:arlo,ivy",
+   "music": "down"
+  },
+  {
+   "say": "Then she stood up in the sunlight.",
+   "cast": [
+    "ivy@center idle smile",
+    "arlo@left smile"
+   ],
+   "shot": "full:ivy"
+  },
+  {
+   "say": "And her shadow didn't stand up with her.",
+   "cast": [
+    "ivy@center idle smile",
+    "ivy_sh@2,-2 lie blank"
+   ],
+   "shot": "two:ivy,ivy_sh",
+   "music": "stop",
+   "hold": 0.6
+  }
+ ]
+}

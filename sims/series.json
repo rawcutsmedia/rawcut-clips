@@ -1,0 +1,327 @@
+{
+ "michigan-vs-ohio-state": {
+  "rounds": 1,
+  "wins": {
+   "Ohio State": 1
+  }
+ },
+ "ps-xbox-nintendo": {
+  "rounds": 1,
+  "wins": {
+   "Nintendo": 1
+  }
+ },
+ "usa-canada-mexico": {
+  "rounds": 1,
+  "wins": {
+   "Mexico": 1
+  }
+ },
+ "summer-vs-winter": {
+  "rounds": 1,
+  "wins": {
+   "Summer": 1
+  }
+ },
+ "nike-vs-adidas": {
+  "rounds": 1,
+  "wins": {
+   "Adidas": 1
+  }
+ },
+ "australia-vs-new-zealand": {
+  "rounds": 1,
+  "wins": {
+   "New Zealand": 1
+  }
+ },
+ "coke-vs-pepsi": {
+  "rounds": 1,
+  "wins": {
+   "Coke": 1
+  }
+ },
+ "fast-food-three": {
+  "rounds": 1,
+  "wins": {
+   "Wendy's": 1
+  }
+ },
+ "gta6-vs-gta5": {
+  "rounds": 2,
+  "wins": {
+   "GTA 6": 2
+  }
+ },
+ "alabama-vs-auburn": {
+  "rounds": 1,
+  "wins": {
+   "Auburn": 1
+  }
+ },
+ "pineapple-pizza": {
+  "rounds": 1,
+  "wins": {
+   "NO": 1
+  }
+ },
+ "cats-vs-dogs": {
+  "rounds": 1,
+  "wins": {
+   "Cats": 1
+  }
+ },
+ "christmas-vs-halloween": {
+  "rounds": 1,
+  "wins": {
+   "Christmas": 1
+  }
+ },
+ "iphone-vs-android": {
+  "rounds": 1,
+  "wins": {
+   "iPhone": 1
+  }
+ },
+ "fortnite-minecraft-roblox": {
+  "rounds": 1,
+  "wins": {
+   "Roblox": 1
+  }
+ },
+ "panthers-vs-buccaneers-2026-11-30": {
+  "rounds": 1,
+  "wins": {
+   "Buccaneers": 1
+  }
+ },
+ "real-vs-fake-tree": {
+  "rounds": 1,
+  "wins": {
+   "Real Tree": 1
+  }
+ },
+ "yankees-vs-red-sox": {
+  "rounds": 1,
+  "wins": {
+   "Yankees": 1
+  }
+ },
+ "man-utd-vs-man-city": {
+  "rounds": 1,
+  "wins": {
+   "Man United": 1
+  }
+ },
+ "pc-vs-console": {
+  "rounds": 1,
+  "wins": {
+   "PC": 1
+  }
+ },
+ "real-madrid-vs-barcelona": {
+  "rounds": 1,
+  "wins": {
+   "Real Madrid": 1
+  }
+ },
+ "country-race": {
+  "rounds": 1,
+  "wins": {
+   "France": 1
+  }
+ },
+ "nfl-race": {
+  "rounds": 1,
+  "wins": {
+   "Dolphins": 1
+  }
+ },
+ "video-game-race": {
+  "rounds": 1,
+  "wins": {
+   "Zelda": 1
+  }
+ },
+ "fast-food-race": {
+  "rounds": 1,
+  "wins": {
+   "Five Guys": 1
+  }
+ },
+ "nba-race": {
+  "rounds": 1,
+  "wins": {
+   "Knicks": 1
+  }
+ },
+ "hawks-vs-heat-2026-12-01": {
+  "rounds": 1,
+  "wins": {
+   "Hawks": 1
+  }
+ },
+ "knicks-vs-bulls-2026-12-01": {
+  "rounds": 1,
+  "wins": {
+   "Bulls": 1
+  }
+ },
+ "duke-vs-florida-2026-12-01": {
+  "rounds": 1,
+  "wins": {
+   "Duke": 1
+  }
+ },
+ "nuggets-vs-76ers-2026-12-02": {
+  "rounds": 1,
+  "wins": {
+   "Nuggets": 1
+  }
+ },
+ "kentucky-vs-virginia-2026-12-02": {
+  "rounds": 1,
+  "wins": {
+   "Kentucky": 1
+  }
+ },
+ "lakers-vs-pelicans-2026-12-02": {
+  "rounds": 1,
+  "wins": {
+   "Pelicans": 1
+  }
+ },
+ "knicks-vs-bucks-2026-12-02": {
+  "rounds": 1,
+  "wins": {
+   "Knicks": 1
+  }
+ },
+ "cavaliers-vs-bulls-2026-12-03": {
+  "rounds": 1,
+  "wins": {
+   "Cavaliers": 1
+  }
+ },
+ "chiefs-vs-rams-2026-12-03": {
+  "rounds": 1,
+  "wins": {
+   "Rams": 1
+  }
+ },
+ "2028-race": {
+  "rounds": 4,
+  "wins": {
+   "Trump Jr.": 1,
+   "AOC": 2,
+   "DeSantis": 1
+  }
+ },
+ "dems-vs-reps": {
+  "rounds": 3,
+  "wins": {
+   "Democrats": 2,
+   "Republicans": 1
+  }
+ },
+ "avengers-vs-dune": {
+  "rounds": 4,
+  "wins": {
+   "Dune": 3,
+   "Avengers": 1
+  }
+ },
+ "goty-2026": {
+  "rounds": 3,
+  "wins": {
+   "GTA VI": 1,
+   "Phantom Blade Zero": 1,
+   "Control Resonant": 1
+  }
+ },
+ "ai-race": {
+  "rounds": 3,
+  "wins": {
+   "Meta AI": 1,
+   "ChatGPT": 2
+  }
+ },
+ "wizards-vs-heat-2026-12-03": {
+  "rounds": 1,
+  "wins": {
+   "Heat": 1
+  }
+ },
+ "texas-tech-vs-utah-2026-12-04": {
+  "rounds": 1,
+  "wins": {
+   "Texas Tech": 1
+  }
+ },
+ "wake-forest-vs-miami-2026-12-05": {
+  "rounds": 1,
+  "wins": {
+   "Wake Forest": 1
+  }
+ },
+ "texas-vs-georgia-2026-12-05": {
+  "rounds": 1,
+  "wins": {
+   "Texas": 1
+  }
+ },
+ "ucla-vs-indiana-2026-12-05": {
+  "rounds": 1,
+  "wins": {
+   "Indiana": 1
+  }
+ },
+ "san-diego-state-vs-boise-state-2026-12-04": {
+  "rounds": 1,
+  "wins": {
+   "Boise State": 1
+  }
+ },
+ "packers-vs-saints-2026-12-06": {
+  "rounds": 1,
+  "wins": {
+   "Saints": 1
+  }
+ },
+ "eagles-vs-cardinals-2026-12-06": {
+  "rounds": 1,
+  "wins": {
+   "Eagles": 1
+  }
+ },
+ "bills-vs-patriots-2026-12-06": {
+  "rounds": 1,
+  "wins": {
+   "Patriots": 1
+  }
+ },
+ "texans-vs-steelers-2026-12-06": {
+  "rounds": 1,
+  "wins": {
+   "Texans": 1
+  }
+ },
+ "cowboys-vs-seahawks-2026-12-07": {
+  "rounds": 1,
+  "wins": {
+   "Seahawks": 1
+  }
+ },
+ "49ers-vs-giants-2026-12-06": {
+  "rounds": 1,
+  "wins": {
+   "49ers": 1
+  }
+ },
+ "houston-vs-alabama-2026-12-08": {
+  "rounds": 1,
+  "wins": {
+   "Houston": 1
+  }
+ }
+}

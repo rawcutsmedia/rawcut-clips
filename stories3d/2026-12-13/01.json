@@ -1,0 +1,164 @@
+{
+ "title": "Everybody wraps presents terribly. Except me",
+ "format": "huss",
+ "headline": "Everybody wraps presents terribly. Except me",
+ "premise": "The whole town wraps presents terribly, Dad uses a whole roll of tape and Grandma wraps the dog; one kid trains at wrapping and opens a ten-dollar wrapping shop, but Grandma still wraps the dog.",
+ "theme": "present-wrapping",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Would you trust Grandma to wrap your gift? 🎁",
+ "cast": {
+  "leo": {
+   "skin": "#c68642",
+   "shirt": "#c0392b",
+   "pants": "#1d1d22",
+   "hair": "spiky",
+   "hair_color": "#1a1a1a",
+   "size": 0.82,
+   "outfit": "hoodie"
+  },
+  "dad": {
+   "skin": "#c68642",
+   "shirt": "#27ae60",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "outfit": "sweater",
+   "extra": [
+    "glasses"
+   ]
+  },
+  "grandma": {
+   "skin": "#f1c27d",
+   "shirt": "#8e44ad",
+   "pants": "#34495e",
+   "hair": "bun",
+   "hair_color": "#dcdcdc",
+   "outfit": "sweater",
+   "extra": [
+    "glasses"
+   ]
+  }
+ },
+ "sets": {
+  "street": {
+   "prefab": "street",
+   "time": "day",
+   "props": []
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor",
+   "props": [
+    {
+     "type": "crate",
+     "at": "center",
+     "color": "#c0392b",
+     "size": 0.7
+    },
+    {
+     "type": "tree",
+     "at": "left",
+     "size": 0.8
+    }
+   ]
+  },
+  "shop": {
+   "prefab": "store",
+   "time": "indoor",
+   "sign": "WRAP"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody wraps presents *terribly*.",
+   "set": "street",
+   "cast": [
+    "crowd:8@back hold:candy confused"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "say": "My dad. One present. A whole roll of tape.",
+   "set": "home",
+   "cast": [
+    "dad@right facepalm worried"
+   ],
+   "shot": "medium:dad",
+   "sfx": "crunch"
+  },
+  {
+   "say": "Grandma wraps the *dog*.",
+   "cast": [
+    "grandma@front grin hold:flower"
+   ],
+   "shot": "close:grandma",
+   "sfx": "pop"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "cast": [
+    "leo@front determined"
+   ],
+   "shot": "close:leo",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "leo@front push determined"
+   ],
+   "shot": "low:leo",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "leo@front type determined"
+   ],
+   "shot": "medium:leo"
+  },
+  {
+   "say": "Perfect corners. Zero tape showing.",
+   "cast": [
+    "leo@front grin hold:letter"
+   ],
+   "shot": "close:leo",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": "ding"
+  },
+  {
+   "say": "Now I run the only wrapping shop in town.",
+   "set": "shop",
+   "cast": [
+    "leo@front smirk",
+    "crowd:8@back happy"
+   ],
+   "shot": "medium:leo",
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "Ten dollars a *box*.",
+   "cast": [
+    "leo@front hold:money grin"
+   ],
+   "shot": "close:leo",
+   "fx": [
+    "money"
+   ],
+   "sfx": "cash"
+  },
+  {
+   "say": "Grandma still wraps the dog.",
+   "set": "home",
+   "cast": [
+    "grandma@front laugh"
+   ],
+   "shot": "medium:grandma",
+   "music": "stop",
+   "hold": 0.5
+  }
+ ]
+}

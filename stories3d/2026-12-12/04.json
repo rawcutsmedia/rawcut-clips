@@ -1,0 +1,230 @@
+{
+ "title": "The saddest person controls the weather (Part 2)",
+ "format": "part",
+ "series": "weather",
+ "part": 2,
+ "part1_posted": "2026-12-07 https://tiktok.com/@mediarawcut/video/7716615788123245838",
+ "headline": "The saddest person controls the weather",
+ "premise": "Part 2: a gray cloud grows over old Mr. Hollis, who stares at the sea every day; Milo spots a carved boat in his window with the same name as Dad's boat and learns Hollis is Dad's father, his grandpa, sad alone for three years. Milo brings him to Mom's porch so they're sad together, and the cloud clears. Then a boat horn sounds out at sea.",
+ "theme": "weather-mood",
+ "mood": "sad",
+ "topic_tag": "#emotional",
+ "caption": "Part 2: Why is it only raining on his house?",
+ "cast": {
+  "milo": {
+   "skin": "#f1c27d",
+   "shirt": "#f2b134",
+   "pants": "#1f3a60",
+   "hair": "spiky",
+   "hair_color": "#4a2f1d",
+   "size": 0.85,
+   "sleeves": true
+  },
+  "mom": {
+   "skin": "#f1c27d",
+   "shirt": "#8e44ad",
+   "pants": "#2c2c38",
+   "hair": "long",
+   "hair_color": "#2b1b10",
+   "voice": "af_heart"
+  },
+  "hollis": {
+   "skin": "#f6d1b0",
+   "shirt": "#5d4037",
+   "pants": "#34495e",
+   "hat": "beanie",
+   "hat_color": "#7f8c8d",
+   "extra": [
+    "beard"
+   ],
+   "hair_color": "#d0d0d0",
+   "sleeves": true,
+   "voice": "bm_george",
+   "speed": 0.9
+  }
+ },
+ "sets": {
+  "gray": {
+   "prefab": "street",
+   "time": "storm",
+   "props": [
+    {
+     "type": "house",
+     "at": "far"
+    }
+   ]
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor",
+   "props": [
+    {
+     "type": "boat",
+     "at": "tv",
+     "size": 0.35
+    }
+   ]
+  },
+  "street": {
+   "prefab": "street",
+   "time": "golden"
+  },
+  "beach": {
+   "prefab": "beach",
+   "time": "golden"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, the weather copies the saddest person. And now it's raining on *one* house.",
+   "set": "gray",
+   "cast": [
+    "hollis@center sad"
+   ],
+   "shot": "medium:hollis",
+   "fx": [
+    "rain"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Old Mr. Hollis. He stares at the sea every single day.",
+   "set": "beach",
+   "cast": [
+    "hollis@shore sad yaw:3.14"
+   ],
+   "shot": "wide",
+   "music": "down"
+  },
+  {
+   "say": "I'm Milo. I fixed my mom's sadness. I could fix his.",
+   "set": "street",
+   "cast": [
+    "milo@center determined"
+   ],
+   "shot": "close:milo"
+  },
+  {
+   "say": "So I knocked on his door with pancakes.",
+   "cast": [
+    "milo@door hold:cup smile"
+   ],
+   "shot": "medium:milo",
+   "sfx": "knock"
+  },
+  {
+   "say": "In his window was a tiny wooden boat. Its name was painted on the side.",
+   "set": "home",
+   "cast": [
+    "milo@center shocked look:tv"
+   ],
+   "shot": [
+    "close:milo",
+    "at:tv,1"
+   ],
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "*Milo*. The same name as my dad's boat.",
+   "cast": [
+    "milo@center shocked"
+   ],
+   "shot": "extreme:milo",
+   "music": "stop"
+  },
+  {
+   "line": "I carved it for my son. Before he sailed.",
+   "who": "hollis",
+   "cast": [
+    "hollis@center sad"
+   ],
+   "shot": "close:hollis"
+  },
+  {
+   "say": "My dad was his son. Mr. Hollis is my *grandpa*.",
+   "cast": [
+    "milo@-2,1 cry",
+    "hollis@2,1 sad"
+   ],
+   "shot": "two:milo,hollis",
+   "music": "down"
+  },
+  {
+   "say": "For three years, he's been sad alone. And Mom never knew.",
+   "set": "gray",
+   "cast": [
+    "hollis@center cry"
+   ],
+   "shot": "high:hollis",
+   "fx": [
+    "rain"
+   ]
+  },
+  {
+   "say": "The rain isn't about being sad. It's about being sad *alone*.",
+   "set": "street",
+   "cast": [
+    "milo@center determined"
+   ],
+   "shot": "close:milo"
+  },
+  {
+   "say": "So I brought him home. To our porch.",
+   "cast": [
+    "milo@left walk>center determined",
+    "hollis@right walk>center sad"
+   ],
+   "shot": "wide"
+  },
+  {
+   "line": "You have his eyes. Come sit with us.",
+   "who": "mom",
+   "cast": [
+    "mom@center smile cry"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "We sat together. We cried together. And the gray cloud broke apart.",
+   "cast": [
+    "mom@-3,1 cry",
+    "hollis@0,1 cry",
+    "milo@3,1 smile"
+   ],
+   "shot": [
+    "two:mom,hollis",
+    "medium:milo"
+   ],
+   "fx": [
+    "sparkle"
+   ],
+   "music": "up"
+  },
+  {
+   "say": "Grandpa smiled for the first time in three years.",
+   "cast": [
+    "hollis@center smile"
+   ],
+   "shot": "close:hollis"
+  },
+  {
+   "say": "Then, far out on the sea, a boat horn sounded.",
+   "set": "beach",
+   "cast": [
+    "milo@shore shocked yaw:3.14"
+   ],
+   "shot": "wide",
+   "sfx": "boom",
+   "music": "stop"
+  },
+  {
+   "say": "Three short blasts. Just like Dad always *promised*.",
+   "cast": [
+    "milo@shore shocked"
+   ],
+   "shot": "close:milo",
+   "music": "stop",
+   "hold": 0.7
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "title": "How it really runs: why watch time beats likes",
+ "style": "howitruns",
+ "format": "explainer",
+ "series": "How it really runs",
+ "kicker": "HOW IT REALLY RUNS",
+ "word": "Watch time",
+ "theme": "watch-time-over-likes",
+ "mood": "wholesome",
+ "caption": "Likes don't decide who sees your video. Finishing it does.",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "phones",
+   "kind": "phones",
+   "at": 0.1
+  },
+  {
+   "id": "clock",
+   "kind": "clock",
+   "at": 0.24
+  },
+  {
+   "id": "chart",
+   "kind": "chart",
+   "at": 0.4
+  },
+  {
+   "id": "script",
+   "kind": "script",
+   "at": 0.6
+  },
+  {
+   "id": "render",
+   "kind": "renderer",
+   "at": 0.72
+  },
+  {
+   "id": "sched",
+   "kind": "scheduler",
+   "at": 0.85
+  }
+ ],
+ "beats": [
+  {
+   "say": "Likes don't decide who sees your video. *Finishing* it does.",
+   "at": 0.0,
+   "cam": "front"
+  },
+  {
+   "say": "Let's follow one video into the *feed*.",
+   "at": 0.03,
+   "cam": "behind"
+  },
+  {
+   "say": "First, the app shows it to a small *test* crowd.",
+   "at": 0.09,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "TEST CROWD",
+     "on": "phones:1"
+    }
+   ]
+  },
+  {
+   "say": "It isn't counting likes. It's counting *seconds*.",
+   "at": 0.22,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "SECONDS WATCHED",
+     "on": "clock"
+    }
+   ]
+  },
+  {
+   "say": "If people swipe away early, the video *stalls*.",
+   "at": 0.3,
+   "cam": "behind"
+  },
+  {
+   "say": "Our two-minute stories were watched about *15 percent* on average.",
+   "at": 0.39,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "WATCHED %",
+     "on": "chart"
+    }
+   ],
+   "badge": {
+    "text": "2-MIN STORIES · 15% WATCHED",
+    "color": "blue"
+   },
+   "fact": "insights.md, Block stories (Dec 16, 2026), from scripts/ledger.py learn --kind blockstory by_feature.seconds: 91-120s, 12 posts, watched_pct 15."
+  },
+  {
+   "say": "Our twenty-second shorts? About *41 percent*.",
+   "at": 0.44,
+   "cam": "station",
+   "badge": {
+    "text": "20-SEC SHORTS · 41% WATCHED",
+    "color": "yellow"
+   },
+   "fact": "insights.md, Block stories (Dec 16, 2026), from scripts/ledger.py learn --kind blockstory by_feature.seconds: 16-25s, 17 posts, watched_pct 41."
+  },
+  {
+   "say": "So what? A tight video gets *finished*, and that's the signal.",
+   "at": 0.52,
+   "cam": "high"
+  },
+  {
+   "say": "The machine noticed, and now it writes *shorter*.",
+   "at": 0.59,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "NEXT SCRIPT",
+     "on": "script"
+    }
+   ],
+   "fact": "insights.md Block stories rules (Dec 16, 2026): keep huss at 15-25 s; no 90 s+ stories."
+  },
+  {
+   "say": "Every new video is cut to *hold* people to the end.",
+   "at": 0.71,
+   "cam": "behind",
+   "labels": [
+    {
+     "text": "TIGHTER CUT",
+     "on": "render"
+    }
+   ]
+  },
+  {
+   "say": "Then it posts them for me, every *day*.",
+   "at": 0.84,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "EVERY DAY",
+     "on": "sched"
+    }
+   ]
+  },
+  {
+   "say": "And I include the entire *skill files*, ready to copy and paste into Claude.",
+   "cam": "high",
+   "fact": "campaigns.json course-autopost true_claims: the course includes the entire skill files, ready to copy and paste into Claude.",
+   "at": 0.93
+  },
+  {
+   "say": "Make them watch to the end. That's the *machine*. The full setup is in the course.",
+   "at": 0.99,
+   "cam": "wide"
+  }
+ ]
+}

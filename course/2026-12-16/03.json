@@ -1,0 +1,168 @@
+{
+ "title": "How it really runs: why the AI label stays on",
+ "style": "howitruns",
+ "format": "explainer",
+ "series": "How it really runs",
+ "kicker": "HOW IT REALLY RUNS",
+ "word": "Labeled",
+ "theme": "ai-label-on",
+ "mood": "wholesome",
+ "caption": "Every video I post says it's made with AI. On purpose.",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "voice",
+   "kind": "voice",
+   "at": 0.1
+  },
+  {
+   "id": "render",
+   "kind": "renderer",
+   "at": 0.24
+  },
+  {
+   "id": "lock",
+   "kind": "lock",
+   "at": 0.4
+  },
+  {
+   "id": "phones",
+   "kind": "phones",
+   "at": 0.58
+  },
+  {
+   "id": "sched",
+   "kind": "scheduler",
+   "at": 0.76
+  }
+ ],
+ "beats": [
+  {
+   "say": "Every video I post says *made with AI*. On purpose.",
+   "at": 0.0,
+   "cam": "front",
+   "fact": "CLAUDE.md: isAiGenerated true on every block story and every course reel."
+  },
+  {
+   "say": "Here's why the label stays *on*.",
+   "at": 0.03,
+   "cam": "behind"
+  },
+  {
+   "say": "The narrator you hear is an AI *voice*.",
+   "at": 0.09,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "AI VOICE",
+     "on": "voice"
+    }
+   ]
+  },
+  {
+   "say": "The story is written by AI, and the scenes are *animated* for it.",
+   "at": 0.22,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "AI STORY",
+     "on": "render"
+    }
+   ]
+  },
+  {
+   "say": "So before anything posts, the AI label is switched *on*.",
+   "at": 0.38,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "AI LABEL: ON",
+     "on": "lock"
+    }
+   ],
+   "fact": "CLAUDE.md Morning job step 10: metadata isAiGenerated = true for block stories and every course reel."
+  },
+  {
+   "say": "Every platform. Every post. No *exceptions*.",
+   "at": 0.48,
+   "cam": "behind"
+  },
+  {
+   "say": "So what? Viewers know exactly what they're *watching*.",
+   "at": 0.52,
+   "cam": "high"
+  },
+  {
+   "say": "And the account never has anything to *hide*.",
+   "at": 0.56,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "ON THE RECORD",
+     "on": "phones:1"
+    }
+   ]
+  },
+  {
+   "say": "It's one of the account-safety *rules* the machine follows daily.",
+   "at": 0.74,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "SAFETY RULES",
+     "on": "sched"
+    }
+   ],
+   "fact": "campaigns.json product.covers: troubleshooting and account-safety rules; CLAUDE.md labels every AI post."
+  },
+  {
+   "say": "You set the rules once. It keeps them every *day*.",
+   "at": 0.82,
+   "cam": "behind"
+  },
+  {
+   "say": "And I include the entire *skill files*, ready to copy and paste into Claude.",
+   "cam": "high",
+   "fact": "campaigns.json course-autopost true_claims: the course includes the entire skill files, ready to copy and paste into Claude.",
+   "at": 0.92
+  },
+  {
+   "say": "Label it, post it, sleep. That's the *machine*. The full setup is in the course.",
+   "at": 0.99,
+   "cam": "wide"
+  }
+ ]
+}

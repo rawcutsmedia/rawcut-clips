@@ -1,0 +1,35 @@
+{
+ "title": "Everybody burns the cookies. Except me",
+ "format": "huss",
+ "headline": "Everybody burns the cookies. Except me",
+ "premise": "The whole town burns its holiday cookies, Dad sets off the smoke alarm before the oven is on and Grandma's cookies are the town hockey pucks; one kid trains at baking and makes one perfect batch, and now the fire chief waits outside his kitchen with the hose.",
+ "theme": "burnt-cookies",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Not one burnt cookie this year 🍪",
+ "cast": {
+  "otis": {"skin": "#f1c27d", "shirt": "#c0392b", "pants": "#1d1d22", "hair": "swoop", "hair_color": "#6b4226", "size": 0.8, "outfit": "hoodie", "accent": "#ffffff", "hat": "chef", "hat_color": "#ffffff"},
+  "dad": {"skin": "#f1c27d", "shirt": "#27ae60", "pants": "#2c3e50", "hair": "short", "hair_color": "#6b4226", "outfit": "sweater", "sleeves": true},
+  "grandma": {"skin": "#f1c27d", "shirt": "#8e44ad", "pants": "#4a4a4a", "hair": "bun", "hair_color": "#d0d0d0", "outfit": "sweater", "sleeves": true, "extra": ["glasses"]},
+  "chief": {"skin": "#8d5524", "shirt": "#2c3e50", "pants": "#2c3e50", "hair": "short", "hair_color": "#1a1a1a", "hat": "cap", "hat_color": "#c0392b", "outfit": "uniform", "accent": "#f1c40f"}
+ },
+ "sets": {
+  "home": {"prefab": "living_room", "time": "indoor", "props": [{"type": "table", "at": "0,-2"}]},
+  "rink": {"prefab": "snow", "time": "day"},
+  "square": {"prefab": "town_square", "time": "golden", "props": [{"type": "sign", "at": "0,-4", "text": "FIRE STATION"}]},
+  "street": {"prefab": "street", "time": "golden"}
+ },
+ "beats": [
+  {"say": "In this town, everybody burns the *cookies*.", "set": "square", "cast": ["crowd:12@center shocked"], "shot": "crowd", "fx": ["smoke"], "sfx": "alarm"},
+  {"say": "My dad sets off the smoke alarm. Before the oven's *on*.", "set": "home", "cast": ["dad@-3,2 shocked hold:cup"], "shot": "medium:dad", "fx": ["smoke"], "sfx": "alarm"},
+  {"say": "Grandma's cookies are the town's hockey *pucks*.", "set": "rink", "cast": ["grandma@center smile", "crowd:8@back cheer happy"], "shot": "full:grandma", "sfx": "thud"},
+  {"say": "The fire chief burned his. At the fire *station*.", "set": "square", "cast": ["chief@front facepalm sad"], "shot": "medium:chief", "fx": ["smoke"], "sfx": "boom"},
+  {"say": "Everybody. Except me.", "set": "home", "cast": ["otis@front determined"], "shot": "close:otis", "music": "stop"},
+  {"say": "Huss. Huss. Huss.", "cast": ["otis@front push determined"], "shot": "full:otis", "music": "up"},
+  {"say": "Huss. Huss. Huss.", "cast": ["otis@front jump determined"], "shot": "low:otis"},
+  {"say": "Three weeks. One perfect *cookie*.", "cast": ["otis@front cheer grin hold:candy"], "shot": "close:otis", "fx": ["sparkle"], "sfx": "ding"},
+  {"say": "The whole town lined up to taste it.", "set": "street", "cast": ["otis@front grin", "crowd:10@back happy"], "shot": "wide", "sfx": "cheer_crowd"},
+  {"say": "Now the fire chief waits outside my kitchen.", "cast": ["chief@front idle neutral", "otis@-5,-2 wave smile"], "shot": "full:chief"},
+  {"say": "With the *hose*.", "cast": ["chief@front salute smirk"], "shot": "close:chief", "music": "stop", "hold": 0.5}
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "run_at": "2026-12-16T08:28:52+00:00",
+ "need": 4,
+ "made": 4,
+ "course_need": 3,
+ "course_made": 3,
+ "step_failed": null,
+ "error": null,
+ "note": "Course mix: 3 How it really runs episodes (watch time, one niche, AI label) so the queue alternates explainer/promo with the queued sleep and reveal reels. Scarecrows Part 1 first rendered at 39.3 s (under 40); two beats added and re-rendered."
+}

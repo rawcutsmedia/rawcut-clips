@@ -1,0 +1,172 @@
+{
+ "title": "How it really runs: why one niche per account",
+ "style": "howitruns",
+ "format": "explainer",
+ "series": "How it really runs",
+ "kicker": "HOW IT REALLY RUNS",
+ "word": "One niche",
+ "theme": "one-niche-per-account",
+ "mood": "wholesome",
+ "caption": "My account posts one kind of video. On purpose.",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "folder",
+   "kind": "folder",
+   "at": 0.1
+  },
+  {
+   "id": "phones",
+   "kind": "phones",
+   "at": 0.24
+  },
+  {
+   "id": "chart",
+   "kind": "chart",
+   "at": 0.38
+  },
+  {
+   "id": "lock",
+   "kind": "lock",
+   "at": 0.58
+  },
+  {
+   "id": "laptop",
+   "kind": "laptop",
+   "at": 0.76
+  }
+ ],
+ "beats": [
+  {
+   "say": "My account posts one kind of video. On *purpose*.",
+   "at": 0.0,
+   "cam": "front"
+  },
+  {
+   "say": "Here's why one niche *wins*.",
+   "at": 0.03,
+   "cam": "behind"
+  },
+  {
+   "say": "Every video waiting to post is the same *kind* of story.",
+   "at": 0.09,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "SAME STYLE",
+     "on": "folder"
+    }
+   ],
+   "fact": "Only block-stories is active on @mediarawcut since Dec 6, 2026 (CLAUDE.md, campaigns.json)."
+  },
+  {
+   "say": "The app learns who likes that kind, and finds *more* of them.",
+   "at": 0.22,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "RIGHT VIEWERS",
+     "on": "phones:1"
+    }
+   ]
+  },
+  {
+   "say": "Post cooking, cars and cats, and it can't tell who you're *for*.",
+   "at": 0.3,
+   "cam": "behind"
+  },
+  {
+   "say": "One niche also means every post tests the *same* thing.",
+   "at": 0.37,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "CLEAN RESULTS",
+     "on": "chart"
+    }
+   ]
+  },
+  {
+   "say": "So the machine learns what works much *faster*.",
+   "at": 0.44,
+   "cam": "station"
+  },
+  {
+   "say": "So what? One account. One *promise* to the viewer.",
+   "at": 0.5,
+   "cam": "high"
+  },
+  {
+   "say": "That's why this course has its own *account*.",
+   "at": 0.57,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "OWN ACCOUNT",
+     "on": "lock"
+    }
+   ],
+   "fact": "CLAUDE.md: instagram_course (autopostmachine.ai) belongs to course-autopost alone; Rawcut videos never go there."
+  },
+  {
+   "say": "Stories never post here. Course videos never post *there*.",
+   "at": 0.64,
+   "cam": "behind"
+  },
+  {
+   "say": "Want a second niche? Give it a second *account*.",
+   "at": 0.75,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "NEW NICHE",
+     "on": "laptop"
+    }
+   ]
+  },
+  {
+   "say": "And I include the entire *skill files*, ready to copy and paste into Claude.",
+   "cam": "high",
+   "fact": "campaigns.json course-autopost true_claims: the course includes the entire skill files, ready to copy and paste into Claude.",
+   "at": 0.9
+  },
+  {
+   "say": "Pick one lane. That's the *machine*. The full setup is in the course.",
+   "at": 0.99,
+   "cam": "wide"
+  }
+ ]
+}

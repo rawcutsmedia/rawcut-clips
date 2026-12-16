@@ -1,0 +1,32 @@
+{
+ "title": "How it really runs: how the machine picks the next video",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "howitruns",
+ "look": "info",
+ "format": "explainer",
+ "series": "How it really runs",
+ "spec": "course/2026-12-15/02.json",
+ "hook": "My next video is planned by my last video's numbers.",
+ "theme": "learning-loop",
+ "caption_hint": "My videos get rewritten by their own numbers.",
+ "duration": 42.01,
+ "words": 123,
+ "voice": "kokoro:af_heart",
+ "transcript": "My next video is planned by my last video's numbers. Here's how the learning loop works. Every post goes out, and every post gets measured. Each night, the views, likes and watch time come back. They land in one log, next to what each video tried. It waits for enough data. No guessing from one lucky post. Then it writes the lessons down in plain words. On our account, viewers watched more than twice as much of the short trend videos. So what? The next morning, the factory reads those rules first. More of what works. Less of what doesn't. The course gives you the entire skill files, ready to paste into Claude. That's the loop. It gets a little sharper every night.",
+ "facts": [
+  "CLAUDE.md factory step B2: read insights.md (what gets views) before writing; it overrides the writing prompt when it has data.",
+  "The evening job reads Buffer's metrics for every post sent in the last 7 days (CLAUDE.md, Evening job step 4).",
+  "CLAUDE.md Evening job step 4 stores every metric Buffer returns (views, likes, comments, shares) with ledger.py update.",
+  "Morning job step 11 records features per block story (format, mood, seconds, post_time and more) in log/posts.jsonl.",
+  "scripts/ledger.py learn reports enough_data at 8+ posts at least a day old (CLAUDE.md, Evening job step 6).",
+  "The evening job rewrites the matching section of insights.md (12 lines or fewer) with rules for the factory (CLAUDE.md, Evening job step 6).",
+  "insights.md Block stories (Dec 15, 2026): huss 41% watched (15 posts) vs short 18% (7 posts). 41/18 = 2.3x the share of each video watched.",
+  "CLAUDE.md factory step B2 'Learn first': insights.md is read before any story is written.",
+  "CLAUDE.md B2: if insights show one format clearly winning, shift up to two thirds of the run to it.",
+  "The user: the course includes the entire skill files, ready to copy and paste into Claude (campaigns.json true_claims)."
+ ],
+ "ai_generated": true,
+ "render_minutes": 1.4,
+ "endcard": true
+}

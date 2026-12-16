@@ -1,0 +1,224 @@
+{
+ "title": "Never let the scarecrows face your house (Part 2)",
+ "format": "part",
+ "series": "scarecrows",
+ "part": 2,
+ "headline": "In this town, the scarecrows choose who goes",
+ "premise": "Part 2: Cal beats Dad's scarecrow to the porch, but it turns its back to the house and pushes every other scarecrow away, just like Dad guarding the porch in storms. Cal realizes the scarecrows only take someone inside, so he brings Mom and Rosie out to the porch until sunrise. Rosie hugs the scarecrow and it hugs back. Sting: in the morning it's gone, Dad's orange hat is on the porch, and the door is locked from the inside.",
+ "theme": "scarecrow-field",
+ "mood": "horror",
+ "topic_tag": "#scarystories",
+ "caption": "Part 2: Dad's scarecrow reached our door",
+ "cast": {
+  "cal": {
+   "skin": "#e0ac69",
+   "shirt": "#2e86de",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#8b5a2b",
+   "size": 0.8,
+   "outfit": "jacket",
+   "accent": "#f1c40f",
+   "sleeves": true
+  },
+  "rosie": {
+   "skin": "#e0ac69",
+   "shirt": "#e84393",
+   "pants": "#2c3e50",
+   "hair": "long",
+   "hair_color": "#8b5a2b",
+   "size": 0.65,
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_sky"
+  },
+  "mom": {
+   "skin": "#e0ac69",
+   "shirt": "#16a085",
+   "pants": "#34495e",
+   "hair": "bun",
+   "hair_color": "#8b5a2b",
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_heart"
+  },
+  "scare": {
+   "skin": "#d9b26a",
+   "shirt": "#7a5a2e",
+   "pants": "#5b4a2e",
+   "shoes": "#5b4a2e",
+   "hair": "none",
+   "hat": "top_hat",
+   "hat_color": "#4a3a22",
+   "outfit": "plain",
+   "sleeves": true,
+   "size": 1.3
+  },
+  "scare_dad": {
+   "skin": "#d9b26a",
+   "shirt": "#8e5a2b",
+   "pants": "#5b4a2e",
+   "shoes": "#5b4a2e",
+   "hair": "none",
+   "hat": "cap",
+   "hat_color": "#e67e22",
+   "outfit": "jacket",
+   "sleeves": true,
+   "size": 1.3
+  }
+ },
+ "sets": {
+  "porch": {
+   "prefab": "street",
+   "time": "night"
+  },
+  "field": {
+   "prefab": "farm",
+   "time": "night"
+  },
+  "dawn": {
+   "prefab": "street",
+   "time": "golden"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, if the scarecrows face your house, someone inside is gone by morning. And Dad's was walking to our *door*.",
+   "set": "porch",
+   "cast": [
+    "scare_dad@front walk>door blank",
+    "cal@-4,2 scared hold:flashlight"
+   ],
+   "shot": "low:scare_dad",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "I beat it to the porch and held up my flashlight.",
+   "cast": [
+    "cal@door determined hold:flashlight"
+   ],
+   "shot": "full:cal",
+   "music": "stop"
+  },
+  {
+   "say": "It stopped at the steps. Then it turned *around*.",
+   "cast": [
+    "scare_dad@front idle blank yaw:3.14",
+    "cal@door scared hold:flashlight"
+   ],
+   "shot": "over:cal,scare_dad",
+   "sfx": "whoosh"
+  },
+  {
+   "say": "Its back to our house. Facing the field.",
+   "cast": [
+    "scare_dad@front idle blank yaw:3.14"
+   ],
+   "shot": "back:scare_dad"
+  },
+  {
+   "say": "Every scarecrow that came toward us, it pushed *back*.",
+   "set": "field",
+   "cast": [
+    "scare_dad@front push blank",
+    "crowd:5@back as:scare idle blank"
+   ],
+   "shot": "wide",
+   "sfx": "thud",
+   "fx": [
+    "shake"
+   ],
+   "music": "up"
+  },
+  {
+   "say": "Just like Dad, standing guard on the porch in a storm.",
+   "cast": [
+    "scare_dad@front salute blank"
+   ],
+   "shot": "low:scare_dad"
+  },
+  {
+   "say": "But there were too many. They kept coming.",
+   "cast": [
+    "crowd:8@center as:scare walk>front blank"
+   ],
+   "shot": "crowd",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "Then I remembered the rule. Someone *inside* is gone by morning.",
+   "set": "porch",
+   "cast": [
+    "cal@front think determined"
+   ],
+   "shot": "close:cal",
+   "music": "stop"
+  },
+  {
+   "say": "So nobody stayed inside.",
+   "cast": [
+    "cal@front point determined"
+   ],
+   "shot": "close:cal"
+  },
+  {
+   "say": "I woke up Mom and Rosie, and we sat on the porch till sunrise.",
+   "cast": [
+    "mom@-4,1 sit worried",
+    "rosie@0,1 sit scared",
+    "cal@4,1 sit determined"
+   ],
+   "shot": "wide",
+   "music": "down"
+  },
+  {
+   "line": "Is that Daddy's hat?",
+   "who": "rosie",
+   "cast": [
+    "rosie@0,1 sit surprised"
+   ],
+   "shot": "close:rosie"
+  },
+  {
+   "say": "When the sun came up, the field went still. Rosie hugged the scarecrow.",
+   "set": "dawn",
+   "cast": [
+    "scare_dad@-2,0 idle blank",
+    "rosie@2,0 grab happy"
+   ],
+   "shot": "two:scare_dad,rosie",
+   "fx": [
+    "sparkle"
+   ]
+  },
+  {
+   "say": "It hugged her back.",
+   "cast": [
+    "scare_dad@-2,0 grab blank",
+    "rosie@2,0 cry happy"
+   ],
+   "shot": "two:scare_dad,rosie",
+   "music": "stop",
+   "hold": 0.4
+  },
+  {
+   "say": "In the morning, it was gone. Dad's orange hat sat on the porch.",
+   "cast": [
+    "cal@front sad",
+    "mom@-5,-1 sad"
+   ],
+   "shot": "medium:cal",
+   "music": "down"
+  },
+  {
+   "say": "And our front door was locked. From the *inside*.",
+   "cast": [
+    "cal@door shocked"
+   ],
+   "shot": "close:cal",
+   "sfx": "knock",
+   "music": "stop",
+   "hold": 0.6
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+{
+ "title": "Never let the scarecrows face your house",
+ "format": "part",
+ "series": "scarecrows",
+ "part": 1,
+ "headline": "In this town, the scarecrows choose who goes",
+ "premise": "If the field's scarecrows turn to face your house, someone inside is gone by morning; they took Cal's dad last fall, and a new scarecrow wears Dad's orange hat. Tonight they all turn toward Cal's house where his sister Rosie sleeps; Cal turns them back but they keep turning. Ends as Dad's scarecrow walks toward the house.",
+ "theme": "scarecrow-field",
+ "mood": "horror",
+ "topic_tag": "#scarystories",
+ "caption": "They all turned toward our house 🌾",
+ "cast": {
+  "cal": {
+   "skin": "#e0ac69",
+   "shirt": "#2e86de",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#8b5a2b",
+   "size": 0.8,
+   "outfit": "jacket",
+   "accent": "#f1c40f",
+   "sleeves": true
+  },
+  "rosie": {
+   "skin": "#e0ac69",
+   "shirt": "#e84393",
+   "pants": "#2c3e50",
+   "hair": "long",
+   "hair_color": "#8b5a2b",
+   "size": 0.65,
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_sky"
+  },
+  "mom": {
+   "skin": "#e0ac69",
+   "shirt": "#16a085",
+   "pants": "#34495e",
+   "hair": "bun",
+   "hair_color": "#8b5a2b",
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_heart"
+  },
+  "dad": {
+   "skin": "#e0ac69",
+   "shirt": "#8e5a2b",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#8b5a2b",
+   "outfit": "jacket",
+   "sleeves": true,
+   "hat": "cap",
+   "hat_color": "#e67e22",
+   "extra": [
+    "beard"
+   ]
+  },
+  "scare": {
+   "skin": "#d9b26a",
+   "shirt": "#7a5a2e",
+   "pants": "#5b4a2e",
+   "shoes": "#5b4a2e",
+   "hair": "none",
+   "hat": "top_hat",
+   "hat_color": "#4a3a22",
+   "outfit": "plain",
+   "sleeves": true,
+   "size": 1.3
+  },
+  "scare_dad": {
+   "skin": "#d9b26a",
+   "shirt": "#8e5a2b",
+   "pants": "#5b4a2e",
+   "shoes": "#5b4a2e",
+   "hair": "none",
+   "hat": "cap",
+   "hat_color": "#e67e22",
+   "outfit": "jacket",
+   "sleeves": true,
+   "size": 1.3
+  }
+ },
+ "sets": {
+  "field": {
+   "prefab": "farm",
+   "time": "night",
+   "props": [
+    {
+     "type": "house",
+     "at": "16,-16"
+    }
+   ]
+  },
+  "dusk": {
+   "prefab": "farm",
+   "time": "sunset"
+  },
+  "room": {
+   "prefab": "room",
+   "time": "indoor_dark"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, if the scarecrows turn to face your house, someone inside is gone by *morning*.",
+   "set": "dusk",
+   "cast": [
+    "crowd:7@center as:scare idle blank"
+   ],
+   "shot": "crowd",
+   "sfx": "whoosh"
+  },
+  {
+   "say": "Last fall, they faced our house. In the morning, Dad was *gone*.",
+   "cast": [
+    "dad@center smile"
+   ],
+   "shot": "medium:dad",
+   "music": "down"
+  },
+  {
+   "say": "Dad always stood guard on the porch when storms came. Every single one.",
+   "cast": [
+    "dad@front salute smile"
+   ],
+   "shot": "low:dad"
+  },
+  {
+   "say": "Now there's a new scarecrow in the field. It wears Dad's orange *hat*.",
+   "cast": [
+    "scare_dad@center idle blank"
+   ],
+   "shot": "close:scare_dad",
+   "music": "stop"
+  },
+  {
+   "line": "Don't look at that one, Cal.",
+   "who": "mom",
+   "cast": [
+    "mom@left worried",
+    "cal@right sad"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "I'm Cal. I look at it every day.",
+   "cast": [
+    "cal@front sad"
+   ],
+   "shot": "close:cal"
+  },
+  {
+   "say": "Tonight the wind came. And every scarecrow in the field *turned*.",
+   "set": "field",
+   "cast": [
+    "crowd:7@center as:scare idle blank yaw:0.6"
+   ],
+   "shot": "crowd",
+   "sfx": "whoosh",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "say": "Toward our house.",
+   "shot": "wide",
+   "music": "stop",
+   "hold": 0.4,
+   "cast": [
+    "crowd:7@center as:scare idle blank yaw:0.6"
+   ]
+  },
+  {
+   "say": "My little sister Rosie was asleep inside.",
+   "set": "room",
+   "cast": [
+    "rosie@bed sleep sleepy"
+   ],
+   "shot": "high:rosie",
+   "music": "down"
+  },
+  {
+   "say": "I promised Dad I'd keep her *safe*.",
+   "cast": [
+    "cal@front sad"
+   ],
+   "shot": "close:cal"
+  },
+  {
+   "say": "I grabbed a flashlight and turned them back. One by one.",
+   "set": "field",
+   "cast": [
+    "cal@front push determined hold:flashlight",
+    "scare@-5,-3 idle blank"
+   ],
+   "shot": "track:cal",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "But every time I looked away, they turned *again*.",
+   "cast": [
+    "cal@front scared hold:flashlight",
+    "crowd:6@back as:scare idle blank"
+   ],
+   "shot": "over:cal,scare",
+   "sfx": "heartbeat"
+  },
+  {
+   "line": "Cal? Why is the window open?",
+   "who": "rosie",
+   "set": "room",
+   "cast": [
+    "rosie@bed_l scared"
+   ],
+   "shot": "close:rosie"
+  },
+  {
+   "say": "Then I looked for Dad's scarecrow.",
+   "set": "field",
+   "cast": [
+    "cal@front scared hold:flashlight"
+   ],
+   "shot": "close:cal"
+  },
+  {
+   "say": "It wasn't on its pole.",
+   "cast": [],
+   "shot": "at:center",
+   "music": "stop"
+  },
+  {
+   "say": "Its orange hat bobbed in the dark, step by *step*.",
+   "cast": [
+    "scare_dad@center walk>front blank"
+   ],
+   "shot": "full:scare_dad",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "It was walking toward our *door*.",
+   "cast": [
+    "scare_dad@center walk>front blank"
+   ],
+   "shot": "back:scare_dad",
+   "fx": [
+    "shake"
+   ],
+   "sfx": "footsteps",
+   "hold": 0.6
+  }
+ ]
+}

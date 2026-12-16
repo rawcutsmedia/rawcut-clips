@@ -1,0 +1,274 @@
+{
+ "title": "Forgotten names fade away",
+ "format": "short",
+ "headline": "In this town, forgotten names fade away",
+ "premise": "If fewer than ten people say your name in a day you fade away; Nico's baker grandpa is fading because everyone calls him Baker. Nico remembers his best roll is called the Walter and gives them away free if you ask by name, so the whole town says Walter. Sting: nobody said Nico's name all day.",
+ "theme": "fading-names",
+ "mood": "sad",
+ "topic_tag": "#storytime",
+ "caption": "Would you remember Grandpa's name? 🥐",
+ "cast": {
+  "nico": {
+   "skin": "#e0ac69",
+   "shirt": "#2e86de",
+   "pants": "#2c3e50",
+   "hair": "curly",
+   "hair_color": "#3b2414",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ecf0f1"
+  },
+  "nico_fade": {
+   "skin": "#cfd8e3",
+   "shirt": "#b9c6d6",
+   "pants": "#a9b4c2",
+   "shoes": "#a9b4c2",
+   "hair": "curly",
+   "hair_color": "#9aa6b5",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#dfe6ee"
+  },
+  "grandpa": {
+   "skin": "#e0ac69",
+   "shirt": "#ecf0f1",
+   "pants": "#4b3b2a",
+   "hair": "short",
+   "hair_color": "#e5e5e5",
+   "hat": "chef",
+   "hat_color": "#ffffff",
+   "outfit": "shirt",
+   "sleeves": true,
+   "voice": "am_michael",
+   "speed": 0.9
+  },
+  "grandpa_fade": {
+   "skin": "#cfd8e3",
+   "shirt": "#dfe6ee",
+   "pants": "#a9b4c2",
+   "shoes": "#a9b4c2",
+   "hair": "short",
+   "hair_color": "#eef2f6",
+   "hat": "chef",
+   "hat_color": "#eef2f6",
+   "outfit": "shirt",
+   "sleeves": true,
+   "voice": "am_michael",
+   "speed": 0.85
+  },
+  "mom": {
+   "skin": "#e0ac69",
+   "shirt": "#c0392b",
+   "pants": "#2c3e50",
+   "hair": "long",
+   "hair_color": "#3b2414",
+   "outfit": "jacket"
+  },
+  "lady": {
+   "skin": "#f1c27d",
+   "shirt": "#8e44ad",
+   "pants": "#34495e",
+   "hair": "bun",
+   "hair_color": "#a0522d",
+   "outfit": "sweater",
+   "voice": "af_bella"
+  }
+ },
+ "sets": {
+  "bakery": {
+   "prefab": "store",
+   "time": "indoor",
+   "sign": "BAKERY",
+   "props": [
+    {
+     "type": "cake",
+     "at": "counter",
+     "size": 0.8,
+     "color": "#d9a066"
+    }
+   ]
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor_dark"
+  },
+  "street": {
+   "prefab": "street",
+   "time": "golden",
+   "props": [
+    {
+     "type": "sign",
+     "at": "0,-2",
+     "text": "FREE WALTERS"
+    }
+   ]
+  },
+  "room": {
+   "prefab": "room",
+   "time": "night"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, if fewer than ten people say your name in a day, you fade away. *Forever*.",
+   "set": "bakery",
+   "cast": [
+    "grandpa_fade@front shocked"
+   ],
+   "shot": "close:grandpa_fade",
+   "fx": [
+    "glow"
+   ],
+   "sfx": "heartbeat",
+   "music": "down"
+  },
+  {
+   "say": "I'm Nico. And my grandpa is *fading*.",
+   "cast": [
+    "nico@-2.5,3 worried",
+    "grandpa_fade@2.5,3 sad"
+   ],
+   "shot": "two:nico,grandpa_fade"
+  },
+  {
+   "say": "Grandma used to say his name a hundred times a day. Now it's just me and Mom.",
+   "set": "home",
+   "cast": [
+    "nico@sofa sit sad",
+    "mom@right sad"
+   ],
+   "shot": "high:nico"
+  },
+  {
+   "say": "At the bakery, everyone calls him Baker. Nobody says *Walter*.",
+   "set": "bakery",
+   "cast": [
+    "grandpa_fade@front sad",
+    "crowd:5@back idle"
+   ],
+   "shot": "medium:grandpa_fade"
+  },
+  {
+   "say": "His best cinnamon roll is called the Walter. Nobody remembers why.",
+   "cast": [
+    "nico@front think"
+   ],
+   "shot": "medium:nico",
+   "sfx": "ding"
+  },
+  {
+   "say": "By Friday, I could see the oven *through* him.",
+   "cast": [
+    "grandpa_fade@front worried"
+   ],
+   "shot": "close:grandpa_fade",
+   "fx": [
+    "glow"
+   ],
+   "sfx": "glitch"
+  },
+  {
+   "line": "Don't be sad, kiddo. Everybody fades sometime.",
+   "who": "grandpa_fade",
+   "cast": [
+    "grandpa_fade@front smile"
+   ],
+   "shot": "medium:grandpa_fade",
+   "music": "down"
+  },
+  {
+   "say": "Me and Mom said it every morning. That's two. He needed *ten*.",
+   "cast": [
+    "nico@front cry"
+   ],
+   "shot": "close:nico"
+  },
+  {
+   "say": "Ten people. Saying *Walter*.",
+   "cast": [
+    "nico@front think"
+   ],
+   "shot": "extreme:nico",
+   "music": "stop",
+   "hold": 0.3
+  },
+  {
+   "say": "So I made a sign. Free rolls today. One rule: ask for them by name.",
+   "set": "street",
+   "cast": [
+    "nico@-3,1 point determined"
+   ],
+   "shot": "wide",
+   "sfx": "whoosh",
+   "music": "up"
+  },
+  {
+   "line": "One Walter, please!",
+   "who": "lady",
+   "set": "bakery",
+   "cast": [
+    "lady@front happy"
+   ],
+   "shot": "medium:lady"
+  },
+  {
+   "say": "Then another. And another. The whole town said his *name*.",
+   "cast": [
+    "crowd:12@front cheer happy"
+   ],
+   "shot": "crowd",
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "Forty Walters. Fifty. Grandpa got *brighter* with every one.",
+   "cast": [
+    "grandpa@front happy"
+   ],
+   "shot": "medium:grandpa",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": "magic"
+  },
+  {
+   "line": "Nobody's called me that in years.",
+   "who": "grandpa",
+   "cast": [
+    "grandpa@front cry"
+   ],
+   "shot": "close:grandpa"
+  },
+  {
+   "say": "By closing time, he was solid again. And he wouldn't let go of me.",
+   "cast": [
+    "nico@-2.5,3 cry",
+    "grandpa@2.5,3 cry"
+   ],
+   "shot": "two:nico,grandpa",
+   "fx": [
+    "hearts"
+   ]
+  },
+  {
+   "say": "That night, I looked down at my hands.",
+   "set": "room",
+   "cast": [
+    "nico@center worried"
+   ],
+   "shot": "medium:nico",
+   "music": "down"
+  },
+  {
+   "say": "Nobody had said *my* name all day.",
+   "cast": [
+    "nico_fade@center shocked"
+   ],
+   "shot": "close:nico_fade",
+   "fx": [
+    "glow"
+   ],
+   "music": "stop",
+   "hold": 0.6
+  }
+ ]
+}

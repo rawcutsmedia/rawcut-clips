@@ -1,0 +1,32 @@
+{
+ "title": "Video Game Race: Which game wins?",
+ "campaign": "sim-battles",
+ "kind": "sim",
+ "format": "race",
+ "matchup": "video-game-race",
+ "category": "gaming",
+ "sides": [
+  "Pokemon",
+  "GTA 6",
+  "Rocket League",
+  "Minecraft",
+  "Roblox",
+  "Zelda",
+  "COD",
+  "Mario Kart"
+ ],
+ "winner": "Zelda",
+ "round": 1,
+ "series": {
+  "Zelda": 1
+ },
+ "seed": 59808432,
+ "duration": 23.62,
+ "winner_at": 21.02,
+ "topic_tag": "#gaming",
+ "post_on": null,
+ "kickoff": null,
+ "ai_generated": false,
+ "credit": null,
+ "transcript": ""
+}
