@@ -9,7 +9,8 @@ videos after the 2-minute stories held viewers only 13-18 s) they come in three 
 `part` (two-part series, 40-70 s each). The clip factory writes the stories (`tools/BLOCK_STORY_PROMPT.txt`)
 and renders them entirely in the cloud with `tools/block_story.py`; the morning job posts them.
 Earlier formats are paused: physics-simulation races (`sim-battles`, paused Dec 6; the sim rules
-below only apply if it is turned back on), scary stories, Clix GTA clips. Scheduled Claude
+below only apply if it is turned back on) and scary stories. GTA stream clipping was retired on Dec 16,
+2026 (the user no longer does it; its tools and campaigns were removed). Scheduled Claude
 runs (the "clip factory job", the "morning job" and the "evening job") follow this file exactly. They run unattended: don't ask questions, make the safe
 choice, and report what you did in the final message and the email.
 
@@ -37,8 +38,8 @@ Claude Code is now the only place this system is managed. These live in the user
 repo; change them only when the user asks.
 - **Scheduled tasks** (New York time, all in the cloud environment **Default**): clip factory 3:07 AM,
   morning job 6:07 AM, evening job 10:47 PM (it emails the reports to the address in its run prompt),
-  "Laptop on reminder" 6:55 PM (emails only while a `gta6-*` campaign is active). Disabled: GTA clip
-  download (7:41 PM), GTA submit-link alert, PC clip top-up, memebot daily report.
+  Disabled: memebot daily report, PC clip top-up. The GTA clipping tasks (laptop reminder, clip
+  download, submit-link alert) belong to the retired GTA clipping and are switched off.
 - **Cloud environment Default, keys** (never in the repo): the Gemini voice key and, since Dec 16, a
   **Cloudflare Workers AI** token are *network secrets*: the agent proxy adds them to requests for their
   hosts. Workers AI: call `https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run/<model>`
@@ -199,10 +200,8 @@ Rules (every course reel, caption and spec):
   videos are parked in `queue_paused/`. The sim steps below only apply if the user turns it back on.
 - `scary-stories` (not paid; no #ad) is **paused** since Nov 17, 2026 (`paused: true`); its
   finished videos are parked in `queue_paused/`. `boxabl` is retired (`active: false`).
-- GTA VI streamer campaigns (from contentrewards.com) are `gta6-<streamer>` entries with
-  `kind: "stream"` and `paid: true`; `gta6-template` shows the fields. `gta6-clix` (Clix GTA VI
-  marathon pool) is **paused** since Nov 27, 2026 (`active: false`). The GTA clip job below only
-  applies while a `gta6-*` campaign is active. The morning job never posts stream clips.
+- GTA stream clipping (Content Rewards streamer campaigns) is **retired** since Dec 16, 2026: never
+  make, post or submit stream clips. Old `kind: "stream"` rows stay in the ledger as history only.
 - Background gameplay lives in `assets/gameplay/` with credits in `assets/gameplay/credits.json`.
   It's free-to-use footage that requires credit. Never delete it.
 
@@ -436,8 +435,8 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
    `scary-stories` campaign has `paused: true` and there is nothing else to post, stop and say only
    "Stories are paused; nothing to post."
 4. Work out which clips are allowed, up to `clips_per_day` (currently 4, so one clip per slot;
-   every clip goes to every connected platform in its campaign's `platforms`). **Skip GTA stream
-   clips** (sidecar `kind: "stream"`): the GTA clip job posts those in the evening.
+   every clip goes to every connected platform in its campaign's `platforms`). Never post a clip
+   with sidecar `kind: "stream"` (retired GTA clipping).
    - The clip's sidecar `queue/<same name>.json` names a `campaign`. If the sidecar or the campaign
      is missing, or the campaign isn't `active`, **don't post it**. Leave it in the queue and list it
      as "needs a campaign" in your summary.
@@ -578,142 +577,6 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
   AI makes my videos and posts them every day: story animations, physics sims, AI-narrated stories, on
   TikTok, YouTube and Instagram. / #aiautomation #contentautomation #aitools #aianimation / First 50 get
   25% off. DM MACHINE for the code (ends Jan 24)"
-- GTA stream clips: short and a little controversial, to get people arguing in the comments (the
-  user's call, Nov 20). Start the caption with `#ad` (the disclosure must come first), then ONE
-  brief hot take, 8 words or fewer and under 60 characters, saying GTA VI is way better than GTA V,
-  tied to what the clip shows, with the streamer's name in it (for Clix: the word "Clix" must be in
-  the caption). Examples of the tone: "Clix just made GTA 5 look ancient", "GTA 5 cops could
-  never. Clix 😭", "Clix in GTA 6 > all of GTA 5". New wording every post, never a repeat. The
-  argument is about the games only: never negative about the streamer, other creators or any
-  group of people, no insults, nothing false about the game or the clip. Never spoil GTA VI
-  story missions, never portray the streamer negatively, never promise something the clip doesn't
-  show. Add every `required_text` item exactly as written (e.g. `#Clix` with its capital C, even
-  though other hashtags are lowercase), every `required_mentions` item and every `caption_rules`
-  item. English only. No credit line. `isAiGenerated` is always false for stream clips.
-
-## GTA clip job (evening, uses the user's computer; only while a `gta6-*` campaign is active)
-Downloads the streamers' most-viewed Twitch clips on the user's computer (Twitch is blocked in the
-cloud), edits them into vertical clips, posts them on the main `@mediarawcut` TikTok and submits
-each link on Content Rewards within 30 minutes. Runs unattended; the user does nothing.
-1. `git pull --rebase origin main`. Active GTA campaigns are the `campaigns.json` entries with
-   `kind: "stream"` and `active: true`; each names a `twitch` login. If there are none, stop and say
-   "No active GTA campaigns yet." Read every `clip_rules` and `caption_rules` item first: one
-   rule break (above all anything AI-generated) can ban the account from every Reach campaign.
-2. **Post at least `gta.min_posts_per_day` (4) clips tonight; the user wants no fewer.** Use stream
-   clips already in `queue/` (sidecar `kind: "stream"`, oldest first) that still meet the rules,
-   then make new ones for the rest. Then, if more good clips are available, make up to
-   `gta.buffer_clips` extra and leave them in `queue/` unposted as insurance for a night when the
-   download fails. If there aren't 4 good new clips, use unused ones from the last 3 days, then
-   relax the Twitch-views bar; only post fewer than 4 when there is truly nothing usable, and say so.
-   **Learn first:** read the `## GTA clips` section of `insights.md` and follow its rules (which
-   moments, hook styles, lengths and hashtags win). Make exactly one clip per night an
-   **experiment**: change one thing the insights haven't tested enough (a different hook style,
-   length bucket, moment type or hashtag), so the system keeps discovering what works. Mark it
-   `"experiment": true` in its features (step 8).
-3. Reach the computer with `get_device_info`. If it can't be reached, don't stop yet: the laptop
-   may just be waking up. Check again every 5 minutes (a background `sleep` or Monitor, never a
-   foreground sleep) until 9:30 PM. Only then stop and say so in one plain line ("Your computer
-   wasn't on with the Claude app open, so no GTA clips tonight").
-   **Work fast:** the laptop is only promised until 10:30 PM. Start the speech-model setup
-   (`pip install ...` and a first `stream_clips.py transcript` call, which downloads the model) in
-   the background right away, while you stage and look at clips. Post each clip as soon as it
-   passes the quality check instead of waiting for all of them, so the first one goes out around
-   8:15 PM. After 10:00 PM, post only what's ready and finish.
-4. The downloading already happened on Windows: the Windows scheduled task "Rawcut GTA clips"
-   (daily 7:20 PM, Python 3.13) runs `pc_gta_daily.py` in `gta.pc_folder`
-   (`%USERPROFILE%\Videos\RawcutGTA`, the Windows user folder; in `device_bash` it's
-   `~/mnt/Videos/RawcutGTA`). Twitch is
-   blocked in this cloud workspace and in `device_bash` too, so never try to download here or
-   there. Read `last_run.log` and `inbox/manifest.json` with `device_bash` (`cat`), or by staging
-   them if `device_bash` isn't ready yet.
-   - Keep the laptop's script current: with `device_bash`, download
-     `https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/tools/pc_gta_daily.py` over
-     `<pc_folder>/pc_gta_daily.py` (overwriting is fine; it fixes tomorrow's run).
-   - If the log is from today but has no `exit` line yet, the download is still running (the laptop
-     woke late). Post any stream clips already in `queue/` meanwhile, then re-read the log every
-     2 minutes until it shows `exit` or an error, up to 9:30 PM.
-   - If the log is missing, older than today 7:00 PM, or shows an error (for example a timeout
-     because the laptop had just woken up), say so in the final message (quote the error), then
-     **don't give up**: use the clips in `inbox/` that aren't in `streams/used.json` and are from
-     the last 3 days, as long as they still meet the campaign's rules.
-   Never delete or move anything on the computer.
-5. Stage `inbox/manifest.json` and every part it lists with `device_stage_files` (Windows paths
-   under `%USERPROFILE%\Videos\RawcutGTA\inbox\`, expanded to the real path first; ≤50 per call; if a call fails, stage fewer
-   files at a time and retry once). Then set up here:
-   `pip install -q sherpa-onnx soundfile imageio-ffmpeg numpy pillow`,
-   `export CLIPKIT_WORK=$HOME/rawcut-work`, and run
-   `python tools/stream_clips.py assemble /mnt/user-data/uploads/Videos/RawcutGTA/inbox/manifest.json`.
-   Skip clips already in `streams/used.json`.
-6. For each ready clip, most views first, until tonight's 4 plus the buffer are made:
-   - `python tools/stream_clips.py frame <path>` and look at the PNG. Skip the clip unless it shows
-     the campaign's `game_filter` in real gameplay from the campaign's period (not menus, loading
-     screens, another game or another creator's content), the streamer is the main focus, and it
-     breaks no `clip_rules`.
-   - Facecam: check the campaign's `facecam` box against the PNG every time (sources are
-     1280x720). If the webcam isn't there (new layout, IRL camera, no cam), read the new box (X,Y,W,H
-     in source pixels, the camera image only, never sponsor overlays or logos) and save it as
-     `"facecam": [X, Y, W, H]`, or `[]` for no webcam (blurred layout).
-   - `python tools/stream_clips.py transcript <path>`. Skip clips with no real moment, clips
-     where the streamer comes off badly, and clips built around slurs or sexual jokes. (On-screen
-     captions mask strong swearing automatically; keep the hook and the post caption clean.)
-   - Write the on-screen hook: 3–8 words that make someone stop scrolling (the wildest or funniest
-     moment, a question, the streamer's reaction), with the streamer's name in it (e.g. "Clix
-     can't stop crashing"). Positive or neutral about the streamer. No GTA VI story spoilers,
-     nothing the clip doesn't show.
-   - Cut for watch time: start on the peak, not the setup (the funniest or wildest moment, or the
-     start of it, within the first 2 seconds), drop dead air and the slow ending. Aim for 10–30
-     seconds; never longer than the campaign's `max_seconds`.
-   - `python tools/stream_clips.py make <path> --campaign <key> --hook "<hook>" --clip-id <id>
-     --clip-title "<twitch title>" --clip-url <url> --views <views> --streamer "<streamer>"`.
-     Use `--start`/`--end` (seconds) to cut a slow start or a dead ending, staying within the
-     campaign's `min_seconds`/`max_seconds`.
-7. Quality check every new clip: frames at 1.5 s and the midpoint (`-ss <t> -i <video> -frames:v 1`).
-   Hook readable and naming the streamer, webcam not cut off, captions readable, no added logo or
-   badge (unless the campaign sets `disclosure_badge`). Delete a broken clip and its `.json`.
-8. Stage and post 4 of them now (buffer clips stay in `queue/`), on the channel in
-   `gta.post_channel` (`tiktok` = `@mediarawcut`):
-   - `python scripts/prepare_clip.py queue/<file>.mp4` for each clip, then
-     `git add -A && git commit -m "GTA clips <date>" && git push origin HEAD:main` (the raw URL must
-     exist before Buffer fetches it). Check `curl -sI <raw_url>` returns 200 if the network allows.
-   - Buffer `list_posts` (status `scheduled`) for that channel: stay within
-     `max_scheduled_per_channel`, and keep every GTA post at least 10 minutes away from a scheduled
-     story post.
-   - `create_post` for each clip: `schedulingType: "automatic"`, `mode: "customScheduled"`, the
-     first `dueAt` about 5 minutes from now, then `gta.spacing_minutes` apart; `assets` = the
-     `raw_url` video; `text` = the caption (Caption rules → GTA stream clips);
-     `metadata.tiktok.isAiGenerated: false`. Never `saveToDraft` unless `test_mode` is true (then
-     stop after drafting; nothing to submit).
-   - Record each post with what it tried, so the evening job can learn from it:
-     `python scripts/ledger.py add --platform tiktok --post-id <id> --due-at <dueAt>
-     --media <media_path> --campaign <key> --title "<hook>" --tags "<hashtags>" --status scheduled
-     --features '{"hook": "<hook>", "hook_style": "<question|reaction|statement|quote|stakes>",
-     "moment": "<funny|fail|glitch|chase|clutch|rage|wholesome|chat>", "seconds": <length>,
-     "post_time": "<HH:MM>", "source_views": <twitch views>, "caption_style": "hot_take",
-     "experiment": <true|false>}'`.
-     Use only those labels so posts can be compared.
-9. Submit each link on Content Rewards within `submit_within_minutes` (30) of its post going live:
-   - Wait until its `dueAt` (use a background `sleep` or Monitor; never a foreground sleep), then
-     call Buffer `get_post` every 2 minutes until it is sent and has the public TikTok link
-     (`externalLink` / `serviceLink`). Give up on a post after 20 minutes and list it as a problem.
-   - Open the campaign's `campaign_url` in the Claude desktop app's built-in browser on the user's
-     computer (Claude_Browser tools; contentrewards.com is already allowed there and signed in as
-     the user's account, campaign status "Joined"). Click the orange **Submit clip** button, paste the
-     TikTok link, pick TikTok / @mediarawcut if asked, submit, and read back the confirmation. Then
-     open `https://contentrewards.com/c/submissions` and check the link is listed. Don't touch
-     anything else in the account (settings, payouts, other campaigns).
-   - Then `python scripts/ledger.py update --post-id <id> --status sent --link <url> --submitted`.
-   - While `/c/submissions` is open, also read the review status and views of every earlier GTA
-     submission listed there and record them:
-     `python scripts/ledger.py update --post-id <id> --cr-status <approved|rejected|pending>
-     --cr-views <n> [--cr-note "<rejection reason>"]` (match rows by TikTok link).
-   - Submit only clips made for that campaign, each link once. Never submit a story video.
-   - If no browser is available or it isn't signed in, don't stop the job: put every unsubmitted
-     link at the top of the final message as "Submit now: <link> → <campaign_url>" (the final
-     message reaches the user's phone), and say which one-time step is missing.
-10. `git add -A && git commit -m "GTA posts <date>" && git push origin HEAD:main`.
-11. Final message (it is sent to the user's phone): first any links that still need submitting,
-    then clips posted (hook, time, Twitch views, submitted yes/no), clips skipped and why.
-
 ## Evening job (daily report)
 1. `git pull --rebase origin main`.
 2. `python scripts/ledger.py pending` lists posts whose time has passed.
@@ -734,11 +597,6 @@ each link on Content Rewards within 30 minutes. Runs unattended; the user does n
 5. Send **one** plain-text email with the Gmail connector to the recipient named in the run prompt:
    - Subject: `Rawcut daily: <n> live, <views> views this week` (add `[TEST MODE]` when test_mode is
      true)
-   - **Submit these links**: only paid-campaign posts whose ledger row has `submitted: false` and
-     that went live less than 30 minutes ago (Content Rewards refuses older ones; list those under
-     Problems as "missed the submit window" instead), grouped by campaign → platform, with link,
-     title and posted time. Leave this section out when
-     there are none. (The GTA clip job submits its own links; list how many it submitted.)
    - **Today's posts**: platform, title, link.
    - **Views (last 7 days)**: total views, and the top 3 posts with their views. For paid campaigns
      only, also give posts over the minimum payout and estimated earnings, labelled as an estimate.
@@ -795,31 +653,10 @@ each link on Content Rewards within 30 minutes. Runs unattended; the user does n
    categories to make more of, which matchups to retire, one new kind of matchup to try). Only
    state what the numbers show; before there's enough data, leave the section as is. Add one line
    to the email: the single biggest lesson so far.
-   **GTA clips (only while a `gta6-*` campaign is active):** run `python scripts/ledger.py learn --kind stream`. When it says
-   `"enough_data": true` (8+ GTA posts at least a day old), rewrite the `## GTA clips` section of
-   `insights.md` (12 lines or fewer, leave other sections alone):
-   - what wins and what loses by moment type, hook style, length, posting time and hashtag, with
-     average views, interaction rate and Content Rewards approval, and the post counts behind
-     each (ignore buckets with fewer than 3 posts);
-   - any rejection reasons from Content Rewards, as a rule to avoid them;
-   - then 3–5 concrete rules for tomorrow's GTA clip job, including what tonight's experiment
-     should test next.
-   Only state what the numbers show. Before there's enough data, leave the section as is.
-   Add one line to the email: the single biggest lesson so far.
-7. **GTA top-up (only while a `gta6-*` campaign is active; keeps the 4-a-day minimum):** count today's GTA posts in the ledger (campaign
-   `gta6-*`, `due_at` today). If fewer than `gta.min_posts_per_day` went out (for example the laptop
-   was off) and stream clips wait in `queue/`, post the missing number now on `@mediarawcut`:
-   `prepare_clip.py`, commit and push, `create_post` (first `dueAt` 5 minutes from now, then 10
-   minutes apart; caption per Caption rules → GTA stream clips; `isAiGenerated: false`), and
-   `ledger.py add` with `--features` built from the sidecar. Wait until each is sent, get its
-   TikTok link, and put the links at the very top of the email and of your final message (it
-   reaches the user's phone) as "Submit now (within 30 min): <link> → <campaign_url>", because this
-   job can't use the laptop's browser to submit them.
-8. Cleanup: `python scripts/cleanup.py` deletes videos whose posts all finished more than
+7. Cleanup: `python scripts/cleanup.py` deletes videos whose posts all finished more than
    `cleanup_after_days` ago (Buffer has already uploaded them to the platforms).
    **On Sundays only, and only while stories are not paused**, first update the `## Scary stories`
-   section of `insights.md` from `python scripts/ledger.py stats --days 14` (leave the GTA section
-   alone). Keep that section to 15 lines or fewer:
+   section of `insights.md` from `python scripts/ledger.py stats --days 14`. Keep that section to 15 lines or fewer:
    - which story themes, title styles, posting times and hashtags (`hashtag_avg_views`) got the most
      views and which got the fewest;
    - then 3–5 concrete rules for the next week.
@@ -844,7 +681,6 @@ each link on Content Rewards within 30 minutes. Runs unattended; the user does n
 - Never retry a failed Buffer call more than once. Log it and move on.
 - Never present a story as true, as a real Reddit post, or as about a real person.
 - Never delete or move files on the user's computer.
-- Never post a GTA clip for a streamer without an active `gta6-*` campaign for that streamer.
 - Never choose, re-roll or edit a simulation to get a particular winner, and never say a result was
   rigged or predicted.
 - Block stories: original fiction with original characters only. Never present one as true, never
@@ -862,5 +698,4 @@ each link on Content Rewards within 30 minutes. Runs unattended; the user does n
   post a course reel to any other channel. Never list `instagram_course` in another campaign's platforms.
 - Course reels: never promise income, earnings or views (and no view disclaimers either), never invent testimonials, students or results,
   never #ad, and never show footage that isn't ours (`course_reel.py examples` is the list).
-- Never submit a story video (AI-narrated) to a streamer campaign, and never add AI voice or AI
-  visuals to a stream clip: campaigns like Reach ban accounts for AI content.
+- Never make, post or submit GTA or other streamer clips (retired Dec 16, 2026).

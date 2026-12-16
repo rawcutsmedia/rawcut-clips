@@ -443,8 +443,8 @@ def heard_ratio(audio, rate, text):
     if not _ASR["tried"]:
         _ASR["tried"] = True
         try:
-            import stream_clips
-            _ASR["rec"] = stream_clips.recognizer()
+            import asr
+            _ASR["rec"] = asr.recognizer()
         except Exception as e:  # no recogniser: keep the first take
             print(f"  (retake check off: {e})", flush=True)
     rec = _ASR["rec"]
@@ -2033,8 +2033,8 @@ def cmd_doctor(a):
     except Exception as e:
         report["ffmpeg"] = f"FAILED: {e}"
     try:
-        import stream_clips
-        stream_clips.recognizer()
+        import asr
+        asr.recognizer()
         report["recogniser"] = "ok"
     except Exception as e:
         report["recogniser"] = f"not available ({e}); narration retakes are skipped"

@@ -59,7 +59,7 @@ def main():
     u.add_argument("--cr-views", type=int, help="approved views Content Rewards shows")
     u.add_argument("--cr-note", help="rejection reason or note from Content Rewards")
     lp = sub.add_parser("learn", help="compare posts by feature to find what gets views")
-    lp.add_argument("--kind", default="stream", help="stream (GTA clips), story, sim, blockstory, course or fact")
+    lp.add_argument("--kind", default="blockstory", help="blockstory, course, fact, sim or story (stream = retired GTA clips, history only)")
     lp.add_argument("--days", type=int, default=14)
     lp.add_argument("--min-age-hours", type=int, default=24, help="let views settle first")
     sub.add_parser("pending")
