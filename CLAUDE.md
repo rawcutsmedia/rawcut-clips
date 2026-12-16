@@ -38,7 +38,7 @@ Claude Code is now the only place this system is managed. These live in the user
 repo; change them only when the user asks.
 - **Scheduled tasks** (New York time, all in the cloud environment **Default**): clip factory 3:07 AM,
   morning job 6:07 AM, evening job 10:47 PM (it emails the reports to the address in its run prompt),
-  Disabled: memebot daily report, PC clip top-up. The GTA clipping tasks (laptop reminder, clip
+  Disabled: memebot daily report, PC clip top-up (retired Boxabl clipping). The GTA clipping tasks (laptop reminder, clip
   download, submit-link alert) belong to the retired GTA clipping and are switched off.
 - **Cloud environment Default, keys** (never in the repo): the Gemini voice key and, since Dec 16, a
   **Cloudflare Workers AI** token are *network secrets*: the agent proxy adds them to requests for their
@@ -199,7 +199,8 @@ Rules (every course reel, caption and spec):
 - `sim-battles` (`kind: "sim"`) is **paused** since Dec 6, 2026 (`active: false`); its finished
   videos are parked in `queue_paused/`. The sim steps below only apply if the user turns it back on.
 - `scary-stories` (not paid; no #ad) is **paused** since Nov 17, 2026 (`paused: true`); its
-  finished videos are parked in `queue_paused/`. `boxabl` is retired (`active: false`).
+  finished videos are parked in `queue_paused/`. Boxabl clipping (Content Rewards) is retired and removed
+  (Dec 16, 2026), like GTA clipping.
 - GTA stream clipping (Content Rewards streamer campaigns) is **retired** since Dec 16, 2026: never
   make, post or submit stream clips. Old `kind: "stream"` rows stay in the ledger as history only.
 - Background gameplay lives in `assets/gameplay/` with credits in `assets/gameplay/credits.json`.

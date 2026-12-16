@@ -45,7 +45,7 @@ def main():
         p.add_argument(f, required=f in ("--platform", "--due-at", "--media"))
     p.add_argument("--status", default="scheduled")
     p.add_argument("--error")
-    p.add_argument("--tags", help='hashtags used, e.g. "#ad #boxabl #tinyhouse"')
+    p.add_argument("--tags", help='hashtags used, e.g. "#storytime #inthistown #huss"')
     p.add_argument("--features", help="JSON of what this post tried (hook_style, moment, seconds...)")
     u = sub.add_parser("update")
     u.add_argument("--post-id", required=True)
