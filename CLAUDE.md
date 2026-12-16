@@ -37,28 +37,29 @@ promo page. The fact-video tool is being built in another session and will arriv
 Claude Code is now the only place this system is managed. These live in the user's accounts, not in the
 repo; change them only when the user asks.
 - **Scheduled tasks** (New York time, all in the cloud environment **Default**): clip factory 3:07 AM,
-  morning job 6:07 AM, evening job 10:47 PM (it emails the reports to the address in its run prompt),
+  morning job 6:07 AM, evening job 10:47 PM (it emails the reports to the address in its run prompt).
   Disabled: memebot daily report. The GTA and Boxabl clipping tasks (laptop reminder, GTA clip
   download, GTA submit-link alert, PC clip top-up) were deleted on Dec 16, 2026.
 - **Cloud environment Default, keys** (never in the repo): the Gemini voice key and, since Dec 16, a
   **Cloudflare Workers AI** token are *network secrets*: the agent proxy adds them to requests for their
   hosts. Workers AI: call `https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run/<model>`
   with NO Authorization header of your own (the proxy adds `Authorization: Bearer <token>` for
-  `api.cloudflare.com`); the account id is the environment variable `CLOUDFLARE_ACCOUNT_ID`. The token
+  `api.cloudflare.com`); the account id is the environment variable `CLOUDFLARE_ACCOUNT_ID`. The user
+  added both on Dec 16; a first test call from a new session hasn't been confirmed yet. The token
   never appears in the session, so never ask for it or read it from a variable. A chat started before a
   secret was added can't use it; start a new session. Higgsfield was considered (Dec 14: paid API
   balance, $5 minimum, priced per second of video) and is not set up.
-- **Course sales** (the user manages these): Payhip store "Auto-Post Machine" (store username
-  `autopostmachine`), product $19 with PDF stamping on (each buyer's copy is stamped); coupon `MACHINE`
-  25% off, limited to 50 uses, expiry set to Jan 25, 2027 because Payhip expiry is in UTC (so Jan 24
-  counts in US time). Payments go to a PayPal business account: public business name "Auto-Post Machine",
-  card statement "AUTOPOST" / "AUTOPOSTMACHINE", the course email as the primary email, so buyers never
-  see the user's name. Pricing idea (advice, not a decision): consider $29 after 15-20 sales with real
+- **Course sales** (the user manages these). Confirmed done: the Payhip product (with the cover) and
+  the coupon `MACHINE` (25% off); PayPal business account with public business name "Auto-Post
+  Machine" and card statement short name "AUTOPOST". Recommended to the user but NOT confirmed: Payhip
+  store username `autopostmachine`, PDF stamping on, the coupon capped at 50 uses with expiry Jan 25,
+  2027 (Payhip expiry is UTC), the course email as PayPal's primary email, and a test purchase to check
+  buyers never see the user's name. Ask the user before relying on any of these. Pricing idea (advice, not a decision): consider $29 after 15-20 sales with real
   reviews. Never change the price in captions unless `campaigns.json` changes.
-- **Instagram @autopostmachine.ai profile**: name field "Auto-Post Machine · AI Videos"; bio as in
-  "Auto-Post Machine promo"; bio link = the Payhip product link, link title "Get the course (25% off)",
-  "Get the course" after Jan 24, 2027. Reel downloads and reuse/remix are turned off in the account's
-  settings (Dec 16), and TikTok downloads too: posts stay watchable, not downloadable in the app.
+- **Instagram @autopostmachine.ai profile** (recommended Dec 14-16; the user hasn't confirmed each
+  one): name field "Auto-Post Machine · AI Videos"; bio as in "Auto-Post Machine promo"; bio link = the
+  Payhip product link, link title "Get the course (25% off)", "Get the course" after Jan 24, 2027; reel
+  downloads and reuse/remix turned off, and TikTok downloads off.
 - **DM reply the user sends by hand** (Claude never touches DMs): "Hey! Your code is MACHINE: 25% off
   for the first 50 buyers, through Jan 24. Here's the course: <Payhip link>".
 - **The course itself** is a Claude Doc in the user's account ("Auto-Post Machine: The Complete Course",
@@ -68,6 +69,19 @@ repo; change them only when the user asks.
 - **Retired reels**: the two "How it really runs" episodes in `queue_paused/` (Dec 15) and the first
   episode posted Dec 14 named the tools and files behind the machine; never post or reuse them (Keep the
   recipe in the course).
+
+## Open items (Dec 16, 2026)
+- The fact-video tool and its skill files are coming from the user: add its factory steps (step 2),
+  then the user turns on `facts` and YouTube. TikTok/YouTube names, bios and pictures for the fact
+  theme aren't made yet.
+- This repo is public, so the whole machine (the course's "skill files") can be read for free, and
+  both accounts are linked here. Moving video hosting off GitHub so the repo can go private was
+  suggested and not decided.
+- GitHub may still serve the old pre-Dec 16 commits (which held personal details) by exact link; the
+  user is asking GitHub Support to purge them. Never re-add anything personal.
+- On the user's laptop: delete the Windows scheduled task "Rawcut GTA clips" (the user does this).
+- The first "How it really runs" reel (posted Dec 14) names the tools; the user may archive it on
+  Instagram.
 
 ## Fixed facts
 - Buffer organization: "My organization", id `6ad639a2de0f08ea4b18d4a9` (Free plan).
@@ -578,6 +592,7 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
   AI makes my videos and posts them every day: story animations, physics sims, AI-narrated stories, on
   TikTok, YouTube and Instagram. / #aiautomation #contentautomation #aitools #aianimation / First 50 get
   25% off. DM MACHINE for the code (ends Jan 24)"
+
 ## Evening job (daily report)
 1. `git pull --rebase origin main`.
 2. `python scripts/ledger.py pending` lists posts whose time has passed.
