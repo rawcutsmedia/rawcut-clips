@@ -38,8 +38,8 @@ Claude Code is now the only place this system is managed. These live in the user
 repo; change them only when the user asks.
 - **Scheduled tasks** (New York time, all in the cloud environment **Default**): clip factory 3:07 AM,
   morning job 6:07 AM, evening job 10:47 PM (it emails the reports to the address in its run prompt),
-  Disabled: memebot daily report, PC clip top-up (retired Boxabl clipping). The GTA clipping tasks (laptop reminder, clip
-  download, submit-link alert) belong to the retired GTA clipping and are switched off.
+  Disabled: memebot daily report. The GTA and Boxabl clipping tasks (laptop reminder, GTA clip
+  download, GTA submit-link alert, PC clip top-up) were deleted on Dec 16, 2026.
 - **Cloud environment Default, keys** (never in the repo): the Gemini voice key and, since Dec 16, a
   **Cloudflare Workers AI** token are *network secrets*: the agent proxy adds them to requests for their
   hosts. Workers AI: call `https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run/<model>`
