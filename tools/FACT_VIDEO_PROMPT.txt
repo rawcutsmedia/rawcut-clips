@@ -4,6 +4,15 @@ The goal: a viewer says "wait, what?" in the first two seconds, learns one true 
 someone today, and watches to the end. Every fact is checked on real source pages in the same run.
 
 ---------------------------------------------------------------- 1. PICK THE FACT
+- USEFUL FIRST (the user's call, Dec 16, 2026): a pure trivia fact ("a day on Venus is longer than its year")
+  didn't land. Prefer facts that change what a viewer does today, ideally by busting something they believe:
+  kitchen and food safety, home safety, germs, money and energy at home, weather and outdoors, the body (general
+  knowledge only). Test: would a viewer send it to someone with "did you know this?" or go check something at
+  home? At least 2 of every 3 videos are useful facts; trivia only for variety, and then the most jaw-dropping.
+- Tone for safety topics: calm and practical ("check the back of yours"), never scary, never about deaths or
+  real incidents. A number about risk is fine when a source states it; no shock framing.
+- Best formats for useful facts: "myth" (state the belief, then the truth; the headline says the truth) and
+  "list" (3 on one theme, the strongest last, e.g. "3 kitchen habits that are wrong").
 - One surprising, TRUE, visual fact per video (format "one"), or a tight list of 3 on one theme ("list").
 - Good facts are specific and checkable: a number, a mechanism, a comparison. "Octopuses have 3 hearts and
   one stops when they swim" beats "octopuses are amazing".
@@ -11,6 +20,50 @@ someone today, and watches to the end. Every fact is checked on real source page
 - Off limits (the check refuses some automatically): politics, elections, religion, wars, attacks, disasters,
   real tragedies, medical/legal/financial advice, real people's likeness or invented quotes, anything aimed
   at scaring. Kid-safe amazement only. Never mention the course or Auto-Post Machine.
+
+---------------------------------------------------------------- 1b. IDEA BANK (checked Dec 16, 2026)
+Start here, in this order, skipping any already in facts/log.jsonl. These were checked on the pages listed, but
+section 2 still applies: open the pages again this run and use their wording and numbers. If a page changed or
+no longer says it, cut the claim. Headlines are suggestions.
+1. "WASHING = WORSE" (food, myth): in a USDA study of about 300 home cooks, 60% of those who rinsed raw chicken
+   had bacteria in the sink afterwards and 26% got it onto their salad; rinsing doesn't kill bacteria, cooking
+   poultry to 165°F does. Twist: non-rinsers spread it too (20-31%), mostly by hand, so wash your hands.
+   https://www.usda.gov/about-usda/news/press-releases/2019/08/20/washing-raw-poultry-our-science-your-choice
+   https://news.ncsu.edu/2022/04/raw-chicken-and-food-safety
+2. "BEST BY ≠ EXPIRED" (food, myth): except infant formula, US date labels mean best quality, not safety, and
+   federal law doesn't require them; date-label confusion causes about 20% of food wasted at home.
+   http://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating
+   https://www.fda.gov/food/buy-store-serve-safe-food/how-cut-food-waste-and-maintain-food-safety
+3. "10 YEARS. THEN REPLACE." (everyday): smoke alarms must be replaced 10 years after the manufacture date on the
+   back; working alarms cut the risk of dying in a home fire by about 60%. Ending: "check the back of yours".
+   https://www.nfpa.org/education-and-research/home-fire-safety/smoke-alarms
+   https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/index.html
+4. "THUNDER = IN RANGE" (nature): thunder carries about 10 miles and lightning can strike as far as 10 miles from
+   the rain, so if you can hear thunder you are within striking distance; wait 30 minutes after the last rumble.
+   https://www.weather.gov/safety/lightning-science-thunder
+   https://www.cdc.gov/lightning/faq/index.html
+5. "CLEAN THE LINT" (everyday): failure to clean is the leading cause of home dryer fires, about a third of them
+   (NFPA 32%, USFA 31-34%); lint is often the first thing to ignite. Dryer fires peak in January.
+   https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/US-Fire-Problem/osdryer.pdf
+   https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/appliance-and-electrical/index.html
+6. "OFF ISN'T OFF" (everyday): standby power is 5-10% of home electricity use, up to about $100 a year for an
+   average US home (DOE); a power strip with a switch stops it.
+   https://www.energy.gov/energysaver/articles/3-easy-tips-reduce-your-standby-power-loads
+   https://standby.lbl.gov/
+7. "COLD = HOT" (human body, myth): warm and cold water remove the same germs; soap and 20 seconds of scrubbing
+   do the work. https://www.cdc.gov/clean-hands/faq
+   https://www.rutgers.edu/news/handwashing-cool-water-effective-hot-removing-germs
+8. "0 SECONDS" (food, myth): the 5-second rule is false: in 2,560 Rutgers tests bacteria sometimes moved onto
+   dropped food in under 1 second; wet food (watermelon) picked up the most, carpet passed on the least.
+   https://www.rutgers.edu/news/rutgers-researchers-debunk-five-second-rule-eating-food-floor-isnt-safe
+   (second source: the study in Applied and Environmental Microbiology, or another university page about it)
+9. "NO ARTHRITIS" (human body, myth): a doctor (Donald Unger, Ig Nobel 2009) cracked only his left knuckles for
+   decades and X-rays showed no arthritis in either hand; larger studies agree. Sources say 50 or 60 years: say
+   "over 50 years". https://www.health.harvard.edu/blog/knuckle-cracking-annoying-and-harmful-or-just-annoying-2018051413797
+   https://www.jabfm.org/content/24/2/169
+List ideas: #7 + #8 + a third germ myth ("3 germ myths"); #1 + #2 + #8 ("3 kitchen habits that are wrong").
+Pictures for these: everyday objects and scenes (a kitchen sink with water splashing, a ceiling smoke alarm, a
+dryer lint screen, a power strip, storm clouds over a field), never people's faces close up, no labels or text.
 
 ---------------------------------------------------------------- 2. VERIFY (before writing a word)
 - Open and read at least two independent reliable pages per fact (science agencies, museums, universities,

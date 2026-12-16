@@ -420,7 +420,7 @@
    "min_seconds": 15,
    "max_seconds": 75,
    "voiceover_allowed": false,
-   "niche": "Mixed fun facts (the user's call, Dec 16, 2026): space, animals and nature, the human body, history, science, oceans, geography, food, inventions and everyday things. Rotate topics; one clear fact or tight list per video.",
+   "niche": "Useful facts first (the user's call, Dec 16, 2026): facts that change what people do today, in the kitchen, at home, outdoors, with money and germs, usually busting a common belief; plus mixed fun facts (space, animals and nature, the human body, history, science, oceans, geography, food, inventions, everyday things) for variety. Rotate topics; one clear fact or tight list per video. Ideas checked on Dec 16 are in tools/FACT_VIDEO_PROMPT.txt section 1b.",
    "fact_rules": [
     "Every fact and number must be true: verify each one on a reliable source page opened and read in the same run (encyclopedias, science agencies, museums, universities, major news), and save the URLs in the sidecar's 'sources'. If two good sources disagree or none confirms it, cut the fact.",
     "Say numbers exactly with units and the right hedging ('about', 'up to'); never round a claim into something false.",
