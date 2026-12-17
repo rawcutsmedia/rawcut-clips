@@ -176,6 +176,10 @@ def check_spec(spec):
             errs.append("headline: a topic label or empty teaser; state the claim itself ('1 DAY > 1 YEAR', '3 HEARTS')")
     elif beats and not beats[0].get("callout"):
         warns.append("no headline and no beat-1 callout: the hook won't read with the sound off")
+    on_screen = [spec.get("headline") or ""] + [str(v) for b in beats for v in (b.get("callout") or {}).values()]
+    odd = sorted({ch for t in on_screen for ch in t if not re.match(r"[A-Za-z0-9 *%°<>+\-=.,!?'&$/:#]", ch)})
+    if odd:  # the title font draws some symbols wrong: "≠" came out as "=" (Dec 17), flipping the claim
+        errs.append(f"headline/callout use {''.join(odd)!r}: the title font can't draw it reliably; use words or = < > + - %")
     if spec.get("headline") and beats and beats[0].get("callout"):
         errs.append("beat 1 has both the headline and a callout; they share the top band, keep one")
     for k, s in enumerate(spec.get("sources", [])):

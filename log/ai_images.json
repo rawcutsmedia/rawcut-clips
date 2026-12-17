@@ -10,5 +10,15 @@
    "@cf/black-forest-labs/flux-2-klein-4b": 64,
    "@cf/black-forest-labs/flux-1-schnell": 1
   }
+ },
+ "2026-12-17": {
+  "neurons": 2396.6,
+  "images": 23,
+  "by_tool": {
+   "facts": 2396.6
+  },
+  "models": {
+   "@cf/black-forest-labs/flux-2-klein-4b": 23
+  }
  }
 }

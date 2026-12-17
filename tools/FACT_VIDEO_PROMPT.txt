@@ -115,6 +115,8 @@ Each shot is an AI picture prompt (photographic by default; the style is added f
   its own ("VENUS TIME", "OCTOPUS FACTS", "MIND BLOWN", "WAIT FOR IT"). Test: someone who only sees the headline
   learns the fact. Optional, but use it whenever beat 1 has no callout. Use either a headline or a callout on
   beat 1, not both (they'd say the same thing at the same moment).
+- Headline and callout text: letters, digits and only these symbols: % ° < > + - = . , ! ? ' & $ / : #. The
+  title font draws others wrong ("≠" came out as "=", Dec 17, saying the opposite of the fact); check refuses them.
 - "callout": {"big": "3", "small": "hearts"} on the beat with the key number or word (big <= 7 characters,
   small <= 22). 1-3 per video; the moment the number is spoken.
 - "source": index of the main source for the beat that states a fact; a small "SOURCE · NOAA" chip shows for

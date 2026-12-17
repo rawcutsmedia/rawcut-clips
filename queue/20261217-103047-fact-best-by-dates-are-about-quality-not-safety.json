@@ -1,0 +1,55 @@
+{
+ "title": "Best by dates are about quality, not safety",
+ "campaign": "facts",
+ "kind": "fact",
+ "format": "myth",
+ "topic": "food",
+ "spec": "facts/2026-12-17/03.json",
+ "hook": "That best by date doesn't mean your food expired.",
+ "headline": "BEST BY = *QUALITY*",
+ "caption_hint": "Is food bad after the best by date?",
+ "caption_style": "question",
+ "accent": "violet",
+ "mood": "playful",
+ "duration": 19.0,
+ "words": 52,
+ "beats": 4,
+ "shots": 7,
+ "sources": [
+  "https://www.fda.gov/food/consumers/how-cut-food-waste-and-maintain-food-safety",
+  "https://extension.psu.edu/label-date-marks-quality-or-food-safety",
+  "https://refed.org/food-waste/date-labeling/"
+ ],
+ "facts": [
+  {
+   "claim": "Best if Used By dates indicate when a product will be at its best flavor and quality, not how long it is safe to eat",
+   "sources": [
+    0,
+    1
+   ]
+  },
+  {
+   "claim": "Except for infant formula, federal law/regulations do not require date labels on food",
+   "sources": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "claim": "Check food for spoilage after the date; mold or an atypical smell means throw it away",
+   "sources": [
+    0,
+    1
+   ]
+  }
+ ],
+ "transcript": "That best by date doesn't mean your food expired. It's the maker's guess at when it tastes best. It's about quality, not safety. And US federal law doesn't require those dates on food. Except baby formula. So check the food, not just the date. Mold or an odd smell means it goes.",
+ "voice": "kokoro:af_heart",
+ "image_models": [
+  "@cf/black-forest-labs/flux-2-klein-4b"
+ ],
+ "ai_generated": true,
+ "mock_pictures": false,
+ "render_minutes": 0.5
+}

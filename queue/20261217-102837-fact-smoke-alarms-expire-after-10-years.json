@@ -1,0 +1,55 @@
+{
+ "title": "Smoke alarms expire after 10 years",
+ "campaign": "facts",
+ "kind": "fact",
+ "format": "one",
+ "topic": "everyday",
+ "spec": "facts/2026-12-17/01.json",
+ "hook": "Your smoke alarm has an expiry date.",
+ "headline": "SMOKE ALARMS *EXPIRE*",
+ "caption_hint": "When was your smoke alarm made?",
+ "caption_style": "question",
+ "accent": "amber",
+ "mood": "mystery",
+ "duration": 22.17,
+ "words": 62,
+ "beats": 6,
+ "shots": 8,
+ "sources": [
+  "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/index.html",
+  "https://calgary.ca/safety/smoke-alarms.html",
+  "https://knightdalenc.gov/node/69"
+ ],
+ "facts": [
+  {
+   "claim": "Smoke alarms need to be replaced 10 years from the manufacture date",
+   "sources": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "claim": "The date of manufacture is on the back (or side) of the alarm",
+   "sources": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": "Battery and hardwired alarms alike are replaced after 10 years (USFA: 9-volt and hardwired every 10 years; Calgary: regardless of how it is powered)",
+   "sources": [
+    0,
+    1
+   ]
+  }
+ ],
+ "transcript": "Your smoke alarm has an expiry date. Smoke alarms need replacing 10 years after they were made. Not from when you bought it. From the day it was manufactured. That date is printed on the alarm, usually on the back. Battery or hardwired, it doesn't matter. After 10 years, the whole alarm goes. So tonight, take yours down and check the back.",
+ "voice": "kokoro:af_heart",
+ "image_models": [
+  "@cf/black-forest-labs/flux-2-klein-4b"
+ ],
+ "ai_generated": true,
+ "mock_pictures": false,
+ "render_minutes": 0.8
+}

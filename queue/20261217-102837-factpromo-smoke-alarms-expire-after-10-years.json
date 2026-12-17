@@ -1,0 +1,22 @@
+{
+ "title": "Smoke alarms expire after 10 years",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "Your smoke alarm has an expiry date.",
+ "topic": "everyday",
+ "fact_video": "20261217-102837-fact-smoke-alarms-expire-after-10-years.mp4",
+ "promo_line": "AI found these facts, made this video and posted it. The skill files are in my course. Link in bio.",
+ "duration": 29.2,
+ "sources": [
+  "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/index.html",
+  "https://calgary.ca/safety/smoke-alarms.html",
+  "https://knightdalenc.gov/node/69"
+ ],
+ "transcript": "Your smoke alarm has an expiry date. Smoke alarms need replacing 10 years after they were made. Not from when you bought it. From the day it was manufactured. That date is printed on the alarm, usually on the back. Battery or hardwired, it doesn't matter. After 10 years, the whole alarm goes. So tonight, take yours down and check the back. AI found these facts, made this video and posted it. The skill files are in my course. Link in bio.",
+ "voice": "kokoro:af_heart",
+ "promo_voice": "kokoro:af_heart",
+ "ai_generated": true
+}

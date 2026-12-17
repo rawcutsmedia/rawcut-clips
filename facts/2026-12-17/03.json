@@ -2,7 +2,7 @@
  "title": "Best by dates are about quality, not safety",
  "topic": "food",
  "format": "myth",
- "headline": "BEST BY ≠ *EXPIRED*",
+ "headline": "BEST BY = *QUALITY*",
  "caption": "Is food bad after the best by date?",
  "caption_style": "question",
  "mood": "playful",
@@ -40,8 +40,9 @@
    },
    "shots": [
     {
-     "image": "a supermarket aisle full of colourful packaged food, shallow depth of field, bright store light, blurred packaging",
-     "move": "left"
+     "image": "an empty supermarket aisle seen from far away, shelves blurred into soft colourful bokeh, plain unlabeled boxes and jars, no readable packaging, bright store light",
+     "move": "left",
+     "seed": 101
     },
     {
      "image": "a baby bottle of formula and a scoop of white powder on a clean kitchen counter, soft window light, close-up",
