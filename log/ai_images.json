@@ -12,13 +12,13 @@
   }
  },
  "2026-12-17": {
-  "neurons": 2396.6,
-  "images": 23,
+  "neurons": 4272.3,
+  "images": 44,
   "by_tool": {
-   "facts": 2396.6
+   "facts": 4272.3
   },
   "models": {
-   "@cf/black-forest-labs/flux-2-klein-4b": 23
+   "@cf/black-forest-labs/flux-2-klein-4b": 44
   }
  }
 }
