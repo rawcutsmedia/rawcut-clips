@@ -116,7 +116,8 @@ A cast member can be an everyday object with a cartoon face instead of a person:
 Objects: phone pillow sponge hand_dryer toothbrush towel remote mug water_bottle cutting_board money
 sneaker mattress laptop keys toilet_paper block (any other name = a rounded block; set w, h, d, color).
 dirt 0-1 adds grime spots (kept off the face); arms false hides the stubby arms; size scales it.
-Faces: the usual expressions plus disgusted and proud; the mouth follows the voice syllable by syllable.
+Faces: the usual expressions plus disgusted and proud; the mouth opens with the loudness of the real voice
+(5 shapes, 10 ms steps). Object videos render at the full 1080 width (about 4 min for 30 s).
 Cameras frame the whole object with its face above the caption line: use close, medium and extreme.
 Sets for them: bathroom (spots sink counter wall stall) and kitchen (counter sink fridge); a spot's
 4th number is its height, so an object at "counter" stands on the counter. fx "germs" (cartoon

@@ -842,6 +842,29 @@ def music(mood, dur, seed, intensity):
 
 # ----------------------------------------------------------------------------- timeline
 
+ENV_HOP = 0.01  # seconds per lip-sync envelope step
+
+
+def speech_envelope(audio):
+    """Loudness of the spoken line every 10 ms, 0..1: fast attack, short release, normalised to the line's
+    loud parts. Talking-object mouths open and close with it, so they follow the real syllables."""
+    a = np.asarray(audio, np.float32)
+    hop = int(SR * ENV_HOP)
+    n = len(a) // hop
+    if n < 2:
+        return None
+    fr = a[: n * hop].reshape(n, hop)
+    rms = np.sqrt((fr * fr).mean(axis=1) + 1e-12)
+    ref = float(np.percentile(rms[rms > rms.max() * 0.05], 90)) if (rms > rms.max() * 0.05).any() else float(rms.max())
+    e = np.clip(rms / max(ref, 1e-6), 0, 1.2)
+    out = np.empty_like(e)
+    v = 0.0
+    for i, x in enumerate(e):  # attack at once, close over ~50 ms
+        v = x if x > v else v * 0.8 + x * 0.2
+        out[i] = v
+    return out
+
+
 def build_timeline(story, voiced):
     gap = float(load_cfg().get("beat_gap", 0.1))
     t = 0.35  # a breath before the first word, on a moving shot
@@ -865,7 +888,7 @@ def build_timeline(story, voiced):
         end = t + dur + gap + hold
         beats.append({"i": i, "start": start, "end": end, "voice_start": start, "dur": end - start,
                       "words": [{"w": w["w"], "s": start + w["s"], "e": start + w["e"]} for w in v["words"]],
-                      "speaker": v.get("speaker")})
+                      "speaker": v.get("speaker"), "env": speech_envelope(v["audio"])})
         t = end
     total = t + float(story.get("tail", 0.25))
     return beats, total
@@ -1084,7 +1107,7 @@ def plan_beats(story, stage, timeline):
         fx = fx if isinstance(fx, list) else [fx]
         plans.append({"set": set_name, "b": b, "cast": cast, "extras": extras, "segs": segs, "fx": fx,
                       "time": beat.get("time"), "start": tl["start"], "end": tl["end"], "speaker": tl["speaker"],
-                      "words": tl.get("words", []),
+                      "words": tl.get("words", []), "env": tl.get("env"), "voice_start": tl.get("voice_start", tl["start"]),
                       "sfx": beat.get("sfx"), "music": beat.get("music"), "notes": notes, "dyn": dyn})
         prev_set, prev_cast = set_name, [dict(m, at=f"{m['x1']},{m['z1']},{m['yaw1']}", face=m.get("face"), y=m.get("y_end", m.get("y", 0.0)),
                                               keep_act=m.get("act") if m.get("act") in ("sit", "lie", "sleep", "dead", "kneel", "float", "fly") else None)
@@ -1193,8 +1216,15 @@ def scene_at(plan, t, stage, cast_pos_cache):
 # ----------------------------------------------------------------------------- cameras
 
 def lip_sync(plan, t):
-    """Mouth opening (0 closed, 1 half, 2 open) from the beat's spoken words: syllable-paced open/close
-    cycles inside each word, closed between words. Falls back to a steady flap if there are no timings."""
+    """Mouth opening 0 (closed) .. 4 (wide) from the loudness of the beat's real voice (10 ms steps, the
+    picture a hair ahead of the sound, as animators do). Falls back to word timings, then a steady flap."""
+    env = plan.get("env")
+    if env is not None and len(env):
+        i = int((t + 0.025 - plan.get("voice_start", plan["start"])) / ENV_HOP)
+        if i < 0 or i >= len(env):
+            return 0
+        e = float(env[i])
+        return 0 if e < 0.12 else 1 if e < 0.32 else 2 if e < 0.55 else 3 if e < 0.8 else 4
     words = plan.get("words") or []
     if not words:
         return 2 if (int(t * 9) % 2 == 0) and t < plan["end"] - 0.15 else 0
@@ -1959,7 +1989,7 @@ def cmd_check(a):
     sys.exit(1 if errs else 0)
 
 
-def prepare(story_path, res):
+def prepare(story_path, res, final=False):
     story = load_story(story_path)
     _FORMAT["name"] = story.get("format")
     errs, warns, _ = check_story(story)
@@ -1967,8 +1997,13 @@ def prepare(story_path, res):
         sys.exit("story has errors:\n" + "\n".join(errs))
     seed = seed_of(story.get("title", "") + str(story.get("seed", "")))
     rw = int(res)
+    has_obj = any(isinstance(c, dict) and c.get("kind") == "object" for c in (story.get("cast") or {}).values())
+    if final and has_obj:  # talking objects are all close-ups: render at the full output size, no upscaling
+        rw = max(rw, int(load_cfg().get("object_render_width", 1080)))
     rh = int(round(rw * 16 / 9 / 2) * 2)
-    rend = bw.Renderer(rw, rh, samples=1, layers=int(load_cfg().get("tex_layers", 120)))
+    layers = int(load_cfg().get("tex_layers", 120))
+    samples = int(os.environ.get("BLOCK_SAMPLES") or load_cfg().get("render_samples", 1))
+    rend = bw.Renderer(rw, rh, samples=samples, layers=max(layers, 200) if has_obj else layers)
     stage = Stage(story, rend, seed)
     return story, stage, seed, warns
 
@@ -2021,7 +2056,7 @@ def cmd_physics(a):
 
 def cmd_make(a):
     t0 = time.time()
-    story, stage, seed, warns = prepare(a.story, a.res)
+    story, stage, seed, warns = prepare(a.story, a.res, final=True)
     narr, sm = get_voice_engine()
     voiced = voice_beats(story, narr, sm)
     timeline, total = build_timeline(story, voiced)

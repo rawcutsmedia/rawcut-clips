@@ -71,9 +71,12 @@ FACES = ("neutral", "smile", "happy", "grin", "sad", "cry", "scared", "shocked",
          "suspicious", "disgusted", "proud")
 
 
-def face_rgba(expr, blink=False, mouth=0, iris=(122, 74, 34), size=256):
-    """A big expressive cartoon face on a transparent background. mouth: 0 closed, 1 half open, 2 open."""
+def face_rgba(expr, blink=False, mouth=0, iris=(122, 74, 34), size=512, ss=3):
+    """A big expressive cartoon face on a transparent background. mouth: 0 closed .. 4 wide open.
+    Drawn at ss x the size and scaled down, so every edge is smooth (no jaggies on close-ups)."""
     import pygame
+    out_size = size
+    size = size * ss
     s = pygame.Surface((size, size), pygame.SRCALPHA)
     k = size / 256
     ink = (24, 18, 20, 255)
@@ -93,7 +96,7 @@ def face_rgba(expr, blink=False, mouth=0, iris=(122, 74, 34), size=256):
             pygame.draw.circle(s, col, (x, y), max(1, int(w * k / 2)))
 
     if expr == "blank":
-        return pygame.image.tobytes(s, "RGBA")
+        return np.zeros((out_size, out_size, 4), np.uint8)
     # eyes: big whites, irises looking slightly at the viewer, a highlight
     eye_y, ew, eh = 98, 66, 78
     if expr in ("shocked", "scared", "surprised"):
@@ -164,8 +167,9 @@ def face_rgba(expr, blink=False, mouth=0, iris=(122, 74, 34), size=256):
         else:
             L([(102, my + 2), (128, my + 8), (154, my + 2)], 10)
     else:
-        w = 64 if mouth == 1 else 74
-        h = 26 if mouth == 1 else 50
+        m = min(4, int(mouth))
+        w = (0, 56, 64, 72, 78)[m]
+        h = (0, 16, 28, 42, 56)[m]
         if expr in ("shocked", "scared", "surprised"):
             w, h = w - 12, h + 14
         y0 = my - (6 if happy else 0)
@@ -173,9 +177,15 @@ def face_rgba(expr, blink=False, mouth=0, iris=(122, 74, 34), size=256):
         E(128, y0 + h / 2 - 10, w, h, mouth_col)
         pygame.draw.rect(s, teeth, pygame.Rect((128 - w * 0.34) * k, (y0 - 8) * k, w * 0.68 * k, max(4, h * 0.22) * k),
                          border_radius=int(4 * k))
-        if mouth == 2:
+        if m >= 3:
             E(128, y0 + h - 18, w * 0.5, h * 0.32, tongue)
-    return np.frombuffer(pygame.image.tobytes(s, "RGBA"), dtype=np.uint8).reshape(size, size, 4)
+    # premultiply before scaling down so the edges don't pick up dark fringes, then undo it
+    a = np.frombuffer(pygame.image.tobytes(s, "RGBA"), dtype=np.uint8).reshape(size, size, 4).astype(np.float32)
+    a[..., :3] *= a[..., 3:4] / 255.0
+    a = a.reshape(out_size, ss, out_size, ss, 4).mean(axis=(1, 3))
+    al = a[..., 3:4]
+    a[..., :3] = np.where(al > 0.5, a[..., :3] * 255.0 / np.maximum(al, 1e-3), 0)
+    return np.clip(a + 0.5, 0, 255).astype(np.uint8)
 
 
 def face_layer(rend, expr, blink, mouth, iris_hex):

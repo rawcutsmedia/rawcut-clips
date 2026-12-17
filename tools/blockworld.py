@@ -269,6 +269,13 @@ uniform vec4 u_pl_pos[4]; uniform vec4 u_pl_col[4]; uniform int u_npl;
 uniform vec3 u_rim_col;
 out vec4 f_color;
 float hash(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+float vnoise(vec2 x){  // smooth value noise: soft grain instead of hard square cells
+  vec2 i = floor(x), f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = hash(vec3(i, 3.0)), b = hash(vec3(i + vec2(1.0, 0.0), 3.0));
+  float c = hash(vec3(i + vec2(0.0, 1.0), 3.0)), d = hash(vec3(i + vec2(1.0, 1.0), 3.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
 float shadow(vec3 n){
   vec3 p = v_lpos.xyz / v_lpos.w * 0.5 + 0.5;
   if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0) return 1.0;
@@ -294,7 +301,7 @@ void main(){
   // surface texture: 0..1 grain (concrete, plastic), 1..2 knit fabric, 2..3 hair strands
   if (tex > 0.001) {
     vec2 q = facecoord();
-    float g = hash(floor(vec3(q * 22.0, 3.0))) - 0.5;
+    float g = (vnoise(q * 22.0) * 0.6 + vnoise(q * 47.0) * 0.4) - 0.5;
     if (tex < 1.0) {
       base *= 1.0 + g * 0.16 * tex;
     } else if (tex < 2.0) {
