@@ -111,6 +111,10 @@
    "explainer": [
     90,
     190
+   ],
+   "fact": [
+    40,
+    130
    ]
   },
   "_formats_note": "Word ranges per story format (Dec 9 rework after 12-19% retention on 100-115 s stories): huss = the 'everybody... except me, huss huss huss' trend short (15-30 s); short = a high-stakes rule story (45-75 s); part = one half of a two-part series (40-70 s each); long = the old 2-minute format (avoid). explainer = a 30-60 s course-promo explainer for the course-autopost campaign (not a story; never posted by block-stories).",
@@ -139,6 +143,18 @@
     "_note": "Course explainers (course-autopost, Dec 14, 2026; the user: the voice must be smooth, not robotic). af_heart is Kokoro's best-rated voice (am_adam, the block-story narrator, is its lowest-rated), at natural speed with no speed-ups, slow punchlines or emphasis tricks. Never used by block-stories.",
     "narrator": "af_heart",
     "speed": 1.0,
+    "punch_speed": 1.0,
+    "emphasis_gain": 1.0,
+    "emphasis_pause": 0.0,
+    "sentence_pause": 0.22,
+    "clause_pause": 0.1,
+    "beat_gap": 0.16,
+    "beat_tail": 0.1
+   },
+   "fact": {
+    "_note": "Animated fact films (the user's call, Dec 17, 2026: fact videos should look like a short animated film, not a slideshow): the fact-video narrator, af_heart at natural speed, smooth, never the block-story am_adam.",
+    "narrator": "af_heart",
+    "speed": 0.98,
     "punch_speed": 1.0,
     "emphasis_gain": 1.0,
     "emphasis_pause": 0.0,
