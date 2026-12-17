@@ -49,8 +49,12 @@ and schema), `tools/ai_image.py` (free AI pictures), `tools/video_qa.py` (review
 ## Setup outside this repo (decided with the user in chat, Dec 2026; written down Dec 16)
 Claude Code is now the only place this system is managed. These live in the user's accounts, not in the
 repo; change them only when the user asks.
-- **Scheduled tasks** (New York time, all in the cloud environment **Default**): clip factory 3:07 AM,
-  morning job 6:07 AM, evening job 10:47 PM (it emails the reports to the address in its run prompt).
+- **Scheduled tasks** (New York time): clip factory 3:07 AM, morning job 6:07 AM, evening job 10:47 PM (it
+  emails the reports to the address in its run prompt). The morning and evening jobs run in the cloud
+  environment **Clipping** (it holds the Gemini key, not the Cloudflare settings). The clip factory moved to
+  **Default** on Dec 17, 2026 (it needs the Cloudflare pictures); the old factory task in Clipping (created
+  outside Claude, so a session can't switch it off) should be turned off by the user, and until then it stops
+  at once (Clip factory step 0).
   Disabled: memebot daily report. The GTA and Boxabl clipping tasks (laptop reminder, GTA clip
   download, GTA submit-link alert, PC clip top-up) were deleted on Dec 16, 2026.
 - **Cloud environment Default, keys** (never in the repo): the Gemini voice key and, since Dec 16, a
@@ -242,6 +246,9 @@ Rules (every course reel, caption and spec):
 ## Clip factory job (make the videos)
 Goal: keep at least `factory.min_queue_days` × `clips_per_day` videos in `queue/` (3 × 2 = 6) for TikTok, and
 enough Instagram copies of fact videos for the course queue (F2).
+0. If the environment variable `CLOUDFLARE_ACCOUNT_ID` is empty or unset, this run is the old factory task in
+   the wrong environment: stop at once, change nothing, commit nothing, and finish with "Wrong environment:
+   the clip factory now runs in Default. Turn this task off." (the Default task does the work).
 1. `git pull --rebase origin main`, then `python scripts/ledger.py summary`. need = target −
    `queue_clips`, at most `block_story.max_per_run` (6) for block stories (renders take ~8 min each)
    or `factory.max_clips_per_run` for sims. If need is 0, stop and say "Queue is full" (for sims:
