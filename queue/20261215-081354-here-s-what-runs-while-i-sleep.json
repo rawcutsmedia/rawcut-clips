@@ -29,5 +29,6 @@
  "transcript": "Here's what runs while I sleep. / Overnight, it makes the videos / At sunrise, posts schedule themselves / At night, it learns what worked / STORY ANIMATIONS / AI-NARRATED STORIES / I include the entire skill files. / AI makes the videos. AI posts them. / Copy, paste into Claude.",
  "data_stamp": "Real numbers from our own account, Dec 15",
  "duration": 21.8,
- "render_minutes": 0.2
+ "render_minutes": 0.2,
+ "endcard": true
 }

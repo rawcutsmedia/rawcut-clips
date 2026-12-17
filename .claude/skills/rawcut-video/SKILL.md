@@ -69,7 +69,7 @@ error), 3 today's free pictures are used up (stop making more today; the queue c
   when a video needs a different look.
 - Subject in the middle third; vary close and wide; one jaw-dropping scale shot per video.
 
-## Promo reels (Instagram @autopostmachine.ai)
+## Promo reels (Instagram @factaday.ai)
 Follow CLAUDE.md's Course factory (C1-C7) and `campaigns.json` → `course-autopost` for the mix, honest
 claims and the skill-files line. The video-making craft:
 - **info** reels (`course_reel.py`, style info): pictures now come from the free Cloudflare allowance first

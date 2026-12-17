@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""3D "How it really runs" explainers for the course-autopost campaign (Instagram @autopostmachine.ai).
+"""3D "How it really runs" explainers for the course-autopost campaign (Instagram @factaday.ai).
 
 One continuous camera journey, no hard cuts: the camera glides along a track through clean, soft,
 slightly glossy toy-like 3D stations (calm blue/white), following one video card from start to end.

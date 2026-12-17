@@ -11,7 +11,7 @@
    "instagram_course": "6b201ee2b77058c040bf178e"
   },
   "max_scheduled_per_channel": 9,
-  "_channels_note": "instagram_course = the Instagram account autopostmachine.ai (Dec 14, 2026). Only the course-autopost campaign posts there: no other campaign may list instagram_course in its platforms, and Rawcut videos never go to it. \"instagram\" (null) is a separate, unconnected Rawcut account."
+  "_channels_note": "instagram_course = the Instagram account factaday.ai (Dec 14, 2026). Only the course-autopost campaign posts there: no other campaign may list instagram_course in its platforms, and Rawcut videos never go to it. \"instagram\" (null) is a separate, unconnected Rawcut account."
  },
  "clips_per_day": 2,
  "slots": {

@@ -56,7 +56,7 @@ UI_BOTTOM = 1440       # TikTok/Reels interface starts below this line (video_qa
 CAPTION_HALF = 90      # caption band = caption_y +- this (140 px words with outline and shadow)
 OFF_LIMITS = re.compile(r"\b(election|elections|president|senator|congress|democrats?|republicans?|politic\w*|war|wars|"
                         r"terror\w*|shooting|murder\w*|suicide|massacre|genocide|religio\w*|bible|quran)\b", re.I)
-PROMO = re.compile(r"\b(my course|this course|complete course|auto-?post(ing)? machine|autopostmachine|link in (my )?bio|"
+PROMO = re.compile(r"\b(my course|this course|complete course|auto-?post(ing)? machine|autopostmachine|factaday|link in (my )?bio|"
                    r"payhip|skill files?)\b", re.I)
 TEXTY = re.compile(r"\b(text|words?|letters?|caption|title|label|sign|logo|written|writing|typography|numbers?)\b", re.I)
 SPOKEN = [(r"°C\b", " degrees Celsius"), (r"°F\b", " degrees Fahrenheit"), (r"°", " degrees"),

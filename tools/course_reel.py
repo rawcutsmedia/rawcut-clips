@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Promo reels for the course-autopost campaign (Instagram @autopostmachine.ai only).
+"""Promo reels for the course-autopost campaign (Instagram @factaday.ai only).
 
 A reel is a JSON spec (course/<YYYY-MM-DD>/<NN>.json). Two looks, which the factory alternates:
 - blocky: "hooks" (fast on-screen text over our own example videos) and "sleep" ("here's what runs while I
@@ -417,7 +417,7 @@ class Scene:
         self.lines = [(text_block("AI makes your videos.\nAI posts them.\n*Every day.*", HEAD, 82, stroke=0), 0.0, 50),
                       (text_block("AUTO-POST MACHINE", HEAD, 84, color=LIME, stroke=0), 0.35, 14),
                       (text_block("The Complete Course", BODY, 58, stroke=0), 0.5, 60),
-                      (chip("@autopostmachine.ai", size=48), 0.75, 50),
+                      (chip("@factaday.ai", size=48), 0.75, 50),
                       (text_block("Step-by-step course. Link in bio.", BODY, 42, color=(205, 210, 225), stroke=0), 0.9, 0)]
         self.cues = [(0.35, "pop"), (0.75, "ding")]
 

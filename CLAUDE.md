@@ -17,7 +17,7 @@ choice, and report what you did in the final message and the email.
 ## Rebrand to fact videos (planned Dec 16, 2026; the user's call)
 TikTok `@mediarawcut` is switching from blocky stories to **informational fun-fact videos** (campaign
 `facts`, `kind: "fact"`, mixed topics: space, animals, the human body, history, science and more; its rules
-are in `campaigns.json` → `facts`). Instagram `@autopostmachine.ai` stays the course promo page.
+are in `campaigns.json` → `facts`). Instagram `@factaday.ai` stays the course promo page.
 The fact-video tool is here: `tools/fact_video.py` (renderer), `tools/FACT_VIDEO_PROMPT.txt` (writing rules
 and schema), `tools/ai_image.py` (free AI pictures), `tools/video_qa.py` (review), the skill
 `.claude/skills/rawcut-video/SKILL.md`, and the steps in "Fact factory" below.
@@ -25,7 +25,7 @@ and schema), `tools/ai_image.py` (free AI pictures), `tools/video_qa.py` (review
   and 20:30. YouTube stays paused.
 - **Dec 17, 2026 (the user's call): the 12 block stories are back in `queue/`** and post on TikTok first
   (oldest first, so they go out before any fact video, about 6 days), then fact videos take the TikTok slots.
-  No new block stories are made. **Instagram `@autopostmachine.ai` now posts the fact videos too**: every
+  No new block stories are made. **Instagram `@factaday.ai` now posts the fact videos too**: every
   queued fact video gets an Instagram copy with the course promo at the end (`course_reel.py factpromo`, a
   `course-autopost` reel with style `fact`), and every fourth Instagram post is a standalone course reel
   (Course factory, Morning job). The TikTok copy never mentions the course.
@@ -73,8 +73,12 @@ repo; change them only when the user asks.
   2027 (Payhip expiry is UTC), the course email as PayPal's primary email, and a test purchase to check
   buyers never see the user's name. Ask the user before relying on any of these. Pricing idea (advice, not a decision): consider $29 after 15-20 sales with real
   reviews. Never change the price in captions unless `campaigns.json` changes.
-- **Instagram @autopostmachine.ai profile** (recommended Dec 14-16; the user hasn't confirmed each
-  one): name field "Auto-Post Machine · AI Videos"; bio as in "Auto-Post Machine promo"; bio link = the
+- **Instagram @factaday.ai profile** (renamed from @autopostmachine.ai on Dec 17, 2026, the user's call: the
+  page now posts daily fact videos with the course promo at the end; the course keeps the name
+  "Auto-Post Machine"; old videos and the first posts still say @autopostmachine.ai, which anyone can now
+  claim, so never send people there). Recommended, not confirmed: name field "Fact a Day · Made by AI";
+  bio "A useful fact every day, made and posted by AI. / Want your own? Step-by-step course ↓ / First 50 get
+  25% off: DM "MACHINE" by Jan 24", with the Payhip link; bio link = the
   Payhip product link, link title "Get the course (25% off)", "Get the course" after Jan 24, 2027; reel
   downloads and reuse/remix turned off, and TikTok downloads off.
 - **DM reply the user sends by hand** (Claude never touches DMs): "Hey! Your code is MACHINE: 25% off
@@ -107,7 +111,7 @@ repo; change them only when the user asks.
     `youtube` is `null`, so nothing posts there; its channel id is kept in `youtube_paused`. Never move
     it back yourself; only the user turns YouTube back on.
   - TikTok `@mediarawcut`, YouTube "Raw Cut Media". Rawcut's own Instagram (`instagram`) is not connected yet.
-  - `instagram_course` = the Instagram account `autopostmachine.ai` (added Dec 14, 2026). It belongs to the
+  - `instagram_course` = the Instagram account `factaday.ai` (added Dec 14, 2026). It belongs to the
     `course-autopost` campaign alone: Rawcut videos never go there, and course reels never go anywhere else.
 - Timezone: `America/New_York`. Every `dueAt` must carry the correct offset (EDT -04:00 / EST -05:00);
   `scripts/next_slots.py` already does this.
@@ -130,7 +134,7 @@ repo; change them only when the user asks.
   rules are in **"Auto-Post Machine promo"** below and in its `campaigns.json` entry. Never set `active`,
   `offer.active` or `product.checkout_url` yourself.
 
-## Auto-Post Machine promo (Instagram @autopostmachine.ai)
+## Auto-Post Machine promo (Instagram @factaday.ai)
 Facts (course live since Dec 14, 2026):
 - Product: "Auto-Post Machine: The Complete Course", a 19-page watermarked PDF sold on Payhip for **$19**.
   The Payhip link is in the Instagram bio; captions never contain a URL, they say "Link in bio".
@@ -655,7 +659,7 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
   shorts) or the mood's `by_topic` tag; YouTube adds `#shorts` last. YouTube title: the sidecar `title` (90 characters max, no hashtags; one emoji is fine).
   YouTube description: the hook line, then the hashtags. `isAiGenerated` is true (the narrator voice
   is synthetic). No credit line. Never #roblox or the word Roblox: these are our own animations.
-- Course reels (`kind: "course"`, Instagram `autopostmachine.ai`): follow "Auto-Post Machine promo"
+- Course reels (`kind: "course"`, Instagram `factaday.ai`): follow "Auto-Post Machine promo"
   above and the campaign's `caption_rules`. Line 1 = the hook (the sidecar's `hook` or a close variant,
   under 80 characters). Then 1-2 short lines of the pitch from `pitch`/`true_claims`/`product.covers`: AI
   makes your videos and posts them every day, naming a few content types (never just one format). Then
@@ -799,7 +803,7 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
   for fun · random physics", and are never framed as a poll, a prediction, or anything about how,
   when or whether to vote. Never wars, attacks, tragedies, religion, ethnic groups or private
   individuals.
-- Never post anything but `course-autopost` reels to `instagram_course` (autopostmachine.ai), and never
+- Never post anything but `course-autopost` reels to `instagram_course` (factaday.ai), and never
   post a course reel to any other channel. Never list `instagram_course` in another campaign's platforms.
 - Course reels: never promise income, earnings or views (and no view disclaimers either), never invent testimonials, students or results,
   never #ad, and never show footage that isn't ours (`course_reel.py examples` is the list).
