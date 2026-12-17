@@ -37,6 +37,7 @@ os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import ai_image  # noqa: E402
+import cartoon  # noqa: E402  (look "cartoon": animated actors and effects)
 import block_story as bs  # noqa: E402  (voice retakes, music, sound effects, captions, loudness)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -80,6 +81,11 @@ def fv_cfg():
                             "continuing naturally down to the bottom edge (a soft-focus surface, floor, water or sky), "
                             "never a blank band or empty panel, no text, no letters, no watermark, no logo, no frame, no border")}
     return {**base, **{k: v for k, v in c.items() if not k.startswith("_")}}
+
+
+def look(spec):
+    """"cartoon" (animated actors over cartoon backgrounds, the default since Dec 17, 2026) or "photo"."""
+    return spec.get("look") or fv_cfg().get("look", "photo")
 
 
 def caption_y():
@@ -152,6 +158,27 @@ def check_spec(spec):
                 warns.append(f"{s['id']}: the prompt mentions text/words/numbers; AI pictures garble text. Put text in a callout")
             if s.get("move") not in MOVES:
                 errs.append(f"{s['id']}: move must be one of {MOVES}")
+            acts = s.get("actors") or []
+            if len(acts) > 2:
+                errs.append(f"{s['id']}: at most 2 actors")
+            for k, a in enumerate(acts):
+                if len(str(a.get("image", "")).split()) < 4:
+                    errs.append(f"{s['id']} actor {k + 1}: describe the cartoon character in 4+ words")
+                if TEXTY.search(str(a.get("image", ""))):
+                    warns.append(f"{s['id']} actor {k + 1}: the prompt mentions text/words/numbers; AI pictures garble text")
+                if a.get("anim", "bounce") not in cartoon.ANIMS:
+                    errs.append(f"{s['id']} actor {k + 1}: anim must be one of {cartoon.ANIMS}")
+                if a.get("enter", "pop") not in cartoon.ENTERS:
+                    errs.append(f"{s['id']} actor {k + 1}: enter must be one of {cartoon.ENTERS}")
+                if not 0.25 <= float(a.get("size", 0.56)) <= 0.8:
+                    errs.append(f"{s['id']} actor {k + 1}: size is a share of the frame width, 0.25-0.8")
+            for f in s.get("fx") or []:
+                if f not in cartoon.FX:
+                    errs.append(f"{s['id']}: fx '{f}' unknown; use {cartoon.FX}")
+            if i == 0 and s is b.get("shots", [None])[0] and any(x.get("enter") in ("drop", "left", "right") for x in acts):
+                errs.append(f"{s['id']}: beat 1's first actor must 'pop', 'grow' or 'none' in place: frame 1 is the thumbnail and a falling or sliding actor covers the headline")
+            if look(spec) == "cartoon" and not acts and not s.get("fx"):
+                warns.append(f"{s['id']}: no actors and no fx, so this shot is only a picture (the slideshow look); add an actor or an effect")
         c = b.get("callout")
         if c:
             if len(str(c.get("big", ""))) > 7 or len(str(c.get("small", ""))) > 22:
@@ -296,11 +323,15 @@ def est_timeline(spec):
 
 def pictures(spec, tool="facts"):
     """Make (or reuse) every shot's picture. -> {shot id: (path, model)}."""
-    style = spec.get("style") or fv_cfg()["image_style"]
+    cart = look(spec) == "cartoon"
+    style = spec.get("style") or (cartoon.BG_STYLE if cart else fv_cfg()["image_style"])
     out = {}
     for b in spec["beats"]:
         for s in b["shots"]:
             out[s["id"]] = ai_image.generate(s["image"], tool=tool, seed=s.get("seed"), style=style)
+            for k, a in enumerate(s.get("actors") or [] if cart else []):
+                out[f"{s['id']}a{k + 1}"] = ai_image.generate(a["image"], tool=tool, seed=a.get("seed"), width=768, height=768,
+                                                             style=cartoon.STICKER_STYLE)
     return out
 
 
@@ -510,12 +541,36 @@ def stage(spec, tl, total, pics):
     pygame.display.set_mode((1, 1))
     plan = shot_plan(spec, tl, total)
     shots = [Shot(pics[p["shot"]["id"]][0], p["shot"]["move"], p["start"], p["end"]) for p in plan]
+    cart = look(spec) == "cartoon"
+    for sh, p in zip(shots, plan):
+        s, sid = p["shot"], p["shot"]["id"]
+        hits = [w["s"] for w in tl[p["beat"]]["words"] if "*" in w["w"]]  # hop on the emphasised words
+        ceil = bool(spec["beats"][p["beat"]].get("callout"))
+        sh.actors = [cartoon.Actor(pics[f"{sid}a{k + 1}"][0], a, p["start"], p["end"], hits, seed=bs.seed_of(sid) + k, ceiling=ceil)
+                     for k, a in enumerate(s.get("actors") or [] if cart else [])]
+        main = sh.actors[0] if sh.actors else None
+        sh.last_rect = None
+        anchor = (lambda sh=sh: sh.last_rect)
+        sh.fx = [cartoon.Effect(f, p["start"], p["end"], seed=bs.seed_of(sid), anchor=anchor if main else None)
+                 for f in (s.get("fx") or [] if cart else [])]
     return shots, Overlay(spec, tl, total)
 
 
 def draw_frame(surf, t, shots, over):
     k = max([i for i, s in enumerate(shots) if s.start <= t + 1e-9] or [0])
-    surf.blit(shots[k].frame(t), (0, 0))
+    sh = shots[k]
+    surf.blit(sh.frame(t), (0, 0))
+    fx = getattr(sh, "fx", [])
+    for e in fx:
+        if e.name in cartoon.effects_behind():
+            e.draw(surf, t)
+    for a in getattr(sh, "actors", []):
+        r = a.draw(surf, t)
+        if r is not None and a is sh.actors[0]:
+            sh.last_rect = r
+    for e in fx:
+        if e.name not in cartoon.effects_behind():
+            e.draw(surf, t)
     if k and t - shots[k].start < 0.06:  # 2-frame white flash on beat changes keeps the cut punchy
         surf.fill((40, 40, 40), special_flags=__import__("pygame").BLEND_RGB_ADD)
     over.draw(surf, t)
