@@ -121,7 +121,11 @@ Each shot is an AI picture prompt (photographic by default; the style is added f
   small <= 22). 1-3 per video; the moment the number is spoken.
 - "source": index of the main source for the beat that states a fact; a small "SOURCE · NOAA" chip shows for
   ~3 s. Put it on the beat with the central claim (1-2 per video).
-- "sfx": optional, one of block_story's sounds (e.g. "riser" before a reveal, "ding" on a payoff). Sparing.
+- "sfx": optional and sparing (0-2 per video). "riser" builds up and ENDS exactly when the beat starts (put it
+  on the reveal beat, which then also gets a short flash); "payoff" (or "ding") rings on a payoff beat; or any
+  sound id from assets/sfx/kit (`python tools/sfx_kit.py list`). Cuts, callouts, the headline and the source
+  chip get real, timed sounds automatically; don't add those yourself.
+- "reveal": true on the one beat with the biggest reveal (a short flash on its cut). At most one per video.
 - "accent": the colour of the progress bar, callouts and highlights; rotate per video (teal, amber, violet,
   coral, lime, sky, pink). "mood": music (mystery, wholesome, playful, epic, hype...).
 

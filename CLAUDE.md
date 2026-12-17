@@ -244,6 +244,12 @@ Rules (every course reel, caption and spec):
   (Dec 16, 2026), like GTA clipping.
 - GTA stream clipping (Content Rewards streamer campaigns) is **retired** since Dec 16, 2026: never
   make, post or submit stream clips. Old `kind: "stream"` rows stay in the ledger as history only.
+- **Sound effects** (since Dec 17, 2026, the user's call) come from a CC0 sound library in `assets/sfx/kit/`
+  (137 sounds from Wyzowl's SFX Kit, public domain, no credit needed) through `tools/sfx_kit.py`, which places
+  each sound so its hit lands exactly on its moment. Every tool gets them through `block_story.sfx()`. Never
+  delete `assets/sfx/kit/`; never add sounds from anywhere else without the user's OK.
+- **Motion** in fact videos follows motion-design rules in config `fact_video.motion` (springy entrances just
+  before their word, exits instead of vanishing, motion-blur whips on some cuts, a flash only on the reveal).
 - Background gameplay lives in `assets/gameplay/` with credits in `assets/gameplay/credits.json`.
   It's free-to-use footage that requires credit. Never delete it.
 

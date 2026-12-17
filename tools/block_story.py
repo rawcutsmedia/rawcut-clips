@@ -573,6 +573,15 @@ def lowpass(x, k):
 
 
 def sfx(name, rng):
+    """A sound effect by name. Real mastered sounds from the CC0 kit in assets/sfx/kit (tools/sfx_kit.py) when
+    one is mapped; the synthesized versions below only for unmapped names or with RAWCUT_SYNTH_SFX=1."""
+    try:
+        import sfx_kit
+        real = sfx_kit.legacy(name, rng, SR)
+        if real is not None:
+            return real
+    except Exception as e:  # never let a sound break a render
+        print(f"  (sound library unavailable: {e})", flush=True)
     n = lambda s: int(SR * s)  # noqa: E731
     t = lambda s: np.arange(n(s)) / SR  # noqa: E731
     if name == "whoosh":

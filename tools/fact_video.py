@@ -408,21 +408,60 @@ def wrapped(text, fname, size, color, width=900, stroke=8, hi=None):
 
 
 def ease(u):
+    """Ease-in-out (slow start, slow end) for camera moves."""
     u = min(1.0, max(0.0, u))
-    return u * u * (3 - 2 * u)
+    return 0.5 - 0.5 * math.cos(math.pi * u)
+
+
+def ease_out(u):
+    u = min(1.0, max(0.0, u))
+    return 1 - (1 - u) ** 3
+
+
+def ease_in(u):
+    u = min(1.0, max(0.0, u))
+    return u ** 3
+
+
+def motion():
+    """All motion timing in one place: config fact_video.motion overrides these."""
+    base = {"in": 0.35, "overshoot": 1.04, "from_scale": 0.85, "rise": 30, "label_delay": 0.08, "out": 0.15,
+            "anticipate": 0.08, "whip_frames": 4, "whip_every": 2, "whip_px": 26}
+    return {**base, **{k: v for k, v in (fv_cfg().get("motion") or {}).items() if not k.startswith("_")}}
+
+
+def spring(t, d=None):
+    """Entrance: (scale, alpha 0-255, y offset px). Fast in, a small overshoot, settles; nothing before t=0."""
+    m = motion()
+    d = d or float(m["in"])
+    if t <= 0:
+        return 0.0, 0, 0
+    u = min(1.0, t / d)
+    c = 2.2  # back-out curve: rises past 1 then settles
+    b = 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2
+    lo, peak = float(m["from_scale"]), float(m["overshoot"])
+    scale = lo + (1 - lo) * b
+    scale = min(scale, peak) if u < 1 else 1.0
+    return scale, int(255 * ease_out(u / 0.4)), int(float(m["rise"]) * (1 - ease_out(u)))
+
+
+def exit_(t_left):
+    """Exit over the last motion.out seconds: (scale, alpha). t_left = seconds until the element is gone."""
+    d = float(motion()["out"])
+    if t_left >= d:
+        return 1.0, 255
+    u = ease_in(1 - max(0.0, t_left) / d)
+    return 1 - 0.08 * u, int(255 * (1 - u))
 
 
 def pop(t, d=0.12):
-    if t < 0:
-        return 0.0
-    if t >= d * 1.6:
-        return 1.0
-    return 0.7 + 0.36 * (t / d) if t < d else 1.06 - 0.06 * ((t - d) / (0.6 * d))
+    """Kept for older callers: entrance scale only."""
+    return spring(t)[0]
 
 
 def blit_c(dst, img, cy, scale=1.0, alpha=255, cx=W // 2):
     import pygame
-    if scale <= 0:
+    if scale <= 0 or alpha <= 0:
         return
     if scale != 1.0:
         img = pygame.transform.smoothscale(img, (max(1, int(img.get_width() * scale)), max(1, int(img.get_height() * scale))))
@@ -496,6 +535,16 @@ class Overlay:
                 big = outlined(str(c.get("big", "")), TITLE_FONT, 230, self.acc, 10) if c.get("big") else None
                 small = outlined(str(c.get("small", "")).upper(), TITLE_FONT, 84, (255, 255, 255), 8) if c.get("small") else None
                 self.calls[i] = (big, small)
+        self.call_t = {}
+        ant = float(motion()["anticipate"])
+        for i in self.calls:
+            c = spec["beats"][i].get("callout") or {}
+            keys = {re.sub(r"[^a-z0-9]", "", str(c.get(k, "")).lower()) for k in ("big", "small")} - {""}
+            ws = tl[i]["words"]
+            hit = next((w["s"] for w in ws if re.sub(r"[^a-z0-9]", "", w["w"].lower()) in keys), None)
+            if hit is None:
+                hit = next((w["s"] for w in ws if "*" in w["w"]), tl[i]["start"] + 0.1)
+            self.call_t[i] = max(tl[i]["start"] - 0.05, hit - ant)
         self.chips = {}
         for i, b in enumerate(spec["beats"]):
             if b.get("source") is not None:
@@ -517,16 +566,23 @@ class Overlay:
         # progress bar just below the platform's top bar
         pygame.draw.rect(surf, (70, 74, 86), (60, 236, W - 200, 8), border_radius=4)
         pygame.draw.rect(surf, self.acc, (60, 236, int((W - 200) * min(1, t / self.total)), 8), border_radius=4)
-        if self.head and t < self.tl[0]["end"] + 0.3:
-            fade = 255 if t < self.tl[0]["end"] else int(255 * (1 - (t - self.tl[0]["end"]) / 0.3))
-            blit_c(surf, self.head, 385, pop(t - 0.05, 0.14), fade)
+        m = motion()
+        if self.head and t < self.tl[0]["end"] + float(m["out"]):
+            sc, al, dy = spring(t + 0.02)
+            xs, xa = exit_(self.tl[0]["end"] + float(m["out"]) - t)
+            blit_c(surf, self.head, 385 + dy, sc * xs, min(al, xa))
         if bi in self.calls:
             big, small = self.calls[bi]
-            k = 0.1  # top band (y ~360-690), where the headline sits on beat 1, above the picture's subject
+            # top band (y ~360-690), above the picture's subject; arrives just before its word is spoken
+            ct = t - self.call_t[bi]
+            gone = (self.tl[bi + 1]["start"] if bi + 1 < len(self.tl) else self.total) - 0.02
+            xs, xa = exit_(gone - t)
             if big:
-                blit_c(surf, big, 480, pop(lt - k, 0.13))
+                sc, al, dy = spring(ct)
+                blit_c(surf, big, 480 + dy, sc * xs, min(al, xa))
             if small:
-                blit_c(surf, small, 645 if big else 470, pop(lt - k - 0.12, 0.12))
+                sc, al, dy = spring(ct - float(m["label_delay"]) if big else ct)
+                blit_c(surf, small, (645 if big else 470) + dy, sc * xs, min(al, xa))
         cl = lt - (0.35 if bi == 1 and self.head else 0.0)  # wait for the headline to fade out
         if bi in self.chips and 0 <= cl < min(3.2, b["end"] - b["start"] + 0.4):
             a = int(255 * min(1.0, max(0.0, cl / 0.2)))
@@ -541,6 +597,15 @@ def stage(spec, tl, total, pics):
     pygame.display.set_mode((1, 1))
     plan = shot_plan(spec, tl, total)
     shots = [Shot(pics[p["shot"]["id"]][0], p["shot"]["move"], p["start"], p["end"]) for p in plan]
+    every = max(1, int(motion()["whip_every"]))
+    for j, (sh, p) in enumerate(zip(shots, plan)):
+        sh.beat = p["beat"]
+        b = spec["beats"][p["beat"]]
+        first_of_beat = j and plan[j - 1]["beat"] != p["beat"]
+        sfx = b.get("sfx") or []
+        sfx = [sfx] if isinstance(sfx, str) else sfx
+        sh.flash = bool(first_of_beat and (b.get("reveal") or any(str(x).startswith("riser") for x in sfx)))
+        sh.whip = bool(j and not sh.flash and j % every == 1 % every)
     cart = look(spec) == "cartoon"
     for sh, p in zip(shots, plan):
         s, sid = p["shot"], p["shot"]["id"]
@@ -571,10 +636,31 @@ def draw_frame(surf, t, shots, over):
     for e in fx:
         if e.name not in cartoon.effects_behind():
             e.draw(surf, t)
-    if k and t - shots[k].start < 0.06:  # 2-frame white flash on beat changes keeps the cut punchy
+    whip(surf, t, shots)
+    if k and getattr(shots[k], "flash", False) and t - shots[k].start < 0.06:  # a flash only on the big reveal
         surf.fill((40, 40, 40), special_flags=__import__("pygame").BLEND_RGB_ADD)
     over.draw(surf, t)
     return surf
+
+
+def whip(surf, t, shots):
+    """Directional motion blur across marked cuts (in the next shot's direction), instead of a hard flash."""
+    import pygame
+    m = motion()
+    half = float(m["whip_frames"]) / FPS / 2
+    for s in shots[1:]:
+        if not getattr(s, "whip", False) or abs(t - s.start) > half:
+            continue
+        strength = 1 - abs(t - s.start) / max(half, 1e-6)
+        dx, dy = {"left": (1, 0), "right": (-1, 0), "up": (0, 1), "down": (0, -1)}.get(s.move, (1, 0))
+        arr = pygame.surfarray.array3d(surf).astype(np.uint16)
+        acc = arr.copy()
+        n = 6
+        step = max(1, int(float(m["whip_px"]) * strength))
+        for j in range(1, n):
+            acc += np.roll(arr, (dx * step * j, dy * step * j), axis=(0, 1))
+        pygame.surfarray.blit_array(surf, (acc // n).astype(np.uint8))
+        return
 
 
 # ----------------------------------------------------------------------------- audio
@@ -597,21 +683,74 @@ def mix(spec, voiced, tl, total, shots):
     mus = mus * (1 - 0.7 * np.clip(env * 2.2, 0, 1)) * float(c["music_gain"])
     fx = np.zeros(n, np.float32)
     rng = np.random.default_rng(bs.seed_of(spec["title"]))
+    kit = None
+    try:
+        import sfx_kit
+        kit = sfx_kit if sfx_kit.enabled() else None
+    except Exception as e:
+        print(f"  (sound library unavailable, synthesized effects: {e})", flush=True)
 
     def put(name, at, g):
         x = bs.sfx(name, rng) * g
         a = max(0, int(at * SR))
         fx[a:a + len(x)] += x[:max(0, n - a)]
-    for s in shots[1:]:
-        put("whoosh", s.start - 0.15, 0.16)
-    for i, b in enumerate(spec["beats"]):
-        if b.get("callout"):
-            put("pop", tl[i]["start"] + 0.1, 0.45)
-        for name in ([b["sfx"]] if isinstance(b.get("sfx"), str) else b.get("sfx") or []):
-            if name in bs.SFX:
-                put(name, tl[i]["start"], 0.5)
-    out = vo + mus + fx * 0.6
+
+    last = {}
+
+    def hit(moment, at, g):
+        """A real sound for a moment, its sync point exactly at `at`, ducked under the narration as the kit advises."""
+        sid = kit.pick(moment, rng, avoid=(last.get(moment),))
+        last[moment] = sid
+        duck = 10 ** (float(kit.index()[sid].get("under_voiceover_db", -4)) / 20)
+        kit.place(fx, sid, at, SR, g * duck)
+
+    if kit:
+        hit("headline", 0.04, 0.9)
+        for k, s in enumerate(shots[1:], 1):
+            if getattr(s, "whip", False):
+                hit("cut", s.start, 1.0)
+            elif not getattr(s, "flash", False) and shot_beat(shots, k) != shot_beat(shots, k - 1):
+                hit("cut", s.start, 0.55)
+        ant = float(motion()["anticipate"])
+        for i, b in enumerate(spec["beats"]):
+            c = b.get("callout")
+            if c:
+                keys = {re.sub(r"[^a-z0-9]", "", str(c.get(k, "")).lower()) for k in ("big", "small")} - {""}
+                ws = tl[i]["words"]
+                w0 = next((w["s"] for w in ws if re.sub(r"[^a-z0-9]", "", w["w"].lower()) in keys), None)
+                if w0 is None:
+                    w0 = next((w["s"] for w in ws if "*" in w["w"]), tl[i]["start"] + 0.1)
+                t0 = max(tl[i]["start"] - 0.05, w0 - ant) + 0.06  # the pop's snap meets the callout's arrival
+                hit("callout", t0, 1.0)
+                if c.get("big") and c.get("small"):
+                    hit("label", t0 + float(motion()["label_delay"]), 0.6)
+            if b.get("source") is not None and i:
+                hit("chip", tl[i]["start"] + (0.35 if i == 1 and spec.get("headline") else 0.0) + 0.05, 0.5)
+            for name in ([b["sfx"]] if isinstance(b.get("sfx"), str) else b.get("sfx") or []):
+                if str(name).startswith("riser"):
+                    hit("reveal_build", tl[i]["start"], 0.9)  # the riser ENDS on the beat
+                elif name in ("ding", "payoff"):
+                    hit("payoff", tl[i]["start"] + 0.05, 0.9)
+                elif name in kit.index():
+                    kit.place(fx, name, tl[i]["start"], SR, 0.8)
+                elif name in bs.SFX:
+                    put(name, tl[i]["start"], 0.5)
+        out = vo + mus + fx
+    else:
+        for s in shots[1:]:
+            put("whoosh", s.start - 0.15, 0.16)
+        for i, b in enumerate(spec["beats"]):
+            if b.get("callout"):
+                put("pop", tl[i]["start"] + 0.1, 0.45)
+            for name in ([b["sfx"]] if isinstance(b.get("sfx"), str) else b.get("sfx") or []):
+                if name in bs.SFX:
+                    put(name, tl[i]["start"], 0.5)
+        out = vo + mus + fx * 0.6
     return (np.tanh(out * 1.1) / math.tanh(1.1)).astype(np.float32)
+
+
+def shot_beat(shots, k):
+    return getattr(shots[k], "beat", None)
 
 
 # ----------------------------------------------------------------------------- commands

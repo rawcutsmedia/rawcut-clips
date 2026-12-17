@@ -435,7 +435,7 @@
     "No 'everyone gets this wrong' myths unless a source says so; no fake 'facts' that went viral but aren't true.",
     "No medical, legal or financial advice; health facts stay general and educational.",
     "No politics, religion, wars, attacks, disasters or real tragedies for shock value; no real people's likeness or invented quotes.",
-    "Only our own visuals and sounds (generated or drawn by our tools); no clips, images or music from others.",
+    "Only our own visuals (generated or drawn by our tools) and our own music; no clips or images from others. Sound effects come from the CC0 SFX Kit in assets/sfx/kit (Wyzowl, public domain, no credit needed; the user's call, Dec 17, 2026), never other downloaded sounds.",
     "Kid-safe and friendly in tone; amazement, not fear.",
     "The AI label stays on (isAiGenerated true): the voice and visuals are synthetic."
    ],

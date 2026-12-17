@@ -69,6 +69,20 @@ error), 3 today's free pictures are used up (stop making more today; the queue c
   when a video needs a different look.
 - Subject in the middle third; vary close and wide; one jaw-dropping scale shot per video.
 
+## Sound and motion (what makes it feel made by a person, not AI)
+- **Sound:** never synthesize effects. `tools/sfx_kit.py` has 137 real CC0 sounds (`assets/sfx/kit`) for
+  moments (cut, callout, label, chip, headline, reveal_build, payoff, land, wrong, count, scale, end;
+  `python tools/sfx_kit.py list`). `place()` puts a sound's sync point exactly on its moment: a whoosh peaks
+  at the cut, a pop snaps as the element lands, a riser ENDS on the reveal. Fewer, well-timed sounds beat many.
+  Under narration the kit's `under_voiceover_db` applies.
+- **Motion:** no linear moves. Entrances ease out with a small overshoot and arrive 2-3 frames before their
+  word; related elements stagger (60-100 ms); things exit (ease-in, ~150 ms) instead of vanishing; camera
+  moves ease in and out; cuts are plain or a directional motion-blur whip, with a flash only on the one
+  reveal. All values in config `fact_video.motion`; check them in a 10 fps frame strip
+  (`ffmpeg -i <video> -vf "fps=10,scale=180:-2,tile=10x6" -frames:v 1 strip.jpg`).
+- **Creative direction stays with the user:** a new look, format or sound style is shown to them as a test
+  video before it goes into the factory.
+
 ## Promo reels (Instagram @factaday.ai)
 Follow CLAUDE.md's Course factory (C1-C7) and `campaigns.json` → `course-autopost` for the mix, honest
 claims and the skill-files line. The video-making craft:

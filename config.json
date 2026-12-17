@@ -211,6 +211,19 @@
   "caption_y": 1290,
   "max_per_run": 3,
   "pictures_per_video": 12,
-  "image_style": "cinematic documentary photograph, dramatic natural lighting, rich color, sharp focus, shallow depth of field, vertical 9:16 composition, the whole subject in the middle of the frame (between about 35% and 60% of the height), clear margin around the subject on every side, the scene's own background (sky, wall, room, space) above it and the same scene continuing naturally down to the bottom edge (a soft-focus surface, floor, water or sky), never a blank band or empty panel, no text, no letters, no watermark, no logo, no frame, no border"
+  "image_style": "cinematic documentary photograph, dramatic natural lighting, rich color, sharp focus, shallow depth of field, vertical 9:16 composition, the whole subject in the middle of the frame (between about 35% and 60% of the height), clear margin around the subject on every side, the scene's own background (sky, wall, room, space) above it and the same scene continuing naturally down to the bottom edge (a soft-focus surface, floor, water or sky), never a blank band or empty panel, no text, no letters, no watermark, no logo, no frame, no border",
+  "motion": {
+   "_note": "Motion design for fact videos (tools/fact_video.py motion()): entrances spring in (ease-out with a small overshoot) and arrive `anticipate` s before their word; labels follow `label_delay` s after; things leave over `out` s (ease-in) instead of vanishing; every `whip_every`-th cut is a directional motion-blur whip (`whip_frames` frames, `whip_px` px per step); a flash only on beats marked \"reveal\" or with a riser. Camera moves ease in and out.",
+   "in": 0.35,
+   "overshoot": 1.04,
+   "from_scale": 0.85,
+   "rise": 30,
+   "label_delay": 0.08,
+   "out": 0.15,
+   "anticipate": 0.08,
+   "whip_frames": 4,
+   "whip_every": 2,
+   "whip_px": 26
+  }
  }
 }
