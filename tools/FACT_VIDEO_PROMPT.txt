@@ -159,3 +159,23 @@ set by `regen`. "style" (top level) replaces the default picture style for this 
 - Every number on screen or spoken is in "facts" with its sources.
 - Every picture shows the right subject, no text, no extra limbs or melted faces, subject not under captions.
 - Total 15-40 s unless insights say otherwise; new picture every 2-3 s; 1-3 callouts.
+
+---------------------------------------------------------------- 8. FILM3D (the 3D animated look, tools/fact_film.py)
+Since Dec 17, 2026 (the user's call) Instagram fact videos alternate between the AI-picture look above (photo)
+and film3d: a short animated film in the smooth, glossy toy-3D world of the "How it really runs" reels. The
+user approved the kitchen-sponge film (facts/2026-12-17/04.json); copy its shape. The JSON is in the docstring
+of tools/fact_film.py. The facts, sources and research rules above apply unchanged.
+- One idea, 6-9 lines, 60-100 words (25-40 s). Line 1 is the hook and its prop is on screen at frame 1.
+- One prop ("station") per idea, in story order along the track ("at" 0.05, 0.19, 0.33 ...), each shown with
+  "cam": "hero:<id>" while it's talked about; several lines may stay on one prop (the microwave did 3). End
+  on a happy payoff prop; a "wide" shot only if the whole loop is worth seeing.
+- Build props with "kind": "model" from a few big simple parts (rbox, sphere, cyl, wedge; soft toy colours;
+  about 4 wide, standing on y 0, front facing +z). Give the hero object a "face" and change its mood per
+  line ("face": {"<id>": "shock"}), so it reacts like a character. Ready-made props: sponge, magnifier (a lens
+  full of germs), toilet, zoo (shelves of different germs), microwave, bin; add effects with "fx" (germs,
+  sparkles, steam, bubbles, confetti, drops).
+- Every line needs motion: an effect starting, a mood change, a badge popping, the camera moving to the next
+  prop. Numbers go in "badge" (yellow or blue) with a "fact"; short sound hits with "sfx" (pop, whoosh,
+  ding, splash, boom @seconds into the line).
+- The look never shows text inside the 3D world; words come only from the captions, badges and labels.
+- Kicker "FACT A DAY" and one big "word" (the subject: "Sponges") open the film.

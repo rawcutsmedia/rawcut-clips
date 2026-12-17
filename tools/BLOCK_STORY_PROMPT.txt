@@ -22,6 +22,21 @@ WHAT WINS (our numbers + research, Dec 9 2026; the evening job's insights.md ove
 - Series pull people back: a Part 1 that stops exactly when the action starts makes them comment
   "Part 2??" and follow. Sequels to our own best performers are free wins.
 
+THE FIRST SECOND (the user's call, Dec 17, 2026: "make sure they draw the audience in immediately")
+Most viewers decide in the first second, before the story starts. Every story must pass all of these
+(block_story.py check warns about each one; fix every "first second" warning before rendering):
+- Words from frame 1: beat 1 IS the hook, no intro, no name, no "so", no setup. huss: "In this town,
+  everybody <does it>." (12 words or fewer). short/part: the rule AND its price in one sentence (18 or
+  fewer): "In this town, if your shadow leaves you, you vanish by morning."
+- Frame 1 is already mid-action: a face mid-reaction or the threat, in close/medium/low/two/track; the
+  cast moving or reacting (scared, shocked, run, point, cheer, not idle). Never open on wide, up, top,
+  high or crowd shots, an empty set, or "dark".
+- A sound hits on frame 1 ("sfx": "boom@0", whoosh, zap, heartbeat or alarm) together with the music.
+- The headline is a curiosity gap you can read in one second (45 characters or fewer) and it must
+  NOT give away the twist.
+- Beat 2 lands within ~2.5 s on a NEW shot that raises the stakes (a closer threat, a name, a price).
+- The title/caption line teases the same gap; never "wait for it" or "watch till the end" bait.
+
 THE FORMATS (set "format" in the JSON; the factory mixes them, see CLAUDE.md)
 1. "huss" (15-30 s, 35-90 words, 8-12 beats). The trend short.
    - Beat 1: "In this town, everybody <does the lazy, fun or silly thing>." Everyday thing, said flat.

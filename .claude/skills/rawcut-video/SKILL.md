@@ -10,6 +10,9 @@ posted; if anything here disagrees with it, CLAUDE.md wins.
 
 ## Where everything is
 - Repo: `rawcutsmedia/rawcut-clips` (public). Not in this session? `git clone https://github.com/rawcutsmedia/rawcut-clips.git`
+- Since Dec 17, 2026: TikTok posts block stories only (`tools/block_story.py`, "THE FIRST SECOND" rules); fact
+  videos go to Instagram only and alternate two looks: `film3d` (`tools/fact_film.py`, smooth toy-3D animated
+  film; FACT_VIDEO_PROMPT.txt section 8) and `photo` (`tools/fact_video.py`). See CLAUDE.md "The plan since Dec 17".
 - Fact videos: `tools/fact_video.py` (renderer), `tools/FACT_VIDEO_PROMPT.txt` (writing rules + JSON schema),
   `facts/<date>/<NN>.json` (specs), `facts/log.jsonl` (what's been made).
 - Promo reels: `tools/course_reel.py` (info/hooks/sleep/reveal reels), `tools/explainer.py` (How it really runs),

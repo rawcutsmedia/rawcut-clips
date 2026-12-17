@@ -977,7 +977,8 @@ def cmd_factpromo(a):
     scenes = build(spec)
     card = work_dir() / f"{bs.slug(spec['title'])}.mp4"
     card_dur = encode(spec, scenes, card, "veryfast")
-    out = Path(a.out) / f"{src.stem.replace('-fact-', '-factpromo-', 1)}.mp4"
+    stem = src.stem.replace('-fact-', '-factpromo-', 1) if '-fact-' in src.stem else re.sub(r"^(\d{8}-\d{6})-", r"\1-factpromo-", src.stem)
+    out = Path(a.out) / f"{stem}.mp4"
     if out == src:
         out = Path(a.out) / f"{src.stem}-promo.mp4"
     tmp = work_dir() / f"{out.stem}-joined.mp4"
@@ -993,6 +994,7 @@ def cmd_factpromo(a):
     dur = round(float(fside.get("duration", 0)) + card_dur, 2)
     side = {"title": fside["title"], "campaign": "course-autopost", "kind": "course", "style": "fact", "look": "fact",
             "format": "promo", "hook": fside.get("hook"), "topic": fside.get("topic"), "fact_video": src.name,
+            "fact_look": "film3d" if fside.get("look") == "film3d" else "photo", "spec": fside.get("spec"),
             "promo_line": line, "duration": dur, "sources": fside.get("sources", []),
             "transcript": (fside.get("transcript", "") + " " + line).strip(),
             "voice": fside.get("voice"), "promo_voice": spec.get("_voice_engine"), "ai_generated": True}

@@ -21,7 +21,14 @@ A film is JSON:
             "labels": [{"text": "USED SPONGE", "on": "sp"}], "badge": {"text": "54 BILLION", "color": "yellow"},
             "face": {"sp": "shock"}, "sfx": "pop@0.3", "fact": "the claim, checked"}],
  "facts": [{"claim": "...", "sources": ["https://...", "https://..."]}]}
-Station kinds: see KINDS (sponge magnifier toilet zoo microwave bin, plus every explainer kind).
+Station kinds: model (build any object, below), sponge magnifier toilet zoo microwave bin, plus every explainer kind.
+A model: {"id": "egg", "kind": "model", "at": 0.3, "scale": 1.0, "anim": "bob|hop|spin|wobble|pulse|pop|none",
+          "parts": [{"shape": "rbox|box|sphere|cyl|wedge", "at": [x, y, z], "size": [w, h, d], "color": "#f5e6c8",
+                     "rot": [rx, ry, rz] (degrees), "glow": 0..1}],
+          "face": {"at": [x, y, z], "size": 1.0} (optional cartoon eyes and mouth on the +z front),
+          "fx": "germs|sparkles|steam|bubbles|confetti|drops", "fx_at": [x, y, z], "mood": "smile"}
+  Units: the base disc is about 5.6 x 4.4; keep a model about 4 wide and 1-5 tall, standing on y 0, its front
+  facing +z (toward the camera in hero shots). Soft toy colours; a few big simple parts read best.
 Faces (sponge, bin's new sponge): smile shock worried sad happy. A beat's "face" sets a station's face from then on.
 Cameras: hero (or hero:<station id>: the prop framed from the front, centred) behind side front station high low wide.
 """
@@ -50,7 +57,10 @@ WHITE, SOFT, PALE, SKY, BLUE, NAVY, LIME = ex.WHITE, ex.SOFT, ex.PALE, ex.SKY, e
 YELLOW, SCRUB, PORE = (1.0, 0.82, 0.28), (0.3, 0.72, 0.42), (0.86, 0.66, 0.16)
 INKC = (0.08, 0.09, 0.14)
 GERM_COLS = [(0.55, 0.86, 0.25), (0.62, 0.42, 0.92), (0.25, 0.7, 0.95), (1.0, 0.55, 0.3), (0.95, 0.4, 0.62)]
-NEW_KINDS = ("sponge", "magnifier", "toilet", "zoo", "microwave", "bin")
+NEW_KINDS = ("sponge", "magnifier", "toilet", "zoo", "microwave", "bin", "model")
+SHAPES = ("box", "rbox", "sphere", "cyl", "wedge")
+ANIMS = ("none", "bob", "hop", "spin", "wobble", "pulse", "pop")
+FX = ("germs", "sparkles", "steam", "bubbles", "confetti", "drops")
 KINDS = ex.KINDS + NEW_KINDS
 FACES = ("smile", "shock", "worried", "sad", "happy")
 TOPS = {"sponge": 3.4, "magnifier": 5.4, "toilet": 3.6, "zoo": 3.6, "microwave": 3.4, "bin": 3.4}
@@ -152,12 +162,48 @@ def sparkle(F, x, y, z, t, seed):
     return [item("box", F @ T(x, y, z) @ bw.RZ(0.785) @ bw.S(0.06 + 0.22 * k, 0.06 + 0.22 * k, 0.04), (1, 1, 0.85), emis=1.0)]
 
 
+def effect(F, kind, cx, cy, cz, t, a, on):
+    """Looping effects around a point: germs pop out, sparkles twinkle, steam/bubbles rise, confetti falls, drops drip."""
+    out = []
+    if on <= 0.01:
+        return out
+    if kind == "germs":
+        for k in range(7):
+            ang = k * 0.9 + t * 0.5
+            g = pop_scale(smooth01(on * 7 - k))
+            out += germ(F, cx + 1.6 * math.cos(ang), cy + 0.4 * math.sin(ang * 1.4), cz + 0.5 * math.sin(ang), 0.3,
+                        GERM_COLS[k % 5], t, seed=k, grow=g)
+    elif kind == "sparkles":
+        for k in range(6):
+            out += sparkle(F, cx + 1.5 * math.cos(k * 1.7), cy + 0.8 * math.sin(k * 2.3), cz + 0.4, t, k * 0.37)
+    elif kind in ("steam", "bubbles"):
+        for k in range(7):
+            ph = (t * (0.6 if kind == "steam" else 0.45) + k / 7) % 1.0
+            r = (0.22 + 0.35 * ph) if kind == "steam" else 0.16 + 0.06 * (k % 3)
+            col = (1, 1, 1) if kind == "steam" else (0.75, 0.9, 1.0)
+            out.append(item("sphere", F @ T(cx + 0.5 * math.sin(k * 2.1 + ph * 3), cy + ph * 2.6, cz + 0.2 * k % 0.6)
+                            @ bw.S(r * on), col, emis=0.3, gloss=0.9 if kind == "bubbles" else 0.2))
+    elif kind == "confetti":
+        for k in range(18):
+            ph = (t * 0.35 + k / 18) % 1.0
+            out.append(item("box", F @ T(cx + 2.2 * math.sin(k * 2.7), cy + 2.5 - ph * 3.5, cz + 0.6 * math.cos(k))
+                            @ bw.RZ(t * 3 + k) @ bw.RX(t * 2 + k) @ bw.S(0.16 * on, 0.08 * on, 0.02),
+                            [LIME, (1, 0.85, 0.3), BLUE, (1, 0.5, 0.6)][k % 4], emis=0.3))
+    elif kind == "drops":
+        for k in range(5):
+            ph = (t * 0.7 + k / 5) % 1.0
+            out.append(item("sphere", F @ T(cx - 1 + 0.5 * k, cy - ph * 2.2, cz) @ bw.S(0.1 * on, 0.16 * on, 0.1 * on),
+                            (0.45, 0.7, 1.0), gloss=0.95))
+    return out
+
+
 # ----------------------------------------------------------------------------- stations
 
 class Station(ex.Station):
     def __init__(self, spec, track):
         super().__init__(spec, track)
         self.mood = spec.get("mood", "smile")
+        self.spec = spec
         self.moods = []  # (time, mood) set by beats
         self.events = []  # start times of the beats that show this station (its animation runs on these)
 
@@ -178,6 +224,8 @@ class Station(ex.Station):
         return m
 
     def anchor(self, sub=None):
+        if self.kind == "model":
+            return self.local(0, self.top(), 0)
         if self.kind in TOPS:
             return self.local(0, TOPS[self.kind], 0)
         return super().anchor(sub)
@@ -283,6 +331,46 @@ class Station(ex.Station):
                  (0.7, 2.5, 1.6)]
         for k, (x, y, z) in enumerate(spots):
             out += germ(F, x, y, z, 0.28, GERM_COLS[(k + 2) % 5], t, seed=k + 20, grow=pop_scale(smooth01(back - k)))
+        return out
+
+    def top(self):
+        tops = [p["at"][1] + p["size"][1] / 2 for p in self.spec.get("parts", [])] or [2.0]
+        return max(tops) * self.spec.get("scale", 1.0) + 0.3
+
+    def build_model(self, a, t):
+        """Any object, built in the JSON from parts (see the docstring), with an optional face, a motion and an
+        effect that starts when its first line starts."""
+        sp, sc = self.spec, float(self.spec.get("scale", 1.0))
+        anim, k = sp.get("anim", "bob"), pop_scale(smooth01((a + 0.4) / 0.5)) if sp.get("anim") == "pop" else 1.0
+        M = self.F @ bw.S(sc)
+        if anim == "bob":
+            M = M @ T(0, 0.12 * math.sin(t * 2.0), 0)
+        elif anim == "hop":
+            M = M @ T(0, 0.35 * abs(math.sin(t * 3.2)), 0)
+        elif anim == "spin":
+            M = M @ bw.RY(t * 0.8)
+        elif anim == "wobble":
+            M = M @ bw.RZ(0.08 * math.sin(t * 3.0))
+        elif anim == "pulse":
+            M = M @ bw.S(1 + 0.04 * math.sin(t * 4.0))
+        M = M @ bw.S(max(0.001, k))
+        out = []
+        for part in sp.get("parts", []):
+            x, y, z = part["at"]
+            w, h, d = part["size"]
+            rx, ry, rz = [math.radians(v) for v in part.get("rot", [0, 0, 0])]
+            col = bw.hexrgb(part.get("color", "#ffffff"))
+            mesh = part.get("shape", "rbox")
+            out.append(item(mesh, M @ T(x, y, z) @ bw.RY(ry) @ bw.RX(rx) @ bw.RZ(rz) @ bw.S(w, h, d), col,
+                            emis=float(part.get("glow", 0)), gloss=float(part.get("gloss", 0.6))))
+        if sp.get("face"):
+            fx_, fy, fz = sp["face"]["at"]
+            out += face(M, fx_, fy, fz, float(sp["face"].get("size", 1.0)), self.mood_at(t), t, self.at * 10)
+        eff = sp.get("fx")
+        if eff:
+            cx, cy, cz = sp.get("fx_at", [0, self.top() / sc, 0.6])
+            on = smooth01((a + 0.2) / 0.6)
+            out += effect(self.F @ bw.S(sc), eff, cx, cy, cz, t, a, on)
         return out
 
     def build_bin(self, a, t):
@@ -413,6 +501,16 @@ def check(ep):
     for s in ep.get("stations", []):
         if s.get("kind") not in KINDS:
             errs.append(f"station {s.get('id')}: unknown kind {s.get('kind')} (use {', '.join(KINDS)})")
+        if s.get("kind") == "model":
+            if not s.get("parts"):
+                errs.append(f"station {s.get('id')}: a model needs parts")
+            for j, part in enumerate(s.get("parts", [])):
+                if part.get("shape", "rbox") not in SHAPES or len(part.get("at", [])) != 3 or len(part.get("size", [])) != 3:
+                    errs.append(f"station {s.get('id')} part {j + 1}: needs shape ({', '.join(SHAPES)}), at [x,y,z], size [w,h,d]")
+            if s.get("anim", "bob") not in ANIMS:
+                errs.append(f"station {s.get('id')}: anim one of {', '.join(ANIMS)}")
+            if s.get("fx") and s["fx"] not in FX:
+                errs.append(f"station {s.get('id')}: fx one of {', '.join(FX)}")
         if s.get("mood", "smile") not in FACES:
             errs.append(f"station {s.get('id')}: unknown mood {s.get('mood')} (use {', '.join(FACES)})")
     if len(ep.get("track", [])) < 4:

@@ -224,6 +224,11 @@
    "whip_frames": 4,
    "whip_every": 2,
    "whip_px": 26
-  }
+  },
+  "looks_rotation": [
+   "film3d",
+   "photo"
+  ],
+  "_looks_note": "Dec 17, 2026 (the user's call): Instagram fact videos alternate one by one between film3d (tools/fact_film.py, smooth toy-3D animated film, free) and photo (tools/fact_video.py, AI pictures like the chicken video). The factory makes the look opposite the last line's look in facts/log.jsonl (no look = photo); the morning job posts the queued fact copy whose sidecar fact_look differs from the last posted one."
  }
 }

@@ -14,7 +14,20 @@ below only apply if it is turned back on) and scary stories. GTA stream clipping
 runs (the "clip factory job", the "morning job" and the "evening job") follow this file exactly. They run unattended: don't ask questions, make the safe
 choice, and report what you did in the final message and the email.
 
-## Rebrand to fact videos (planned Dec 16, 2026; the user's call)
+## The plan since Dec 17, 2026 (evening; the user's call, overrides older notes below)
+- **TikTok `@mediarawcut` = block stories only, for good.** The user: "keep sticking with the Roblox storylines on
+  TikTok (make sure they draw the audience in immediately)". The clip factory makes block stories again (B1-B8) to
+  keep TikTok's queue full, and every story must pass "THE FIRST SECOND" in `tools/BLOCK_STORY_PROMPT.txt`
+  (`block_story.py check` warns about each rule; fix them all). Fact videos never post on TikTok.
+- **Instagram `@factaday.ai` = fact videos (with the course promo at the end) + the standalone course reels.**
+  Fact videos alternate one by one between two looks (config `fact_video.looks_rotation`):
+  `film3d`: a short animated film in the smooth toy-3D look of the "How it really runs" reels, made by
+  `tools/fact_film.py` (the user: "That is much better for the facts videos"; the first one is the kitchen-sponge
+  film, `facts/2026-12-17/04.json`), and `photo`: AI pictures by `tools/fact_video.py`, like the chicken video.
+  Only the Instagram copy (`course_reel.py factpromo`) is queued; the TikTok copies of the Dec 16-17 fact
+  videos were moved to `queue_paused/`.
+
+## Rebrand to fact videos (planned Dec 16, 2026; the user's call; TikTok part replaced on Dec 17, see above)
 TikTok `@mediarawcut` is switching from blocky stories to **informational fun-fact videos** (campaign
 `facts`, `kind: "fact"`, mixed topics: space, animals, the human body, history, science and more; its rules
 are in `campaigns.json` → `facts`). Instagram `@factaday.ai` stays the course promo page.
@@ -122,9 +135,9 @@ repo; change them only when the user asks.
   or the links won't exist.
 - `config.json` → `test_mode: true` means: create Buffer posts as **drafts** (`saveToDraft: true`)
   instead of scheduling them. Never change `test_mode` yourself.
-- `block-stories` (not paid; no #ad; `kind: "blockstory"`) ran on TikTok from Dec 6 to Dec 16, 2026; since
-  the switch to fact videos (Dec 16) the factory makes fact videos instead (factory step 2) and no new
-  block stories are made. The 12 already rendered went back into `queue/` on Dec 17 (the user's call) and
+- `block-stories` (not paid; no #ad; `kind: "blockstory"`) is TikTok's content (since Dec 6, 2026; briefly
+  meant to give way to fact videos on Dec 16, then kept for good on Dec 17, the user's call): the factory
+  makes new ones every run (factory step 2). The 12 already rendered went back into `queue/` on Dec 17 (the user's call) and
   post on TikTok before the fact videos. Nothing needs the user's laptop. The 8 old-style
   2-minute stories made before Dec 9 are parked in `queue_paused/` (not posted).
 - `course-autopost` (`kind: "course"`, not paid, no #ad: it's the user's own product) promotes the user's
@@ -268,7 +281,9 @@ enough Instagram copies of fact videos for the course queue (F2).
    "course_need": n, "course_made": n, "step_failed": "<F1..F9, B1..B8, C1..C7 or null>", "error": "<the exact error text or null>"}` and commit and push it
    (with the videos when there are any). A failed run must still push this file so the problem can be
    seen and fixed.
-2. If `facts` is active, make fact videos (steps F1–F9 in "Fact factory"). Otherwise, if `block-stories` is active, make block stories (steps B1–B8). Otherwise, if `sim-battles` is
+2. Since Dec 17: if `block-stories` is active, make block stories for TikTok (steps B1–B8, need from step 1), and
+   if `facts` is active, also make fact videos for Instagram (steps F1–F9; their own need, F2). A failure in one
+   doesn't stop the other. If neither is active: if `sim-battles` is
    active, make simulations (steps S1–S5). Otherwise, if `scary-stories` is active and not paused,
    follow "Story factory" below. If none, stop and say "No active campaign to make videos for."
 3. Then, separately, if `course-autopost` is active, make course reels (steps C1–C7). A full Rawcut queue
@@ -286,8 +301,8 @@ B1. Set up: `pip install -q --break-system-packages moderngl glcontext pygame-ce
     `python tools/block_story.py doctor` (it tests OpenGL, the voice and ffmpeg, and prints what's
     wrong). If it reports a problem, try its suggested fix once; if it still fails, record the exact
     error in `log/factory_last.json` (see above), push, and stop. The narrator voice downloads from GitHub on first use (keep kokoro-onnx pinned).
-B2. Learn first: read `tools/BLOCK_STORY_PROMPT.txt` (the writing rules, WHAT WINS, the formats and
-    the JSON format) in full, the `## Block stories` section of `insights.md` (what gets views; it
+B2. Learn first: read `tools/BLOCK_STORY_PROMPT.txt` (the writing rules, THE FIRST SECOND, WHAT WINS, the
+    formats and the JSON format) in full, the `## Block stories` section of `insights.md` (what gets views; it
     overrides the prompt when it has data), and the last 60 lines of `stories3d/log.jsonl` (premises
     already used). One quick web search for this week's viral "in this town" / storytime animation
     trends is welcome for inspiration (a new "everybody ___ except me" twist, a seasonal hook); never
@@ -342,10 +357,13 @@ F1. Set up: the B1 pip line plus `pillow`, and `export CLIPKIT_WORK=$HOME/rawcut
     `python tools/ai_image.py budget` shows today's free pictures. If the Cloudflare secrets are missing or
     the first picture fails, run `python tools/ai_image.py doctor` and put its exact output in the trace
     (`step_failed: "F1"`); make no fact videos this run (the queue holds 3 days, so posting continues).
-F2. need = the larger of (TikTok) `factory.min_queue_days` × `clips_per_day` − `queue_clips` and (Instagram,
-    3 of 4 course posts) ceil(0.75 × `min_queue_days` × `posts_per_day` of `course-autopost`) − `course_fact_clips`
-    (both from `ledger.py summary`; today 6 − queue and 5 − copies), at most `fact_video.max_per_run` (3) and
-    at most `pictures_left_for.facts` ÷ `fact_video.pictures_per_video`. If need is 0, skip to F9.
+F2. need (Instagram only since Dec 17: 3 of 4 course posts) = ceil(0.75 × `min_queue_days` × `posts_per_day` of
+    `course-autopost`) − `course_fact_clips` (from `ledger.py summary`; today 5 − copies), at most
+    `fact_video.max_per_run` (3); `photo` videos also count against `pictures_left_for.facts` ÷
+    `fact_video.pictures_per_video` (`film3d` films need no pictures). If need is 0, skip to F9.
+    **Look:** the videos alternate `film3d`, `photo`, `film3d`, ... starting opposite the `look` of the last
+    line in `facts/log.jsonl` (a line without `look` counts as `photo`). If the pictures are used up, make
+    `film3d` films instead.
 F3. Learn first: read `campaigns.json` → `facts` in full, `## Fact videos` in insights.md (if there is one),
     `tools/FACT_VIDEO_PROMPT.txt` and the last 60 lines of `facts/log.jsonl` (topics, facts, hooks, accents
     already used: never repeat a fact or a hook; rotate topics and accents).
@@ -353,28 +371,35 @@ F4. Research: for each video pick a topic the log hasn't used lately and 3-4 can
     candidate on at least two reliable pages opened now (WebFetch). If the Agent tool is available, spawn one
     research subagent per candidate in parallel with the "Research" prompt in the skill; otherwise do it
     yourself. Keep only facts confirmed by two independent sources; take the most surprising.
-F5. Write `facts/<YYYY-MM-DD>/<NN>.json` (NN continues the day's numbering) per FACT_VIDEO_PROMPT.txt, then
-    `python tools/fact_video.py check <file>` until it says ok (fix warnings about text in prompts).
-F6. Pictures: `python tools/fact_video.py stills <file> --out $CLIPKIT_WORK/stills/<NN>` and LOOK at
+F5. Write `facts/<YYYY-MM-DD>/<NN>.json` (NN continues the day's numbering). `photo`: per FACT_VIDEO_PROMPT.txt,
+    then `python tools/fact_video.py check <file>` until ok. `film3d`: per the docstring of `tools/fact_film.py`
+    and section "FILM3D" of FACT_VIDEO_PROMPT.txt (`facts/2026-12-17/04.json` is the approved pattern), then
+    `python tools/fact_film.py check <file>` until ok with no warnings.
+F6. `film3d`: `python tools/fact_film.py stills <file> --out $CLIPKIT_WORK/stills/<NN>`; put the stills on one
+    contact sheet and LOOK: every prop whole, centred and readable, nothing behind the captions or badges, the
+    props doing something on every line, no two lines on the same still picture. Fix the JSON and look again.
+    `photo` pictures: `python tools/fact_video.py stills <file> --out $CLIPKIT_WORK/stills/<NN>` and LOOK at
     shots.jpg and every beat frame. Wrong subject, text or letters, extra limbs, melted faces, or the subject
     under the captions → `python tools/fact_video.py regen <file> b3s1 ...` (or `--prompt` with a better
     description for one shot). At most 2 regens per shot, then rewrite that beat's picture idea.
     Exit code 3 = today's free pictures are used up: stop making fact videos this run (record it).
-F7. Render: `python tools/fact_video.py make <file> --out queue` (about 2-4 min per video). That is the
-    TikTok copy (campaign `facts`, no course mention).
+F7. Render into the work folder, not the queue (TikTok doesn't take fact videos): `python tools/fact_film.py make
+    <file> --out $CLIPKIT_WORK/facts_out` (about 1-2 min) or `python tools/fact_video.py make <file> --out
+    $CLIPKIT_WORK/facts_out` (2-4 min). The fact video never mentions the course.
 F8. Review: `python tools/video_qa.py <video> --out $CLIPKIT_WORK/qa/<NN> --target <seconds>` and look at
     grid.jpg and hook.jpg; if the Agent tool is available, also spawn a fresh "Verifier" subagent (skill) on
     them. Fix any failure (regen a shot, edit the spec) and make again; max 2 remakes, else delete that video
     from queue/ and record why. Never queue a video made with `AI_IMAGE_MOCK`.
 F8b. Instagram copy (while `course-autopost` is active): for every fact video that passed F8, run
-    `python tools/course_reel.py factpromo queue/<video>.mp4 --out queue`. It writes
-    `queue/<...>-factpromo-<...>.mp4` (campaign `course-autopost`, kind `course`, style `fact`): the same video
+    `python tools/course_reel.py factpromo $CLIPKIT_WORK/facts_out/<video>.mp4 --out queue`. It writes
+    `queue/<...>-factpromo-<...>.mp4` (sidecar `fact_look` film3d or photo) (campaign `course-autopost`, kind `course`, style `fact`): the same video
     plus the course end card with a spoken promo line (about 6-7 s; the line rotates, `--say` for your own:
     say AI made and posted it and the course has the entire skill files; follow "Keep the recipe in the
     course"). Look at a frame from the last 2 seconds (the end card, readable). Never make one for a video
     that failed review.
-F9. Append one line per queued video to `facts/log.jsonl`: `{"date", "file", "video", "topic", "format",
-    "title", "hook", "facts": [claims], "accent", "mood", "shots", "image_models"}`. Commit and push the
+F9. Append one line per queued video to `facts/log.jsonl`: `{"date", "file", "video", "topic", "format", "look",
+    "title", "hook", "facts": [claims], "accent", "mood", "shots", "image_models"}` (`look` film3d or photo; video =
+    the queued Instagram copy). Commit and push the
     specs, `facts/log.jsonl`, `log/ai_images.json` and the queue files (both copies) with the trace. Also append
     one line per Instagram copy to `course/log.jsonl` (`"style": "fact"`, `"look": "fact"`, the fact `hook`,
     `"voice"` the sidecar's `promo_voice`).
@@ -549,12 +574,13 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
      earlier slot the same day (a sequel to an older post names it in the sidecar's `part1_posted`).
      YouTube only gets a Part 2 if its Part 1 went to YouTube; otherwise its YouTube slot goes to the
      next story.
-   - **TikTok since Dec 17:** block stories and fact videos (campaign `facts`) share the 2 TikTok slots,
-     oldest first by filename, so the 12 block stories go out first; the fact-video TikTok copies wait.
+   - **TikTok since Dec 17 (evening):** block stories only (campaign `facts` has no platforms; any fact video
+     with campaign `facts` left in `queue/` is moved to `queue_paused/`, never posted).
    - **Course reels** (`kind: "course"`, campaign `course-autopost`, only while it is active): on top of
      `clips_per_day`, up to the campaign's `posts_per_day` (2) a day. **Since Dec 17 (the user's call), three
-     of every four course posts are fact copies** (sidecar `style` `fact`, oldest first): if fewer than 3 of
-     the last 3 course posts in the ledger (feature `style`) were `fact`, post the oldest fact copy; otherwise
+     of every four course posts are fact copies** (sidecar `style` `fact`): if fewer than 3 of the last 3 course
+     posts in the ledger (feature `style`) were `fact`, post a fact copy: the oldest whose sidecar `fact_look`
+     (missing = photo) differs from the last posted fact copy's (ledger feature `fact_look`), else the oldest; otherwise
      post a standalone reel. Among standalone reels every other one is a How it really runs episode: if the
      last standalone course post in the ledger wasn't one (feature `format` not `explainer`), post the oldest
      queued reel whose sidecar `format` is `explainer`; if it was, post the oldest other standalone reel: a
@@ -604,7 +630,7 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
     "beats": <beats>, "post_time": "<HH:MM>", "caption_style": "<teaser|question>",
     "cliffhanger": <true if the story ends on an open question>}'`.
     For course reels (`--platform instagram_course --campaign course-autopost`) add `--features
-    '{"style": "<blocky_explainer|hooks|sleep|info|howitruns|reveal|fact>", "format": "<explainer|promo>" (the sidecar's
+    '{"style": "<blocky_explainer|hooks|sleep|info|howitruns|reveal|fact>", "fact_look": "<film3d|photo, fact copies only>", "format": "<explainer|promo>" (the sidecar's
     `format`: explainer = How it really runs, promo = every other course reel), "look": "<blocky|info|story|fact>", "hook": "<the reel's hook>",
     "seconds": <duration>, "post_time": "<HH:MM>", "cta": "<offer|link_in_bio|price_link>"}'`.
 12. `git add -A && git commit -m "Log posts <date>" && git push origin HEAD:main`.

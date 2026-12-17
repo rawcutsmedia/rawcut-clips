@@ -1877,6 +1877,32 @@ def check_story(story):
         warns.append("huss format: the narrator never says the huss breaths (\"Huss. Huss. Huss.\")")
     if fmt in ("short", "part") and not story.get("headline"):
         warns.append("no headline: add the hook rule as \"headline\" (pinned at the top of the video)")
+    if fmt in ("huss", "short", "part") and beats:  # THE FIRST SECOND (the user's call, Dec 17, 2026)
+        b1 = beats[0]
+        t1 = b1.get("say") or ""
+        n1 = len(t1.split())
+        if not b1.get("say"):
+            warns.append("first second: beat 1 must be the narrator's hook line (say), not a character's line")
+        if fmt == "huss" and n1 > 12:
+            warns.append(f"first second: beat 1 has {n1} words; the hook lands in 12 or fewer")
+        if fmt != "huss" and n1 > 18:
+            warns.append(f"first second: beat 1 has {n1} words; rule + price in 18 or fewer")
+        if fmt != "huss" and not re.search(r"\b(if|when|never|every|everybody|nobody|only|don't|whoever)\b", t1, re.I):
+            warns.append("first second: beat 1 should state the rule and its price (\"In this town, if you ..., ...\")")
+        sh = b1.get("shot")
+        first_shot = (sh[0] if isinstance(sh, list) else sh) or ""
+        if first_shot.split(":")[0] in ("wide", "up", "top", "high", "crowd"):
+            warns.append(f"first second: beat 1 opens on '{first_shot}'; open on a face or the threat (close, medium, low, two, track)")
+        fx1 = b1.get("fx") or []
+        if "dark" in (fx1 if isinstance(fx1, list) else [fx1]):
+            warns.append("first second: no 'dark' fx on beat 1 (the first frame is the thumbnail)")
+        if not b1.get("sfx"):
+            warns.append("first second: put a sound on frame 1 (sfx boom/whoosh/zap/heartbeat @0)")
+        ms = [parse_member(e) for e in (b1.get("cast") or [])]
+        if not ms or all(m.get("act") in (None, "idle") and m.get("face") in (None, "blank", "neutral") for m in ms):
+            warns.append("first second: someone must already be moving or reacting in beat 1 (an act, not idle)")
+        if len(story.get("headline", "")) > 48:
+            warns.append("first second: headline over ~45 characters; it must read in one second")
     if words < lo:
         warns.append(f"only {words} words; aim for {lo}-{hi}")
     if words > hi:

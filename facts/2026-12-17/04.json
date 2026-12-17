@@ -1,0 +1,187 @@
+{
+ "title": "Your kitchen sponge is a germ city",
+ "kicker": "FACT A DAY",
+ "word": "Sponges",
+ "topic": "home",
+ "mood": "wholesome",
+ "caption": "Your sponge is hiding a whole city.",
+ "caption_style": "tease",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "sp",
+   "kind": "sponge",
+   "at": 0.05,
+   "mood": "smile"
+  },
+  {
+   "id": "mag",
+   "kind": "magnifier",
+   "at": 0.19
+  },
+  {
+   "id": "toilet",
+   "kind": "toilet",
+   "at": 0.33,
+   "mood": "shock"
+  },
+  {
+   "id": "zoo",
+   "kind": "zoo",
+   "at": 0.47
+  },
+  {
+   "id": "micro",
+   "kind": "microwave",
+   "at": 0.64,
+   "mood": "smile"
+  },
+  {
+   "id": "bin",
+   "kind": "bin",
+   "at": 0.84,
+   "mood": "happy"
+  }
+ ],
+ "beats": [
+  {
+   "say": "Your kitchen sponge might be the *germiest* thing you own.",
+   "at": 0.045,
+   "cam": "hero:sp",
+   "sfx": "pop@1.2",
+   "fact": "Used kitchen sponges are probably the most densely colonized objects in a home (Jacksch et al. 2020, Microorganisms)"
+  },
+  {
+   "say": "Scientists found up to *54 billion* bacteria in one cubic centimeter.",
+   "at": 0.19,
+   "cam": "hero:mag",
+   "badge": {
+    "text": "54 BILLION",
+    "color": "yellow"
+   },
+   "face": {
+    "sp": "shock"
+   },
+   "sfx": "whoosh@0",
+   "fact": "Up to 5.4 x 10^10 cells per cm3 (Cardinale et al. 2017, Scientific Reports)"
+  },
+  {
+   "say": "That's as crowded as the germs in *poop*.",
+   "at": 0.33,
+   "cam": "hero:toilet",
+   "fact": "Concentrations normally only found in faecal samples (Furtwangen University press release)"
+  },
+  {
+   "say": "They counted *362* different kinds living inside.",
+   "at": 0.47,
+   "cam": "hero:zoo",
+   "badge": {
+    "text": "362 KINDS",
+    "color": "blue"
+   },
+   "fact": "362 different types of bacteria in 14 used sponges (Furtwangen University; Science/AAAS)"
+  },
+  {
+   "say": "So you microwave it to kill them, *right*?",
+   "at": 0.6,
+   "cam": "hero:micro",
+   "sfx": "whoosh@0.5"
+  },
+  {
+   "say": "Sponges cleaned regularly didn't have *fewer* bacteria.",
+   "at": 0.65,
+   "cam": "hero:micro",
+   "face": {
+    "micro": "worried"
+   },
+   "fact": "Regularly sanitized sponges did not contain fewer bacteria than uncleaned ones (Scientific Reports via ABC News, Ars Technica)",
+   "sfx": "ding@0.1"
+  },
+  {
+   "say": "The toughest germs just grew right *back*.",
+   "at": 0.71,
+   "cam": "hero:micro",
+   "face": {
+    "micro": "sad"
+   },
+   "fact": "Resistant bacteria survive sanitation and rapidly recolonize (study conclusion quoted by ABC News)"
+  },
+  {
+   "say": "The scientists' advice? Swap your sponge *every week*.",
+   "at": 0.84,
+   "cam": "hero:bin",
+   "badge": {
+    "text": "EVERY WEEK",
+    "color": "yellow"
+   },
+   "sfx": "splash@0.6",
+   "fact": "Researchers recommend replacing sponges about once a week (Furtwangen University; Science/AAAS)"
+  },
+  {
+   "say": "Your dishes will *thank* you.",
+   "at": 0.9,
+   "cam": "hero:bin",
+   "face": {
+    "bin": "happy"
+   }
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Used kitchen sponges held up to 54 billion bacteria per cubic centimeter, a density normally found in faecal samples",
+   "sources": [
+    "https://www.science.org/content/article/your-kitchen-sponge-harbors-zillions-microbes-cleaning-it-could-make-things-worse",
+    "https://idw-online.de/en/news678530",
+    "https://arstechnica.com/science/2017/07/kitchen-sponges-are-festering-germ-dens-and-sanitizing-them-doesnt-help"
+   ]
+  },
+  {
+   "claim": "Researchers found 362 different kinds of bacteria in 14 used sponges",
+   "sources": [
+    "https://idw-online.de/en/news678530",
+    "https://www.bbc.co.uk/future/article/20250218-when-should-you-throw-away-your-kitchen-sponge"
+   ]
+  },
+  {
+   "claim": "Sponges that people regularly cleaned (microwave, hot soapy water) did not contain fewer bacteria; the researchers recommend replacing sponges weekly",
+   "sources": [
+    "https://abcnews.com/Health/study-finds-cleaning-kitchen-sponge-clean/story?id=49007120",
+    "https://www.discovermagazine.com/your-kitchen-sponge-is-covered-with-bacteria-dont-bother-cleaning-it-711",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7284620"
+   ]
+  }
+ ]
+}
