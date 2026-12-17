@@ -318,10 +318,6 @@ void main(){
     }
   }
   float temis = 0.0;
-  if (v_mat.w < -0.5) {  // a decal (temis -1): only the texture's opaque pixels on the front side are drawn
-    if (v_front <= 0.35) discard;
-    if (texture(u_tex, vec3(v_uv.x, v_uv.y, layer)).a < 0.06) discard;
-  }
   if (layer >= 0.0 && v_front > 0.35) {
     vec4 t = texture(u_tex, vec3(v_uv.x, v_uv.y, layer));
     base = mix(base, t.rgb, t.a);

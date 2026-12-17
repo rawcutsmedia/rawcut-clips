@@ -105,9 +105,6 @@ repo; change them only when the user asks.
   Instagram.
 
 ## Fixed facts
-- **Talking objects (test, Dec 17, 2026):** the block engine can now make everyday objects with cartoon
-  faces talk (free, code-drawn; "TALKING OBJECTS" in `tools/BLOCK_STORY_PROMPT.txt`, test script
-  `stories3d/test/objects-01.json`). It is not part of any factory run or campaign until the user approves it.
 - Buffer organization: "My organization", id `6ad639a2de0f08ea4b18d4a9` (Free plan).
 - Channel IDs are in `config.json` → `buffer.channels`. Platforms with `null` are not connected; skip them.
   - **YouTube is paused since Dec 15, 2026 (the user's call, until they change the content):**

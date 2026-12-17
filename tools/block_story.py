@@ -49,7 +49,7 @@ ACTS = ("idle", "walk", "run", "sneak", "talk", "point", "wave", "cheer", "dance
 SHOTS = ("wide", "full", "medium", "close", "extreme", "two", "over", "low", "high", "pov", "back", "track", "orbit",
          "up", "top", "at", "crowd")
 FX = ("shake", "flash", "fade_in", "fade_out", "red", "dark", "zoom", "rain", "snow", "confetti", "sparkle", "money",
-      "hearts", "smoke", "dust", "glow", "stuff", "germs", "stink")
+      "hearts", "smoke", "dust", "glow", "stuff")
 SFX = ("huss", "whoosh", "ding", "thud", "crunch", "boom", "door", "alarm", "magic", "pop", "cash", "heartbeat", "footsteps",
        "glitch", "splash", "riser", "bell", "knock", "zap", "slam", "cheer_crowd", "gasp_hit", "tick")
 MOODS = ("mystery", "playful", "epic", "sad", "horror", "wholesome", "hype")
@@ -1084,7 +1084,6 @@ def plan_beats(story, stage, timeline):
         fx = fx if isinstance(fx, list) else [fx]
         plans.append({"set": set_name, "b": b, "cast": cast, "extras": extras, "segs": segs, "fx": fx,
                       "time": beat.get("time"), "start": tl["start"], "end": tl["end"], "speaker": tl["speaker"],
-                      "words": tl.get("words", []),
                       "sfx": beat.get("sfx"), "music": beat.get("music"), "notes": notes, "dyn": dyn})
         prev_set, prev_cast = set_name, [dict(m, at=f"{m['x1']},{m['z1']},{m['yaw1']}", face=m.get("face"), y=m.get("y_end", m.get("y", 0.0)),
                                               keep_act=m.get("act") if m.get("act") in ("sit", "lie", "sleep", "dead", "kneel", "float", "fly") else None)
@@ -1171,17 +1170,13 @@ def scene_at(plan, t, stage, cast_pos_cache):
         blink = ((t + phase) % 3.7) < 0.12
         mouth = False
         if plan["speaker"] == m["who"]:
-            lvl = lip_sync(plan, t)
-            mouth = lvl if st.get("kind") == "object" else lvl > 0
+            mouth = (int(t * 9) % 2 == 0) and lt < dur - 0.15
         face = m.get("face", "neutral")
         if face == "talk":
             face, mouth = "neutral", int(t * 9) % 2 == 0
         hold = m.get("hold")
         character(items, rend, st, x, z, yaw, act, lt, face, blink, mouth, phase=phase, y=y, hold=hold)
         size = float(st.get("size", 1.0))
-        if st.get("kind") == "object":  # cameras frame the whole object (see camera_for)
-            import block_objects
-            OBJ_FRAME[m["who"]] = block_objects.frame(st)
         pos[m["who"]] = (x, y, z, yaw, size, act)
     for e in plan["extras"]:
         blink = ((t + e["phase"]) % 4.1) < 0.12
@@ -1192,26 +1187,8 @@ def scene_at(plan, t, stage, cast_pos_cache):
 
 # ----------------------------------------------------------------------------- cameras
 
-def lip_sync(plan, t):
-    """Mouth opening (0 closed, 1 half, 2 open) from the beat's spoken words: syllable-paced open/close
-    cycles inside each word, closed between words. Falls back to a steady flap if there are no timings."""
-    words = plan.get("words") or []
-    if not words:
-        return 2 if (int(t * 9) % 2 == 0) and t < plan["end"] - 0.15 else 0
-    for w in words:
-        if w["s"] - 0.02 <= t <= w["e"] + 0.02:
-            d = max(0.08, w["e"] - w["s"])
-            n = max(1, round(d / 0.17))  # about one syllable every 0.17 s
-            u = ((t - w["s"]) / d * n) % 1.0
-            return 2 if 0.15 < u < 0.6 else (1 if u < 0.85 else 0)
-    return 0
-
-
 def ease(u):
     return u * u * (3 - 2 * u)
-
-
-OBJ_FRAME = {}  # who -> (center height, extent) for object characters
 
 
 def camera_for(seg, t, pos, b, plan_cast, extras=()):
@@ -1248,11 +1225,6 @@ def camera_for(seg, t, pos, b, plan_cast, extras=()):
     low = 1.0 * size if main in pos and pos[main][5] in ("sit", "kneel") else 0.0
     head = p + up * ((4.6 * size - low) if not lying else 0.9)
     chest = p + up * ((3.2 * size - low) if not lying else 0.8)
-    if main in OBJ_FRAME:  # an object: aim at its middle and back off far enough to show all of it
-        cy, ext = OBJ_FRAME[main]
-        size = ext / 4.0
-        head = p + up * (cy + 0.9 * size)
-        chest = p + up * (cy - 0.4 * size)
     # face the camera toward the character's front, a little off-axis
     off = 0.32 * side
     if kind == "close":
@@ -1368,13 +1340,6 @@ def camera_for(seg, t, pos, b, plan_cast, extras=()):
         tgt = c + np.array([0, 3.0, -6.0])
         fov = 54
     eye, tgt = np.asarray(eye, "f8"), np.asarray(tgt, "f8")
-    if main in OBJ_FRAME and kind in ("close", "extreme", "medium", "full"):
-        # an object: look down a little (counter tops, not their fronts) and keep its mouth above the caption line
-        dist = np.linalg.norm(eye - tgt)
-        eye = eye + up * 0.28 * dist
-        frame_h = 2 * dist * math.tan(math.radians(fov) / 2)
-        tgt = tgt - up * 0.12 * frame_h
-        eye = eye - up * 0.12 * frame_h
     # motion over the shot
     v = eye - tgt
     mv = seg["move"]
@@ -1517,37 +1482,6 @@ def apply_fx(plan, t, cam, light, items, rng_seed):
     if "glow" in fx:
         light["points"] = list(light.get("points", [])) + [
             {"pos": tuple(tgt + np.array([0, 2, 4])), "col": (0.7, 0.85, 1.0), "power": 1.6, "radius": 18}]
-    if "germs" in fx:  # a swarm of cartoon bacteria around the subject: fuzzy balls with little bumps
-        r = np.random.default_rng(rng_seed + 977)
-        cols = [(0.45, 0.8, 0.25), (0.62, 0.36, 0.78), (0.95, 0.72, 0.2), (0.3, 0.7, 0.62)]
-        for k in range(60):
-            ang, rad = r.uniform(0, 2 * math.pi), r.uniform(2.2, 4.4)
-            hy = r.uniform(-2.6, 2.6)
-            wob = t * r.uniform(0.6, 1.4) + k
-            gx = tgt[0] + math.cos(ang + wob * 0.35) * rad
-            gz = tgt[2] + math.sin(ang + wob * 0.35) * rad * 0.5
-            gy = tgt[1] + hy + math.sin(wob * 2.1) * 0.25
-            if abs(gx - tgt[0]) < 2.0 and gz > tgt[2] and abs(gy - tgt[1]) < 1.8:
-                continue  # keep the face clear
-            sz = r.uniform(0.18, 0.34) * (1 + 0.12 * math.sin(t * 6 + k))
-            col = cols[k % 4]
-            items.append(("sphere", bw.T(gx, gy, gz) @ bw.RY(wob) @ bw.S(sz), col, 0.25, 0.4, -1, 0))
-            for j in range(4):  # little bumps / legs
-                a = j * math.pi / 2 + wob
-                items.append(("sphere", bw.T(gx + math.cos(a) * sz, gy + math.sin(a * 1.3) * sz * 0.6, gz + math.sin(a) * sz)
-                              @ bw.S(sz * 0.32), bw.shade(col, 0.8), 0.2, 0.3, -1, 0))
-    if "stink" in fx:  # a green cloud puffing out and spreading from the subject
-        r = np.random.default_rng(rng_seed + 431)
-        for k in range(40):
-            age = ((lt * 0.9 + k * 0.071) % 2.4)
-            ang = (1 if k % 2 else -1) * r.uniform(0.9, 1.7)  # wafts out to the sides, below the face
-            dist = 1.6 + age * r.uniform(1.4, 2.4)
-            gx = tgt[0] + math.sin(ang) * dist
-            gz = tgt[2] + math.cos(ang) * dist * 0.6
-            gy = tgt[1] - 2.2 + age * 0.45 + r.uniform(-0.4, 0.4)
-            sz = 0.3 + age * 0.42
-            g = 0.55 + 0.25 * r.random()
-            items.append(("sphere", bw.T(gx, gy, gz) @ bw.S(sz), (0.42 * g, 0.85 * g, 0.3 * g), 0.35, 0.1, -1, 0))
     parts = {"rain": 220, "snow": 160, "confetti": 120, "sparkle": 60, "money": 70, "hearts": 40, "smoke": 26, "dust": 40,
              "stuff": 28}
     for name, cnt in parts.items():

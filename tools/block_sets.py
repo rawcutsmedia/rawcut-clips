@@ -19,7 +19,7 @@ from block_cast import character, random_style, text_rgba
 SET_NAMES = ("street", "town_square", "city", "wall_town", "room", "living_room", "classroom", "hallway",
              "stairwell", "lobby", "tower", "control_room", "forest", "beach", "park", "castle", "lab",
              "void", "stage", "store", "hospital", "cell", "cave", "snow", "desert", "space", "sky_island",
-             "underwater", "cafeteria", "office", "farm", "graveyard", "bathroom", "kitchen")
+             "underwater", "cafeteria", "office", "farm", "graveyard")
 
 
 class Builder:
@@ -646,49 +646,6 @@ def set_stage(b, o):
     for k in ("center", "stage_left", "stage_right", "left", "right", "back"):
         b.spots[k] = (*b.spots[k][:3], 3.0)
     b.light_name = "indoor_dark"
-
-
-def set_bathroom(b, o):
-    """A public-restroom / home bathroom: tiled walls, sinks with a mirror, a stall, a hand dryer spot."""
-    tile = o.get("wall", "#cfe0dc")
-    b.floor(-12, 12, -8, 14, o.get("floor", "#9aa7a4"))
-    b.walls(-12, 12, -8, 11, tile, side_depth=22, trim="#e8eeec")
-    b.ceiling(-12, 12, -8, 14, 11, "#f2f4f3")
-    for i in range(-11, 12, 2):  # tile grout lines
-        b.box(i, 0, -7.95, 0.05, 11, 0.02, shade(hexrgb(tile), 0.86))
-    for j in range(1, 11, 2):
-        b.box(0, j, -7.95, 24, 0.05, 0.02, shade(hexrgb(tile), 0.86))
-    b.box(-4, 0, -6.6, 9, 3.4, 2.6, "#e9ecee", mesh="rbox")  # vanity
-    for sx in (-6.2, -1.8):
-        b.box(sx, 3.25, -6.4, 2.6, 0.3, 1.8, "#ffffff", mesh="rbox", gloss=0.8)
-        b.box(sx, 3.6, -7.4, 0.25, 1.0, 0.25, "#b9c0c6", mesh="cyl", gloss=0.9)
-    b.box(-4, 4.6, -7.9, 8, 4.2, 0.1, "#bcd3e0", gloss=0.95)  # mirror
-    b.box(7.5, 0, -6, 5, 8, 0.25, "#7f9fb3")  # stall walls and door
-    b.box(5.1, 0, -3.5, 0.25, 8, 5, "#7f9fb3")
-    b.points.append({"pos": (0, 9.8, 0), "col": (0.92, 1.0, 0.96), "power": 0.55, "radius": 24})
-    b.spots.update(center=(0, 2, 0), sink=(-4, -4.6, 0, 3.4), counter=(-4, -5.6, 0, 3.4), wall=(2.2, -7.0, 0),
-                   stall=(7.5, -3, 0), left=(-4, 2, 0.3), right=(4, 2, -0.3), back=(0, -4.5, 0))
-    b.light_name = "indoor"
-
-
-def set_kitchen(b, o):
-    """A home kitchen: counter with a sink, upper cabinets, a fridge, a window."""
-    night = _night(o)
-    b.floor(-12, 12, -8, 14, o.get("floor", "#d9cbb2"))
-    b.walls(-12, 12, -8, 11, o.get("wall", "#f1e6d2"), side_depth=22, trim="#ffffff")
-    b.ceiling(-12, 12, -8, 14, 11, "#f6f4ef")
-    b.box(-1, 0, -6.5, 16, 3.4, 3.0, o.get("cabinets", "#6f8fa8"), mesh="rbox")
-    b.box(-1, 3.4, -6.5, 16.4, 0.3, 3.2, o.get("counter", "#e8e2d8"), mesh="box", gloss=0.6)
-    b.box(-3, 3.45, -6.3, 3.4, 0.1, 2.0, "#a9b2b8", gloss=0.9)  # sink
-    b.box(-3, 3.7, -7.6, 0.3, 1.6, 0.3, "#b9c0c6", mesh="cyl", gloss=0.9)
-    b.box(-1, 6.8, -7.4, 16, 3.0, 1.3, o.get("cabinets", "#6f8fa8"), mesh="rbox")
-    b.window(3.5, 4.6, -7.9, 4, 2.2, night=night)
-    b.box(9.5, 0, -5.8, 3.6, 8.4, 3.4, "#eef1f3", mesh="rbox", gloss=0.6)  # fridge
-    b.box(8.3, 3.0, -4.05, 0.2, 2.2, 0.2, "#9aa3ad")
-    b.points.append({"pos": (0, 9.5, 0), "col": (1.0, 0.94, 0.82), "power": 0.8 if night else 0.45, "radius": 24})
-    b.spots.update(center=(0, 2, 0), counter=(1.5, -5.6, 0, 3.7), sink=(-3, -5.2, 0, 3.7), fridge=(9.5, -3.5, 0),
-                   left=(-4, 2, 0.3), right=(4, 2, -0.3), back=(0, -4.5, 0))
-    b.light_name = "indoor_dark" if night else "indoor"
 
 
 def set_store(b, o):

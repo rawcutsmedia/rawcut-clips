@@ -20,7 +20,7 @@ PANTS = ["#2c2c38", "#34495e", "#1f3a60", "#4b3b2a", "#222", "#5d6d7e", "#3d2b56
 
 # ----------------------------------------------------------------------------- faces
 
-EXPRESSIONS = ("disgusted", "proud", "neutral", "smile", "happy", "grin", "sad", "cry", "scared", "shocked", "angry", "smirk",
+EXPRESSIONS = ("neutral", "smile", "happy", "grin", "sad", "cry", "scared", "shocked", "angry", "smirk",
                "evil", "worried", "determined", "sleepy", "blank", "glow", "dead", "love", "nervous",
                "surprised", "talk", "laugh", "confused", "mask", "suspicious")
 
@@ -445,13 +445,9 @@ def part(items, mesh, M, color, emis=0.0, gloss=0.25, layer=-1, temis=0.0, surf=
 
 def character(items, rend, st, x, z, yaw, act="idle", t=0.0, expr="neutral", blink=False, mouth=False,
               phase=0.0, y=0.0, speed=1.0, hold=None):
-    """Append one character's parts. Feet at (x, y, z), facing yaw (0 = +z, toward the default camera).
-    A cast entry with "kind": "object" is a talking everyday object (tools/block_objects.py)."""
+    """Append one character's parts. Feet at (x, y, z), facing yaw (0 = +z, toward the default camera)."""
     st = normalize_style(st)
     p = pose_for(act, t, phase, speed)
-    if st.get("kind") == "object":
-        import block_objects
-        return block_objects.draw(items, rend, st, x, z, yaw, p, t, expr, blink, mouth, phase=phase, y=y)
     sz = float(st.get("size", 1.0))
     skin, shirt, pants = hexrgb(st["skin"]), hexrgb(st["shirt"]), hexrgb(st["pants"])
     body_col = hexrgb(st.get("body")) if st.get("body") else None
