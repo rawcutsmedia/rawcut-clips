@@ -1,0 +1,232 @@
+{
+ "title": "Everybody gets tangled in the lights. Except me",
+ "format": "huss",
+ "headline": "Everybody gets tangled in the lights. Except me",
+ "premise": "The whole town gets tangled in its Christmas lights, Dad stuck on the porch since Tuesday, Grandma plugs herself in and the mayor ties himself to the town tree; one kid trains at untangling and lights the whole street in one night, and now the mayor wants his help, because he's still in the tree.",
+ "theme": "christmas-lights",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Not one knot this year 🎄",
+ "cast": {
+  "milo": {
+   "skin": "#e0ac69",
+   "shirt": "#16a085",
+   "pants": "#1d1d22",
+   "hair": "spiky",
+   "hair_color": "#3b2412",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ffffff",
+   "hat": "beanie",
+   "hat_color": "#c0392b"
+  },
+  "dad": {
+   "skin": "#e0ac69",
+   "shirt": "#c0392b",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#3b2412",
+   "outfit": "sweater",
+   "sleeves": true
+  },
+  "grandma": {
+   "skin": "#f1c27d",
+   "shirt": "#27ae60",
+   "pants": "#4a4a4a",
+   "hair": "bun",
+   "hair_color": "#d0d0d0",
+   "outfit": "sweater",
+   "sleeves": true,
+   "extra": [
+    "glasses"
+   ]
+  },
+  "mayor": {
+   "skin": "#c68642",
+   "shirt": "#2c3e50",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a",
+   "outfit": "suit",
+   "accent": "#c0392b"
+  }
+ },
+ "sets": {
+  "square": {
+   "prefab": "town_square",
+   "time": "night",
+   "props": [
+    {
+     "type": "tree",
+     "at": "0,-3",
+     "size": 1.6
+    },
+    {
+     "type": "light",
+     "at": "-4,-2",
+     "color": "#f1c40f"
+    },
+    {
+     "type": "light",
+     "at": "4,-2",
+     "color": "#e74c3c"
+    }
+   ]
+  },
+  "porch": {
+   "prefab": "street",
+   "time": "night",
+   "props": [
+    {
+     "type": "light",
+     "at": "-3,0",
+     "color": "#2ecc71"
+    }
+   ]
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "street": {
+   "prefab": "street",
+   "time": "night",
+   "props": [
+    {
+     "type": "light",
+     "at": "-5,-1",
+     "color": "#f1c40f"
+    },
+    {
+     "type": "light",
+     "at": "5,-1",
+     "color": "#e74c3c"
+    },
+    {
+     "type": "light",
+     "at": "0,-4",
+     "color": "#2ecc71"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody gets tangled in the Christmas *lights*.",
+   "set": "square",
+   "cast": [
+    "crowd:14@front shocked"
+   ],
+   "shot": "wide",
+   "fx": [
+    "glow"
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "My dad's been stuck on the porch since *Tuesday*.",
+   "set": "porch",
+   "cast": [
+    "dad@door scared worried"
+   ],
+   "shot": "medium:dad",
+   "fx": [
+    "glow"
+   ],
+   "sfx": "thud"
+  },
+  {
+   "say": "Grandma plugged herself *in*.",
+   "set": "home",
+   "cast": [
+    "grandma@center shocked surprised"
+   ],
+   "shot": "full:grandma",
+   "fx": [
+    "flash",
+    "glow"
+   ],
+   "sfx": "zap"
+  },
+  {
+   "say": "The mayor tied himself to the town *tree*.",
+   "set": "square",
+   "cast": [
+    "mayor@0,-1 facepalm sad"
+   ],
+   "shot": "low:mayor",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": "boom"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "home",
+   "cast": [
+    "milo@front determined"
+   ],
+   "shot": "close:milo",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "milo@front push determined"
+   ],
+   "shot": "full:milo",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "milo@front jump determined"
+   ],
+   "shot": "low:milo"
+  },
+  {
+   "say": "Three weeks. Zero *knots*.",
+   "cast": [
+    "milo@front cheer grin"
+   ],
+   "shot": "close:milo",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": "ding"
+  },
+  {
+   "say": "I lit up the whole street. In one night.",
+   "set": "street",
+   "cast": [
+    "milo@front grin",
+    "crowd:10@back cheer happy"
+   ],
+   "shot": "wide",
+   "fx": [
+    "glow"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "Now the mayor wants my help.",
+   "set": "square",
+   "cast": [
+    "mayor@-2,-1 talk worried",
+    "milo@3,1 shrug smirk"
+   ],
+   "shot": "two:mayor,milo"
+  },
+  {
+   "say": "He's still in the *tree*.",
+   "cast": [
+    "mayor@0,-1 shrug nervous"
+   ],
+   "shot": "close:mayor",
+   "music": "stop",
+   "hold": 0.5
+  }
+ ]
+}
