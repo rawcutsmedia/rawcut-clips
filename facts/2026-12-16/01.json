@@ -1,0 +1,161 @@
+{
+ "title": "Washing raw chicken makes your kitchen less safe",
+ "topic": "food",
+ "format": "myth",
+ "headline": "WASHING = *WORSE*",
+ "caption": "Rinsing raw chicken does the opposite of what you think",
+ "caption_style": "tease",
+ "mood": "playful",
+ "accent": "coral",
+ "beats": [
+  {
+   "say": "Washing raw chicken makes your kitchen *less* safe.",
+   "shots": [
+    {
+     "image": "pale pink raw uncooked chicken thighs on a white cutting board beside a stainless steel kitchen sink, water running from the faucet, bright clean kitchen light",
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "say": "In a USDA study, 60% of cooks who rinsed it left bacteria in the *sink*.",
+   "source": 0,
+   "callout": {
+    "big": "60%",
+    "small": "bacteria in the sink"
+   },
+   "shots": [
+    {
+     "image": "water droplets splashing across an empty stainless steel kitchen sink basin, wet metal glistening, soft daylight from a window",
+     "move": "right"
+    },
+    {
+     "image": "macro view of water droplets beading on the wet floor of a stainless steel kitchen sink, shallow focus, cool light",
+     "move": "pull"
+    }
+   ]
+  },
+  {
+   "say": "And 26% got it onto their *salad*.",
+   "source": 0,
+   "callout": {
+    "big": "26%",
+    "small": "got it on their salad"
+   },
+   "shots": [
+    {
+     "image": "a bowl of fresh green lettuce salad on a kitchen counter right next to the sink, water droplets on the leaves",
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "say": "Rinsing doesn't kill the bacteria. Cooking it to *165°F* does.",
+   "source": 0,
+   "callout": {
+    "big": "165°F",
+    "small": "kills the bacteria"
+   },
+   "shots": [
+    {
+     "image": "golden roasted chicken thighs sizzling in a black cast iron pan on a stove, steam rising, warm light",
+     "move": "up"
+    },
+    {
+     "image": "close-up of crispy golden roasted chicken skin with wisps of steam rising, dark background, warm side light",
+     "move": "pull"
+    }
+   ]
+  },
+  {
+   "say": "Here's the twist. Cooks who didn't rinse spread it too, mostly with their *hands*.",
+   "source": 1,
+   "shots": [
+    {
+     "image": "a wet wooden cutting board and a chef's knife next to a stainless steel kitchen sink, moody side light, empty kitchen",
+     "move": "left"
+    },
+    {
+     "image": "a chrome kitchen faucet with a drop of water falling from the spout, blurred kitchen behind, soft morning light",
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "So skip the rinse, make the salad first, and wash your *hands*.",
+   "shots": [
+    {
+     "image": "a bar of white soap covered in thick foamy lather resting on the edge of a kitchen sink, clean water pouring from a chrome faucet beside it, bubbles drifting, soft daylight",
+     "move": "push",
+     "seed": 101
+    },
+    {
+     "image": "a crisp green salad and a plate of golden roasted chicken on a clean wooden kitchen table, bright window light",
+     "move": "pull"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.usda.gov/about-usda/news/press-releases/2019/08/20/washing-raw-poultry-our-science-your-choice",
+   "publisher": "USDA"
+  },
+  {
+   "url": "https://news.ncsu.edu/2022/04/raw-chicken-and-food-safety",
+   "publisher": "NC State University"
+  },
+  {
+   "url": "https://www.consumerreports.org/food-safety/should-you-wash-raw-chicken",
+   "publisher": "Consumer Reports"
+  },
+  {
+   "url": "https://fieldreport.caes.uga.edu/news/consumers-spread-bacteria-when-preparing-raw-poultry",
+   "publisher": "University of Georgia"
+  },
+  {
+   "url": "https://cfaes.osu.edu/news/articles/chow-line-new-research-shows-washing-raw-poultry-dangers-0",
+   "publisher": "Ohio State University"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "In the USDA study, 60% of participants who washed raw poultry had bacteria in their sink afterwards",
+   "sources": [
+    0,
+    2
+   ]
+  },
+  {
+   "claim": "26% of participants who washed raw poultry transferred bacteria to their salad lettuce",
+   "sources": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "claim": "Washing or rinsing raw poultry does not destroy bacteria; cooking poultry to 165°F does",
+   "sources": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": "Participants who did not wash the chicken also contaminated their salad (USDA: 31%), likely mainly through hands and the sink",
+   "sources": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "claim": "USDA advises not washing poultry, preparing uncooked foods such as salads before raw poultry, and washing hands after handling it",
+   "sources": [
+    0,
+    3
+   ]
+  }
+ ]
+}

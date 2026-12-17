@@ -1,0 +1,73 @@
+{
+ "title": "Washing raw chicken makes your kitchen less safe",
+ "campaign": "facts",
+ "kind": "fact",
+ "format": "myth",
+ "topic": "food",
+ "spec": "facts/2026-12-16/01.json",
+ "hook": "Washing raw chicken makes your kitchen less safe.",
+ "headline": "WASHING = *WORSE*",
+ "caption_hint": "Rinsing raw chicken does the opposite of what you think",
+ "caption_style": "tease",
+ "accent": "coral",
+ "mood": "playful",
+ "duration": 25.3,
+ "words": 66,
+ "beats": 6,
+ "shots": 10,
+ "sources": [
+  "https://www.usda.gov/about-usda/news/press-releases/2019/08/20/washing-raw-poultry-our-science-your-choice",
+  "https://news.ncsu.edu/2022/04/raw-chicken-and-food-safety",
+  "https://www.consumerreports.org/food-safety/should-you-wash-raw-chicken",
+  "https://fieldreport.caes.uga.edu/news/consumers-spread-bacteria-when-preparing-raw-poultry",
+  "https://cfaes.osu.edu/news/articles/chow-line-new-research-shows-washing-raw-poultry-dangers-0"
+ ],
+ "facts": [
+  {
+   "claim": "In the USDA study, 60% of participants who washed raw poultry had bacteria in their sink afterwards",
+   "sources": [
+    0,
+    2
+   ]
+  },
+  {
+   "claim": "26% of participants who washed raw poultry transferred bacteria to their salad lettuce",
+   "sources": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "claim": "Washing or rinsing raw poultry does not destroy bacteria; cooking poultry to 165°F does",
+   "sources": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "claim": "Participants who did not wash the chicken also contaminated their salad (USDA: 31%), likely mainly through hands and the sink",
+   "sources": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "claim": "USDA advises not washing poultry, preparing uncooked foods such as salads before raw poultry, and washing hands after handling it",
+   "sources": [
+    0,
+    3
+   ]
+  }
+ ],
+ "transcript": "Washing raw chicken makes your kitchen less safe. In a USDA study, 60% of cooks who rinsed it left bacteria in the sink. And 26% got it onto their salad. Rinsing doesn't kill the bacteria. Cooking it to 165°F does. Here's the twist. Cooks who didn't rinse spread it too, mostly with their hands. So skip the rinse, make the salad first, and wash your hands.",
+ "voice": "kokoro:af_heart",
+ "image_models": [
+  "@cf/black-forest-labs/flux-2-klein-4b"
+ ],
+ "ai_generated": true,
+ "mock_pictures": false,
+ "render_minutes": 0.7
+}

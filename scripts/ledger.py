@@ -116,7 +116,7 @@ def main():
                and r.get("due_at") and datetime.fromisoformat(r["due_at"]) <= now]
         print(json.dumps(due, indent=2))
     elif a.cmd == "summary":
-        queue, gta, course, idle = [], [], [], []
+        queue, gta, course, idle, course_fact, tiktok_fact = [], [], [], [], [], []
         camps = json.loads((ROOT / "campaigns.json").read_text(encoding="utf-8"))["campaigns"]
         for p in sorted((ROOT / "queue").glob("*.mp4")):
             try:
@@ -130,8 +130,12 @@ def main():
                 gta.append(p.name)
             elif side.get("kind") == "course":
                 course.append(p.name)
+                if side.get("style") == "fact":
+                    course_fact.append(p.name)  # Instagram copy of a fact video (course_reel.py factpromo)
             else:
                 queue.append(p.name)
+                if side.get("kind") == "fact":
+                    tiktok_fact.append(p.name)
         counts = {}
         for r in rows:
             counts[r.get("status")] = counts.get(r.get("status"), 0) + 1
@@ -142,7 +146,9 @@ def main():
         # GTA stream clips and course reels are counted apart, clips of paused campaigns not at all
         print(json.dumps({"queue_clips": len(queue), "queue_days_left": round(len(queue) / per_day, 1),
                           "gta_queue_clips": len(gta), "gta_days_left": round(len(gta) / gta_day, 1),
+                          "fact_queue_clips": len(tiktok_fact),
                           "course_queue_clips": len(course), "course_days_left": round(len(course) / course_day, 1),
+                          "course_fact_clips": len(course_fact), "course_standalone_clips": len(course) - len(course_fact),
                           "clips_with_inactive_campaign": len(idle),
                           "post_status_counts": counts}, indent=2))
     elif a.cmd == "stats":

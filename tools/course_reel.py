@@ -19,6 +19,7 @@ refuses one that doesn't) and must not promise results (check refuses "guarantee
     python tools/course_reel.py stills course/2026-12-14/02.json --out <dir>
     python tools/course_reel.py make course/2026-12-14/02.json --out queue
     python tools/course_reel.py endcard queue/<explainer>.mp4  # add the course end card to an explainer
+  python tools/course_reel.py factpromo queue/<fact video>.mp4  # Instagram copy: fact video + spoken promo end card
 
 Scenes (each has "dur" in seconds; *starred* words show in yellow):
   {"type": "hook", "text": "...", "sub": "...", "bg": "<example video>", "start": 3.0}   the first scene
@@ -954,6 +955,51 @@ def cmd_endcard(a):
     print(json.dumps({"video": str(video), "added_seconds": a.dur}, indent=1))
 
 
+FACT_PROMO_LINES = (
+    "AI made and posted this video. My course shows you how, skill files included. Link in bio.",
+    "No one filmed or edited this. AI did. The course has the entire skill files. Link in bio.",
+    "This video was made and posted by AI. Get the course, with the entire skill files. Link in bio.",
+    "AI found these facts, made this video and posted it. The skill files are in my course. Link in bio.",
+)
+
+
+def cmd_factpromo(a):
+    """Instagram copy of a fact video: the video, then the course end card with one spoken promo line. Writes a new
+    course-autopost reel (style "fact") next to the original; the original stays the TikTok copy, untouched."""
+    import hashlib
+    import shutil
+    src = Path(a.video)
+    fside = json.loads(src.with_suffix(".json").read_text(encoding="utf-8"))
+    if fside.get("kind") != "fact":
+        sys.exit("factpromo takes a rendered fact video (sidecar kind 'fact')")
+    line = a.say or FACT_PROMO_LINES[int(hashlib.sha1(src.stem.encode()).hexdigest(), 16) % len(FACT_PROMO_LINES)]
+    spec = {"title": src.stem + " promo card", "mood": "calm", "scenes": [{"type": "end", "dur": END_DUR, "say": line}]}
+    scenes = build(spec)
+    card = work_dir() / f"{bs.slug(spec['title'])}.mp4"
+    card_dur = encode(spec, scenes, card, "veryfast")
+    out = Path(a.out) / f"{src.stem.replace('-fact-', '-factpromo-', 1)}.mp4"
+    if out == src:
+        out = Path(a.out) / f"{src.stem}-promo.mp4"
+    tmp = work_dir() / f"{out.stem}-joined.mp4"
+    fc = ("[0:a]aformat=sample_rates=44100:channel_layouts=mono[a0];[1:a]aformat=sample_rates=44100:channel_layouts=mono[a1];"
+          "[0:v][a0][1:v][a1]concat=n=2:v=1:a=1[v][a]")
+    r = subprocess.run([ffmpeg(), "-y", "-v", "error", "-i", str(src), "-i", str(card), "-filter_complex", fc,
+                        "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", str(tmp)])
+    if r.returncode != 0:
+        sys.exit("ffmpeg concat failed")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(tmp), out)
+    dur = round(float(fside.get("duration", 0)) + card_dur, 2)
+    side = {"title": fside["title"], "campaign": "course-autopost", "kind": "course", "style": "fact", "look": "fact",
+            "format": "promo", "hook": fside.get("hook"), "topic": fside.get("topic"), "fact_video": src.name,
+            "promo_line": line, "duration": dur, "sources": fside.get("sources", []),
+            "transcript": (fside.get("transcript", "") + " " + line).strip(),
+            "voice": fside.get("voice"), "promo_voice": spec.get("_voice_engine"), "ai_generated": True}
+    out.with_suffix(".json").write_text(json.dumps(side, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps({"video": str(out), "duration": dur, "promo_line": line, "promo_voice": side["promo_voice"]}, indent=1))
+
+
 def cmd_make(a):
     t_start = time.time()
     spec = load_spec(a.spec)
@@ -1016,6 +1062,11 @@ def main():
     e.add_argument("video")
     e.add_argument("--dur", type=float, default=2.6)
     e.set_defaults(fn=cmd_endcard)
+    f = sub.add_parser("factpromo", help="Instagram copy of a fact video with the course end card and a spoken promo line")
+    f.add_argument("video")
+    f.add_argument("--out", default=str(ROOT / "queue"))
+    f.add_argument("--say", help="the promo line (default: one of FACT_PROMO_LINES, picked by the file name)")
+    f.set_defaults(fn=cmd_factpromo)
     a = ap.parse_args()
     a.fn(a)
 

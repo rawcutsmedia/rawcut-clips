@@ -287,8 +287,9 @@
     "sleep": "'Here's what runs while I sleep' walkthrough: the queue filling up, posts scheduling themselves, the daily report, all from this repo's real data (tools/course_reel.py, 15-30 s).",
     "info": "Informational reel: a smooth AI voiceover over AI-generated pictures (no blocky characters), with titles and captions in the cover style (tools/course_reel.py, 30-50 s). Gemini voice and images in the cloud.",
     "blocky_explainer": "Animated blocky-character explainer from tools/block_story.py (format 'explainer', 30-60 s, our narrator voice). Spec: course/<date>/<NN>.json.",
-    "howitruns": "'How it really runs' 3D explainer (tools/explainer.py, format 'explainer'): one continuous camera journey through clean, toy-like blue/white 3D stations following one video, opening title, monospace labels with leader lines, fact badges, captions with the key word in a blue box, calm narrator. 40-55 s plus the end card. The main course format since Dec 14, 2026 (the user: 'make that the highest used theme'): every other course post.",
-    "reveal": "Story first, reveal last (tools/course_reel.py, 25-45 s; the user's call, Dec 15, 2026): one of our real block stories plays 10-25 s with its own sound and no overlay, then the turn ('Wait. Nobody made this. AI wrote it, animated it, voiced it and posted it while I slept.'), the real queue/schedule panels as proof, the skill-files line, the end card. About a third of course posts."
+    "howitruns": "'How it really runs' 3D explainer (tools/explainer.py, format 'explainer'): one continuous camera journey through clean, toy-like blue/white 3D stations following one video, opening title, monospace labels with leader lines, fact badges, captions with the key word in a blue box, calm narrator. 40-55 s plus the end card. The main standalone course format (Dec 14, 2026: 'make that the highest used theme'): every other standalone course post.",
+    "reveal": "Story first, reveal last (tools/course_reel.py, 25-45 s; the user's call, Dec 15, 2026): one of our real block stories plays 10-25 s with its own sound and no overlay, then the turn ('Wait. Nobody made this. AI wrote it, animated it, voiced it and posted it while I slept.'), the real queue/schedule panels as proof, the skill-files line, the end card. About a third of standalone course posts.",
+    "fact": "Instagram copy of one of our fact videos (the user's call, Dec 17, 2026): the full fact video, then the course end card with one spoken promo line that says AI made and posted it and the course has the entire skill files (python tools/course_reel.py factpromo queue/<fact video>.mp4; about 6-7 s added). Made by the fact factory for every fact video it queues. Three of every four course posts."
    },
    "true_claims": [
     "The machine has three daily jobs: overnight it makes videos, each morning it schedules the day's posts through Buffer, each evening it collects views and emails a report.",
@@ -351,6 +352,9 @@
      ],
      "info": [
       "#aitips"
+     ],
+     "fact": [
+      "#didyouknow"
      ]
     },
     "avoid": [
@@ -381,9 +385,12 @@
      "info",
      "howitruns"
     ],
-    "rule": "See mix: How it really runs every other post; reveal about a third of all posts; the rest alternate blocky and info.",
+    "rule": "See mix: 3 of 4 posts are fact videos with the promo ending; the standalone posts in between follow the old mix (How it really runs every other, then reveal, then blocky/info).",
     "story": [
      "reveal"
+    ],
+    "fact": [
+     "fact"
     ]
    },
    "approved": "2026-12-14: the user approved the blocky explainer and hooks samples and started posting.",
@@ -396,15 +403,16 @@
      "blocky_explainer",
      "hooks",
      "sleep",
-     "info"
+     "info",
+     "reveal",
+     "fact"
     ],
     "rule": "Every course post records its format ('explainer' or 'promo') so the learning loop can compare them."
    },
    "mix": {
-    "howitruns": 0.5,
-    "blocky": 0.25,
-    "info": 0.25,
-    "rule": "Every other course post is a How it really runs episode (format explainer); the posts in between alternate a blocky reel and an info promo reel."
+    "fact": 0.75,
+    "standalone": 0.25,
+    "rule": "Since Dec 17, 2026 (the user's call): Instagram posts our fact videos with the promo ending (style 'fact') three times out of four; every fourth course post is a standalone course reel. Among standalone reels: every other one is a How it really runs episode (format explainer); the rest are about two thirds reveal reels and one third alternating blocky and info."
    }
   },
   "facts": {
@@ -435,7 +443,7 @@
     "ONE hook line under 70 characters that makes the viewer want the answer, without giving it away ('Your body glows. You just can't see it.', 'Why octopuses have 3 hearts'), then the hashtags.",
     "Alternate two styles and record which in the features: 'tease' (the surprising claim, flatly) and 'question' ('Which planet rains diamonds?').",
     "No engagement bait, no claims the video is shocking or that 'nobody knows this'.",
-    "Never mention the course or Auto-Post Machine on these channels."
+    "Never mention the course or Auto-Post Machine on TikTok or YouTube. (The Instagram copies with the promo ending are course-autopost reels, style 'fact', and follow that campaign's caption rules.)"
    ],
    "hashtags": {
     "always": [
