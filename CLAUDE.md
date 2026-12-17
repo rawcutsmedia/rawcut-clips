@@ -297,7 +297,7 @@ B3. Write `need` new stories as `stories3d/<YYYY-MM-DD>/<NN>.json` (NN continues
     narrator for short/part: the narrator voice is fixed, `am_adam`, the closest match to the sample
     the user picked, with the slower, emphasized delivery he asked for on Dec 7; huss shorts instead
     get the trend's own voice and cadence automatically (Dec 9, the user: the slow voice sounded robotic
-    there): the same voice sped up 1.33x with the pitch rising, fast and deadpan, and each "Huss. Huss.
+    there): the same voice sped up 1.25x with the pitch rising (1.33x until Dec 17, when the user found it a tad too fast), fast and deadpan, and each "Huss. Huss.
     Huss." beat plays the trend's real huss sound the user supplied (`assets/sfx/huss.json`, one breathy
     trio per beat, on the beat, with the music silent under it) (`config.json` → `block_story.profiles.huss`; don't change
     either); a new turn every few
