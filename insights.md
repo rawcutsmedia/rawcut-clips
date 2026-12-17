@@ -1,14 +1,12 @@
 # What's working (updated by the evening job; each section daily once there's data)
 
-## Block stories (updated Dec 16, 2026; 46 measured posts, avg 121 views)
-- Format: huss 19 posts avg 108 views, 41% watched (best retention); part 7 posts 231 views but 17% watched (Part 2: 5 posts, 222); short 8 posts 91 views, 18% watched.
-- Mood (3+ posts): sad 174 views / 18% watched (6); horror 150 / 16% (8); hype 108 / 41% (19); epic 102 / 18% (5); playful 90 / 16% (6). Hype wins on retention.
-- Caption: question 130 avg views (18 posts) vs teaser 116 (28); watched 24% vs 27%. Cliffhanger 191 views (5) but 18% watched; none 113, 27%.
-- Post time: 20:00 avg 233 views (8 posts), 17:00 153 (8), 12:00 104 (14), 07:00 65 (16). Evening beats morning clearly.
-- Length: 16-25 s 97 views / 41% watched (17); 36-60 s 153 / 18% (14); 91-120 s 99 / 15% (12). Under 60 words holds 43% watched.
-- Best retention themes (1 post each): presents-early 270 views / 63% watched. Part 2 posts keep earning views.
+## Block stories (updated Dec 17, 2026; 50 measured posts, avg 136 views)
+- Format: huss 21 posts avg 124 views, 41% watched (best retention); part 8 posts 265 views but 16% watched (Part 2: 6 posts, 268); short 9 posts 100 views, 17% watched.
+- Mood (3+ posts): sad 210 views / 16% watched (6); horror 151 / 16% (9); hype 124 / 41% (21); epic 108 / 18% (5); playful 90 / 16% (6). Hype wins on retention.
+- Caption: question 138 avg views (20 posts) vs teaser 135 (30); watched 25% vs 27%. Cliffhanger 194 views (5) but 17% watched; none 130, 27%.
+- Post time: 20:00 avg 262 views (9 posts), 17:00 155 (9), 12:00 117 (15), 07:00 76 (17). Evening beats morning clearly.
 - YouTube Shorts show near-zero views (paused Dec 15).
-Rules for tomorrow: 1) keep huss at 15-25 s, hype mood, about half of each run; 2) post at 17:00-20:00, not 07:00; 3) no 90 s+ stories; 4) retell "everybody ... except me" premises with new twists; 5) tighten part/short endings to lift watched %; make Part 2s of the best performers.
+Rules for the remaining block stories: 1) post at 17:00-20:00, not 07:00; 2) post Part 2s right after their Part 1; 3) huss/hype holds viewers best; 4) shorts and parts lose viewers early, so tighten endings if any are made again.
 
 ## Simulations (sim-battles on @mediarawcut, started Nov 27, 2026)
 - 48 measured posts (Dec 6): avg 178 views. Game-day 223 avg (22) vs evergreen 140 (26); median for sports is only 40, a few big college games carry it (Michigan-OSU 874 avg, Iron Bowl 461, SDSU-Boise 556).
