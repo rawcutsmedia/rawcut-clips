@@ -1,0 +1,119 @@
+{
+ "title": "Smoke alarms expire after 10 years",
+ "topic": "everyday",
+ "format": "one",
+ "headline": "SMOKE ALARMS *EXPIRE*",
+ "caption": "When was your smoke alarm made?",
+ "caption_style": "question",
+ "mood": "mystery",
+ "accent": "amber",
+ "beats": [
+  {
+   "say": "Your smoke alarm has an *expiry* date.",
+   "shots": [
+    {
+     "image": "a round white smoke alarm mounted on a white living room ceiling, a small red indicator light glowing, soft evening lamp light, low angle looking up",
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "say": "Smoke alarms need replacing *10* years after they were made.",
+   "source": 0,
+   "callout": {
+    "big": "10",
+    "small": "years, then replace"
+   },
+   "shots": [
+    {
+     "image": "close-up of an old yellowed white smoke alarm on a ceiling, dust on its vents, dim hallway light, shallow depth of field",
+     "move": "right"
+    },
+    {
+     "image": "a brand new bright white smoke alarm on a clean ceiling beside an older yellowed one, soft daylight, side by side",
+     "move": "pull"
+    }
+   ]
+  },
+  {
+   "say": "Not from when you bought it. From the day it was *manufactured*.",
+   "shots": [
+    {
+     "image": "a small factory assembly line of round white smoke alarms moving on a conveyor belt, cool industrial light, wide shot",
+     "move": "left"
+    }
+   ]
+  },
+  {
+   "say": "That date is printed on the alarm, usually on the *back*.",
+   "source": 1,
+   "shots": [
+    {
+     "image": "a person's hands holding a round white smoke alarm upside down, showing its plain smooth back plate and mounting bracket, warm kitchen light, close-up",
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "say": "Battery or hardwired, it doesn't matter. After 10 years, the whole alarm goes.",
+   "source": 1,
+   "shots": [
+    {
+     "image": "a hardwired white smoke alarm with its wires visible being twisted off a ceiling mounting plate, step ladder edge in view, bright room",
+     "move": "up"
+    },
+    {
+     "image": "a fresh white smoke alarm still in an open cardboard box on a wooden table, soft window light",
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "So tonight, take yours down and check the *back*.",
+   "shots": [
+    {
+     "image": "a cozy dark hallway at night with a white smoke alarm on the ceiling, its tiny green light glowing, warm lamp light from a doorway",
+     "move": "pull"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/index.html",
+   "publisher": "U.S. Fire Administration"
+  },
+  {
+   "url": "https://calgary.ca/safety/smoke-alarms.html",
+   "publisher": "City of Calgary Fire"
+  },
+  {
+   "url": "https://knightdalenc.gov/node/69",
+   "publisher": "Town of Knightdale Fire"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Smoke alarms need to be replaced 10 years from the manufacture date",
+   "sources": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "claim": "The date of manufacture is on the back (or side) of the alarm",
+   "sources": [
+    1,
+    2
+   ]
+  },
+  {
+   "claim": "Battery and hardwired alarms alike are replaced after 10 years (USFA: 9-volt and hardwired every 10 years; Calgary: regardless of how it is powered)",
+   "sources": [
+    0,
+    1
+   ]
+  }
+ ]
+}

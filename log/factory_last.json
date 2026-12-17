@@ -1,10 +1,10 @@
 {
- "run_at": "2026-12-16T08:28:52+00:00",
- "need": 4,
- "made": 4,
- "course_need": 3,
- "course_made": 3,
- "step_failed": null,
- "error": null,
- "note": "Course mix: 3 How it really runs episodes (watch time, one niche, AI label) so the queue alternates explainer/promo with the queued sleep and reveal reels. Scarecrows Part 1 first rendered at 39.3 s (under 40); two beats added and re-rendered."
+ "run_at": "2026-12-17T08:10:29+00:00",
+ "need": 3,
+ "made": 0,
+ "course_need": 0,
+ "course_made": 0,
+ "step_failed": "F1",
+ "error": "no AI picture (flux-2-klein-4b: CLOUDFLARE_ACCOUNT_ID is not set in this environment (add it to the cloud environment; never commit it) | flux-1-schnell: same). ai_image.py doctor: account_id_set false, api_token_set false; fix: Add CLOUDFLARE_ACCOUNT_ID to the cloud environment, and the API token as a variable or as a network secret for api.cloudflare.com.",
+ "note": "TikTok queue full (13 clips, 6.5 days). Need 3 came from Instagram fact copies (5 target - 1 queued). Three specs were written and source-checked this run (facts/2026-12-17/01-03: smoke alarms expire after 10 years, lightning reaches 10 miles from the rain, best-by dates are quality not safety); all pass check and are ready to render once pictures work. Course standalone queue full (5)."
 }

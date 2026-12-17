@@ -1,0 +1,114 @@
+{
+ "title": "If you can hear thunder, lightning can reach you",
+ "topic": "nature",
+ "format": "myth",
+ "headline": "HEAR THUNDER? *IN RANGE*",
+ "caption": "Hear thunder? You're already close enough.",
+ "caption_style": "tease",
+ "mood": "epic",
+ "accent": "sky",
+ "beats": [
+  {
+   "say": "If you can hear thunder, lightning can *reach* you.",
+   "shots": [
+    {
+     "image": "a dark towering thunderstorm cloud over a wide green field, a single bright lightning bolt in the distance, dramatic purple light",
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "say": "Lightning can strike as far as *10* miles from the rain.",
+   "source": 1,
+   "callout": {
+    "big": "10 mi",
+    "small": "from the rain"
+   },
+   "shots": [
+    {
+     "image": "aerial view of a huge storm cell over flat farmland, sunlit fields in the foreground, dark rain curtain far away",
+     "move": "pull"
+    },
+    {
+     "image": "a lightning bolt striking a lone tree under a clear patch of sky, the dark storm and rain far behind it, golden evening light",
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "It can come out of a sky that looks totally *clear*.",
+   "source": 3,
+   "shots": [
+    {
+     "image": "wide shot of a sunny beach with blue sky overhead and a distant black thunderstorm on the horizon",
+     "move": "left"
+    }
+   ]
+  },
+  {
+   "say": "So the blue sky above you doesn't mean you're *safe*.",
+   "shots": [
+    {
+     "image": "a bright blue sky with white clouds above a park, an enormous dark anvil thunderstorm cloud creeping in from the edge",
+     "move": "up"
+    }
+   ]
+  },
+  {
+   "say": "If you can hear thunder, you're within striking distance. So when thunder roars, go *indoors*.",
+   "source": 0,
+   "shots": [
+    {
+     "image": "a cozy house porch at dusk, warm light in the windows, a storm with lightning over the hills behind it",
+     "move": "push"
+    },
+    {
+     "image": "rain streaking down a window pane with a lightning flash outside, warm living room light reflected on the glass",
+     "move": "pull"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.weather.gov/safety/lightning-science-thunder",
+   "publisher": "National Weather Service"
+  },
+  {
+   "url": "https://www.cdc.gov/lightning/faq/index.html",
+   "publisher": "CDC"
+  },
+  {
+   "url": "https://www.weather.gov/safety/lightning-safety",
+   "publisher": "National Weather Service"
+  },
+  {
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/faq/",
+   "publisher": "NOAA National Severe Storms Laboratory"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Lightning can strike as far as 10 miles away from any rainfall (CDC); bolts from the blue travel several miles from the storm, one about 10 miles (NSSL)",
+   "sources": [
+    1,
+    3
+   ]
+  },
+  {
+   "claim": "Bolt-from-the-blue lightning can strike where the sky overhead is clear",
+   "sources": [
+    3,
+    1
+   ]
+  },
+  {
+   "claim": "If you can hear thunder you are within striking distance / might be in danger of a strike; when thunder roars, go indoors",
+   "sources": [
+    0,
+    1,
+    2
+   ]
+  }
+ ]
+}

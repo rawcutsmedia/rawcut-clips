@@ -1,0 +1,105 @@
+{
+ "title": "Best by dates are about quality, not safety",
+ "topic": "food",
+ "format": "myth",
+ "headline": "BEST BY ≠ *EXPIRED*",
+ "caption": "Is food bad after the best by date?",
+ "caption_style": "question",
+ "mood": "playful",
+ "accent": "violet",
+ "beats": [
+  {
+   "say": "That best by date doesn't mean your food *expired*.",
+   "shots": [
+    {
+     "image": "an open refrigerator at night glowing with light, shelves of yogurt cups, milk and cheese, seen from the kitchen floor, warm glow",
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "say": "It's the maker's guess at when it tastes *best*. It's about quality, not safety.",
+   "source": 0,
+   "shots": [
+    {
+     "image": "a jar of golden honey, a box of crackers and a bag of pasta on a wooden pantry shelf, soft morning light",
+     "move": "right"
+    },
+    {
+     "image": "close-up of a fresh bowl of breakfast cereal with milk on a sunny kitchen table",
+     "move": "pull"
+    }
+   ]
+  },
+  {
+   "say": "And US federal law doesn't require those dates on food. Except baby *formula*.",
+   "source": 1,
+   "callout": {
+    "big": "1",
+    "small": "food needs a date"
+   },
+   "shots": [
+    {
+     "image": "a supermarket aisle full of colourful packaged food, shallow depth of field, bright store light, blurred packaging",
+     "move": "left"
+    },
+    {
+     "image": "a baby bottle of formula and a scoop of white powder on a clean kitchen counter, soft window light, close-up",
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "say": "So check the food, not just the date. Mold or an odd *smell* means it goes.",
+   "source": 1,
+   "shots": [
+    {
+     "image": "a loaf of bread with fuzzy green mold spots on a wooden cutting board, moody side light, close-up",
+     "move": "up"
+    },
+    {
+     "image": "a person sniffing an open carton of milk in a bright kitchen, seen from the side, face mostly turned away, soft daylight",
+     "move": "right"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.fda.gov/food/consumers/how-cut-food-waste-and-maintain-food-safety",
+   "publisher": "FDA"
+  },
+  {
+   "url": "https://extension.psu.edu/label-date-marks-quality-or-food-safety",
+   "publisher": "Penn State Extension"
+  },
+  {
+   "url": "https://refed.org/food-waste/date-labeling/",
+   "publisher": "ReFED"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Best if Used By dates indicate when a product will be at its best flavor and quality, not how long it is safe to eat",
+   "sources": [
+    0,
+    1
+   ]
+  },
+  {
+   "claim": "Except for infant formula, federal law/regulations do not require date labels on food",
+   "sources": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "claim": "Check food for spoilage after the date; mold or an atypical smell means throw it away",
+   "sources": [
+    0,
+    1
+   ]
+  }
+ ]
+}
