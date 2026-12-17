@@ -1,0 +1,39 @@
+{
+ "title": "If your stuff could talk",
+ "format": "fact",
+ "headline": "If your stuff could talk",
+ "premise": "A phone, a hand dryer and a kitchen sponge confess how many germs they carry",
+ "theme": "talking-objects-germs", "mood": "playful",
+ "topic_tag": "#germs",
+ "caption": "Your phone has something to confess",
+ "cast": {
+  "phone": {"kind": "object", "object": "phone", "voice": "am_eric", "dirt": 0.7, "iris": "#6b4a2a"},
+  "dryer": {"kind": "object", "object": "hand_dryer", "voice": "am_onyx", "dirt": 0.35, "iris": "#3d6b8a"},
+  "sponge": {"kind": "object", "object": "sponge", "voice": "bf_emma", "dirt": 0.8, "iris": "#4a7a2e"}
+ },
+ "sets": {"bathroom": {"prefab": "bathroom"}, "kitchen": {"prefab": "kitchen"}},
+ "beats": [
+  {"line": "Hi. I'm your phone. You scroll on me on the toilet.", "who": "phone", "set": "bathroom", "cast": ["phone@counter talk smirk"], "shot": "close:phone"},
+  {"line": "Then you press me right against your face.", "who": "phone", "cast": ["phone@counter shrug disgusted"], "shot": "extreme:phone", "fx": ["germs"]},
+  {"line": "I carry about *ten* times more bacteria than most toilet seats.", "who": "phone", "cast": ["phone@counter point grin"], "shot": "medium:phone", "fx": ["germs", "zoom"], "sfx": "pop"},
+  {"line": "I'm the hand dryer. I suck in the bathroom air right after you flush.", "who": "dryer", "cast": ["dryer@wall talk evil"], "shot": "close:dryer", "fx": ["stink"]},
+  {"line": "Then I blast it onto your clean hands.", "who": "dryer", "cast": ["dryer@wall shocked"], "shot": "medium:dryer", "fx": ["stink", "shake"], "sfx": "whoosh"},
+  {"line": "One test grew up to *254* bacteria colonies from thirty seconds of my air.", "who": "dryer", "cast": ["dryer@wall smirk"], "shot": "medium:dryer", "fx": ["germs"]},
+  {"line": "And me? I'm your kitchen sponge.", "who": "sponge", "set": "kitchen", "cast": ["sponge@counter talk happy"], "shot": "close:sponge"},
+  {"line": "One tiny cube of me can hold up to *54 billion* bacteria.", "who": "sponge", "cast": ["sponge@counter grin"], "shot": "close:sponge", "fx": ["germs", "zoom"], "sfx": "boom"},
+  {"line": "Now go wipe your plate with me.", "who": "sponge", "cast": ["sponge@counter smirk"], "shot": "medium:sponge", "music": "stop"}
+ ],
+ "sources": [
+  {"url": "https://www.livescience.com/22822-cell-phones-germs.html", "publisher": "LiveScience"},
+  {"url": "https://time.com/4908654/cell-phone-bacteria/", "publisher": "TIME"},
+  {"url": "https://www.health.harvard.edu/blog/the-bacterial-horror-of-the-hot-air-hand-dryer-2018051113823", "publisher": "Harvard Health"},
+  {"url": "https://www.nbcconnecticut.com/news/local/bathroom-hand-dryers-spread-fecal-bacteria-uconn-study/41196/", "publisher": "NBC Connecticut"},
+  {"url": "https://ui.adsabs.harvard.edu/abs/2017NatSR...7.5791C", "publisher": "Scientific Reports (abstract)"},
+  {"url": "https://www.iflscience.com/health-and-medicine/kitchen-sponges-hoard-more-bacteria-than-anywhere-else-in-the-house/", "publisher": "IFLScience"}
+ ],
+ "facts": [
+  {"claim": "Cell phones carry about 10 times more bacteria than most toilet seats (Charles Gerba, University of Arizona).", "sources": [0, 1]},
+  {"claim": "Hot-air bathroom hand dryers pull in bathroom air; 30 s of their air grew up to 254 bacterial colonies on plates (UConn, Applied and Environmental Microbiology, 2018).", "sources": [2, 3]},
+  {"claim": "Used kitchen sponges reached local densities up to 5.4 x 10^10 bacterial cells per cm3 (Cardinale et al., Scientific Reports, 2017).", "sources": [4, 5]}
+ ]
+}
