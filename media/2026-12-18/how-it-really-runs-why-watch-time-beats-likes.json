@@ -1,0 +1,30 @@
+{
+  "title": "How it really runs: why watch time beats likes",
+  "campaign": "course-autopost",
+  "kind": "course",
+  "style": "howitruns",
+  "look": "info",
+  "format": "explainer",
+  "series": "How it really runs",
+  "spec": "course/2026-12-16/01.json",
+  "hook": "Likes don't decide who sees your video. Finishing it does.",
+  "theme": "watch-time-over-likes",
+  "caption_hint": "Likes don't decide who sees your video. Finishing it does.",
+  "duration": 44.5,
+  "words": 126,
+  "voice": "kokoro:af_heart",
+  "transcript": "Likes don't decide who sees your video. Finishing it does. Let's follow one video into the feed. First, the app shows it to a small test crowd. It isn't counting likes. It's counting seconds. If people swipe away early, the video stalls. Our two-minute stories were watched about 15 percent on average. Our twenty-second shorts? About 41 percent. So what? A tight video gets finished, and that's the signal. The machine noticed, and now it writes shorter. Every new video is cut to hold people to the end. Then it posts them for me, every day. And I include the entire skill files, ready to copy and paste into Claude. Make them watch to the end. That's the machine. The full setup is in the course.",
+  "facts": [
+    "insights.md, Block stories (Dec 16, 2026), from scripts/ledger.py learn --kind blockstory by_feature.seconds: 91-120s, 12 posts, watched_pct 15.",
+    "insights.md, Block stories (Dec 16, 2026), from scripts/ledger.py learn --kind blockstory by_feature.seconds: 16-25s, 17 posts, watched_pct 41.",
+    "insights.md Block stories rules (Dec 16, 2026): keep huss at 15-25 s; no 90 s+ stories.",
+    "campaigns.json course-autopost true_claims: the course includes the entire skill files, ready to copy and paste into Claude."
+  ],
+  "ai_generated": true,
+  "render_minutes": 3.8,
+  "endcard": true,
+  "media_path": "media/2026-12-18/how-it-really-runs-why-watch-time-beats-likes.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-12-18/how-it-really-runs-why-watch-time-beats-likes.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-12-18T06:10:32-05:00"
+}
