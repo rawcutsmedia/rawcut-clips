@@ -1,0 +1,33 @@
+{
+  "title": "Everybody slips on the ice. Except me",
+  "campaign": "block-stories",
+  "kind": "blockstory",
+  "story": "stories3d/2026-12-15/01.json",
+  "hook": "In this town, everybody slips on the ice.",
+  "theme": "ice-slipping",
+  "mood": "hype",
+  "premise": "The whole town slips on the ice all winter, Dad on the driveway, the mailman sliding past every house and the mayor riding the parade on his back; one kid trains his balance and becomes the town's only crossing guard, on skates.",
+  "duration": 16.45,
+  "words": 57,
+  "beats": 10,
+  "sets": [
+    "snow",
+    "square",
+    "street"
+  ],
+  "series": null,
+  "part": null,
+  "part1_posted": null,
+  "caption_hint": "Not one fall all winter \u26f8\ufe0f",
+  "topic_tag": "#huss",
+  "format": "huss",
+  "headline": "Everybody slips on the ice. Except me",
+  "transcript": "In this town, everybody slips on the ice. My dad falls on the driveway. Every morning. The mailman slides past every house. He never stops. The mayor rode the whole parade on his back. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. Ninety days. Zero falls. Now I'm the only crossing guard in town. On skates.",
+  "ai_generated": true,
+  "render_minutes": 0.7,
+  "shots_fixed": 0,
+  "media_path": "media/2026-12-19/everybody-slips-on-the-ice-except-me.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-12-19/everybody-slips-on-the-ice-except-me.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-12-19T06:10:33-05:00"
+}
