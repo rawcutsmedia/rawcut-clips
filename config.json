@@ -70,7 +70,7 @@
   "speed": 0.9,
   "sentence_pause": 0.42,
   "clause_pause": 0.14,
-  "beat_gap": 0.3,
+  "beat_gap": 0.2,
   "render_width": 720,
   "max_shot_seconds": 3.6,
   "max_crowd": 36,
@@ -392,11 +392,11 @@
   "run_words": 80,
   "melody_soften": 0.0,
   "melody_range": 0.95,
-  "_engine_note": "Dec 19, 2026 (the user: try a better voice model; editing the Kokoro voice made it worse). engine chatterbox = Resemble AI's Chatterbox-Turbo (MIT, tools/chatterbox_voice.py, ONNX on the CPU, ~1.2x real time; model from Hugging Face, which the Default environment now allows) for short and part: a human cadence and real intonation (sentence tunes 35% alike vs Kokoro's 82% on the test story; every line still clear to the recogniser). It speaks in the timbre of narrator_ref, the Kokoro voice the user approved (am_fenrir at 0.9 played 1.05x); characters use a reference clip of their own Kokoro voice. The recogniser times the captions and retakes unclear or stuttered takes (cb_takes). If the model can't load, the render falls back to Kokoro and the sidecar's voice_engine says so. Huss, explainer and fact profiles stay on Kokoro.",
+  "_engine_note": "Dec 19, 2026 (the user: try a better voice model; editing the Kokoro voice made it worse). engine chatterbox = Resemble AI's Chatterbox-Turbo (MIT, tools/chatterbox_voice.py, ONNX on the CPU, ~1.2x real time; model from Hugging Face, which the Default environment now allows) for short and part: a human cadence and real intonation (sentence tunes 35% alike vs Kokoro's 82% on the test story; every line still clear to the recogniser). It speaks in the timbre of narrator_ref, the Kokoro voice the user approved (am_fenrir at 0.9 played 1.05x); characters use a reference clip of their own Kokoro voice. The recogniser times the captions and retakes unclear or stuttered takes (cb_takes). If the model can't load, the render falls back to Kokoro and the sidecar's voice_engine says so. Huss, explainer and fact profiles stay on Kokoro. Dec 19 (the user: good, but a tiny bit too slow): the reference clip is read at 1.1 instead of 0.9, which Chatterbox copies as a ~10% quicker pace (2.94 -> ~3.2 words a second while speaking, same voice, same clarity), and beat_gap 0.3 -> 0.2.",
   "engine": "chatterbox",
   "narrator_ref": {
    "voice": "am_fenrir",
-   "speed": 0.9,
+   "speed": 1.1,
    "pitch_up": 1.05
   },
   "cb_temperature": 0.8,
