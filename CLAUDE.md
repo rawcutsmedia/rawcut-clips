@@ -41,6 +41,10 @@ choice, and report what you did in the final message and the email.
   Hugging Face on the first render of a run (about 40 s; the Default environment allows huggingface.co and
   us.aws.cdn.hf.co since Dec 19, 2026). If it can't load, the render falls back to Kokoro: say so in the trace.
   short stories are 110-190 words, parts 100-180. Huss keeps its trend voice (`profiles.huss`).
+- **The course line** (the user's call, Dec 19, 2026: "include my link to the course" on new TikTok posts;
+  Buffer can't post comments): every TikTok block story caption ends with one last line pointing to the
+  course link in the bio, after the hashtags (Caption rules). The link itself lives only in the TikTok bio,
+  which the user edits.
 
 ## Rebrand to fact videos (planned Dec 16, 2026; the user's call; TikTok part replaced on Dec 17, see above)
 TikTok `@mediarawcut` is switching from blocky stories to **informational fun-fact videos** (campaign
@@ -65,7 +69,7 @@ and schema), `tools/ai_image.py` (free AI pictures), `tools/video_qa.py` (review
   `config.json`. From then on the factory makes fact videos instead of block stories (factory step 2) and
   the morning job posts them on TikTok, one per slot, with captions from the `facts` caption rules. Block
   stories still in `queue/` move to `queue_paused/` (they stay usable as course reel footage). Never mention
-  the course on TikTok or YouTube.
+  the course on TikTok or YouTube (since Dec 19, TikTok block story captions end with the course line).
 - Every fact must be verified on a source page opened in the same run, with the URLs in the sidecar's
   `sources` (`facts.fact_rules`). A fact that can't be confirmed is cut.
 - Fact video sidecars carry `"campaign": "facts", "kind": "fact"`, `title`, `hook`, `topic`, `format`,
@@ -677,7 +681,8 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
   - If `insights.md` names hashtags that do better or worse, follow it.
   - Campaigns without a `hashtags` bank: 3–5 relevant niche hashtags. Never #fyp, #foryou or #viral.
 - At most 2 emojis. No engagement bait ("comment YES", "like for part 2").
-- TikTok caption: under 150 characters before the credit and hashtags. Hashtags go at the end.
+- TikTok caption: under 150 characters before the credit and hashtags. Hashtags go at the end (block
+  stories add the course line after them).
 - YouTube title: 90 characters max, with no hashtags in it. For stories, use a punchy version of the
   story title. YouTube description: 1–2 lines, then the credit, then the hashtags in this order:
   `#ad` first for paid campaigns only, then the campaign's `always` tags, a `core` tag, the rest,
@@ -707,6 +712,10 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
   shorts) or the mood's `by_topic` tag; YouTube adds `#shorts` last. YouTube title: the sidecar `title` (90 characters max, no hashtags; one emoji is fine).
   YouTube description: the hook line, then the hashtags. `isAiGenerated` is true (the narrator voice
   is synthetic). No credit line. Never #roblox or the word Roblox: these are our own animations.
+  **TikTok only, since Dec 19, 2026 (the user's call): the caption's very last line, after the hashtags, is
+  the course line** "Want to know how this is made? Course link in bio." Small wording changes are fine
+  ("How this channel runs itself: course link in bio."), but always "link in bio", never a URL, price,
+  code or the course name, and never on YouTube.
 - Course reels (`kind: "course"`, Instagram `factaday.ai`): follow "Auto-Post Machine promo"
   above and the campaign's `caption_rules`. Line 1 = the hook (the sidecar's `hook` or a close variant,
   under 80 characters). Then 1-2 short lines of the pitch from `pitch`/`true_claims`/`product.covers`: AI
