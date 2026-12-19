@@ -266,7 +266,7 @@ uniform sampler2DShadow u_shadow; uniform sampler2DArray u_tex;
 uniform vec3 u_sun_dir; uniform vec3 u_sun_col; uniform vec3 u_sky_col; uniform vec3 u_gnd_col;
 uniform vec3 u_eye; uniform vec3 u_fog_col; uniform vec2 u_fog; uniform float u_shadow_k;
 uniform vec4 u_pl_pos[4]; uniform vec4 u_pl_col[4]; uniform int u_npl;
-uniform vec3 u_rim_col;
+uniform vec3 u_rim_col; uniform float u_gloss;
 out vec4 f_color;
 float hash(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
 float shadow(vec3 n){
@@ -329,7 +329,7 @@ void main(){
   float sh = mix(1.0, shadow(n), u_shadow_k);
   vec3 amb = mix(u_gnd_col, u_sky_col, n.y * 0.5 + 0.5);
   vec3 H = normalize(-u_sun_dir + V);
-  float spec = pow(max(dot(n, H), 0.0), 36.0) * gloss;
+  float spec = pow(max(dot(n, H), 0.0), 36.0) * gloss * u_gloss;
   vec3 col = base * (amb + u_sun_col * (ndl * 0.85 + wrap * 0.15) * sh) + u_sun_col * spec * sh * 0.8;
   for (int i = 0; i < u_npl; i++) {
     vec3 L = u_pl_pos[i].xyz - v_world; float d = length(L); L /= d;
@@ -424,7 +424,7 @@ uniform sampler2D u_col; uniform sampler2D u_depth; uniform sampler2D u_blur; un
 uniform vec2 u_px; uniform float u_near; uniform float u_far; uniform float u_focus; uniform float u_aperture;
 uniform float u_bloom_k; uniform float u_vign; uniform vec3 u_grade; uniform float u_sat; uniform float u_contrast;
 uniform float u_fade; uniform vec3 u_fade_col; uniform float u_time; uniform float u_grain;
-uniform vec3 u_shadow_tint; uniform vec3 u_high_tint;
+uniform vec3 u_shadow_tint; uniform vec3 u_high_tint; uniform float u_vibrance;
 out vec4 f_color;
 float luma(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
 float lin(float d){ float z = d * 2.0 - 1.0; return 2.0 * u_near * u_far / (u_far + u_near - z * (u_far - u_near)); }
@@ -458,6 +458,9 @@ void main(){
   c *= u_grade;
   float l = luma(c);
   c = mix(vec3(l), c, u_sat);
+  // vibrance: lift dull colours more than already-rich ones (keeps skin and reds from going neon)
+  float cmx = max(c.r, max(c.g, c.b)), cmn = min(c.r, min(c.g, c.b));
+  c = max(mix(vec3(l), c, 1.0 + u_vibrance * (1.0 - (cmx - cmn) / max(cmx, 1e-3))), 0.0);
   c += u_shadow_tint * (1.0 - smoothstep(0.0, 0.45, l)) + u_high_tint * smoothstep(0.55, 1.0, l);
   c = clamp(c, 0.0, 1.0);
   c = mix(c, c * c * (3.0 - 2.0 * c), u_contrast);
@@ -666,6 +669,7 @@ class Renderer:
         p["u_fog"].value = tuple(light.get("fog", (60, 260)))
         p["u_shadow_k"].value = float(light.get("shadow", 0.85))
         p["u_rim_col"].value = tuple(light.get("rim", (0.25, 0.3, 0.4)))
+        p["u_gloss"].value = float(light.get("gloss", 1.0))
         pls = list(light.get("points", []))[:4]
         pos = np.zeros((4, 4), "f4")
         col = np.zeros((4, 4), "f4")
@@ -717,7 +721,8 @@ class Renderer:
                    u_contrast=float(light.get("contrast", 0.35)), u_fade=float(light.get("fade", 0)),
                    u_fade_col=tuple(light.get("fade_col", (0, 0, 0))), u_time=float(self.frame_no % 97),
                    u_grain=float(light.get("grain", 0.025)), u_shadow_tint=tuple(light.get("shadow_tint", (-0.01, 0.0, 0.025))),
-                   u_high_tint=tuple(light.get("high_tint", (0.03, 0.012, -0.02))))
+                   u_high_tint=tuple(light.get("high_tint", (0.03, 0.012, -0.02))),
+                   u_vibrance=float(light.get("vibrance", 0.0)))
         return self.out_fbo.read(components=3, alignment=1)
 
 

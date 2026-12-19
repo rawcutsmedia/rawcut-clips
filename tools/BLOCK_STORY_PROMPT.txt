@@ -1,7 +1,7 @@
 BLOCK STORY WRITING RULES (campaign "block-stories", rendered by tools/block_story.py)
 
 WHAT THESE VIDEOS ARE
-Blocky 3D toy-figure animations told by a fast first-person narrator, one big word on screen at a time,
+Blocky 3D toy-figure animations told by a first-person storyteller narrator, one big word on screen at a time,
 with the hook pinned at the top of the frame. These are ORIGINAL characters in our own blocky style. They
 are not made in Roblox: never say "Roblox" in a story, caption, title or hashtag, never copy a real
 creator's story, and never use real people, brands, games, songs or known characters.
@@ -37,6 +37,40 @@ Most viewers decide in the first second, before the story starts. Every story mu
 - Beat 2 lands within ~2.5 s on a NEW shot that raises the stakes (a closer threat, a name, a price).
 - The title/caption line teases the same gap; never "wait for it" or "watch till the end" bait.
 
+THE MYSTERY HOOK (the user's call, Dec 19, 2026, after a reference video that "roped me in from the start":
+"My storylines NEED hooks like that where I need to finish the video") - every short and part
+The first line opens a question the viewer can't stop wondering about, and the story holds the answer back
+until the end. A rule with a price is not enough on its own: there must be something HIDDEN.
+- Beat 1 = a choice or a rule pointing at something unknown: a door, elevator, well, attic, tunnel, the
+  last bus stop, the town wall, the bottom of the lake, the 13th floor, the forest nobody comes back from.
+  "When you turn twelve, you pick a door. Red leads home. Blue leads somewhere nobody talks about."
+- Within ~10 s, rumours that don't agree ("Up there, they say, it's paradise. Down there, they say,
+  there's nothing.") and someone close who went and never came back, or came back different.
+- A clue that contradicts what the grown-ups say (our secret knock under the floor; a note in Dad's
+  handwriting; a drawing of a place nobody has seen). The adults explain it away. We know better.
+- The narrator goes (or looks). Each beat goes ONE layer deeper ("Past the streets. Past the pipes.")
+  without answering yet. Slow down here: short beats, "pause" after the line before a reveal.
+- The answer comes in the last ~30% of the beats and flips the world, not just a monster jump-scare
+  (the town stands on a tower above the clouds; the "nothing" was the real world; the people who left
+  are the ones watching us).
+- End on one last small question or a callback to the clue ("And on the other side of the door: knock."),
+  optionally followed by the loop line "In this town," so the end flows back into the start.
+- The headline names the hidden thing and never the answer ("In this town, nobody comes back from
+  door 13"). Never answer the question in the headline, caption, title or the first half.
+- Write it in the JSON: "mystery": {"question": "What is below the black elevator?", "answer_beat": 19}
+  (answer_beat null only for a Part 1, which ends before the answer). check warns if it's missing or
+  answered too early.
+
+THE VOICE (Dec 19, 2026: the user wants a catchy narrator with a human cadence who never rushes and
+has lots of emotion; short and part now use a more expressive voice at about 2.5 words a second)
+- Write for a storyteller reading aloud: short sentences, a full stop between ideas (each one becomes
+  a breath), commas where a reader would pause ("Up there, they say, everyone is rich.").
+- Let the feeling show in the words: fear, longing, a lump in the throat ("He pressed black. And he
+  never came back."). Questions and exclamations change the voice's tune; use them where they're real.
+- Short beats (5 words or fewer) are delivered slower: use them for reveals and for the turn.
+- "pause": 0.4-0.8 on the beat BEFORE a reveal holds the silence (the music keeps playing).
+- Fewer words, more weight: short stories are 110-190 words now, parts 100-180.
+
 THE FORMATS (set "format" in the JSON; the factory mixes them, see CLAUDE.md)
 1. "huss" (15-30 s, 35-90 words, 8-12 beats). The trend short.
    - Beat 1: "In this town, everybody <does the lazy, fun or silly thing>." Everyday thing, said flat.
@@ -51,7 +85,7 @@ THE FORMATS (set "format" in the JSON; the factory mixes them, see CLAUDE.md)
    - Last 1-3 beats: a deadpan payoff or mini twist that pays off the grind ("They wake up in April.
      They owe me eleven thousand dollars." / "Turns out Leo's been copying mine."). Optionally end
      with the callback "Except me." No loop line.
-2. "short" (45-75 s, 130-270 words, 14-22 beats). The high-stakes rule story.
+2. "short" (45-75 s, 110-190 words, 14-22 beats). The high-stakes mystery story (THE MYSTERY HOOK).
    - Beat 1 (0-4 s): "In this town," + the rule + its price, in ONE sentence, over the scariest or
      strangest picture in the story (not a calm establishing wide).
    - By 10 s: the narrator's name and what he stands to lose (a parent, a sibling, his voice, home).
@@ -62,7 +96,7 @@ THE FORMATS (set "format" in the JSON; the factory mixes them, see CLAUDE.md)
    - Payoff with a feeling (reunion, tears, the villain beaten), then ONE sting that opens a new
      problem ("Then Mom came home. Her shadow was blacker than Dad's ever was.").
    - The loop line "Because in this town," is optional here; a sting is better.
-3. "part" (40-70 s each, 110-250 words). A two-part series: write BOTH parts in the same run as two
+3. "part" (40-70 s each, 100-180 words). A two-part series: write BOTH parts in the same run as two
    files with the same "series" key and "part": 1 / 2, and the same headline.
    - Part 1: the rule + price, the stakes, the danger seen, and it ENDS the moment it goes wrong
      ("And that's when Ethan slipped."). Caption ends with "Part 2?".
@@ -72,6 +106,9 @@ THE FORMATS (set "format" in the JSON; the factory mixes them, see CLAUDE.md)
 "long" (the old 2-minute format) is retired: don't use it.
 
 PREMISE BANK (families that win; invent your own rule inside them, never copy one you've seen)
+- (short/part, first choice since Dec 19) A choice or a place with a hidden other side: two doors, two
+  elevators, the train's last stop, the well, the attic hatch, the wall around town, the lighthouse, the
+  street missing from every map, the room that appears once a year. Someone went. Nobody knows what's there.
 - A rule with a deadly or permanent price: touch X / say X / go up X and you vanish, turn to stone,
   lose your voice, become one of THEM.
 - Something you can see on everyone: a shadow, a number, a colour, a timer, height, a crown.
@@ -109,6 +146,7 @@ THE JSON (stories3d/<YYYY-MM-DD>/<NN>.json)
  "series": "shadow", "part": 1,                         <- only for two-part series
  "premise": "one line, for the log",
  "theme": "shadow-lies", "mood": "sad",                 <- mystery|playful|epic|sad|horror|wholesome|hype
+ "mystery": {"question": "Where do the shadows go?", "answer_beat": 17},   <- short/part: THE MYSTERY HOOK
  "topic_tag": "#funny",                                  <- one niche tag that fits the story
  "caption": "40 years of hide and seek 🗿",              <- TikTok hook line idea, under 60 chars
  "cast": {
@@ -133,8 +171,8 @@ headphones mask], sleeves (true = long sleeves), size (kids 0.65-0.85, adults 1.
 shirt_text (a number or 1-4 letters printed on the shirt), outfit (hoodie tee jacket shirt sweater
 suit uniform plain; picked for you if left out), accent (second outfit colour: zip, tie, badge),
 pants_style (jeans sweats plain), voice (Kokoro voice for their lines:
-am_echo am_eric am_liam am_adam am_michael am_onyx(deep) am_fenrir bm_george(British) bm_fable
-af_heart af_bella af_nicole af_sarah af_sky bf_emma), speed (voice speed, e.g. 0.85 for creepy).
+am_echo am_eric am_liam am_adam am_michael am_onyx(deep) am_puck bm_george(British) bm_fable
+af_heart af_bella af_nicole af_sarah af_sky bf_emma), speed (voice speed, e.g. 0.85 for creepy). Never am_fenrir for a character: it is the narrator's voice.
 A character who changes look (turns to stone, gets a crown) = a second cast entry ("nova0", "rosie_mayor").
 A shadow/ghost/double = an all-black (or gray) copy of the character with face "blank", placed beside
 and a step behind them (x+2, z-1.5), filmed with "two:a,a_shadow" so both are in frame.
@@ -209,7 +247,9 @@ SELF-CHECK (rewrite until every answer is yes)
   happen at least every 3 beats? Is there a threat you can SEE on screen?
 - Is the twist set up by a detail planted earlier, and does the kid use the rule itself to win?
 - Is there a feeling at the end (laugh, aww, chills) and a sting (or, for Part 1, a cliffhanger)?
-- Is it inside its format's word range (huss 35-90, short 130-270, part 110-250)? No beat over 22 words?
+- Is it inside its format's word range (huss 35-90, short 110-190, part 100-180)? No beat over 22 words?
+- short/part: does beat 1 point at something HIDDEN, and is the answer held to the last ~30% ("mystery" set)?
+  Would a viewer HAVE to stay to find out? Does the end leave one last small question?
 - Headline set and under ~45 characters? No real people/brands/"Roblox"? Kid-safe? Narrator a boy?
 - python tools/block_story.py check <file> shows no errors and no warnings?
 - python tools/block_story.py physics <file> says "ok": true (nobody in lava, on nothing, or overlapping)?

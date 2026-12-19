@@ -1707,8 +1707,31 @@ def light_for(plan, stage):
     name = plan.get("time") or b.light_name
     if plan.get("time") == "night" and b.light_name.startswith("indoor"):
         name = "indoor_dark"
-    L = bw.lighting(name)
+    L = vivid(bw.lighting(name), name)
     L["points"] = list(b.points)
+    return L
+
+
+LIGHT_DEFAULTS = {"sat": 1.05, "bloom": 0.9, "dof": 1.0, "contrast": 0.35, "vignette": 0.35, "fill": 0.0}
+
+
+def vivid(L, name):
+    """The block-story colour look (config block_story.vivid; Dec 19, 2026, the user: rich, saturated colours
+    hold viewers, washed-out ones don't): the preset's own overrides first, then the shared grade, where a
+    key ending in _mul scales the preset's value."""
+    v = load_cfg().get("vivid") or {}
+    if not v or v.get("off"):
+        return L
+    own = {k: x for k, x in (v.get(name) or {}).items() if not k.startswith("_")}
+    L.update(own)
+    for k, x in (v.get("all") or {}).items():
+        if k.startswith("_"):
+            continue
+        if k.endswith("_mul"):
+            base = k[:-4]
+            L[base] = float(L.get(base, LIGHT_DEFAULTS.get(base, 1.0))) * float(x)
+        elif k not in own:
+            L[k] = x
     return L
 
 
@@ -1903,6 +1926,17 @@ def check_story(story):
             warns.append("first second: someone must already be moving or reacting in beat 1 (an act, not idle)")
         if len(story.get("headline", "")) > 48:
             warns.append("first second: headline over ~45 characters; it must read in one second")
+    if fmt in ("short", "part") and beats:  # THE MYSTERY HOOK (the user's call, Dec 19, 2026)
+        my = story.get("mystery") or {}
+        part1 = fmt == "part" and story.get("part") == 1
+        if not my.get("question"):
+            warns.append('mystery: add "mystery": {"question": "<what the viewer must stay to find out>", "answer_beat": <n>}'
+                         " (THE MYSTERY HOOK in the prompt)")
+        elif my.get("answer_beat") is None and not part1:
+            warns.append("mystery: no answer_beat; only a Part 1 may leave its question open")
+        elif my.get("answer_beat") is not None and int(my["answer_beat"]) < max(3, round(0.7 * len(beats))):
+            warns.append(f"mystery: answered at beat {my['answer_beat']} of {len(beats)}; hold the answer to the last"
+                         " ~30% of the beats")
     if words < lo:
         warns.append(f"only {words} words; aim for {lo}-{hi}")
     if words > hi:
@@ -2008,7 +2042,7 @@ def cmd_make(a):
           f"subtitles='{ass_arg}':fontsdir='{fontsdir}'")
     cmd = [ff, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{rw}x{rh}", "-r", str(FPS), "-i", "-",
            "-i", str(wav), "-vf", vf, "-c:v", "libx264", "-preset", a.preset, "-crf", "23", "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-af", "alimiter=limit=0.97:level=false", "-shortest",
+           "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-af", "alimiter=limit=0.78:level=false", "-shortest",
            "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     nfr = int(total * FPS)

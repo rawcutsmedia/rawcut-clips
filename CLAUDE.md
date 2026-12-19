@@ -27,6 +27,17 @@ choice, and report what you did in the final message and the email.
   Only the Instagram copy (`course_reel.py factpromo`) is queued; the TikTok copies of the Dec 16-17 fact
   videos were moved to `queue_paused/`.
 
+## TikTok block stories since Dec 19, 2026 (the user's three lessons from a reference video)
+- **Mystery hooks** (short and part): beat 1 points at something HIDDEN (a door, a wall, a well, the last
+  stop: someone went and never came back), the answer is held to the last ~30% of the beats and flips the
+  world, and the end leaves one last small question. Rules: "THE MYSTERY HOOK" in `tools/BLOCK_STORY_PROMPT.txt`;
+  every short/part carries `"mystery": {"question", "answer_beat"}` and `block_story.py check` warns without it.
+- **Vivid colour**: config `block_story.vivid` grades every block story (deep blue skies, a warm sun with real
+  shadows, saturated deep-blue nights with warm lamps, vibrance, gloss, less blur). Prefer `golden`/`day` sets
+  for beat 1 (the thumbnail); keep night for the scenes that need it.
+- **The narrator** (short and part): `am_fenrir`, slower with storyteller pauses (THE VOICE in the prompt);
+  short stories are 110-190 words, parts 100-180. Huss keeps its trend voice (`profiles.huss`).
+
 ## Rebrand to fact videos (planned Dec 16, 2026; the user's call; TikTok part replaced on Dec 17, see above)
 TikTok `@mediarawcut` is switching from blocky stories to **informational fun-fact videos** (campaign
 `facts`, `kind: "fact"`, mixed topics: space, animals, the human body, history, science and more; its rules
@@ -301,7 +312,7 @@ B1. Set up: `pip install -q --break-system-packages moderngl glcontext pygame-ce
     `python tools/block_story.py doctor` (it tests OpenGL, the voice and ffmpeg, and prints what's
     wrong). If it reports a problem, try its suggested fix once; if it still fails, record the exact
     error in `log/factory_last.json` (see above), push, and stop. The narrator voice downloads from GitHub on first use (keep kokoro-onnx pinned).
-B2. Learn first: read `tools/BLOCK_STORY_PROMPT.txt` (the writing rules, THE FIRST SECOND, WHAT WINS, the
+B2. Learn first: read `tools/BLOCK_STORY_PROMPT.txt` (the writing rules, THE FIRST SECOND, THE MYSTERY HOOK, THE VOICE, WHAT WINS, the
     formats and the JSON format) in full, the `## Block stories` section of `insights.md` (what gets views; it
     overrides the prompt when it has data), and the last 60 lines of `stories3d/log.jsonl` (premises
     already used). One quick web search for this week's viral "in this town" / storytime animation
@@ -315,8 +326,9 @@ B2. Learn first: read `tools/BLOCK_STORY_PROMPT.txt` (the writing rules, THE FIR
 B3. Write `need` new stories as `stories3d/<YYYY-MM-DD>/<NN>.json` (NN continues the day's
     numbering). Every story a different premise and mood than the last few in the log, following the
     prompt's shape for its format (rule and price in the first line, a pinned `headline`, a named boy
-    narrator for short/part: the narrator voice is fixed, `am_adam`, the closest match to the sample
-    the user picked, with the slower, emphasized delivery he asked for on Dec 7; huss shorts instead
+    narrator for short/part: the narrator voice is fixed in config, `am_fenrir` since Dec 19, 2026 (the
+    user wanted a catchy, human, emotional narrator who never rushes: the most expressive stock voice, about
+    2.5 words a second with real pauses; it replaced `am_adam`); huss shorts instead
     get the trend's own voice and cadence automatically (Dec 9, the user: the slow voice sounded robotic
     there): the same voice sped up 1.25x with the pitch rising (1.33x until Dec 17, when the user found it a tad too fast), fast and deadpan, and each "Huss. Huss.
     Huss." beat plays the trend's real huss sound the user supplied (`assets/sfx/huss.json`, one breathy
