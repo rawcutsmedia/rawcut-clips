@@ -1,12 +1,12 @@
 # What's working (updated by the evening job; each section daily once there's data)
 
-## Block stories (updated Dec 17, 2026; 50 measured posts, avg 136 views)
-- Format: huss 21 posts avg 124 views, 41% watched (best retention); part 8 posts 265 views but 16% watched (Part 2: 6 posts, 268); short 9 posts 100 views, 17% watched.
-- Mood (3+ posts): sad 210 views / 16% watched (6); horror 151 / 16% (9); hype 124 / 41% (21); epic 108 / 18% (5); playful 90 / 16% (6). Hype wins on retention.
-- Caption: question 138 avg views (20 posts) vs teaser 135 (30); watched 25% vs 27%. Cliffhanger 194 views (5) but 17% watched; none 130, 27%.
-- Post time: 20:00 avg 262 views (9 posts), 17:00 155 (9), 12:00 117 (15), 07:00 76 (17). Evening beats morning clearly.
-- YouTube Shorts show near-zero views (paused Dec 15).
-Rules for the remaining block stories: 1) post at 17:00-20:00, not 07:00; 2) post Part 2s right after their Part 1; 3) huss/hype holds viewers best; 4) shorts and parts lose viewers early, so tighten endings if any are made again.
+## Block stories (updated Dec 18, 2026; 52 measured posts, avg 148 views)
+- Format: part 277 avg views (8 posts, 17% watched), huss 148 (23, 42% watched: best retention), short 100 (9, 17%). Part 2s do best (284, 6 posts).
+- Post time: 20:00 273 (10) > 17:00 176 (10) > 12:00 128 (15) > 07:00 76 (17). Evenings win.
+- Mood: sad 222 (6), horror 152 (9), hype 148 (23, 42% watched), epic 108, playful 90 (6).
+- Caption: question 149 (5.2% eng) vs teaser 148 (4.5%): no real difference. Cliffhanger 194 (5) vs none 143 (47): too few.
+- Hashtags: #inthistown 163 (40), #emotional 222 (6), #shorts on YouTube ~2 (YouTube paused).
+- Rules: keep evening slots; make more two-part series and Part 2s of top posts; keep huss for retention; fix shorts/parts watched % (17%) with a faster first second and tighter middles; try more sad/emotional premises.
 
 ## Simulations (sim-battles on @mediarawcut, started Nov 27, 2026)
 - 48 measured posts (Dec 6): avg 178 views. Game-day 223 avg (22) vs evergreen 140 (26); median for sports is only 40, a few big college games carry it (Michigan-OSU 874 avg, Iron Bowl 461, SDSU-Boise 556).
