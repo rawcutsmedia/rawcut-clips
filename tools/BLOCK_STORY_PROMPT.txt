@@ -62,7 +62,7 @@ until the end. A rule with a price is not enough on its own: there must be somet
   answered too early.
 
 THE VOICE (Dec 19, 2026: the user wants a catchy narrator with a human cadence who never rushes and
-has lots of emotion; short and part now use a more expressive voice at about 2.5 words a second)
+has lots of emotion; short and part are read by a natural-sounding voice model that follows your punctuation)
 - Write for a storyteller reading aloud: short sentences, a full stop between ideas (each one becomes
   a breath), commas where a reader would pause ("Up there, they say, everyone is rich.").
 - Let the feeling show in the words: fear, longing, a lump in the throat ("He pressed black. And he

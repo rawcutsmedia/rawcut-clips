@@ -212,6 +212,20 @@ def voice_beats(story, narr, sm):
             groups.append([i])
     if cur:
         groups.append(cur)
+    cb = chatterbox_engine(cfg)
+    if cb:
+        base_seed = seed_of(story.get("title", "story"))
+        for i, pl in enumerate(plan):
+            if pl is None:
+                continue
+            if not pl["toks"]:
+                out[i] = {"audio": np.zeros(int(SR * 0.6), np.float32), "words": [], "voice": pl["voice"]}
+                continue
+            ref = cfg.get("narrator_ref") if pl["voice"] == default_voice else None
+            audio, times = cb_take(cb, pl["tts"], ref or pl["voice"], base_seed + 7 * i, cfg)
+            out[i] = finish_beat(audio, times, pl, SR, 1.0, default_voice, cfg)
+            out[i]["engine"] = "chatterbox"
+        groups = []
     for g in groups:
         pls = [plan[i] for i in g]
         voice = pls[0]["voice"]
@@ -255,6 +269,106 @@ def voice_beats(story, narr, sm):
             if o.get("sampled") and act_rms(o["audio"]) > 0:
                 o["audio"] = (o["audio"] * ref / act_rms(o["audio"])).astype(np.float32)
     return out
+
+
+_CB = {"tried": False, "voice": None}
+
+
+def chatterbox_engine(cfg):
+    """The Chatterbox voice when config engine is "chatterbox" (short and part since Dec 19, 2026), else None.
+    If it can't load (no model download), say so and fall back to Kokoro so a render never fails over it."""
+    if cfg.get("engine", "kokoro") != "chatterbox":
+        return None
+    if not _CB["tried"]:
+        _CB["tried"] = True
+        try:
+            import chatterbox_voice
+            _CB["voice"] = chatterbox_voice.ChatterboxVoice()
+        except Exception as e:
+            print(f"  CHATTERBOX UNAVAILABLE, using Kokoro instead: {str(e)[:200]}", flush=True)
+    return _CB["voice"]
+
+
+def cb_ref(ref):
+    """A reference clip for Chatterbox: a .wav path, a Kokoro voice name, or {"voice", "speed", "pitch_up"}
+    (the Kokoro voice as the user approved it: am_fenrir at 0.9 played 1.05x)."""
+    import chatterbox_voice
+    if isinstance(ref, dict):
+        return str(chatterbox_voice.kokoro_ref(ref["voice"], float(ref.get("speed", 0.95)), float(ref.get("pitch_up", 1.0))))
+    return ref
+
+
+def cb_take(cb, tts, ref, seed, cfg):
+    """One line in the Chatterbox voice -> (audio @ SR, [(start, end)] per word). The speech recogniser both
+    times the words and checks the take; a take it can't follow, or one with extra words (a stutter), is
+    recorded again with another seed (up to 3 takes), keeping the clearest."""
+    ref = cb_ref(ref)
+    best = None
+    for k in range(int(cfg.get("cb_takes", 3))):
+        audio = cb.say(tts, ref, temperature=float(cfg.get("cb_temperature", 0.8)), seed=seed + 101 * k)
+        score, times = heard_times(audio, tts)
+        if best is None or (score is not None and score > best[0]):
+            best = (score if score is not None else 1.0, audio, times)
+        if score is None or score >= 0.95:
+            break
+    if k:
+        print(f"  retake: {tts[:50]!r} -> {best[0]:.2f} after {k + 1} takes", flush=True)
+    return best[1], best[2]
+
+
+def heard_times(audio, text):
+    """(score like heard_ratio, word times for text's words from the recogniser, gaps interpolated)."""
+    import difflib
+    toks = text.split()
+    dur = len(audio) / SR
+    rec = asr_rec()
+    if rec is None:
+        return None, even_times(toks, audio)
+    a16 = np.interp(np.linspace(0, len(audio) - 1, int(len(audio) * 16000 / SR)), np.arange(len(audio)),
+                    audio).astype(np.float32)
+    st = rec.create_stream()
+    st.accept_waveform(16000, a16)
+    rec.decode_stream(st)
+    r = st.result
+    words, cur, t0 = [], "", None
+    for tk, t in zip(r.tokens, r.timestamps):
+        if tk.startswith(("\u2581", " ")) or cur == "":
+            if cur:
+                words.append([cur, t0])
+            cur, t0 = tk.lstrip("\u2581 "), float(t)
+        else:
+            cur += tk
+    if cur:
+        words.append([cur, t0])
+    norm = lambda t: re.sub(r"[^a-z0-9']", "", t.lower().replace("-", ""))  # noqa: E731
+    sm_ = difflib.SequenceMatcher(None, [norm(t) for t in toks], [norm(w) for w, _ in words])
+    extra = sum(j2 - j1 for op, i1, i2, j1, j2 in sm_.get_opcodes() if op == "insert")
+    score = max(0.0, sm_.ratio() - 0.1 * extra)
+    starts = [None] * len(toks)
+    for blk in sm_.get_matching_blocks():
+        for k in range(blk.size):
+            starts[blk.a + k] = words[blk.b + k][1]
+    # fill unmatched words by spreading them between their matched neighbours
+    known = [i for i, x in enumerate(starts) if x is not None]
+    if not known:
+        return score, even_times(toks, audio)
+    for i in range(len(toks)):
+        if starts[i] is None:
+            lo = max([k for k in known if k < i], default=None)
+            hi = min([k for k in known if k > i], default=None)
+            a0 = starts[lo] if lo is not None else 0.0
+            a1 = starts[hi] if hi is not None else dur
+            n0 = lo if lo is not None else -1
+            n1 = hi if hi is not None else len(toks)
+            starts[i] = a0 + (a1 - a0) * (i - n0) / (n1 - n0)
+    ends = [min(starts[i + 1], starts[i] + 0.9) if i + 1 < len(toks) else min(dur, starts[i] + 0.9)
+            for i in range(len(toks))]
+    return score, [(float(a), float(max(a + 0.05, b))) for a, b in zip(starts, ends)]
+
+
+def even_times(toks, audio):
+    d = len(audio) / SR
+    return [(d * i / len(toks), d * (i + 1) / len(toks)) for i in range(len(toks))]
 
 
 def finish_beat(audio, times, pl, rate, pitch_up, default_voice, cfg):
@@ -543,9 +657,8 @@ def huss_chant(narr, text, cfg, variant, voice):
 _ASR = {"rec": None, "tried": False}
 
 
-def heard_ratio(audio, rate, text):
-    """How much of `text` a speech recogniser hears in `audio` (1.0 = every word). None if unavailable."""
-    import difflib
+def asr_rec():
+    """The speech recogniser (loaded once), or None if it can't load."""
     if not _ASR["tried"]:
         _ASR["tried"] = True
         try:
@@ -553,7 +666,13 @@ def heard_ratio(audio, rate, text):
             _ASR["rec"] = asr.recognizer()
         except Exception as e:  # no recogniser: keep the first take
             print(f"  (retake check off: {e})", flush=True)
-    rec = _ASR["rec"]
+    return _ASR["rec"]
+
+
+def heard_ratio(audio, rate, text):
+    """How much of `text` a speech recogniser hears in `audio` (1.0 = every word). None if unavailable."""
+    import difflib
+    rec = asr_rec()
     if rec is None or not len(audio):
         return None
     a16 = np.interp(np.linspace(0, len(audio) - 1, int(len(audio) * 16000 / rate)), np.arange(len(audio)),
@@ -2179,6 +2298,7 @@ def cmd_make(a):
             "caption_hint": story.get("caption", ""), "topic_tag": story.get("topic_tag", "#storytime"),
             "format": story.get("format", "short"), "headline": story.get("headline"),
             "transcript": " ".join(spoken_text(b.get("say") or b.get("line") or "") for b in story["beats"]),
+            "voice_engine": "chatterbox" if any(v.get("engine") == "chatterbox" for v in voiced) else "kokoro",
             "ai_generated": True, "render_minutes": round((time.time() - t0) / 60, 1), "shots_fixed": nfix}
     out.with_suffix(".json").write_text(json.dumps(side, indent=1))
     print(json.dumps({"video": str(out), "duration": round(total, 1), "words": words,

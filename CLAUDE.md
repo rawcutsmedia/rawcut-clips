@@ -35,9 +35,11 @@ choice, and report what you did in the final message and the email.
 - **Vivid colour**: config `block_story.vivid` grades every block story (deep blue skies, a warm sun with real
   shadows, saturated deep-blue nights with warm lamps, vibrance, gloss, less blur). Prefer `golden`/`day` sets
   for beat 1 (the thumbnail); keep night for the scenes that need it.
-- **The narrator** (short and part): `am_fenrir`, slower with storyteller pauses (THE VOICE in the prompt), with
-  no emphasis gaps (they caused stutters). The softened-melody version was worse to the user's ear, so it is off;
-  a more natural voice model is being set up;
+- **The narrator** (short and part): Chatterbox-Turbo (`tools/chatterbox_voice.py`, config `engine`), a free
+  open model with a human cadence, speaking in the timbre of the `am_fenrir` voice the user approved
+  (`narrator_ref`); characters use their own Kokoro voice as the reference. The model (~3.1 GB) downloads from
+  Hugging Face on the first render of a run (about 40 s; the Default environment allows huggingface.co and
+  us.aws.cdn.hf.co since Dec 19, 2026). If it can't load, the render falls back to Kokoro: say so in the trace.
   short stories are 110-190 words, parts 100-180. Huss keeps its trend voice (`profiles.huss`).
 
 ## Rebrand to fact videos (planned Dec 16, 2026; the user's call; TikTok part replaced on Dec 17, see above)
@@ -305,7 +307,7 @@ enough Instagram copies of fact videos for the course queue (F2).
 
 ### Block story factory (while `block-stories` is active)
 B1. Set up: `pip install -q --break-system-packages moderngl glcontext pygame-ce numpy scipy
-    imageio-ffmpeg soundfile sherpa-onnx kokoro-onnx==0.6.1 praat-parselmouth`, then (the renderer needs Mesa's EGL, which a
+    imageio-ffmpeg soundfile sherpa-onnx kokoro-onnx==0.6.1 onnxruntime "tokenizers<1" huggingface_hub`, then (the renderer needs Mesa's EGL, which a
     fresh workspace lacks) `ldconfig -p | grep -q libEGL.so.1 || (apt-get update -qq && apt-get install -y -qq
     libegl1 libegl-mesa0 libgl1-mesa-dri)` (with `sudo` if not root), and `export CLIPKIT_WORK=$HOME/rawcut-work`.
     (sherpa-onnx is the speech recogniser that checks every narrated line and re-records slurred ones;

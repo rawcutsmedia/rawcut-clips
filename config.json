@@ -141,7 +141,8 @@
     "emphasis_gain": 1.2,
     "emphasis_pause": 0.0,
     "voice_mode": "beat",
-    "melody_soften": 0.0
+    "melody_soften": 0.0,
+    "engine": "kokoro"
    },
    "explainer": {
     "_note": "Course explainers (course-autopost, Dec 14, 2026; the user: the voice must be smooth, not robotic). af_heart is Kokoro's best-rated voice (am_adam, the block-story narrator, is its lowest-rated), at natural speed with no speed-ups, slow punchlines or emphasis tricks. Never used by block-stories.",
@@ -156,7 +157,8 @@
     "beat_tail": 0.1,
     "pitch_up": 1.0,
     "voice_mode": "beat",
-    "melody_soften": 0.0
+    "melody_soften": 0.0,
+    "engine": "kokoro"
    },
    "fact": {
     "_note": "Animated fact films (the user's call, Dec 17, 2026: fact videos should look like a short animated film, not a slideshow): the fact-video narrator, af_heart at natural speed, smooth, never the block-story am_adam.",
@@ -171,7 +173,8 @@
     "beat_tail": 0.1,
     "pitch_up": 1.0,
     "voice_mode": "beat",
-    "melody_soften": 0.0
+    "melody_soften": 0.0,
+    "engine": "kokoro"
    }
   },
   "vivid": {
@@ -388,7 +391,16 @@
   "voice_mode": "beat",
   "run_words": 80,
   "melody_soften": 0.0,
-  "melody_range": 0.95
+  "melody_range": 0.95,
+  "_engine_note": "Dec 19, 2026 (the user: try a better voice model; editing the Kokoro voice made it worse). engine chatterbox = Resemble AI's Chatterbox-Turbo (MIT, tools/chatterbox_voice.py, ONNX on the CPU, ~1.2x real time; model from Hugging Face, which the Default environment now allows) for short and part: a human cadence and real intonation (sentence tunes 35% alike vs Kokoro's 82% on the test story; every line still clear to the recogniser). It speaks in the timbre of narrator_ref, the Kokoro voice the user approved (am_fenrir at 0.9 played 1.05x); characters use a reference clip of their own Kokoro voice. The recogniser times the captions and retakes unclear or stuttered takes (cb_takes). If the model can't load, the render falls back to Kokoro and the sidecar's voice_engine says so. Huss, explainer and fact profiles stay on Kokoro.",
+  "engine": "chatterbox",
+  "narrator_ref": {
+   "voice": "am_fenrir",
+   "speed": 0.9,
+   "pitch_up": 1.05
+  },
+  "cb_temperature": 0.8,
+  "cb_takes": 3
  },
  "course_reel": {
   "_note": "tools/course_reel.py info reels (course-autopost). Voice: Gemini TTS (the cloud proxy adds the key), the 'smooth' prebuilt voice Algieba at a natural pace; if Gemini can't be reached, Kokoro af_heart (Kokoro's best-rated voice) at speed 1.0. Pictures: free Cloudflare FLUX first (tools/ai_image.py, config ai_images), then the Gemini image models below (paid on the Gemini API) as a fallback; the first that answers, 9:16, in the course cover colours, no text in the picture (titles and captions are drawn on top).",
