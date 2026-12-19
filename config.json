@@ -84,9 +84,9 @@
   "max_per_run": 6,
   "narrator_fixed": true,
   "beat_tail": 0.12,
-  "punch_speed": 0.9,
-  "emphasis_pause": 0.1,
-  "emphasis_gain": 1.25,
+  "punch_speed": 0.95,
+  "emphasis_pause": 0.0,
+  "emphasis_gain": 1.0,
   "sfx_gain": 0.5,
   "lufs": -11.5,
   "retakes": true,
@@ -139,7 +139,9 @@
     "huss_gain": 0.9,
     "huss_music_off": true,
     "emphasis_gain": 1.2,
-    "emphasis_pause": 0.0
+    "emphasis_pause": 0.0,
+    "voice_mode": "beat",
+    "melody_soften": 0.0
    },
    "explainer": {
     "_note": "Course explainers (course-autopost, Dec 14, 2026; the user: the voice must be smooth, not robotic). af_heart is Kokoro's best-rated voice (am_adam, the block-story narrator, is its lowest-rated), at natural speed with no speed-ups, slow punchlines or emphasis tricks. Never used by block-stories.",
@@ -152,7 +154,9 @@
     "clause_pause": 0.1,
     "beat_gap": 0.16,
     "beat_tail": 0.1,
-    "pitch_up": 1.0
+    "pitch_up": 1.0,
+    "voice_mode": "beat",
+    "melody_soften": 0.0
    },
    "fact": {
     "_note": "Animated fact films (the user's call, Dec 17, 2026: fact videos should look like a short animated film, not a slideshow): the fact-video narrator, af_heart at natural speed, smooth, never the block-story am_adam.",
@@ -165,7 +169,9 @@
     "clause_pause": 0.1,
     "beat_gap": 0.16,
     "beat_tail": 0.1,
-    "pitch_up": 1.0
+    "pitch_up": 1.0,
+    "voice_mode": "beat",
+    "melody_soften": 0.0
    }
   },
   "vivid": {
@@ -377,7 +383,12 @@
    }
   },
   "_voice_note_dec19": "Dec 19, 2026 (the user, after a reference video: the narrator must be catchy, clear, human, never rushed, full of emotion). Story narrator (short and part) changed from am_adam (Kokoro's lowest-rated voice; flat, 2.85 semitones of pitch movement on a test read) to am_fenrir (4.7 semitones: the most expressive male voice, and the stock voice closest to the reference narrator in a speaker-similarity test, 0.46 vs 0.30 for am_adam at the same pitch-up 1.06/1.0), played 1.05x with the pitch rising a touch (younger, brighter), slower base speed and real storyteller pauses: about 2.5 words a second like the reference (am_adam at 1.2 ran 3.1-3.5). Huss keeps its own voice (profiles.huss).",
-  "pitch_up": 1.05
+  "pitch_up": 1.05,
+  "_voice_note_dec19b": "Dec 19, 2026, 2nd pass (the user: the voice still stutters now and then, and the cadence and pitch changes sound robotic). The stutters were the 0.1 s gap put before *starred* words (emphasis_pause) plus a volume bump on them: both off. voice_mode runs reads each stretch of narrator beats in one pass (up to run_words), so the cadence flows across lines instead of every short line getting its own start-high, fall-9-semitones tune; melody_soften 0.6 takes most of that stock falling trend out of each sentence (Praat resynthesis, timing kept), melody_range scales the rest. Measured on the test story: sentence tunes 82% alike -> about 35% (a human storyteller ~10%), speech recogniser still 99%. The recogniser retake now also counts extra heard words, so a stuttered take is re-recorded.",
+  "voice_mode": "runs",
+  "run_words": 80,
+  "melody_soften": 0.6,
+  "melody_range": 0.95
  },
  "course_reel": {
   "_note": "tools/course_reel.py info reels (course-autopost). Voice: Gemini TTS (the cloud proxy adds the key), the 'smooth' prebuilt voice Algieba at a natural pace; if Gemini can't be reached, Kokoro af_heart (Kokoro's best-rated voice) at speed 1.0. Pictures: free Cloudflare FLUX first (tools/ai_image.py, config ai_images), then the Gemini image models below (paid on the Gemini API) as a fallback; the first that answers, 9:16, in the course cover colours, no text in the picture (titles and captions are drawn on top).",

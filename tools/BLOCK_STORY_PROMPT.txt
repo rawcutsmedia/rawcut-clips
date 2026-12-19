@@ -70,6 +70,10 @@ has lots of emotion; short and part now use a more expressive voice at about 2.5
 - Short beats (5 words or fewer) are delivered slower: use them for reveals and for the turn.
 - "pause": 0.4-0.8 on the beat BEFORE a reveal holds the silence (the music keeps playing).
 - Fewer words, more weight: short stories are 110-190 words now, parts 100-180.
+- The narrator reads each stretch of his lines in one breath-to-breath pass, like a person telling it, so
+  write lines that flow into each other. Mix sentence lengths: a run of three-word fragments in a row
+  sounds like a robot reading a list; join some with commas ("Past the rooftops, past the lamps, past the
+  clouds.") and save the bare fragment for the one reveal that needs it.
 
 THE FORMATS (set "format" in the JSON; the factory mixes them, see CLAUDE.md)
 1. "huss" (15-30 s, 35-90 words, 8-12 beats). The trend short.
@@ -128,7 +132,7 @@ STYLE
   homework. Except me". Parts get a PART badge automatically.
 - The narrator is always a boy (fixed voice). Girls, moms, grandmas and everyone else speak in "line"
   beats with their own voices. 1-4 lines per story, short.
-- Put *asterisks* around 0-1 key words per beat: the narrator leans on it and it shows in white.
+- Put *asterisks* around 0-1 key words per beat: it shows in white on screen (the voice reads it normally).
 - Very short beats (5 words or fewer) and beats with "music": "stop" are punchlines: use them for reveals.
 - Kid-friendly: spooky is fine, gore is not. No weapons used on people, no romance beyond a crush,
   no swearing, no bullying played for laughs, no self-harm, no real-world tragedies, politics or religion.

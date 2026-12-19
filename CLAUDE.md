@@ -35,7 +35,9 @@ choice, and report what you did in the final message and the email.
 - **Vivid colour**: config `block_story.vivid` grades every block story (deep blue skies, a warm sun with real
   shadows, saturated deep-blue nights with warm lamps, vibrance, gloss, less blur). Prefer `golden`/`day` sets
   for beat 1 (the thumbnail); keep night for the scenes that need it.
-- **The narrator** (short and part): `am_fenrir`, slower with storyteller pauses (THE VOICE in the prompt);
+- **The narrator** (short and part): `am_fenrir`, slower with storyteller pauses (THE VOICE in the prompt), each
+  stretch of narrator lines read in one pass and its stock sing-song melody softened (config `voice_mode`,
+  `melody_soften`; the user heard stutters and a robotic tune in the first version);
   short stories are 110-190 words, parts 100-180. Huss keeps its trend voice (`profiles.huss`).
 
 ## Rebrand to fact videos (planned Dec 16, 2026; the user's call; TikTok part replaced on Dec 17, see above)
@@ -303,7 +305,7 @@ enough Instagram copies of fact videos for the course queue (F2).
 
 ### Block story factory (while `block-stories` is active)
 B1. Set up: `pip install -q --break-system-packages moderngl glcontext pygame-ce numpy scipy
-    imageio-ffmpeg soundfile sherpa-onnx kokoro-onnx==0.6.1`, then (the renderer needs Mesa's EGL, which a
+    imageio-ffmpeg soundfile sherpa-onnx kokoro-onnx==0.6.1 praat-parselmouth`, then (the renderer needs Mesa's EGL, which a
     fresh workspace lacks) `ldconfig -p | grep -q libEGL.so.1 || (apt-get update -qq && apt-get install -y -qq
     libegl1 libegl-mesa0 libgl1-mesa-dri)` (with `sudo` if not root), and `export CLIPKIT_WORK=$HOME/rawcut-work`.
     (sherpa-onnx is the speech recogniser that checks every narrated line and re-records slurred ones;

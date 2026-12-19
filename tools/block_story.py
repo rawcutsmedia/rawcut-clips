@@ -164,23 +164,29 @@ def get_voice_engine():
 
 
 def voice_beats(story, narr, sm):
-    """Synthesize each beat; returns list of dicts with audio (float32 @ SR) and word timings."""
+    """Synthesize each beat; returns list of dicts with audio (float32 @ SR) and word timings.
+    voice_mode "runs" (config) reads each stretch of consecutive narrator beats in one pass, so the pitch
+    and rhythm flow from line to line like a person telling it, then cuts it into beats in the pauses;
+    "beat" voices every beat on its own. melody_soften then evens out the same-every-time sentence melody."""
     cfg = load_cfg()
     default_voice = cfg.get("narrator", "am_adam") if cfg.get("narrator_fixed", True) else (
         story.get("narrator") or cfg.get("narrator", "am_adam"))
     default_speed = float(cfg.get("speed", 1.2))
     styles = {}
-    out = []
     pitch_up = float(cfg.get("pitch_up", 1.0))
+    beats = story["beats"]
+    out = [None] * len(beats)
+    plan = []  # per beat: None (chant) or dict(voice, speed, toks, tts, who)
     nchant = 0
-    for i, beat in enumerate(story["beats"]):
+    for i, beat in enumerate(beats):
         text = beat.get("say") or beat.get("line") or ""
         if cfg.get("huss_bpm") and HUSS_RE.match(text or "x"):
             if default_voice not in styles:
                 styles[default_voice] = narr._voice(default_voice)
             narr.style = styles[default_voice]
-            out.append(huss_chant(narr, text, cfg, nchant, default_voice))
+            out[i] = huss_chant(narr, text, cfg, nchant, default_voice)
             nchant += 1
+            plan.append(None)
             continue
         who = beat.get("who")
         member = story.get("cast", {}).get(who, {}) if who else {}
@@ -190,37 +196,54 @@ def voice_beats(story, narr, sm):
         # punchlines land slower: short beats and beats that stop the music
         if beat.get("music") == "stop" or len(text.split()) <= 5:
             speed *= float(cfg.get("punch_speed", 0.88))
+        disp = sm.speech_text(voice_ready(text))
+        plan.append({"voice": voice, "speed": speed, "toks": clean_words(disp), "tts": spoken_text(disp), "who": who})
+    # stretches of narrator beats read together (characters' lines and chants break a stretch)
+    groups, cur = [], []
+    for i, pl in enumerate(plan):
+        ok = pl and pl["toks"] and pl["voice"] == default_voice and cfg.get("voice_mode", "beat") == "runs"
+        if ok and (not cur or len(" ".join(plan[j]["tts"] for j in cur).split()) < int(cfg.get("run_words", 80))):
+            cur.append(i)
+            continue
+        if cur:
+            groups.append(cur)
+        cur = [i] if ok else []
+        if not ok and pl:
+            groups.append([i])
+    if cur:
+        groups.append(cur)
+    for g in groups:
+        pls = [plan[i] for i in g]
+        voice = pls[0]["voice"]
         if voice not in styles:
             styles[voice] = narr._voice(voice)
         narr.style = styles[voice]
-        disp = sm.speech_text(voice_ready(text))
-        toks = clean_words(disp)
-        tts = spoken_text(disp)
-        if not toks:
-            out.append({"audio": np.zeros(int(SR * 0.6), np.float32), "words": [], "voice": voice})
+        if not pls[0]["toks"]:
+            out[g[0]] = {"audio": np.zeros(int(SR * 0.6), np.float32), "words": [], "voice": voice}
             continue
-        audio, times = take(narr, sm, tts, speed, styles, voice, cfg)
-        if narr.rate != SR or pitch_up != 1.0:
-            # pitch_up > 1 plays the take faster with the pitch rising, like the trend's narrators
-            # (the voice sped up 1.3-1.4x in an editor without "keep pitch")
-            audio = play_faster(audio, narr.rate, pitch_up)
-            times = [(float(a_) / pitch_up, float(b_) / pitch_up) for a_, b_ in times]
-        # trim leading/trailing silence so beats flow straight into each other, like the format's narrators
-        env = np.abs(audio)
-        thr = max(env.max() * 0.01, 1e-4)
-        nz = np.where(env > thr)[0]
-        lead = max(0, (nz[0] if len(nz) else 0) - int(0.06 * SR))
-        tail = min(len(audio), (nz[-1] if len(nz) else len(audio)) + int(float(load_cfg().get("beat_tail", 0.06)) * SR))
-        audio = audio[lead:tail]
-        off = lead / SR
-        tt = tts.split()
-        words = []
-        for k, tok in enumerate(toks):
-            s, e = times[min(k, len(times) - 1)] if times else (0, len(audio) / SR)
-            words.append({"w": tok, "s": max(0.0, s - off), "e": max(0.0, e - off)})
-        audio, words = emphasize(audio, words, cfg)
-        out.append({"audio": audio, "words": words, "voice": voice, "speaker": who if voice != default_voice else None,
-                    "n_tts": len(tt)})
+        speed = pls[0]["speed"] if len(g) == 1 else default_speed
+        full = " ".join(pl["tts"] for pl in pls)
+        audio, times = take(narr, sm, full, speed, styles, voice, cfg)
+        counts = [len(pl["tts"].split()) for pl in pls]
+        if len(g) > 1 and len(times) != sum(counts):
+            print("  (one-pass word times didn't line up; voicing those beats one by one)", flush=True)
+            parts = [take(narr, sm, pl["tts"], pl["speed"], styles, voice, cfg) for pl in pls]
+        else:
+            audio = soften_melody(audio, narr.rate, full.split(), times, cfg)
+            if len(g) == 1:
+                parts = [(audio, times)]
+            else:
+                first = np.cumsum([0] + counts[:-1])
+                last = first + np.array(counts) - 1
+                cuts = [0.0] + [(times[last[k - 1]][1] + times[first[k]][0]) / 2 for k in range(1, len(g))] + [
+                    len(audio) / narr.rate]
+                parts = []
+                for k in range(len(g)):
+                    a0, a1 = cuts[k], cuts[k + 1]
+                    seg = audio[int(a0 * narr.rate):int(a1 * narr.rate)]
+                    parts.append((seg, [(s_ - a0, e_ - a0) for s_, e_ in times[first[k]:last[k] + 1]]))
+        for i, pl, (audio, times) in zip(g, pls, parts):
+            out[i] = finish_beat(audio, times, pl, narr.rate, pitch_up, default_voice, cfg)
     # the sampled huss sits at the narrator's level (huss_gain x the median loudness of the spoken lines)
     def act_rms(a):
         act = a[np.abs(a) > 0.02 * (np.abs(a).max() or 1)]
@@ -232,6 +255,89 @@ def voice_beats(story, narr, sm):
             if o.get("sampled") and act_rms(o["audio"]) > 0:
                 o["audio"] = (o["audio"] * ref / act_rms(o["audio"])).astype(np.float32)
     return out
+
+
+def finish_beat(audio, times, pl, rate, pitch_up, default_voice, cfg):
+    """One beat's take -> trimmed audio at SR with word timings."""
+    if rate != SR or pitch_up != 1.0:
+        # pitch_up > 1 plays the take faster with the pitch rising, like the trend's narrators
+        # (the voice sped up 1.3-1.4x in an editor without "keep pitch")
+        audio = play_faster(audio, rate, pitch_up)
+        times = [(float(a_) / pitch_up, float(b_) / pitch_up) for a_, b_ in times]
+    # trim leading/trailing silence so beats flow straight into each other, like the format's narrators
+    env = np.abs(audio)
+    thr = max(env.max() * 0.01, 1e-4) if len(env) else 1e-4
+    nz = np.where(env > thr)[0]
+    lead = max(0, (nz[0] if len(nz) else 0) - int(0.06 * SR))
+    tail = min(len(audio), (nz[-1] if len(nz) else len(audio)) + int(float(cfg.get("beat_tail", 0.06)) * SR))
+    audio = audio[lead:tail]
+    off = lead / SR
+    words = []
+    for k, tok in enumerate(pl["toks"]):
+        s, e = times[min(k, len(times) - 1)] if times else (0, len(audio) / SR)
+        words.append({"w": tok, "s": max(0.0, s - off), "e": max(0.0, e - off)})
+    audio, words = emphasize(audio, words, cfg)
+    return {"audio": audio, "words": words, "voice": pl["voice"],
+            "speaker": pl["who"] if pl["voice"] != default_voice else None, "n_tts": len(pl["tts"].split())}
+
+
+def soften_melody(audio, rate, toks, times, cfg):
+    """Kokoro gives nearly every sentence the same tune (start high, fall ~9 semitones), which is what makes a
+    narrator sound robotic (Dec 19, 2026: 82% alike sentence to sentence; a human storyteller ~10%). Take out
+    part of each sentence's falling trend with Praat's pitch-synchronous resynthesis (timing and voice kept):
+    melody_soften = how much of the trend goes (0 = off), melody_range scales what's left around it."""
+    k = float(cfg.get("melody_soften", 0.0))
+    if k <= 0 or len(audio) < rate * 0.3 or not times:
+        return audio
+    try:
+        import parselmouth
+        from parselmouth.praat import call
+    except ImportError:
+        try:
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages",
+                            "praat-parselmouth"], check=True, capture_output=True)
+            import parselmouth
+            from parselmouth.praat import call
+        except Exception:
+            print("  (melody softening skipped: praat-parselmouth isn't installed)", flush=True)
+            return audio
+    rng = float(cfg.get("melody_range", 1.0))
+    try:
+        snd = parselmouth.Sound(audio.astype(np.float64), sampling_frequency=rate)
+        man = call(snd, "To Manipulation", 0.01, 70, 400)
+        pt = call(man, "Extract pitch tier")
+        n = int(call(pt, "Get number of points"))
+        if n < 4:
+            return audio
+        ts = np.array([call(pt, "Get time from index", i) for i in range(1, n + 1)])
+        fs = np.array([call(pt, "Get value at index", i) for i in range(1, n + 1)])
+        med = float(np.median(fs))
+        st = 12 * np.log2(fs / med)
+        new = st.copy()
+        sents, cur = [], []
+        for tok, (s_, e_) in zip(toks, times):
+            cur.append((s_, e_))
+            if re.search(r"[.!?][\"')]*$", tok.replace("*", "")):
+                sents.append(cur)
+                cur = []
+        if cur:
+            sents.append(cur)
+        for sen in sents:
+            m = (ts >= sen[0][0] - 0.02) & (ts <= sen[-1][1] + 0.05)
+            if m.sum() < 4:
+                continue
+            a, b = np.polyfit(ts[m], st[m], 1)
+            trend = a * ts[m] + b
+            new[m] = trend.mean() + (1 - k) * (trend - trend.mean()) + rng * (st[m] - trend)
+        tier = call("Create PitchTier", "x", snd.xmin, snd.xmax)
+        for t, v in zip(ts, new):
+            call(tier, "Add point", float(t), float(med * 2 ** (v / 12)))
+        call([tier, man], "Replace pitch tier")
+        y = np.asarray(call(man, "Get resynthesis (overlap-add)").values[0], np.float32)
+    except Exception as e:  # never lose a take over it
+        print(f"  (melody softening skipped: {str(e)[:80]})", flush=True)
+        return audio
+    return y[:len(audio)] if len(y) >= len(audio) else np.pad(y, (0, len(audio) - len(y)))
 
 
 def play_faster(audio, rate, f=1.0):
@@ -456,7 +562,11 @@ def heard_ratio(audio, rate, text):
     st.accept_waveform(16000, a16)
     rec.decode_stream(st)
     norm = lambda t: re.sub(r"[^a-z0-9' ]", " ", t.lower().replace("-", " ")).split()  # noqa: E731
-    return difflib.SequenceMatcher(None, norm(text), norm(st.result.text)).ratio()
+    sm_ = difflib.SequenceMatcher(None, norm(text), norm(st.result.text))
+    # every extra word the recogniser hears (a stutter, a doubled syllable) costs 0.1, so one stutter in a
+    # long paragraph still triggers a retake
+    extra = sum(j2 - j1 for op, i1, i2, j1, j2 in sm_.get_opcodes() if op == "insert")
+    return max(0.0, sm_.ratio() - 0.1 * extra)
 
 
 def take(narr, sm, tts, speed, styles, voice, cfg):
