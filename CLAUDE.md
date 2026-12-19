@@ -35,9 +35,9 @@ choice, and report what you did in the final message and the email.
 - **Vivid colour**: config `block_story.vivid` grades every block story (deep blue skies, a warm sun with real
   shadows, saturated deep-blue nights with warm lamps, vibrance, gloss, less blur). Prefer `golden`/`day` sets
   for beat 1 (the thumbnail); keep night for the scenes that need it.
-- **The narrator** (short and part): `am_fenrir`, slower with storyteller pauses (THE VOICE in the prompt), each
-  stretch of narrator lines read in one pass and its stock sing-song melody softened (config `voice_mode`,
-  `melody_soften`; the user heard stutters and a robotic tune in the first version);
+- **The narrator** (short and part): `am_fenrir`, slower with storyteller pauses (THE VOICE in the prompt), with
+  no emphasis gaps (they caused stutters). The softened-melody version was worse to the user's ear, so it is off;
+  a more natural voice model is being set up;
   short stories are 110-190 words, parts 100-180. Huss keeps its trend voice (`profiles.huss`).
 
 ## Rebrand to fact videos (planned Dec 16, 2026; the user's call; TikTok part replaced on Dec 17, see above)

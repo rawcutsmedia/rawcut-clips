@@ -84,7 +84,7 @@
   "max_per_run": 6,
   "narrator_fixed": true,
   "beat_tail": 0.12,
-  "punch_speed": 0.95,
+  "punch_speed": 0.9,
   "emphasis_pause": 0.0,
   "emphasis_gain": 1.0,
   "sfx_gain": 0.5,
@@ -384,10 +384,10 @@
   },
   "_voice_note_dec19": "Dec 19, 2026 (the user, after a reference video: the narrator must be catchy, clear, human, never rushed, full of emotion). Story narrator (short and part) changed from am_adam (Kokoro's lowest-rated voice; flat, 2.85 semitones of pitch movement on a test read) to am_fenrir (4.7 semitones: the most expressive male voice, and the stock voice closest to the reference narrator in a speaker-similarity test, 0.46 vs 0.30 for am_adam at the same pitch-up 1.06/1.0), played 1.05x with the pitch rising a touch (younger, brighter), slower base speed and real storyteller pauses: about 2.5 words a second like the reference (am_adam at 1.2 ran 3.1-3.5). Huss keeps its own voice (profiles.huss).",
   "pitch_up": 1.05,
-  "_voice_note_dec19b": "Dec 19, 2026, 2nd pass (the user: the voice still stutters now and then, and the cadence and pitch changes sound robotic). The stutters were the 0.1 s gap put before *starred* words (emphasis_pause) plus a volume bump on them: both off. voice_mode runs reads each stretch of narrator beats in one pass (up to run_words), so the cadence flows across lines instead of every short line getting its own start-high, fall-9-semitones tune; melody_soften 0.6 takes most of that stock falling trend out of each sentence (Praat resynthesis, timing kept), melody_range scales the rest. Measured on the test story: sentence tunes 82% alike -> about 35% (a human storyteller ~10%), speech recogniser still 99%. The recogniser retake now also counts extra heard words, so a stuttered take is re-recorded.",
-  "voice_mode": "runs",
+  "_voice_note_dec19b": "Dec 19, 2026, 2nd pass (the user: the voice still stutters now and then, and the cadence and pitch changes sound robotic). The stutters were the 0.1 s gap put before *starred* words (emphasis_pause) plus a volume bump on them: both off. voice_mode runs reads each stretch of narrator beats in one pass (up to run_words), so the cadence flows across lines instead of every short line getting its own start-high, fall-9-semitones tune; melody_soften 0.6 takes most of that stock falling trend out of each sentence (Praat resynthesis, timing kept), melody_range scales the rest. Measured on the test story: sentence tunes 82% alike -> about 35% (a human storyteller ~10%), speech recogniser still 99%. The recogniser retake now also counts extra heard words, so a stuttered take is re-recorded. The user found the softened version worse (\"editing this one this much has jacked it up completely\"), so voice_mode is back to beat and melody_soften to 0 (the first Dec 19 voice); only the stutter fix (no emphasis gap or volume bump) stays. A more natural voice model is being set up.",
+  "voice_mode": "beat",
   "run_words": 80,
-  "melody_soften": 0.6,
+  "melody_soften": 0.0,
   "melody_range": 0.95
  },
  "course_reel": {

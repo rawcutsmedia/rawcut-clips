@@ -70,8 +70,7 @@ has lots of emotion; short and part now use a more expressive voice at about 2.5
 - Short beats (5 words or fewer) are delivered slower: use them for reveals and for the turn.
 - "pause": 0.4-0.8 on the beat BEFORE a reveal holds the silence (the music keeps playing).
 - Fewer words, more weight: short stories are 110-190 words now, parts 100-180.
-- The narrator reads each stretch of his lines in one breath-to-breath pass, like a person telling it, so
-  write lines that flow into each other. Mix sentence lengths: a run of three-word fragments in a row
+- Write lines that flow into each other. Mix sentence lengths: a run of three-word fragments in a row
   sounds like a robot reading a list; join some with commas ("Past the rooftops, past the lamps, past the
   clouds.") and save the bare fragment for the one reveal that needs it.
 
