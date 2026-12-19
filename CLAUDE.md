@@ -715,7 +715,8 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
   **TikTok only, since Dec 19, 2026 (the user's call): the caption's very last line, after the hashtags, is
   the course line** "Want to know how this is made? Course link in bio." Small wording changes are fine
   ("How this channel runs itself: course link in bio."), but always "link in bio", never a URL, price,
-  code or the course name, and never on YouTube.
+  code or the course name, and never on YouTube. Leave TikTok's "Your brand" label off (`isBrandOrganic`
+  false; the user's call, Dec 19, 2026).
 - Course reels (`kind: "course"`, Instagram `factaday.ai`): follow "Auto-Post Machine promo"
   above and the campaign's `caption_rules`. Line 1 = the hook (the sidecar's `hook` or a close variant,
   under 80 characters). Then 1-2 short lines of the pitch from `pitch`/`true_claims`/`product.covers`: AI
