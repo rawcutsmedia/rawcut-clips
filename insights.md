@@ -1,12 +1,12 @@
 # What's working (updated by the evening job; each section daily once there's data)
 
-## Block stories (updated Dec 18, 2026; 52 measured posts, avg 148 views)
-- Format: part 277 avg views (8 posts, 17% watched), huss 148 (23, 42% watched: best retention), short 100 (9, 17%). Part 2s do best (284, 6 posts).
-- Post time: 20:00 273 (10) > 17:00 176 (10) > 12:00 128 (15) > 07:00 76 (17). Evenings win.
-- Mood: sad 222 (6), horror 152 (9), hype 148 (23, 42% watched), epic 108, playful 90 (6).
-- Caption: question 149 (5.2% eng) vs teaser 148 (4.5%): no real difference. Cliffhanger 194 (5) vs none 143 (47): too few.
-- Hashtags: #inthistown 163 (40), #emotional 222 (6), #shorts on YouTube ~2 (YouTube paused).
-- Rules: keep evening slots; make more two-part series and Part 2s of top posts; keep huss for retention; fix shorts/parts watched % (17%) with a faster first second and tighter middles; try more sad/emotional premises.
+## Block stories (updated Dec 19, 2026; 54 measured posts, avg 145 views)
+- Format: part 247 avg views (9 posts, 17% watched; Part 2s 244), huss 148 (23, 42% watched: best retention), short 100 (10, 18%).
+- Length: <=15s 270 (4, 50% watched), 36-60s 168 (18, 18%), 16-25s 122 (19, 39%), 91-120s 99 (12, 15%). Words <60 watch best (45%).
+- Post time: 20:00 249 (11) > 17:00 169 (11) > 12:00 128 (15) > 07:00 76 (17). Evenings win.
+- Mood: sad 205 (7), hype 148 (23, 42% watched), horror 137 (10), epic 108 (5), playful 90 (6).
+- Caption: question 146 (5.1% eng) vs teaser 144 (4.3%): no real difference. Cliffhanger 194 (5) vs none 140 (49): too few.
+- Rules: keep evening slots; keep making two-part series and Part 2s of top posts; huss for retention, shorter (under 15 s) is worth testing; shorts/parts watch only ~17%, so a faster first second and tighter middles; more sad/emotional premises.
 
 ## Simulations (sim-battles on @mediarawcut, started Nov 27, 2026)
 - 48 measured posts (Dec 6): avg 178 views. Game-day 223 avg (22) vs evergreen 140 (26); median for sports is only 40, a few big college games carry it (Michigan-OSU 874 avg, Iron Bowl 461, SDSU-Boise 556).
