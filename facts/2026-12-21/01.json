@@ -1,0 +1,644 @@
+{
+ "title": "Honey can last basically forever",
+ "kicker": "FACT A DAY",
+ "word": "Honey",
+ "topic": "food",
+ "mood": "wholesome",
+ "caption": "Why honey almost never goes bad.",
+ "caption_style": "tease",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "jar",
+   "kind": "model",
+   "at": 0.05,
+   "scale": 0.8,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      3.0,
+      3.0,
+      3.0
+     ],
+     "color": "#f2a516",
+     "glow": 0.15
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      3.2,
+      0.5,
+      3.2
+     ],
+     "color": "#c8732a"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      3.55,
+      0
+     ],
+     "size": [
+      2.2,
+      0.25,
+      2.2
+     ],
+     "color": "#e3b98a"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     1.6,
+     1.5
+    ],
+    "size": 1.0
+   },
+   "fx": "sparkles",
+   "fx_at": [
+    0,
+    3.6,
+    0
+   ],
+   "mood": "smile"
+  },
+  {
+   "id": "pot",
+   "kind": "model",
+   "at": 0.19,
+   "scale": 1.0,
+   "anim": "none",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      3.2,
+      3.0,
+      3.2
+     ],
+     "color": "#b5653a"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      1.6,
+      0.8,
+      1.6
+     ],
+     "color": "#9c5430"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      2.0,
+      0.3,
+      2.0
+     ],
+     "color": "#c87a48"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      3.25,
+      0.3,
+      3.25
+     ],
+     "color": "#e3c08a"
+    }
+   ],
+   "fx": "sparkles",
+   "fx_at": [
+    0,
+    3.9,
+    0
+   ]
+  },
+  {
+   "id": "water",
+   "kind": "model",
+   "at": 0.33,
+   "scale": 1.0,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      2.4,
+      2.4,
+      2.4
+     ],
+     "color": "#5ab4ff",
+     "glow": 0.1
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.55,
+      0
+     ],
+     "size": [
+      1.5,
+      1.3,
+      1.5
+     ],
+     "color": "#5ab4ff"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      0.8,
+      0.9,
+      0.8
+     ],
+     "color": "#5ab4ff"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.65,
+      0
+     ],
+     "size": [
+      0.35,
+      0.5,
+      0.35
+     ],
+     "color": "#5ab4ff"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     1.3,
+     1.2
+    ],
+    "size": 0.9
+   },
+   "mood": "sad"
+  },
+  {
+   "id": "germ",
+   "kind": "model",
+   "at": 0.47,
+   "scale": 1.0,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      2.4,
+      2.4,
+      2.4
+     ],
+     "color": "#7ccf5a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.2,
+      2.3,
+      0
+     ],
+     "size": [
+      0.6,
+      0.6,
+      0.6
+     ],
+     "color": "#5fb043"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.2,
+      2.3,
+      0
+     ],
+     "size": [
+      0.6,
+      0.6,
+      0.6
+     ],
+     "color": "#5fb043"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.9,
+      0
+     ],
+     "size": [
+      0.6,
+      0.6,
+      0.6
+     ],
+     "color": "#5fb043"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     1.5,
+     1.2
+    ],
+    "size": 0.9
+   },
+   "mood": "shock"
+  },
+  {
+   "id": "bee",
+   "kind": "model",
+   "at": 0.64,
+   "scale": 1.0,
+   "anim": "hop",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      2.6,
+      2.0,
+      2.0
+     ],
+     "color": "#ffd23a"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      -0.45,
+      2.0,
+      0
+     ],
+     "size": [
+      2.0,
+      0.35,
+      2.0
+     ],
+     "color": "#2b2b33",
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0.5,
+      2.0,
+      0
+     ],
+     "size": [
+      1.85,
+      0.35,
+      1.85
+     ],
+     "color": "#2b2b33",
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.35,
+      2.0,
+      0
+     ],
+     "size": [
+      0.4,
+      0.3,
+      0.3
+     ],
+     "color": "#2b2b33"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -0.4,
+      3.2,
+      -0.3
+     ],
+     "size": [
+      1.2,
+      0.3,
+      0.9
+     ],
+     "color": "#e8f4ff",
+     "rot": [
+      0,
+      0,
+      20
+     ]
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.6,
+      3.2,
+      -0.3
+     ],
+     "size": [
+      1.2,
+      0.3,
+      0.9
+     ],
+     "color": "#e8f4ff",
+     "rot": [
+      0,
+      0,
+      -20
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      1.6,
+      0.8,
+      1.6
+     ],
+     "color": "#ffb83a",
+     "glow": 0.2
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     2.1,
+     1.0
+    ],
+    "size": 0.8
+   },
+   "fx": "bubbles",
+   "fx_at": [
+    0,
+    2.5,
+    1.2
+   ],
+   "mood": "smile"
+  },
+  {
+   "id": "lid",
+   "kind": "model",
+   "at": 0.85,
+   "scale": 0.8,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      3.0,
+      3.0,
+      3.0
+     ],
+     "color": "#f2a516",
+     "glow": 0.15
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      3.2,
+      0.5,
+      3.2
+     ],
+     "color": "#c8732a"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      3.55,
+      0
+     ],
+     "size": [
+      2.2,
+      0.25,
+      2.2
+     ],
+     "color": "#e3b98a"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     1.6,
+     1.5
+    ],
+    "size": 1.0
+   },
+   "fx": "sparkles",
+   "fx_at": [
+    0,
+    3.6,
+    0
+   ],
+   "mood": "happy"
+  }
+ ],
+ "beats": [
+  {
+   "say": "Honey can last basically *forever*.",
+   "at": 0.045,
+   "cam": "hero:jar",
+   "sfx": "pop@0.4",
+   "fact": "Honey that stays sealed is 'stable forever' (WSU Ask Dr. Universe); 'the only food that doesn't go bad' (Gizmodo)"
+  },
+  {
+   "say": "Archaeologists have found honey *thousands* of years old.",
+   "at": 0.19,
+   "cam": "hero:pot",
+   "badge": {
+    "text": "1000s OF YEARS",
+    "color": "yellow"
+   },
+   "sfx": "whoosh@0",
+   "fact": "Honey thousands of years old found in ancient Egyptian tombs (WSU); oldest honey found in Georgia, over 5,000 years old (Gizmodo)"
+  },
+  {
+   "say": "So why doesn't it go *bad*?",
+   "at": 0.24,
+   "cam": "hero:pot"
+  },
+  {
+   "say": "Honey has very little *water*, so germs dry out.",
+   "at": 0.33,
+   "cam": "hero:water",
+   "labels": [
+    {
+     "text": "LOW WATER",
+     "on": "water"
+    }
+   ],
+   "sfx": "ding@0.2",
+   "fact": "Honey is about 18% water and few microbes survive (WSU); honey is very low moisture (Gizmodo)"
+  },
+  {
+   "say": "It's also an *acid*, and most germs can't stand that.",
+   "at": 0.47,
+   "cam": "hero:germ",
+   "badge": {
+    "text": "ACIDIC",
+    "color": "blue"
+   },
+   "face": {
+    "germ": "sad"
+   },
+   "fact": "'Honey is an acid' (WSU); pH between 3 and 4.5 inhibits microbes (Gizmodo)"
+  },
+  {
+   "say": "And bees add an enzyme that makes a little *hydrogen peroxide*.",
+   "at": 0.64,
+   "cam": "hero:bee",
+   "labels": [
+    {
+     "text": "BEE ENZYME",
+     "on": "bee"
+    }
+   ],
+   "sfx": "pop@0.8",
+   "fact": "Glucose oxidase from bees' stomachs produces hydrogen peroxide (Gizmodo); honey contains a tiny amount of hydrogen peroxide from bee proteins (WSU)"
+  },
+  {
+   "say": "Germs don't stand a *chance*.",
+   "at": 0.7,
+   "cam": "hero:bee",
+   "face": {
+    "bee": "happy"
+   }
+  },
+  {
+   "say": "Just keep the lid *on*, so it can't soak up water.",
+   "at": 0.85,
+   "cam": "hero:lid",
+   "sfx": "pop@0.6",
+   "fact": "Honey absorbs water from the air, so keep it well sealed in a dry place (Gizmodo); capped honey is stable forever (WSU)"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Honey can stay good basically forever when sealed; honey thousands of years old has been found",
+   "sources": [
+    "https://askdruniverse.wsu.edu/2022/10/07/honey-last-forever/",
+    "https://gizmodo.com/why-honey-is-the-only-food-that-doesnt-go-bad-1225915466"
+   ]
+  },
+  {
+   "claim": "Honey has very little water and is acidic, which keeps microbes from growing",
+   "sources": [
+    "https://askdruniverse.wsu.edu/2022/10/07/honey-last-forever/",
+    "https://gizmodo.com/why-honey-is-the-only-food-that-doesnt-go-bad-1225915466"
+   ]
+  },
+  {
+   "claim": "An enzyme from bees (glucose oxidase) makes a little hydrogen peroxide in honey; honey absorbs water from the air so it should stay sealed",
+   "sources": [
+    "https://gizmodo.com/why-honey-is-the-only-food-that-doesnt-go-bad-1225915466",
+    "https://askdruniverse.wsu.edu/2022/10/07/honey-last-forever/"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1099 @@
+{
+ "title": "A banana is a berry. A strawberry isn't.",
+ "kicker": "FACT A DAY",
+ "word": "Berries",
+ "topic": "nature",
+ "mood": "wholesome",
+ "caption": "A banana is a berry. A strawberry isn't.",
+ "caption_style": "tease",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "banana",
+   "kind": "model",
+   "at": 0.05,
+   "scale": 1.0,
+   "anim": "hop",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      -1.3,
+      1.35,
+      0
+     ],
+     "size": [
+      1.0,
+      2.0,
+      1.0
+     ],
+     "color": "#ffe14a",
+     "rot": [
+      0,
+      0,
+      55
+     ]
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      1.6,
+      1.0,
+      1.05
+     ],
+     "color": "#ffe14a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.3,
+      1.35,
+      0
+     ],
+     "size": [
+      1.0,
+      2.0,
+      1.0
+     ],
+     "color": "#ffe14a",
+     "rot": [
+      0,
+      0,
+      -55
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      2.05,
+      2.15,
+      0
+     ],
+     "size": [
+      0.3,
+      0.5,
+      0.3
+     ],
+     "color": "#6b4b2a",
+     "rot": [
+      0,
+      0,
+      -55
+     ]
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -2.0,
+      2.05,
+      0
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "color": "#5a3d22"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     1.15,
+     0.55
+    ],
+    "size": 0.75
+   },
+   "mood": "smile"
+  },
+  {
+   "id": "straw",
+   "kind": "model",
+   "at": 0.19,
+   "scale": 1.0,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      2.5,
+      3.0,
+      2.5
+     ],
+     "color": "#ff3b4f"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      0.55,
+      0
+     ],
+     "size": [
+      1.2,
+      0.9,
+      1.2
+     ],
+     "color": "#ff3b4f"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -0.7,
+      2.2,
+      1.25
+     ],
+     "size": [
+      0.22,
+      0.32,
+      0.2
+     ],
+     "color": "#ffe67a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.6,
+      2.4,
+      1.25
+     ],
+     "size": [
+      0.22,
+      0.32,
+      0.2
+     ],
+     "color": "#ffe67a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -0.9,
+      1.3,
+      1.25
+     ],
+     "size": [
+      0.22,
+      0.32,
+      0.2
+     ],
+     "color": "#ffe67a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.9,
+      1.4,
+      1.25
+     ],
+     "size": [
+      0.22,
+      0.32,
+      0.2
+     ],
+     "color": "#ffe67a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.0,
+      0.9,
+      1.25
+     ],
+     "size": [
+      0.22,
+      0.32,
+      0.2
+     ],
+     "color": "#ffe67a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.1,
+      1.9,
+      1.25
+     ],
+     "size": [
+      0.22,
+      0.32,
+      0.2
+     ],
+     "color": "#ffe67a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      3.05,
+      0
+     ],
+     "size": [
+      1.4,
+      0.18,
+      0.5
+     ],
+     "color": "#3fae4f",
+     "rot": [
+      0,
+      -40,
+      0
+     ]
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      3.05,
+      0
+     ],
+     "size": [
+      1.4,
+      0.18,
+      0.5
+     ],
+     "color": "#3fae4f",
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      3.05,
+      0
+     ],
+     "size": [
+      1.4,
+      0.18,
+      0.5
+     ],
+     "color": "#3fae4f",
+     "rot": [
+      0,
+      40,
+      0
+     ]
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     1.7,
+     1.3
+    ],
+    "size": 0.8
+   },
+   "mood": "shock"
+  },
+  {
+   "id": "flower",
+   "kind": "model",
+   "at": 0.33,
+   "scale": 1.0,
+   "anim": "spin",
+   "parts": [
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      0.3,
+      2.0,
+      0.3
+     ],
+     "color": "#3fae4f"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      1.1,
+      1.1,
+      1.1
+     ],
+     "color": "#8fd26a",
+     "glow": 0.4
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.1,
+      2.6,
+      0
+     ],
+     "size": [
+      1.0,
+      0.35,
+      1.0
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.1,
+      2.6,
+      0
+     ],
+     "size": [
+      1.0,
+      0.35,
+      1.0
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.6,
+      1.1
+     ],
+     "size": [
+      1.0,
+      0.35,
+      1.0
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.6,
+      -1.1
+     ],
+     "size": [
+      1.0,
+      0.35,
+      1.0
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.8,
+      2.6,
+      0.8
+     ],
+     "size": [
+      1.0,
+      0.35,
+      1.0
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -0.8,
+      2.6,
+      0.8
+     ],
+     "size": [
+      1.0,
+      0.35,
+      1.0
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.8,
+      2.6,
+      -0.8
+     ],
+     "size": [
+      1.0,
+      0.35,
+      1.0
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -0.8,
+      2.6,
+      -0.8
+     ],
+     "size": [
+      1.0,
+      0.35,
+      1.0
+     ],
+     "color": "#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "seeds",
+   "kind": "model",
+   "at": 0.48,
+   "scale": 1.0,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      3.125,
+      3.75,
+      3.125
+     ],
+     "color": "#ff3b4f"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      0.6875,
+      0
+     ],
+     "size": [
+      1.5,
+      1.125,
+      1.5
+     ],
+     "color": "#ff3b4f"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -0.875,
+      2.75,
+      1.5625
+     ],
+     "size": [
+      0.275,
+      0.4,
+      0.25
+     ],
+     "color": "#ffe67a",
+     "glow": 0.3
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.75,
+      3.0,
+      1.5625
+     ],
+     "size": [
+      0.275,
+      0.4,
+      0.25
+     ],
+     "color": "#ffe67a",
+     "glow": 0.3
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.125,
+      1.625,
+      1.5625
+     ],
+     "size": [
+      0.275,
+      0.4,
+      0.25
+     ],
+     "color": "#ffe67a",
+     "glow": 0.3
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.125,
+      1.75,
+      1.5625
+     ],
+     "size": [
+      0.275,
+      0.4,
+      0.25
+     ],
+     "color": "#ffe67a",
+     "glow": 0.3
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.0,
+      1.125,
+      1.5625
+     ],
+     "size": [
+      0.275,
+      0.4,
+      0.25
+     ],
+     "color": "#ffe67a",
+     "glow": 0.3
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.125,
+      2.375,
+      1.5625
+     ],
+     "size": [
+      0.275,
+      0.4,
+      0.25
+     ],
+     "color": "#ffe67a",
+     "glow": 0.3
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      3.8125,
+      0
+     ],
+     "size": [
+      1.75,
+      0.22499999999999998,
+      0.625
+     ],
+     "color": "#3fae4f",
+     "rot": [
+      0,
+      -40,
+      0
+     ]
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      3.8125,
+      0
+     ],
+     "size": [
+      1.75,
+      0.22499999999999998,
+      0.625
+     ],
+     "color": "#3fae4f",
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      3.8125,
+      0
+     ],
+     "size": [
+      1.75,
+      0.22499999999999998,
+      0.625
+     ],
+     "color": "#3fae4f",
+     "rot": [
+      0,
+      40,
+      0
+     ]
+    }
+   ],
+   "mood": "shock"
+  },
+  {
+   "id": "tomato",
+   "kind": "model",
+   "at": 0.63,
+   "scale": 1.0,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      3.0,
+      2.6,
+      3.0
+     ],
+     "color": "#ff5a3c"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.85,
+      0
+     ],
+     "size": [
+      1.2,
+      0.18,
+      0.4
+     ],
+     "color": "#3fae4f",
+     "rot": [
+      0,
+      30,
+      0
+     ]
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.85,
+      0
+     ],
+     "size": [
+      1.2,
+      0.18,
+      0.4
+     ],
+     "color": "#3fae4f",
+     "rot": [
+      0,
+      -30,
+      0
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      3.05,
+      0
+     ],
+     "size": [
+      0.2,
+      0.4,
+      0.2
+     ],
+     "color": "#3fae4f"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     1.5,
+     1.5
+    ],
+    "size": 0.9
+   },
+   "mood": "happy"
+  },
+  {
+   "id": "pumpkin",
+   "kind": "model",
+   "at": 0.74,
+   "scale": 1.0,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      -0.7,
+      1.3,
+      -0.3
+     ],
+     "size": [
+      1.3,
+      2.3,
+      2.2
+     ],
+     "color": "#ff9a2e"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      1.3,
+      -0.3
+     ],
+     "size": [
+      1.3,
+      2.3,
+      2.2
+     ],
+     "color": "#ff9a2e"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.7,
+      1.3,
+      -0.3
+     ],
+     "size": [
+      1.3,
+      2.3,
+      2.2
+     ],
+     "color": "#ff9a2e"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      2.55,
+      -0.3
+     ],
+     "size": [
+      0.4,
+      0.6,
+      0.4
+     ],
+     "color": "#5c7a2e"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.75,
+      0.45,
+      1.2
+     ],
+     "size": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "color": "#7a3fbf"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.35,
+      0.45,
+      1.5
+     ],
+     "size": [
+      0.75,
+      0.75,
+      0.75
+     ],
+     "color": "#8a4fcf"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.55,
+      1.05,
+      1.3
+     ],
+     "size": [
+      0.75,
+      0.75,
+      0.75
+     ],
+     "color": "#9a5fdf"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.65,
+      0.8,
+      1.1
+     ],
+     "size": [
+      1.1,
+      1.5,
+      1.0
+     ],
+     "color": "#4f7a2e"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.65,
+      0.8,
+      1.6
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.3
+     ],
+     "color": "#7b4a26"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     1.4,
+     0.8
+    ],
+    "size": 0.8
+   },
+   "fx": "confetti",
+   "fx_at": [
+    0,
+    3.5,
+    0
+   ],
+   "mood": "happy"
+  },
+  {
+   "id": "banana2",
+   "kind": "model",
+   "at": 0.83,
+   "scale": 1.0,
+   "anim": "hop",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      -1.3,
+      1.35,
+      0
+     ],
+     "size": [
+      1.0,
+      2.0,
+      1.0
+     ],
+     "color": "#ffe14a",
+     "rot": [
+      0,
+      0,
+      55
+     ]
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      1.6,
+      1.0,
+      1.05
+     ],
+     "color": "#ffe14a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.3,
+      1.35,
+      0
+     ],
+     "size": [
+      1.0,
+      2.0,
+      1.0
+     ],
+     "color": "#ffe14a",
+     "rot": [
+      0,
+      0,
+      -55
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      2.05,
+      2.15,
+      0
+     ],
+     "size": [
+      0.3,
+      0.5,
+      0.3
+     ],
+     "color": "#6b4b2a",
+     "rot": [
+      0,
+      0,
+      -55
+     ]
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -2.0,
+      2.05,
+      0
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "color": "#5a3d22"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     1.15,
+     0.55
+    ],
+    "size": 0.75
+   },
+   "fx": "confetti",
+   "fx_at": [
+    0,
+    3,
+    0
+   ],
+   "mood": "happy"
+  }
+ ],
+ "beats": [
+  {
+   "say": "A banana is a *berry*.",
+   "at": 0.045,
+   "cam": "hero:banana",
+   "sfx": "pop@0.4",
+   "fact": "Bananas are botanically true berries (Science Notes; Colorado State; Stanford Magazine)"
+  },
+  {
+   "say": "But a strawberry is *not*.",
+   "at": 0.19,
+   "cam": "hero:straw",
+   "sfx": "ding@0.3",
+   "fact": "Strawberries aren't berries in the botanical sense (Stanford Magazine; Science Notes; Colorado State)"
+  },
+  {
+   "say": "To botanists, a true berry grows from *one* flower's ovary.",
+   "at": 0.33,
+   "cam": "hero:flower",
+   "labels": [
+    {
+     "text": "ONE OVARY",
+     "on": "flower"
+    }
+   ],
+   "fact": "A berry is a simple fleshy fruit that develops from a single ovary of one flower (Science Notes); berries develop from the ovary (Colorado State); one flower with one ovary (Stanford)"
+  },
+  {
+   "say": "A strawberry's flesh grows from the flower's *base* instead.",
+   "at": 0.48,
+   "cam": "hero:seeds",
+   "labels": [
+    {
+     "text": "FLOWER BASE",
+     "on": "seeds"
+    }
+   ],
+   "sfx": "whoosh@0",
+   "fact": "The juicy part develops from the receptacle, the base of the flower (Science Notes; Colorado State)"
+  },
+  {
+   "say": "And every little seed on it is its own tiny *fruit*.",
+   "at": 0.52,
+   "cam": "hero:seeds",
+   "badge": {
+    "text": "TINY FRUITS",
+    "color": "blue"
+   },
+   "fact": "Each 'seed' is a separate small fruit called an achene (Science Notes; Colorado State)"
+  },
+  {
+   "say": "Meanwhile, tomatoes are *berries* too.",
+   "at": 0.63,
+   "cam": "hero:tomato",
+   "fact": "Tomatoes are true berries (Stanford; Science Notes; Colorado State)"
+  },
+  {
+   "say": "So are grapes, avocados and even *pumpkins*.",
+   "at": 0.74,
+   "cam": "hero:pumpkin",
+   "sfx": "pop@1.2",
+   "fact": "Grapes, avocados and pumpkins (pepos) count as berries (Science Notes; Colorado State)"
+  },
+  {
+   "say": "Fruit salad will never feel the *same*.",
+   "at": 0.83,
+   "cam": "hero:banana2"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Botanically, bananas, tomatoes, grapes, avocados and pumpkins are berries (fruits from a single ovary of one flower); strawberries are not",
+   "sources": [
+    "https://sciencenotes.org/is-a-strawberry-a-berry-why-the-answer-is-surprisingly-no/",
+    "https://www.lsop.colostate.edu/?p=4277",
+    "https://stanfordmag.org/contents/bananas-are-berries"
+   ]
+  },
+  {
+   "claim": "A strawberry's flesh grows from the receptacle (the flower's base) and each 'seed' is a separate tiny fruit (achene)",
+   "sources": [
+    "https://sciencenotes.org/is-a-strawberry-a-berry-why-the-answer-is-surprisingly-no/",
+    "https://www.lsop.colostate.edu/?p=4277"
+   ]
+  }
+ ]
+}

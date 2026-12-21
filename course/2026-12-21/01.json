@@ -1,0 +1,49 @@
+{
+ "title": "Nobody made this frozen-clock story by hand",
+ "style": "reveal",
+ "theme": "story-reveal",
+ "mood": "hype",
+ "caption": "If your house clock stops, your family freezes. Nobody made this story by hand: AI wrote, animated, voiced and posted it.",
+ "scenes": [
+  {
+   "type": "story",
+   "bg": "media/2026-12-20/if-your-house-clock-stops-your-family-freezes.mp4",
+   "start": 0,
+   "dur": 18
+  },
+  {
+   "type": "reveal",
+   "text": "Hold on. *Nobody* made this.",
+   "sub": "AI wrote it, animated it, voiced it and posted it.",
+   "bg": "media/2026-12-20/if-your-house-clock-stops-your-family-freezes.mp4",
+   "start": 18,
+   "say": "Hold on. No person made this. AI wrote the story, built the scenes, gave it a voice, and posted it on its own.",
+   "dur": 3.4
+  },
+  {
+   "type": "queue",
+   "text": "New ones get *made* overnight",
+   "say": "New ones get made overnight.",
+   "dur": 3.0
+  },
+  {
+   "type": "schedule",
+   "text": "Then they *post* themselves",
+   "say": "Then they post themselves.",
+   "dur": 3.0
+  },
+  {
+   "type": "text",
+   "text": "I include the entire *skill files*.",
+   "sub": "Copy, paste into Claude.",
+   "bg": "media/2026-12-19/everybody-slips-on-the-ice-except-me.mp4",
+   "start": 6,
+   "say": "And I include the entire skill files, ready to copy and paste into Claude.",
+   "dur": 3.0
+  },
+  {
+   "type": "end",
+   "dur": 2.6
+  }
+ ]
+}

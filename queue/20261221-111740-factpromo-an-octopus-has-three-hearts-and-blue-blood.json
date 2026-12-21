@@ -1,0 +1,24 @@
+{
+ "title": "An octopus has three hearts and blue blood",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "An octopus has three hearts.",
+ "topic": "animals",
+ "fact_video": "20261221-111740-an-octopus-has-three-hearts-and-blue-blood.mp4",
+ "fact_look": "film3d",
+ "spec": "facts/2026-12-21/02.json",
+ "promo_line": "AI made this whole video and posted it for me. The entire skill files are in my course. Link in bio.",
+ "duration": 29.25,
+ "sources": [
+  "https://www.ipm.org/show/amomentofscience/2024-09-10/youve-gotta-have-hearts",
+  "https://www.scientificamerican.com/blog/octopus-chronicles/octopuses-survive-sub-zero-temps-thanks-to-specialized-blue-blood/",
+  "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/"
+ ],
+ "transcript": "An octopus has three hearts. Two of them pump blood through its gills. The third, the main heart, pumps it around the whole body. And the blood in all three isn't red. It's blue. Our blood carries oxygen with iron. Octopus blood uses copper instead. And that copper is what makes their blood look blue. Three hearts and blue blood. Total legend. AI made this whole video and posted it for me. The entire skill files are in my course. Link in bio.",
+ "voice": "kokoro:af_heart",
+ "promo_voice": "gemini:Algieba",
+ "ai_generated": true
+}

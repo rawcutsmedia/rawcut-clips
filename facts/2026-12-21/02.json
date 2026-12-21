@@ -1,0 +1,923 @@
+{
+ "title": "An octopus has three hearts and blue blood",
+ "kicker": "FACT A DAY",
+ "word": "Octopuses",
+ "topic": "animals",
+ "mood": "wholesome",
+ "caption": "Why an octopus needs three hearts.",
+ "caption_style": "question",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "octo",
+   "kind": "model",
+   "at": 0.05,
+   "scale": 1.0,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      2.8,
+      2.6,
+      2.6
+     ],
+     "color": "#b46be0"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      -1.5,
+      0.8,
+      -0.2
+     ],
+     "size": [
+      0.45,
+      1.8,
+      0.45
+     ],
+     "color": "#a35acf",
+     "rot": [
+      0,
+      0,
+      -18.0
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      -0.9,
+      0.8,
+      0.4
+     ],
+     "size": [
+      0.45,
+      1.8,
+      0.45
+     ],
+     "color": "#a35acf",
+     "rot": [
+      0,
+      0,
+      -10.8
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      -0.3,
+      0.8,
+      -0.2
+     ],
+     "size": [
+      0.45,
+      1.8,
+      0.45
+     ],
+     "color": "#a35acf",
+     "rot": [
+      0,
+      0,
+      -3.5999999999999996
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0.3,
+      0.8,
+      0.4
+     ],
+     "size": [
+      0.45,
+      1.8,
+      0.45
+     ],
+     "color": "#a35acf",
+     "rot": [
+      0,
+      0,
+      3.5999999999999996
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0.9,
+      0.8,
+      -0.2
+     ],
+     "size": [
+      0.45,
+      1.8,
+      0.45
+     ],
+     "color": "#a35acf",
+     "rot": [
+      0,
+      0,
+      10.8
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      1.5,
+      0.8,
+      0.4
+     ],
+     "size": [
+      0.45,
+      1.8,
+      0.45
+     ],
+     "color": "#a35acf",
+     "rot": [
+      0,
+      0,
+      18.0
+     ]
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     2.7,
+     1.3
+    ],
+    "size": 1.0
+   },
+   "mood": "smile"
+  },
+  {
+   "id": "gills",
+   "kind": "model",
+   "at": 0.19,
+   "scale": 1.0,
+   "anim": "pulse",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      3.8,
+      0.6,
+      2.0
+     ],
+     "color": "#d9e6f2"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.3,
+      1.6,
+      0
+     ],
+     "size": [
+      0.5,
+      2.2,
+      1.4
+     ],
+     "color": "#7fd6d0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.45,
+      1.6,
+      0
+     ],
+     "size": [
+      0.5,
+      2.2,
+      1.4
+     ],
+     "color": "#7fd6d0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.45,
+      1.6,
+      0
+     ],
+     "size": [
+      0.5,
+      2.2,
+      1.4
+     ],
+     "color": "#7fd6d0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.3,
+      1.6,
+      0
+     ],
+     "size": [
+      0.5,
+      2.2,
+      1.4
+     ],
+     "color": "#7fd6d0"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.824,
+      3.3600000000000003,
+      0
+     ],
+     "size": [
+      0.6000000000000001,
+      0.6000000000000001,
+      0.48
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.3760000000000001,
+      3.3600000000000003,
+      0
+     ],
+     "size": [
+      0.6000000000000001,
+      0.6000000000000001,
+      0.48
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.6,
+      3.104,
+      0
+     ],
+     "size": [
+      0.6240000000000001,
+      0.6240000000000001,
+      0.44000000000000006
+     ],
+     "color": "#ff8aa0",
+     "rot": [
+      0,
+      0,
+      45
+     ]
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.3760000000000001,
+      3.3600000000000003,
+      0
+     ],
+     "size": [
+      0.6000000000000001,
+      0.6000000000000001,
+      0.48
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.824,
+      3.3600000000000003,
+      0
+     ],
+     "size": [
+      0.6000000000000001,
+      0.6000000000000001,
+      0.48
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.6,
+      3.104,
+      0
+     ],
+     "size": [
+      0.6240000000000001,
+      0.6240000000000001,
+      0.44000000000000006
+     ],
+     "color": "#ff8aa0",
+     "rot": [
+      0,
+      0,
+      45
+     ]
+    }
+   ],
+   "fx": "bubbles",
+   "fx_at": [
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "id": "hearts",
+   "kind": "model",
+   "at": 0.33,
+   "scale": 1.0,
+   "anim": "pulse",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      -0.56,
+      2.8,
+      0
+     ],
+     "size": [
+      1.5,
+      1.5,
+      1.2
+     ],
+     "color": "#ff4f6d"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.56,
+      2.8,
+      0
+     ],
+     "size": [
+      1.5,
+      1.5,
+      1.2
+     ],
+     "color": "#ff4f6d"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.16,
+      0
+     ],
+     "size": [
+      1.56,
+      1.56,
+      1.1
+     ],
+     "color": "#ff4f6d",
+     "rot": [
+      0,
+      0,
+      45
+     ]
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.9080000000000001,
+      1.22,
+      0
+     ],
+     "size": [
+      0.8250000000000001,
+      0.8250000000000001,
+      0.66
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.292,
+      1.22,
+      0
+     ],
+     "size": [
+      0.8250000000000001,
+      0.8250000000000001,
+      0.66
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.6,
+      0.868,
+      0
+     ],
+     "size": [
+      0.8580000000000001,
+      0.8580000000000001,
+      0.6050000000000001
+     ],
+     "color": "#ff8aa0",
+     "rot": [
+      0,
+      0,
+      45
+     ]
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.292,
+      1.22,
+      0
+     ],
+     "size": [
+      0.8250000000000001,
+      0.8250000000000001,
+      0.66
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.9080000000000001,
+      1.22,
+      0
+     ],
+     "size": [
+      0.8250000000000001,
+      0.8250000000000001,
+      0.66
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.6,
+      0.868,
+      0
+     ],
+     "size": [
+      0.8580000000000001,
+      0.8580000000000001,
+      0.6050000000000001
+     ],
+     "color": "#ff8aa0",
+     "rot": [
+      0,
+      0,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blue",
+   "kind": "model",
+   "at": 0.5,
+   "scale": 1.0,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      2.4,
+      2.4,
+      2.4
+     ],
+     "color": "#3c7dff",
+     "glow": 0.1
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.55,
+      0
+     ],
+     "size": [
+      1.5,
+      1.3,
+      1.5
+     ],
+     "color": "#3c7dff"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      0.8,
+      0.9,
+      0.8
+     ],
+     "color": "#3c7dff"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.65,
+      0
+     ],
+     "size": [
+      0.35,
+      0.5,
+      0.35
+     ],
+     "color": "#3c7dff"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     1.3,
+     1.2
+    ],
+    "size": 0.9
+   },
+   "fx": "sparkles",
+   "fx_at": [
+    0,
+    2.4,
+    0
+   ],
+   "mood": "smile"
+  },
+  {
+   "id": "red",
+   "kind": "model",
+   "at": 0.64,
+   "scale": 1.0,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      2.4,
+      2.4,
+      2.4
+     ],
+     "color": "#e8394a",
+     "glow": 0.1
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.55,
+      0
+     ],
+     "size": [
+      1.5,
+      1.3,
+      1.5
+     ],
+     "color": "#e8394a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      0.8,
+      0.9,
+      0.8
+     ],
+     "color": "#e8394a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.65,
+      0
+     ],
+     "size": [
+      0.35,
+      0.5,
+      0.35
+     ],
+     "color": "#e8394a"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     1.3,
+     1.2
+    ],
+    "size": 0.9
+   },
+   "mood": "smile"
+  },
+  {
+   "id": "octo2",
+   "kind": "model",
+   "at": 0.85,
+   "scale": 1.0,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      2.8,
+      2.6,
+      2.6
+     ],
+     "color": "#b46be0"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      -1.5,
+      0.8,
+      -0.2
+     ],
+     "size": [
+      0.45,
+      1.8,
+      0.45
+     ],
+     "color": "#a35acf",
+     "rot": [
+      0,
+      0,
+      -18.0
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      -0.9,
+      0.8,
+      0.4
+     ],
+     "size": [
+      0.45,
+      1.8,
+      0.45
+     ],
+     "color": "#a35acf",
+     "rot": [
+      0,
+      0,
+      -10.8
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      -0.3,
+      0.8,
+      -0.2
+     ],
+     "size": [
+      0.45,
+      1.8,
+      0.45
+     ],
+     "color": "#a35acf",
+     "rot": [
+      0,
+      0,
+      -3.5999999999999996
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0.3,
+      0.8,
+      0.4
+     ],
+     "size": [
+      0.45,
+      1.8,
+      0.45
+     ],
+     "color": "#a35acf",
+     "rot": [
+      0,
+      0,
+      3.5999999999999996
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0.9,
+      0.8,
+      -0.2
+     ],
+     "size": [
+      0.45,
+      1.8,
+      0.45
+     ],
+     "color": "#a35acf",
+     "rot": [
+      0,
+      0,
+      10.8
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      1.5,
+      0.8,
+      0.4
+     ],
+     "size": [
+      0.45,
+      1.8,
+      0.45
+     ],
+     "color": "#a35acf",
+     "rot": [
+      0,
+      0,
+      18.0
+     ]
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     2.7,
+     1.3
+    ],
+    "size": 1.0
+   },
+   "fx": "confetti",
+   "fx_at": [
+    0,
+    3.5,
+    0
+   ],
+   "mood": "happy"
+  }
+ ],
+ "beats": [
+  {
+   "say": "An octopus has *three* hearts.",
+   "at": 0.045,
+   "cam": "hero:octo",
+   "badge": {
+    "text": "3 HEARTS",
+    "color": "yellow"
+   },
+   "sfx": "pop@0.5",
+   "fact": "Octopuses have three hearts (Smithsonian Magazine; Indiana Public Media A Moment of Science)"
+  },
+  {
+   "say": "Two of them pump blood through its *gills*.",
+   "at": 0.19,
+   "cam": "hero:gills",
+   "labels": [
+    {
+     "text": "GILL HEARTS",
+     "on": "gills"
+    }
+   ],
+   "sfx": "whoosh@0",
+   "fact": "Two hearts move blood past the gills (Smithsonian; IPM)"
+  },
+  {
+   "say": "The third, the main heart, pumps it around the whole *body*.",
+   "at": 0.33,
+   "cam": "hero:hearts",
+   "labels": [
+    {
+     "text": "MAIN HEART",
+     "on": "hearts"
+    }
+   ],
+   "fact": "The third (systemic) heart pumps blood through the body (Smithsonian; IPM)"
+  },
+  {
+   "say": "And the blood in all three isn't red. It's *blue*.",
+   "at": 0.5,
+   "cam": "hero:blue",
+   "face": {
+    "blue": "shock"
+   },
+   "sfx": "ding@0.6",
+   "fact": "Octopus blood is blue (IPM; Smithsonian; Scientific American)"
+  },
+  {
+   "say": "Our blood carries oxygen with *iron*.",
+   "at": 0.64,
+   "cam": "hero:red",
+   "fact": "Human blood's hemoglobin is iron-based; octopus blood relies on copper rather than iron (Smithsonian); human blood is red from hemoglobin (IPM)"
+  },
+  {
+   "say": "Octopus blood uses *copper* instead.",
+   "at": 0.68,
+   "cam": "hero:red",
+   "badge": {
+    "text": "COPPER",
+    "color": "blue"
+   },
+   "face": {
+    "red": "shock"
+   },
+   "fact": "Octopus blood uses the copper protein hemocyanin (Scientific American; Smithsonian)"
+  },
+  {
+   "say": "And that copper is what makes their blood look *blue*.",
+   "at": 0.72,
+   "cam": "hero:red"
+  },
+  {
+   "say": "Three hearts and blue blood. Total *legend*.",
+   "at": 0.85,
+   "cam": "hero:octo2",
+   "sfx": "pop@0.9"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Octopuses have three hearts: two pump blood through the gills, one pumps it around the body",
+   "sources": [
+    "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/",
+    "https://www.ipm.org/show/amomentofscience/2024-09-10/youve-gotta-have-hearts"
+   ]
+  },
+  {
+   "claim": "Octopus blood is blue because it carries oxygen with a copper protein (hemocyanin) instead of iron-based hemoglobin",
+   "sources": [
+    "https://www.scientificamerican.com/blog/octopus-chronicles/octopuses-survive-sub-zero-temps-thanks-to-specialized-blue-blood/",
+    "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/",
+    "https://www.ipm.org/show/amomentofscience/2024-09-10/youve-gotta-have-hearts"
+   ]
+  }
+ ]
+}
