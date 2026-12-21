@@ -1,0 +1,292 @@
+{
+ "title": "Nobody comes back from over the wall",
+ "format": "short",
+ "headline": "Nobody who climbs the wall comes back",
+ "premise": "Whoever climbs the town wall never comes back; Mason's brother Theo climbed a year ago, and every night a paper plane folded Theo's way lands on Mason's window, which Mom throws away. One says 'Come see.' Mason climbs: over the wall is a bright, warm town where everyone who ever climbed lives, and Theo. Sting: back home, Mom is folding a plane too.",
+ "theme": "over-the-wall",
+ "mood": "mystery",
+ "mystery": {
+  "question": "What is over the wall, and who sends the paper planes?",
+  "answer_beat": 15
+ },
+ "topic_tag": "#mystery",
+ "caption": "What's really over the wall?",
+ "cast": {
+  "mason": {
+   "skin": "#8d5524",
+   "shirt": "#e63946",
+   "pants": "#1d3557",
+   "hair": "curly",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ffffff"
+  },
+  "theo": {
+   "skin": "#8d5524",
+   "shirt": "#f4a261",
+   "pants": "#264653",
+   "hair": "spiky",
+   "hair_color": "#1a1a1a",
+   "size": 0.95,
+   "outfit": "jacket",
+   "accent": "#ffffff",
+   "voice": "am_liam"
+  },
+  "mom": {
+   "skin": "#8d5524",
+   "shirt": "#2a9d8f",
+   "pants": "#3d405b",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_bella"
+  },
+  "mayor": {
+   "skin": "#f1c27d",
+   "shirt": "#2b2d42",
+   "pants": "#2b2d42",
+   "hair": "short",
+   "hair_color": "#777777",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a",
+   "outfit": "suit",
+   "accent": "#e63946",
+   "extra": [
+    "tie"
+   ]
+  }
+ },
+ "sets": {
+  "town": {
+   "prefab": "wall_town",
+   "time": "golden",
+   "wall_height": 44,
+   "wall_color": "#b08d6e"
+  },
+  "room": {
+   "prefab": "room",
+   "time": "indoor_dark",
+   "wall": "#34508f",
+   "props": [
+    {
+     "type": "lamp",
+     "at": "bedside"
+    }
+   ]
+  },
+  "other": {
+   "prefab": "town_square",
+   "time": "golden",
+   "shops": [
+    "BAKERY",
+    "BOOKS",
+    "TOYS",
+    "CAFE",
+    "MUSIC",
+    "KITES"
+   ]
+  },
+  "town_night": {
+   "prefab": "wall_town",
+   "time": "night",
+   "wall_height": 44,
+   "wall_color": "#b08d6e",
+   "props": [
+    {
+     "type": "light",
+     "at": "-6,-2",
+     "color": "#ffd27a"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, whoever climbs the wall never comes *back*.",
+   "set": "town",
+   "cast": [
+    "mason@center shocked",
+    "crowd:8@back scared yaw:3.14"
+   ],
+   "shot": "medium:mason",
+   "sfx": "boom@0"
+  },
+  {
+   "say": "The mayor says there's only fog up there.",
+   "cast": [
+    "mayor@center point angry",
+    "crowd:8@back scared"
+   ],
+   "shot": "medium:mayor"
+  },
+  {
+   "say": "The kids say it's something much *worse*.",
+   "cast": [
+    "crowd:6@center scared"
+   ],
+   "shot": "crowd",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "I'm Mason. A year ago, my brother Theo climbed it.",
+   "cast": [
+    "theo@wall walk>gate determined",
+    "mason@front sad yaw:3.14"
+   ],
+   "shot": "back:mason"
+  },
+  {
+   "say": "He waved from the top. Then he was *gone*.",
+   "cast": [
+    "theo@wall wave happy"
+   ],
+   "shot": "medium:theo",
+   "fx": "flash",
+   "sfx": "whoosh",
+   "music": "stop",
+   "hold": 0.4
+  },
+  {
+   "say": "But every night since, a paper plane lands on my window.",
+   "set": "room",
+   "cast": [
+    "mason@center shocked hold:letter"
+   ],
+   "shot": "medium:mason",
+   "sfx": "whoosh",
+   "music": "down"
+  },
+  {
+   "say": "Folded the exact way Theo taught me.",
+   "cast": [
+    "mason@center sad hold:letter"
+   ],
+   "shot": "close:mason"
+  },
+  {
+   "line": "It's just the wind, sweetie. Go to sleep.",
+   "who": "mom",
+   "cast": [
+    "mom@door worried",
+    "mason@bed sad"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "Mom never reads the planes. She throws them *away*.",
+   "cast": [
+    "mom@door walk>window sad",
+    "mason@bed worried"
+   ],
+   "shot": "two:mom,mason"
+  },
+  {
+   "say": "But last night, the plane had two words on it.",
+   "cast": [
+    "mason@bed shocked hold:letter"
+   ],
+   "shot": "close:mason",
+   "sfx": "heartbeat",
+   "hold": 0.5
+  },
+  {
+   "say": "*Come see.*",
+   "shot": "extreme:mason",
+   "music": "stop",
+   "hold": 0.6
+  },
+  {
+   "say": "So tonight, I climbed.",
+   "set": "town_night",
+   "cast": [
+    "mason@center walk>wall determined"
+   ],
+   "shot": "back:mason",
+   "music": "up",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "Past the rooftops. Past the lamps. Past the clouds.",
+   "shot": "low:mason",
+   "fx": "dust",
+   "cast": [
+    "mason@center look_around determined yaw:3.14"
+   ]
+  },
+  {
+   "say": "At the top, I finally looked over.",
+   "cast": [
+    "mason@wall scared"
+   ],
+   "shot": "close:mason",
+   "sfx": "heartbeat",
+   "hold": 0.7
+  },
+  {
+   "say": "It wasn't fog. It was a town. Bright, warm, and *loud*.",
+   "set": "other",
+   "cast": [
+    "crowd:16@center cheer happy"
+   ],
+   "shot": "wide",
+   "sfx": "cheer_crowd",
+   "fx": "sparkle",
+   "music": "up"
+  },
+  {
+   "say": "Everyone who ever climbed was down there. Waving at me.",
+   "cast": [
+    "crowd:16@center wave happy"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "say": "And in front, folding a paper plane, was *Theo*.",
+   "cast": [
+    "theo@front smile hold:letter",
+    "crowd:12@back wave happy"
+   ],
+   "shot": "medium:theo"
+  },
+  {
+   "line": "Took you long enough, little bro.",
+   "who": "theo",
+   "cast": [
+    "theo@front laugh happy"
+   ],
+   "shot": "close:theo"
+  },
+  {
+   "say": "I cried. He hugged me off my feet.",
+   "cast": [
+    "mason@left cry",
+    "theo@right cheer happy"
+   ],
+   "shot": [
+    "close:mason",
+    "close:theo"
+   ],
+   "music": "down"
+  },
+  {
+   "say": "Then Theo pointed back. At our old town's wall.",
+   "cast": [
+    "theo@right point worried",
+    "mason@left shocked"
+   ],
+   "shot": "over:theo,mason"
+  },
+  {
+   "say": "On the other side, Mom was folding a plane *too*.",
+   "set": "room",
+   "cast": [
+    "mom@center worried hold:letter"
+   ],
+   "shot": "medium:mom",
+   "music": "stop",
+   "hold": 0.8
+  }
+ ]
+}
