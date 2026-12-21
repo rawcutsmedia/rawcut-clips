@@ -1,10 +1,10 @@
 # What's working (updated by the evening job; each section daily once there's data)
 
-## Block stories (updated Dec 19, 2026; 54 measured posts, avg 145 views)
-- Format: part 247 avg views (9 posts, 17% watched; Part 2s 244), huss 148 (23, 42% watched: best retention), short 100 (10, 18%).
+## Block stories (updated Dec 20, 2026; 56 measured posts, avg 157 views)
+- Format: part 266 avg views (9 posts, 16% watched; Part 2s 269), huss 166 (25, 41% watched: best retention), short 108 (10, 18%).
 - Length: <=15s 270 (4, 50% watched), 36-60s 168 (18, 18%), 16-25s 122 (19, 39%), 91-120s 99 (12, 15%). Words <60 watch best (45%).
-- Post time: 20:00 249 (11) > 17:00 169 (11) > 12:00 128 (15) > 07:00 76 (17). Evenings win.
-- Mood: sad 205 (7), hype 148 (23, 42% watched), horror 137 (10), epic 108 (5), playful 90 (6).
+- Post time: 20:00 262 (12) > 17:00 203 (12) > 12:00 129 (15) > 07:00 76 (17). Evenings win.
+- Mood: sad 218 (7), hype 166 (25, 41% watched), horror 153 (10), epic 108 (5), playful 90 (6).
 - Caption: question 146 (5.1% eng) vs teaser 144 (4.3%): no real difference. Cliffhanger 194 (5) vs none 140 (49): too few.
 - Rules: keep evening slots; keep making two-part series and Part 2s of top posts; huss for retention, shorter (under 15 s) is worth testing; shorts/parts watch only ~17%, so a faster first second and tighter middles; more sad/emotional premises.
 
