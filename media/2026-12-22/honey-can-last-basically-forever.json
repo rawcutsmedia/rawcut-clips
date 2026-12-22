@@ -1,0 +1,27 @@
+{
+  "title": "Honey can last basically forever",
+  "campaign": "course-autopost",
+  "kind": "course",
+  "style": "fact",
+  "look": "fact",
+  "format": "promo",
+  "hook": "Honey can last basically forever.",
+  "topic": "food",
+  "fact_video": "20261221-111626-honey-can-last-basically-forever.mp4",
+  "fact_look": "film3d",
+  "spec": "facts/2026-12-21/01.json",
+  "promo_line": "No one filmed or edited this. AI did. The course has the entire skill files. Link in bio.",
+  "duration": 29.61,
+  "sources": [
+    "https://askdruniverse.wsu.edu/2022/10/07/honey-last-forever/",
+    "https://gizmodo.com/why-honey-is-the-only-food-that-doesnt-go-bad-1225915466"
+  ],
+  "transcript": "Honey can last basically forever. Archaeologists have found honey thousands of years old. So why doesn't it go bad? Honey has very little water, so germs dry out. It's also an acid, and most germs can't stand that. And bees add an enzyme that makes a little hydrogen peroxide. Germs don't stand a chance. Just keep the lid on, so it can't soak up water. No one filmed or edited this. AI did. The course has the entire skill files. Link in bio.",
+  "voice": "kokoro:af_heart",
+  "promo_voice": "gemini:Algieba",
+  "ai_generated": true,
+  "media_path": "media/2026-12-22/honey-can-last-basically-forever.mp4",
+  "raw_url": "https://raw.githubusercontent.com/rawcutsmedia/rawcut-clips/main/media/2026-12-22/honey-can-last-basically-forever.mp4",
+  "voiceover": false,
+  "prepared_at": "2026-12-22T06:10:31-05:00"
+}
