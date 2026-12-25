@@ -1,0 +1,25 @@
+{
+ "title": "You're taller in the morning than at night",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "You're taller in the morning than at night.",
+ "topic": "body",
+ "fact_video": "20261225-193730-you-re-taller-in-the-morning-than-at-night.mp4",
+ "fact_look": "film3d",
+ "spec": "facts/2026-12-25/03.json",
+ "promo_line": "No one filmed or edited this. AI did. The course has the entire skill files. Link in bio.",
+ "duration": 25.94,
+ "sources": [
+  "https://www.ipm.org/amomentofscience/tall",
+  "https://www.nature.com/articles/s41598-020-71003-z",
+  "https://www.ncbi.nlm.nih.gov/books/NBK551524",
+  "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(05)78342-2/fulltext"
+ ],
+ "transcript": "You're taller in the morning than at night. Between the bones of your spine sit squishy discs. All day, gravity squeezes water out of them. So by bedtime, you can be up to 2 cm shorter. When you lie down at night, the discs soak the water back up. And you wake up tall again. So if you want your best height, measure in the morning. No one filmed or edited this. AI did. The course has the entire skill files. Link in bio.",
+ "voice": "kokoro:af_heart",
+ "promo_voice": "kokoro:af_heart",
+ "ai_generated": true
+}

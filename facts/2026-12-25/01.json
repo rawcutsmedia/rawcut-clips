@@ -1,0 +1,374 @@
+{
+ "title": "A day on Venus lasts longer than its year",
+ "kicker": "FACT A DAY",
+ "word": "Venus",
+ "topic": "space",
+ "mood": "wholesome",
+ "caption": "The planet where the year ends before the day does.",
+ "caption_style": "tease",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "venus",
+   "kind": "model",
+   "at": 0.05,
+   "scale": 1.0,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      3.2,
+      3.2,
+      3.2
+     ],
+     "color": "#f2c46d"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     2.3,
+     1.6
+    ],
+    "size": 1.1
+   },
+   "mood": "smile"
+  },
+  {
+   "id": "spin",
+   "kind": "model",
+   "at": 0.19,
+   "scale": 1.0,
+   "anim": "spin",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      3.2,
+      3.2,
+      3.2
+     ],
+     "color": "#e8b85a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      4.2,
+      0.25,
+      0.25
+     ],
+     "color": "#ffffff"
+    }
+   ],
+   "fx": "sparkles",
+   "fx_at": [
+    0,
+    4,
+    0
+   ]
+  },
+  {
+   "id": "orbit",
+   "kind": "model",
+   "at": 0.33,
+   "scale": 1.0,
+   "anim": "spin",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      3.0,
+      3.0,
+      3.0
+     ],
+     "color": "#ffcc33",
+     "glow": 0.5
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      2.6,
+      1.2,
+      0.6
+     ],
+     "size": [
+      1.1,
+      1.1,
+      1.1
+     ],
+     "color": "#f2c46d"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     2.4,
+     1.5
+    ],
+    "size": 1.0
+   },
+   "mood": "smile"
+  },
+  {
+   "id": "back",
+   "kind": "model",
+   "at": 0.47,
+   "scale": 1.0,
+   "anim": "spin",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      3.2,
+      3.2,
+      3.2
+     ],
+     "color": "#f0bb60"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      4.2,
+      0.25,
+      0.25
+     ],
+     "color": "#7fb2ff"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     2.3,
+     1.6
+    ],
+    "size": 1.0
+   },
+   "mood": "smile"
+  },
+  {
+   "id": "sunrise",
+   "kind": "model",
+   "at": 0.61,
+   "scale": 1.0,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      4.6,
+      1.0,
+      2.6
+     ],
+     "color": "#d49a52"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.3,
+      1.4,
+      0
+     ],
+     "size": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "color": "#ffcc33",
+     "glow": 0.6
+    }
+   ],
+   "fx": "sparkles",
+   "fx_at": [
+    -1.3,
+    2.5,
+    0
+   ]
+  },
+  {
+   "id": "venus2",
+   "kind": "model",
+   "at": 0.75,
+   "scale": 1.0,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      3.2,
+      3.2,
+      3.2
+     ],
+     "color": "#f2c46d"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     2.3,
+     1.6
+    ],
+    "size": 1.1
+   },
+   "fx": "confetti",
+   "fx_at": [
+    0,
+    4,
+    0
+   ],
+   "mood": "happy"
+  }
+ ],
+ "beats": [
+  {
+   "say": "On Venus, one *day* lasts longer than a whole *year*.",
+   "at": 0.045000000000000005,
+   "cam": "hero:venus",
+   "sfx": "pop@0.4",
+   "fact": "A Venus day (243 Earth days) is longer than its year (225 Earth days) (NASA Science; NASA Space Place)"
+  },
+  {
+   "say": "Venus spins so slowly that one turn takes *243* Earth days.",
+   "at": 0.185,
+   "cam": "hero:spin",
+   "badge": {
+    "text": "243 DAYS",
+    "color": "yellow"
+   },
+   "sfx": "whoosh@0",
+   "fact": "Venus rotates once every 243 Earth days (NASA Science; NASA Space Place)"
+  },
+  {
+   "say": "But one trip around the Sun takes only *225*.",
+   "at": 0.325,
+   "cam": "hero:orbit",
+   "badge": {
+    "text": "225 DAYS",
+    "color": "blue"
+   },
+   "fact": "A Venus year is 225 Earth days (NASA Science; NASA Space Place)"
+  },
+  {
+   "say": "So the year is over before the day *ends*.",
+   "at": 0.325,
+   "cam": "hero:orbit",
+   "face": {
+    "orbit": "shock"
+   },
+   "sfx": "ding@0.6"
+  },
+  {
+   "say": "And Venus spins the other way, *backwards*.",
+   "at": 0.46499999999999997,
+   "cam": "hero:back",
+   "face": {
+    "back": "shock"
+   },
+   "fact": "Venus spins in the opposite direction to Earth (NASA Science; Caltech Cool Cosmos)"
+  },
+  {
+   "say": "So on Venus, the Sun rises in the *west*.",
+   "at": 0.605,
+   "cam": "hero:sunrise",
+   "sfx": "ding@0.5",
+   "fact": "On Venus the Sun rises in the west and sets in the east (NASA Science; NASA Space Place)"
+  },
+  {
+   "say": "Long days, short years. Venus does it all *backwards*.",
+   "at": 0.745,
+   "cam": "hero:venus2",
+   "sfx": "pop@0.9"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "A day on Venus (one rotation, 243 Earth days) is longer than its year (225 Earth days)",
+   "sources": [
+    "https://science.nasa.gov/venus/venus-facts",
+    "https://spaceplace.nasa.gov/all-about-venus",
+    "https://www.nhm.ac.uk/discover/planet-venus.html"
+   ]
+  },
+  {
+   "claim": "Venus spins backwards compared with Earth, so the Sun rises in the west and sets in the east",
+   "sources": [
+    "https://science.nasa.gov/venus/venus-facts",
+    "https://spaceplace.nasa.gov/all-about-venus",
+    "https://coolcosmos.ipac.caltech.edu/ask/50-Does-Venus-really-spin-backwards-"
+   ]
+  }
+ ]
+}

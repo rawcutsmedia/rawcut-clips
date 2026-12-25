@@ -1,0 +1,25 @@
+{
+ "title": "A day on Venus lasts longer than its year",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "On Venus, one day lasts longer than a whole year.",
+ "topic": "space",
+ "fact_video": "20261225-193554-a-day-on-venus-lasts-longer-than-its-year.mp4",
+ "fact_look": "film3d",
+ "spec": "facts/2026-12-25/01.json",
+ "promo_line": "AI made and posted this video. My course shows you how, skill files included. Link in bio.",
+ "duration": 30.14,
+ "sources": [
+  "https://coolcosmos.ipac.caltech.edu/ask/50-Does-Venus-really-spin-backwards-",
+  "https://science.nasa.gov/venus/venus-facts",
+  "https://spaceplace.nasa.gov/all-about-venus",
+  "https://www.nhm.ac.uk/discover/planet-venus.html"
+ ],
+ "transcript": "On Venus, one day lasts longer than a whole year. Venus spins so slowly that one turn takes 243 Earth days. But one trip around the Sun takes only 225. So the year is over before the day ends. And Venus spins the other way, backwards. So on Venus, the Sun rises in the west. Long days, short years. Venus does it all backwards. AI made and posted this video. My course shows you how, skill files included. Link in bio.",
+ "voice": "kokoro:af_heart",
+ "promo_voice": "kokoro:af_heart",
+ "ai_generated": true
+}

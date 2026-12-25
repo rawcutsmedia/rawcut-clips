@@ -1,0 +1,734 @@
+{
+ "title": "You're taller in the morning than at night",
+ "kicker": "FACT A DAY",
+ "word": "Your height",
+ "topic": "body",
+ "mood": "wholesome",
+ "caption": "Why you're a little shorter every night.",
+ "caption_style": "tease",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "me",
+   "kind": "model",
+   "at": 0.05,
+   "scale": 0.72,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "cyl",
+     "at": [
+      -0.45,
+      0.8,
+      0
+     ],
+     "size": [
+      0.55,
+      1.6,
+      0.55
+     ],
+     "color": "#2f3b5c"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0.45,
+      0.8,
+      0
+     ],
+     "size": [
+      0.55,
+      1.6,
+      0.55
+     ],
+     "color": "#2f3b5c"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      1.9,
+      1.6,
+      1.1
+     ],
+     "color": "#4f8ff7"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      1.4,
+      1.4,
+      1.4
+     ],
+     "color": "#f2c9a0"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     3.6,
+     0.7
+    ],
+    "size": 0.75
+   },
+   "mood": "smile"
+  },
+  {
+   "id": "spine",
+   "kind": "model",
+   "at": 0.19,
+   "scale": 1.0,
+   "anim": "pulse",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      2.2,
+      0.5,
+      1.4
+     ],
+     "color": "#f3ead8"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      1.07,
+      0
+     ],
+     "size": [
+      1.9,
+      0.34,
+      1.2
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.24,
+      0
+     ],
+     "size": [
+      2.2,
+      0.5,
+      1.4
+     ],
+     "color": "#f3ead8"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      1.91,
+      0
+     ],
+     "size": [
+      1.9,
+      0.34,
+      1.2
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.08,
+      0
+     ],
+     "size": [
+      2.2,
+      0.5,
+      1.4
+     ],
+     "color": "#f3ead8"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      2.75,
+      0
+     ],
+     "size": [
+      1.9,
+      0.34,
+      1.2
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.92,
+      0
+     ],
+     "size": [
+      2.2,
+      0.5,
+      1.4
+     ],
+     "color": "#f3ead8"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      3.59,
+      0
+     ],
+     "size": [
+      1.9,
+      0.34,
+      1.2
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      3.76,
+      0
+     ],
+     "size": [
+      2.2,
+      0.5,
+      1.4
+     ],
+     "color": "#f3ead8"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      4.43,
+      0
+     ],
+     "size": [
+      1.9,
+      0.34,
+      1.2
+     ],
+     "color": "#ff8aa0"
+    }
+   ]
+  },
+  {
+   "id": "squeeze",
+   "kind": "model",
+   "at": 0.33,
+   "scale": 1.0,
+   "anim": "pulse",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      2.2,
+      0.5,
+      1.4
+     ],
+     "color": "#f3ead8"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      0.985,
+      0
+     ],
+     "size": [
+      1.9,
+      0.17,
+      1.2
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.07,
+      0
+     ],
+     "size": [
+      2.2,
+      0.5,
+      1.4
+     ],
+     "color": "#f3ead8"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      1.655,
+      0
+     ],
+     "size": [
+      1.9,
+      0.17,
+      1.2
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.74,
+      0
+     ],
+     "size": [
+      2.2,
+      0.5,
+      1.4
+     ],
+     "color": "#f3ead8"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      2.325,
+      0
+     ],
+     "size": [
+      1.9,
+      0.17,
+      1.2
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.41,
+      0
+     ],
+     "size": [
+      2.2,
+      0.5,
+      1.4
+     ],
+     "color": "#f3ead8"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      2.995,
+      0
+     ],
+     "size": [
+      1.9,
+      0.17,
+      1.2
+     ],
+     "color": "#ff8aa0"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      3.08,
+      0
+     ],
+     "size": [
+      2.2,
+      0.5,
+      1.4
+     ],
+     "color": "#f3ead8"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      3.665,
+      0
+     ],
+     "size": [
+      1.9,
+      0.17,
+      1.2
+     ],
+     "color": "#ff8aa0"
+    }
+   ],
+   "fx": "drops",
+   "fx_at": [
+    0,
+    3,
+    0.8
+   ]
+  },
+  {
+   "id": "short",
+   "kind": "model",
+   "at": 0.47,
+   "scale": 0.6,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "cyl",
+     "at": [
+      -0.45,
+      0.7040000000000001,
+      0
+     ],
+     "size": [
+      0.55,
+      1.4080000000000001,
+      0.55
+     ],
+     "color": "#2f3b5c"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0.45,
+      0.7040000000000001,
+      0
+     ],
+     "size": [
+      0.55,
+      1.4080000000000001,
+      0.55
+     ],
+     "color": "#2f3b5c"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.024,
+      0
+     ],
+     "size": [
+      1.9,
+      1.4080000000000001,
+      1.1
+     ],
+     "color": "#f7a54f"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.168,
+      0
+     ],
+     "size": [
+      1.4,
+      1.4,
+      1.4
+     ],
+     "color": "#f2c9a0"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     3.17,
+     0.7
+    ],
+    "size": 0.75
+   },
+   "mood": "worried"
+  },
+  {
+   "id": "bed",
+   "kind": "model",
+   "at": 0.61,
+   "scale": 1.0,
+   "anim": "none",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      4.4,
+      1.0,
+      2.4
+     ],
+     "color": "#9b7cf2"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      4.2,
+      0.3,
+      2.2
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.4,
+      1.45,
+      0
+     ],
+     "size": [
+      2.8,
+      0.5,
+      1.8
+     ],
+     "color": "#7fb2ff"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.4,
+      1.55,
+      0
+     ],
+     "size": [
+      1.1,
+      1.1,
+      1.1
+     ],
+     "color": "#f2c9a0"
+    }
+   ],
+   "face": {
+    "at": [
+     -1.4,
+     1.6,
+     0.56
+    ],
+    "size": 0.55
+   },
+   "fx": "sparkles",
+   "fx_at": [
+    0,
+    2.5,
+    0
+   ],
+   "mood": "happy"
+  },
+  {
+   "id": "me2",
+   "kind": "model",
+   "at": 0.75,
+   "scale": 0.72,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "cyl",
+     "at": [
+      -0.45,
+      0.8,
+      0
+     ],
+     "size": [
+      0.55,
+      1.6,
+      0.55
+     ],
+     "color": "#2f3b5c"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0.45,
+      0.8,
+      0
+     ],
+     "size": [
+      0.55,
+      1.6,
+      0.55
+     ],
+     "color": "#2f3b5c"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      1.9,
+      1.6,
+      1.1
+     ],
+     "color": "#4f8ff7"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      1.4,
+      1.4,
+      1.4
+     ],
+     "color": "#f2c9a0"
+    }
+   ],
+   "face": {
+    "at": [
+     0,
+     3.6,
+     0.7
+    ],
+    "size": 0.75
+   },
+   "fx": "confetti",
+   "fx_at": [
+    0,
+    4.5,
+    0
+   ],
+   "mood": "happy"
+  }
+ ],
+ "beats": [
+  {
+   "say": "You're *taller* in the morning than at night.",
+   "at": 0.045000000000000005,
+   "cam": "hero:me",
+   "sfx": "pop@0.4",
+   "fact": "People are tallest on rising in the morning and shrink during the day (The Lancet; NIH StatPearls)"
+  },
+  {
+   "say": "Between the bones of your spine sit squishy *discs*.",
+   "at": 0.185,
+   "cam": "hero:spine",
+   "labels": [
+    {
+     "text": "DISCS",
+     "on": "spine"
+    }
+   ],
+   "fact": "Intervertebral discs sit between the vertebrae and are mostly water (Indiana Public Media; Scientific Reports)"
+  },
+  {
+   "say": "All day, gravity squeezes water out of *them*.",
+   "at": 0.325,
+   "cam": "hero:squeeze",
+   "sfx": "splash@0.3",
+   "fact": "Standing pressure pushes water out of the discs during the day (Indiana Public Media; Scientific Reports)"
+  },
+  {
+   "say": "So by bedtime, you can be up to *2 cm* shorter.",
+   "at": 0.46499999999999997,
+   "cam": "hero:short",
+   "badge": {
+    "text": "UP TO 2 CM",
+    "color": "yellow"
+   },
+   "face": {
+    "short": "shock"
+   },
+   "sfx": "ding@0.6",
+   "fact": "Height can drop by up to about 2 cm over a day (NIH StatPearls; Scientific Reports)"
+  },
+  {
+   "say": "When you lie down at night, the discs soak the water back *up*.",
+   "at": 0.605,
+   "cam": "hero:bed",
+   "sfx": "whoosh@0",
+   "fact": "Lying down lets water flow back into the discs overnight (Indiana Public Media; Scientific Reports)"
+  },
+  {
+   "say": "And you wake up tall *again*.",
+   "at": 0.605,
+   "cam": "hero:bed"
+  },
+  {
+   "say": "So if you want your best height, measure in the *morning*.",
+   "at": 0.745,
+   "cam": "hero:me2",
+   "sfx": "pop@0.9"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "People are tallest in the morning and lose up to about 2 cm of height during the day as the spinal discs are compressed",
+   "sources": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK551524",
+    "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(05)78342-2/fulltext",
+    "https://www.nature.com/articles/s41598-020-71003-z"
+   ]
+  },
+  {
+   "claim": "Gravity pushes water out of the intervertebral discs during the day and it flows back when lying down at night",
+   "sources": [
+    "https://www.ipm.org/amomentofscience/tall",
+    "https://www.nature.com/articles/s41598-020-71003-z"
+   ]
+  }
+ ]
+}
