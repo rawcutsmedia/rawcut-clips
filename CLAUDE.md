@@ -83,10 +83,9 @@ Claude Code is now the only place this system is managed. These live in the user
 repo; change them only when the user asks.
 - **Scheduled tasks** (New York time): clip factory 3:07 AM, morning job 6:07 AM, evening job 10:47 PM (it
   emails the reports to the address in its run prompt). The morning and evening jobs run in the cloud
-  environment **Clipping** (it holds the Gemini key, not the Cloudflare settings). The clip factory moved to
-  **Default** on Dec 17, 2026 (it needs the Cloudflare pictures); the old factory task in Clipping (created
-  outside Claude, so a session can't switch it off) should be turned off by the user, and until then it stops
-  at once (Clip factory step 0).
+  environment **Clipping** (it holds the Gemini key, not the Cloudflare settings). The clip factory ran in
+  **Default** from Dec 17 to Dec 24, 2026, but those tasks had no repository and couldn't push, so since Dec 25
+  the original factory task runs in **Clipping** again and skips picture-based videos (Clip factory step 0).
   Disabled: memebot daily report. The GTA and Boxabl clipping tasks (laptop reminder, GTA clip
   download, GTA submit-link alert, PC clip top-up) were deleted on Dec 16, 2026.
 - **Cloud environment Default, keys** (never in the repo): the Gemini voice key and, since Dec 16, a
@@ -288,9 +287,13 @@ Rules (every course reel, caption and spec):
 ## Clip factory job (make the videos)
 Goal: keep at least `factory.min_queue_days` × `clips_per_day` videos in `queue/` (3 × 2 = 6) for TikTok, and
 enough Instagram copies of fact videos for the course queue (F2).
-0. If the environment variable `CLOUDFLARE_ACCOUNT_ID` is empty or unset, this run is the old factory task in
-   the wrong environment: stop at once, change nothing, commit nothing, and finish with "Wrong environment:
-   the clip factory now runs in Default. Turn this task off." (the Default task does the work).
+0. Since Dec 25, 2026 the clip factory runs in **Clipping** again (the only factory task that can push; the
+   Default copies had no repository and lost their videos). Clipping has no Cloudflare pictures
+   (`CLOUDFLARE_ACCOUNT_ID` unset), so in that case make nothing that needs AI pictures: fact videos are
+   `film3d` only (F2), standalone course reels are never `info` (C2), and say "no Cloudflare: picture videos
+   skipped" in the trace. Block stories, `film3d` films and the other course reels need no pictures.
+   Before rendering anything, check you can push (`git push --dry-run origin HEAD:main`); if refused, write the
+   trace with the exact error and stop.
 1. `git pull --rebase origin main`, then `python scripts/ledger.py summary`. need = target −
    `queue_clips`, at most `block_story.max_per_run` (6) for block stories (renders take ~8 min each)
    or `factory.max_clips_per_run` for sims. If need is 0, stop and say "Queue is full" (for sims:
@@ -375,8 +378,8 @@ B8. `git add queue stories3d && git commit -m "Factory: <n> block stories" && gi
 The how-to lives in the skill `.claude/skills/rawcut-video/SKILL.md` (read it first); these are the steps.
 F1. Set up: the B1 pip line plus `pillow`, and `export CLIPKIT_WORK=$HOME/rawcut-work` (no OpenGL needed).
     `python tools/ai_image.py budget` shows today's free pictures. If the Cloudflare secrets are missing or
-    the first picture fails, run `python tools/ai_image.py doctor` and put its exact output in the trace
-    (`step_failed: "F1"`); make no fact videos this run (the queue holds 3 days, so posting continues).
+    the first picture fails, run `python tools/ai_image.py doctor` and put its exact output in the trace; make
+    only `film3d` fact films this run (they need no pictures).
 F2. need (Instagram only since Dec 17: 3 of 4 course posts) = ceil(0.75 × `min_queue_days` × `posts_per_day` of
     `course-autopost`) − `course_fact_clips` (from `ledger.py summary`; today 5 − copies), at most
     `fact_video.max_per_run` (3); `photo` videos also count against `pictures_left_for.facts` ÷
@@ -441,6 +444,7 @@ C2. Learn first: read the `course-autopost` entry in `campaigns.json` in full (`
     promo"), about a third `reveal` reels (story first, reveal last), and the rest alternating `blocky`
     (`blocky_explainer`, `hooks`, `sleep`: our blocky characters and videos; rotate the least recently
     used) and `info` promo reels (a smooth AI voiceover over AI-generated pictures, no blocky characters).
+    Without Cloudflare pictures (step 0) make no `info` reel; take the next kind instead.
     When need is 1, make whichever kind the queue is short of. Write a new first-person hook every time, as short and bold as the user's: "I haven't uploaded a
     video by hand in weeks", "Pick any AI niche. This posts it for you every day.", "Here's what runs while
     I sleep." Never reuse a hook from the log.
