@@ -1,12 +1,12 @@
 # What's working (updated by the evening job; each section daily once there's data)
 
-## Block stories (updated Dec 21, 2026; 52 measured posts, avg 180 views)
-- Format: part 262 avg views (10 posts, 16% watched; Part 2s 264), huss 196 (25, 40% watched: best retention), short 122 (11, 19%).
-- Length: <=15s 271 (4, 49% watched), 36-60s 188 (20, 18%), 16-25s 181 (21, 38%), 91-120s 85 (6, 15%). Under 60 words watch best (44%).
-- Post time: 17:00 271 (12) > 20:00 265 (12) > 12:00 135 (13) > 07:00 78 (15). Evenings win.
-- Mood: sad 269 (6, 10.5% eng), hype 196 (25, 40% watched), mystery 192 (2), horror 154 (10), epic 108 (5), playful 84 (3).
-- Caption: question 200 (22) vs teaser 165 (30): slight edge to question. Cliffhanger 195 (5) vs none 178 (47): too few.
-- Rules: keep evening slots; keep two-part series and Part 2s of top posts; huss for retention, try under 15 s; shorts/parts watch only ~17%, so a faster first second and tighter middles; more sad/emotional premises.
+## Block stories (updated Dec 24, 2026; 40 measured posts, avg 204 views)
+- Format: huss 253 avg views (18 posts, 40% watched: best retention), part 220 (11, 17%), short 110 (11, 18%).
+- Length: <=15s 340 (2, 55% watched), 16-25s 242 (16, 37%), 36-60s 173 (21, 17%). Under 60 words watch best (46%).
+- Post time: 17:00 277 (12) > 20:00 233 (12) > 12:00 175 (7) > 07:00 93 (9). Evenings win.
+- Mood: sad 340 (4), hype 253 (18, 40% watched), horror 122 (12), mystery 128 (3), epic 140 (3).
+- Caption: question 230 (18) vs teaser 183 (22). Cliffhanger 110 (7) vs none 225 (33).
+- Rules: keep evening slots; make more huss and sad/emotional premises under 25 s; shorts/parts watch only ~17%, so tighter middles and a faster first second; skip cliffhanger endings.
 
 ## Course reels (updated Dec 21, 2026; 11 measured posts, avg 66 views)
 - Style: fact copies 85 avg views (5 posts, 4.6% eng), How it really runs 21 (3, 7.2% eng); reveal, blocky_explainer, hooks have 1 post each (too early).
