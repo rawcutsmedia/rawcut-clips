@@ -1,0 +1,320 @@
+{
+ "title": "Nobody goes inside the clock tower",
+ "format": "short",
+ "headline": "Every midnight, the clock tower skips one minute",
+ "premise": "Nobody goes inside the town clock tower, and every midnight its clock skips one minute. Eli climbs it on a dare and finds thousands of glowing jars and a tiny old keeper who has saved every skipped minute for ten years. On New Year's Eve he opens them and the whole town gets one extra hour together. Sting: one jar is still full, and it has Eli's name on it.",
+ "theme": "clock-tower",
+ "mood": "mystery",
+ "topic_tag": "#mystery",
+ "caption": "Where do the missing minutes go?",
+ "mystery": {
+  "question": "Why does the clock skip a minute every night, and what is inside the tower?",
+  "answer_beat": 15
+ },
+ "cast": {
+  "eli": {
+   "skin": "#f1c27d",
+   "shirt": "#2a9d8f",
+   "pants": "#1d3557",
+   "hair": "short",
+   "hair_color": "#6b3e1f",
+   "size": 0.8,
+   "outfit": "jacket",
+   "accent": "#ffffff"
+  },
+  "nia": {
+   "skin": "#8d5524",
+   "shirt": "#e76f51",
+   "pants": "#264653",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ffffff",
+   "voice": "af_sky"
+  },
+  "mom": {
+   "skin": "#f1c27d",
+   "shirt": "#8338ec",
+   "pants": "#3d405b",
+   "hair": "bun",
+   "hair_color": "#6b3e1f",
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_sarah"
+  },
+  "keeper": {
+   "skin": "#e0ac69",
+   "shirt": "#6d4c41",
+   "pants": "#3e2723",
+   "hair": "bald",
+   "hair_color": "#d0d0d0",
+   "size": 0.6,
+   "outfit": "vest",
+   "extra": [
+    "glasses",
+    "beard"
+   ],
+   "voice": "bm_lewis"
+  }
+ },
+ "sets": {
+  "plaza": {
+   "prefab": "tower",
+   "time": "golden"
+  },
+  "plaza_night": {
+   "prefab": "tower",
+   "time": "night",
+   "props": [
+    {
+     "type": "light",
+     "at": "-5,-1",
+     "color": "#ffd27a"
+    },
+    {
+     "type": "light",
+     "at": "5,-1",
+     "color": "#ffd27a"
+    }
+   ]
+  },
+  "stairs": {
+   "prefab": "stairwell",
+   "time": "indoor_dark"
+  },
+  "top": {
+   "prefab": "lab",
+   "time": "indoor_dark",
+   "props": [
+    {
+     "type": "table",
+     "at": "-3,-2"
+    },
+    {
+     "type": "table",
+     "at": "3,-2"
+    },
+    {
+     "type": "orb",
+     "at": "-3.6,-2",
+     "y": 1.1,
+     "color": "#ffd166"
+    },
+    {
+     "type": "orb",
+     "at": "-2.4,-2",
+     "y": 1.1,
+     "color": "#ffd166"
+    },
+    {
+     "type": "orb",
+     "at": "2.4,-2",
+     "y": 1.1,
+     "color": "#ffd166"
+    },
+    {
+     "type": "orb",
+     "at": "3.6,-2",
+     "y": 1.1,
+     "color": "#ffd166"
+    },
+    {
+     "type": "orb",
+     "at": "0,-3.5",
+     "y": 0.5,
+     "color": "#ffd166",
+     "size": 1.4
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, nobody goes inside the clock *tower*.",
+   "set": "plaza",
+   "cast": [
+    "eli@center shocked",
+    "crowd:8@back scared"
+   ],
+   "shot": "medium:eli",
+   "sfx": "boom@0"
+  },
+  {
+   "say": "Every night at midnight, its clock skips one *minute*.",
+   "set": "plaza_night",
+   "cast": [
+    "eli@center look_around worried"
+   ],
+   "shot": "low:eli",
+   "sfx": "tick"
+  },
+  {
+   "say": "Mom says it's just old *gears*.",
+   "set": "plaza",
+   "cast": [
+    "mom@center talk shrug",
+    "eli@right sad"
+   ],
+   "shot": "two:mom,eli"
+  },
+  {
+   "say": "I'm Eli. And last night, I saw a light up *there*.",
+   "set": "plaza_night",
+   "cast": [
+    "eli@front think suspicious yaw:3.14"
+   ],
+   "shot": "back:eli",
+   "sfx": "heartbeat"
+  },
+  {
+   "line": "Bet you won't go up there.",
+   "who": "nia",
+   "cast": [
+    "nia@left talk smirk",
+    "eli@right nervous"
+   ],
+   "shot": "two:nia,eli"
+  },
+  {
+   "say": "The door was already *open*.",
+   "cast": [
+    "eli@base walk>base scared yaw:3.14"
+   ],
+   "shot": "back:eli",
+   "sfx": "door"
+  },
+  {
+   "say": "Two hundred stairs. And a ticking that got *louder*.",
+   "set": "stairs",
+   "cast": [
+    "eli@bottom look_around worried"
+   ],
+   "shot": "high:eli",
+   "sfx": "tick"
+  },
+  {
+   "say": "At the top, the room was full of glowing *jars*.",
+   "set": "top",
+   "cast": [
+    "eli@front shocked"
+   ],
+   "shot": "wide",
+   "fx": [
+    "glow"
+   ],
+   "sfx": "magic"
+  },
+  {
+   "say": "Thousands of them, each one holding a tiny ticking *light*.",
+   "cast": [
+    "eli@front surprised yaw:3.14"
+   ],
+   "shot": "back:eli",
+   "fx": [
+    "sparkle"
+   ]
+  },
+  {
+   "say": "Then something moved behind the *gears*.",
+   "cast": [
+    "eli@front scared"
+   ],
+   "shot": "close:eli",
+   "music": "down",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "A tiny old man, holding a golden *key*.",
+   "cast": [
+    "keeper@center idle smile hold:key",
+    "eli@right scared"
+   ],
+   "shot": "full:keeper",
+   "sfx": "ding"
+  },
+  {
+   "line": "Every minute the clock skips, I save in a jar.",
+   "who": "keeper",
+   "cast": [
+    "keeper@center point smile"
+   ],
+   "shot": "medium:keeper"
+  },
+  {
+   "line": "Ten years of minutes. Enough for one more hour.",
+   "who": "keeper",
+   "cast": [
+    "keeper@center talk happy"
+   ],
+   "shot": "close:keeper"
+  },
+  {
+   "say": "He wasn't stealing time.",
+   "cast": [
+    "eli@right surprised"
+   ],
+   "shot": "close:eli"
+  },
+  {
+   "say": "He was saving it. For *us*.",
+   "cast": [
+    "keeper@center hold smile hold:key",
+    "eli@right happy"
+   ],
+   "shot": "two:keeper,eli",
+   "music": "up"
+  },
+  {
+   "say": "On New Year's Eve, he opened every single *jar*.",
+   "set": "plaza_night",
+   "cast": [
+    "keeper@base cheer happy",
+    "eli@front happy"
+   ],
+   "shot": "wide",
+   "fx": [
+    "sparkle",
+    "confetti"
+   ],
+   "sfx": "magic"
+  },
+  {
+   "say": "The clock stopped at midnight, and the whole town got one more hour *together*.",
+   "cast": [
+    "crowd:16@center dance happy",
+    "eli@front cheer grin"
+   ],
+   "shot": "crowd",
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "Mom danced. Nia laughed. Nobody wanted it to end.",
+   "cast": [
+    "mom@left dance happy",
+    "nia@right laugh laugh",
+    "eli@center dance grin"
+   ],
+   "shot": "medium:eli"
+  },
+  {
+   "say": "When it ended, one jar was still *full*.",
+   "set": "top",
+   "cast": [
+    "eli@front worried hold:orb"
+   ],
+   "shot": "medium:eli",
+   "music": "stop",
+   "sfx": "tick"
+  },
+  {
+   "say": "It had my name on it.",
+   "cast": [
+    "eli@front shocked"
+   ],
+   "shot": "close:eli",
+   "hold": 0.6,
+   "sfx": "heartbeat"
+  }
+ ]
+}

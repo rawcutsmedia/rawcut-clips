@@ -1,0 +1,163 @@
+{
+ "title": "Everybody quits their New Year's resolution. Except me",
+ "format": "huss",
+ "headline": "Everybody quits on day two. Except me",
+ "premise": "The whole town quits its New Year's resolution on day two: Dad's gym plan lasts one push-up, Mom's diet ends at the first cookie, the mayor reads only the cover. One kid keeps his all year, and when the town asks what it was, it was to watch them all quit.",
+ "theme": "new-years-resolution",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Day 365 and still going \ud83d\udcaa",
+ "cast": {
+  "jay": {
+   "skin": "#c68642",
+   "shirt": "#3a86ff",
+   "pants": "#1d1d22",
+   "hair": "spiky",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ffffff"
+  },
+  "dad": {
+   "skin": "#c68642",
+   "shirt": "#e63946",
+   "pants": "#2c3e50",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "outfit": "tshirt"
+  },
+  "mom": {
+   "skin": "#c68642",
+   "shirt": "#ffb703",
+   "pants": "#3d405b",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "outfit": "sweater",
+   "sleeves": true
+  },
+  "mayor": {
+   "skin": "#f1c27d",
+   "shirt": "#2b2d42",
+   "pants": "#2b2d42",
+   "hair": "short",
+   "hair_color": "#777777",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a",
+   "outfit": "suit",
+   "accent": "#e63946"
+  }
+ },
+ "sets": {
+  "square": {
+   "prefab": "town_square",
+   "time": "golden"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "park": {
+   "prefab": "park",
+   "time": "day"
+  },
+  "street": {
+   "prefab": "street",
+   "time": "golden"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody quits their New Year's resolution on day *two*.",
+   "set": "square",
+   "cast": [
+    "mayor@center shrug sad",
+    "crowd:12@back shrug sad"
+   ],
+   "shot": "medium:mayor",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "thud"
+  },
+  {
+   "say": "Dad's gym plan lasted one *push-up*.",
+   "set": "home",
+   "cast": [
+    "dad@front lie sad"
+   ],
+   "shot": "high:dad",
+   "sfx": "thud"
+  },
+  {
+   "say": "Mom's diet ended at the first *cookie*.",
+   "cast": [
+    "mom@center eat shocked hold:candy"
+   ],
+   "shot": "medium:mom",
+   "sfx": "crunch"
+  },
+  {
+   "say": "The mayor promised to read more. He read the *cover*.",
+   "set": "square",
+   "cast": [
+    "mayor@center think confused hold:book"
+   ],
+   "shot": "low:mayor",
+   "sfx": "pop"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "park",
+   "cast": [
+    "jay@front determined"
+   ],
+   "shot": "close:jay",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "jay@front push determined"
+   ],
+   "shot": "full:jay",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "jay@front run determined"
+   ],
+   "shot": "track:jay"
+  },
+  {
+   "say": "Three hundred sixty-five *days*.",
+   "cast": [
+    "jay@front cheer grin"
+   ],
+   "shot": "close:jay",
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": "ding"
+  },
+  {
+   "say": "Now the whole town wants to know my resolution.",
+   "set": "street",
+   "cast": [
+    "mayor@-2,0 talk worried",
+    "jay@2,1 shrug smirk",
+    "crowd:8@back confused"
+   ],
+   "shot": "two:mayor,jay"
+  },
+  {
+   "say": "It was to watch them all *quit*.",
+   "cast": [
+    "jay@2,1 laugh smirk"
+   ],
+   "shot": "close:jay",
+   "music": "stop",
+   "hold": 0.5
+  }
+ ]
+}

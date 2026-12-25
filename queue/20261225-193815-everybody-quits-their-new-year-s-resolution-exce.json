@@ -1,0 +1,31 @@
+{
+ "title": "Everybody quits their New Year's resolution. Except me",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-25/01.json",
+ "hook": "In this town, everybody quits their New Year's resolution on day two.",
+ "theme": "new-years-resolution",
+ "mood": "hype",
+ "premise": "The whole town quits its New Year's resolution on day two: Dad's gym plan lasts one push-up, Mom's diet ends at the first cookie, the mayor reads only the cover. One kid keeps his all year, and when the town asks what it was, it was to watch them all quit.",
+ "duration": 18.39,
+ "words": 64,
+ "beats": 10,
+ "sets": [
+  "home",
+  "park",
+  "square",
+  "street"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Day 365 and still going \ud83d\udcaa",
+ "topic_tag": "#huss",
+ "format": "huss",
+ "headline": "Everybody quits on day two. Except me",
+ "transcript": "In this town, everybody quits their New Year's resolution on day two. Dad's gym plan lasted one push-up. Mom's diet ended at the first cookie. The mayor promised to read more. He read the cover. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. Three hundred sixty-five days. Now the whole town wants to know my resolution. It was to watch them all quit.",
+ "voice_engine": "kokoro",
+ "ai_generated": true,
+ "render_minutes": 0.9,
+ "shots_fixed": 0
+}
