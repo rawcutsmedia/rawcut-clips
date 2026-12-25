@@ -20,7 +20,7 @@
     "Part 1 of a series ends its hook line with 'Part 2?'. A Part 2 starts with 'Part 2:'. Begging for likes or follows is never fine.",
     "These are original fiction with original characters: never say they're true, never name Roblox, a real person, brand or game, and never tag #roblox (the videos aren't made in Roblox).",
     "isAiGenerated true on every platform (the narrator voice is synthetic).",
-    "TikTok only (since Dec 19, 2026, the user's call): the very last line, after the hashtags, points to the course link in the TikTok bio: 'Want to know how this is made? Course link in bio.' (small wording changes fine). Never a URL, price, code or the course name, and never on YouTube."
+    "TikTok only (since Dec 19, 2026, the user's call): the very last line, after the hashtags, points to the instructions link in the TikTok bio: 'Want to know how this is made? Full instructions in bio.' (small wording changes fine). Never the word 'course' (the user's call, Dec 25, 2026: people have a stigma against it; say 'instructions'), never a URL, price, code or product name, and never on YouTube."
    ],
    "hashtags": {
     "always": [
@@ -269,8 +269,8 @@
    },
    "cta": {
     "offer": "First 50 get 25% off. DM MACHINE for the code (ends Jan 24)",
-    "link_in_bio": "Step-by-step course. Link in bio.",
-    "price_link": "The complete course is $19. Link in bio.",
+    "link_in_bio": "Step-by-step instructions. Link in bio.",
+    "price_link": "The complete instructions are $19. Link in bio.",
     "rule": "While the offer applies, alternate 'offer' and 'link_in_bio' post by post (the opposite of the last course post's cta in the ledger; vary the wording a little, keeping every fact). After the offer ends (dueAt date after offer.ends, or offer.active false): always 'price_link', never the discount or the code. The CTA is the caption's last line. Record which one in the ledger features as cta."
    },
    "course_doc": "https://claude.ai/artifact/G7pxayLnvcTMiQaf2NfDQW",
@@ -290,7 +290,7 @@
     "blocky_explainer": "Animated blocky-character explainer from tools/block_story.py (format 'explainer', 30-60 s, our narrator voice). Spec: course/<date>/<NN>.json.",
     "howitruns": "'How it really runs' 3D explainer (tools/explainer.py, format 'explainer'): one continuous camera journey through clean, toy-like blue/white 3D stations following one video, opening title, monospace labels with leader lines, fact badges, captions with the key word in a blue box, calm narrator. 40-55 s plus the end card. The main standalone course format (Dec 14, 2026: 'make that the highest used theme'): every other standalone course post.",
     "reveal": "Story first, reveal last (tools/course_reel.py, 25-45 s; the user's call, Dec 15, 2026): one of our real block stories plays 10-25 s with its own sound and no overlay, then the turn ('Wait. Nobody made this. AI wrote it, animated it, voiced it and posted it while I slept.'), the real queue/schedule panels as proof, the skill-files line, the end card. About a third of standalone course posts.",
-    "fact": "Instagram copy of one of our fact videos (the user's call, Dec 17, 2026): the full fact video, then the course end card with one spoken promo line that says AI made and posted it and the course has the entire skill files (python tools/course_reel.py factpromo queue/<fact video>.mp4; about 6-7 s added). Made by the fact factory for every fact video it queues. Three of every four course posts."
+    "fact": "Instagram copy of one of our fact videos (the user's call, Dec 17, 2026): the full fact video, then the end card with one spoken promo line that says AI made and posted it and the instructions include the entire skill files (python tools/course_reel.py factpromo queue/<fact video>.mp4; about 6-7 s added). Made by the fact factory for every fact video it queues. Three of every four course posts."
    },
    "true_claims": [
     "The machine has three daily jobs: overnight it makes videos, each morning it schedules the day's posts through Buffer, each evening it collects views and emails a report.",
@@ -300,10 +300,11 @@
     "Our own account: posts have gone out through the machine since Oct 19, 2026 (log/posts.jsonl); none uploaded by hand. Quote counts and views only from the ledger.",
     "The course is a 19-page PDF, 'Auto-Post Machine: The Complete Course', $19 on Payhip (launch offer: see offer).",
     "Buyers need a paid Claude plan (Pro or higher), plus free Buffer and GitHub accounts.",
-    "The course includes the entire skill files, ready to copy and paste into Claude. Every reel says so."
+    "The instructions include the entire skill files, ready to copy and paste into Claude. Every reel says so.", "Never say 'course' in a video, caption or on screen (the user's call, Dec 25, 2026: people have a stigma against it). Say 'instructions' ('step-by-step instructions', 'the full instructions'); the product is 'Auto-Post Machine'. tools/course_reel.py check refuses 'course'."
    ],
    "caption_rules": [
     "Line 1: the hook, under 80 characters (the reel's hook or a close variant).",
+    "Never the word 'course' anywhere in the caption (the user's call, Dec 25, 2026: people have a stigma against it). Say 'instructions' ('step-by-step instructions', 'the full instructions') or the product name 'Auto-Post Machine'.",
     "Then 1-2 short lines of the pitch, using only true_claims and product.covers. The message: AI makes your videos and posts them every day; AI manages your social media account. Name a few content types; never center one format.",
     "Honest claims only: no income, follower or view promises, no 'guaranteed', 'passive income' or get-rich language. Results vary, so don't imply results; leave views out (no promises, no disclaimers). Any number must come from our own ledger.",
     "No fake reviews or testimonials, no invented buyers or students (the FTC fake-reviews rule bans AI-written testimonials). Only real quotes, with the person's permission, given by the user.",
@@ -319,9 +320,9 @@
     "Show a variety of content types; no reel is about a single format (no huss-trend focus).",
     "Panels with numbers (queue, schedule, report) use the real data course_reel.py reads at render time; never type numbers into a spec.",
     "No real people, no logos of other companies, no fake app screenshots. Platform names as text are fine.",
-    "No price, code, offer or link on screen (queued reels would go stale); the end card shows the cover headline, the course name, @factaday.ai and 'Link in bio'.",
+    "No price, code, offer or link on screen (queued reels would go stale); the end card shows the cover headline, 'AUTO-POST MACHINE', 'The Complete Instructions', @factaday.ai and 'Link in bio'.",
     "Never the user's real name, personal email or face anywhere in a reel. Explainers get the course end card (course_reel.py endcard).",
-    "Every reel says the course includes the entire skill files, ready to copy and paste into Claude (spoken where there is a voice, on screen otherwise)."
+    "Every reel says the instructions include the entire skill files, ready to copy and paste into Claude (spoken where there is a voice, on screen otherwise)."
    ],
    "example_sources": {
     "sim_matchups_ok": [

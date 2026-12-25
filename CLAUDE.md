@@ -45,6 +45,12 @@ choice, and report what you did in the final message and the email.
   Buffer can't post comments): every TikTok block story caption ends with one last line pointing to the
   course link in the bio, after the hashtags (Caption rules). The link itself lives only in the TikTok bio,
   which the user edits.
+- **Say "instructions", never "course"** (the user's call, Dec 25, 2026: "there is a stigma against
+  'course'"). In every video, end card, spoken line, caption and call to action (TikTok and Instagram) the
+  product is "the instructions" / "step-by-step instructions" / "the full instructions" or "Auto-Post
+  Machine", never "course". The end card reads "AUTO-POST MACHINE / The Complete Instructions / Step-by-step
+  instructions. Link in bio." `course_reel.py check` (and `explainer.py check`) refuse "course". Internal
+  names (the `course-autopost` campaign, `course/` folder, `kind: "course"`, these notes) stay as they are.
 
 ## Rebrand to fact videos (planned Dec 16, 2026; the user's call; TikTok part replaced on Dec 17, see above)
 TikTok `@mediarawcut` is switching from blocky stories to **informational fun-fact videos** (campaign
@@ -203,10 +209,10 @@ Call to action (the caption's last line; record it as the `cta` feature in the l
 - Posts due **on or before Jan 24, 2027** while `offer.active` is true: alternate post by post (the
   opposite of the last course post's `cta` in the ledger) between
   `offer`: "First 50 get 25% off. DM MACHINE for the code (ends Jan 24)" and
-  `link_in_bio`: "Step-by-step course. Link in bio." Small wording changes are fine; the facts are not.
+  `link_in_bio`: "Step-by-step instructions. Link in bio." Small wording changes are fine; the facts are not.
 - Posts due **from Jan 25, 2027**, or as soon as the user says the 50 codes ran out (they set
   `offer.active` false): never mention the discount or the code again. Always `price_link`: "The complete
-  course is $19. Link in bio."
+  instructions are $19. Link in bio."
 - The evening job compares `offer` and `link_in_bio` (`ledger.py learn --kind course`). DMs and sales
   aren't in Buffer: when the user reports them, store them with `ledger.py update --post-id <id> --metrics
   '{"dms": n, "sales": n}'` so they count too.
@@ -253,7 +259,7 @@ Rules (every course reel, caption and spec):
   number, times or order of the jobs, no settings or thresholds (how many per run, after how many posts),
   no prompt or rule text, no architecture words (workspace, scheduled task, trigger, API, repo). "AI",
   "Claude" in the skill-files line, and TikTok/YouTube/Instagram as where it posts are fine. Each explainer
-  teases one idea at that level and leaves the how to the course ("The full setup is in the course.").
+  teases one idea at that level and leaves the how to the course ("The full setup is in the instructions.").
   `course_reel.py check` and `explainer.py check` refuse a reel that names any of these. Captions follow
   the same rule.
 - Honest claims only: no income, follower or view promises, no "guaranteed" or "passive income" language.
@@ -460,14 +466,14 @@ C4. Write the reel as `course/<YYYY-MM-DD>/<NN>.json` (NN continues the day's nu
       natural speed: smooth, never the robotic block-story delivery; don't change it). A blocky creator
       shows the machine: several content types, the morning scheduling, posts going out while she sleeps,
       learning from views, AI running her social media accounts ("AI runs my social media accounts
-      now."), the step-by-step course, the skill files line, and the last beat names the course ("It's
+      now."), the step-by-step instructions, the skill files line, and the last beat names the product ("It's
       called Auto-Post Machine."). `course/2026-12-14/01.json` is the approved pattern. Then check,
       physics and stills exactly as B3-B4, and `python tools/course_reel.py check <file>` (skill files and
       honesty).
     - `info`: a `tools/course_reel.py` spec with `"style": "info"` and 6-9 `beats`, each `{"say": "one or
       two spoken sentences", "title": "3-7 words on screen", "image": "what the AI picture shows"}`
       (80-140 words, 30-50 s; `course/2026-12-14/03.json` is the pattern). Teach one useful thing about
-      letting AI make and post your videos, in plain words, then the course and the skill files. Image
+      letting AI make and post your videos, in plain words, then the instructions and the skill files. Image
       prompts describe objects and scenes (phones, calendars, dashboards, production lines, documents),
       never text, logos, real people or blocky characters; the cover colours are added for you. Pictures come
       from the free Cloudflare allowance first (`tools/ai_image.py`; course has 2000 neurons reserved a day,
@@ -496,7 +502,7 @@ C4. Write the reel as `course/<YYYY-MM-DD>/<NN>.json` (NN continues the day's nu
     warnings, then `python tools/course_reel.py stills <file> --out $CLIPKIT_WORK/stills/c<NN>` and look
     at them (for `info` this makes the AI pictures; redo a beat whose picture has garbled text, a face, a
     logo or nothing to do with the line).
-    **Every reel says the course includes the entire skill files, ready to copy and paste into Claude**
+    **Every reel says the instructions include the entire skill files, ready to copy and paste into Claude**
     (the user's call, Dec 14): spoken in explainers and info reels ("And I include the entire skill
     files, ready to copy and paste into Claude."), on screen in hooks and sleep reels ("I include the
     entire skill files. Copy, paste into Claude."). `check` refuses a reel without it.
@@ -717,9 +723,9 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
   YouTube description: the hook line, then the hashtags. `isAiGenerated` is true (the narrator voice
   is synthetic). No credit line. Never #roblox or the word Roblox: these are our own animations.
   **TikTok only, since Dec 19, 2026 (the user's call): the caption's very last line, after the hashtags, is
-  the course line** "Want to know how this is made? Course link in bio." Small wording changes are fine
-  ("How this channel runs itself: course link in bio."), but always "link in bio", never a URL, price,
-  code or the course name, and never on YouTube. Leave TikTok's "Your brand" label off (`isBrandOrganic`
+  the course line** "Want to know how this is made? Full instructions in bio." Small wording changes are
+  fine ("How this channel runs itself: instructions in bio."), but always "in bio", never the word
+  "course" (Dec 25), a URL, price, code or the product name, and never on YouTube. Leave TikTok's "Your brand" label off (`isBrandOrganic`
   false; the user's call, Dec 19, 2026).
 - Course reels (`kind: "course"`, Instagram `factaday.ai`): follow "Auto-Post Machine promo"
   above and the campaign's `caption_rules`. Line 1 = the hook (the sidecar's `hook` or a close variant,

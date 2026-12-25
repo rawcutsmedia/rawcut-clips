@@ -416,9 +416,9 @@ class Scene:
         # matches the course cover; no price, code or offer on screen (queued reels would go stale)
         self.lines = [(text_block("AI makes your videos.\nAI posts them.\n*Every day.*", HEAD, 82, stroke=0), 0.0, 50),
                       (text_block("AUTO-POST MACHINE", HEAD, 84, color=LIME, stroke=0), 0.35, 14),
-                      (text_block("The Complete Course", BODY, 58, stroke=0), 0.5, 60),
+                      (text_block("The Complete Instructions", BODY, 58, stroke=0), 0.5, 60),
                       (chip("@factaday.ai", size=48), 0.75, 50),
-                      (text_block("Step-by-step course. Link in bio.", BODY, 42, color=(205, 210, 225), stroke=0), 0.9, 0)]
+                      (text_block("Step-by-step instructions. Link in bio.", BODY, 42, color=(205, 210, 225), stroke=0), 0.9, 0)]
         self.cues = [(0.35, "pop"), (0.75, "ding")]
 
     def draw_end(self, surf, t):
@@ -442,6 +442,8 @@ def load_spec(path):
 BANNED = re.compile(r"guarantee|passive income|get rich|go(es)? viral|make money|\$\d+ ?(a|per) (day|month)|"
                     r"only \d+ left|ends tonight|spots? left|testimonial", re.I)
 SKILL_FILES = re.compile(r"skill files?", re.I)
+# the user's call, Dec 25, 2026: people have a stigma against "course"; reels say "instructions" instead
+COURSE_WORD = re.compile(r"(?<!\bof )\bcourses?\b", re.I)
 # Keep the recipe in the course (the user's call, Dec 16, 2026): reels show WHAT the machine does, never HOW
 # it's built, so a viewer can't rebuild it from the video. Tool and service names, file names, settings.
 RECIPE = re.compile(r"\b(buffer|github|git|claude ?code|gemini|kokoro|cron|python|json|jsonl|api|apis|api keys?|repo|repository|"
@@ -470,8 +472,10 @@ def check_spec(spec):
     if leaks:
         errs.append(f"gives away how it's built: {', '.join(leaks)}. Show what it does, never the tools, files, "
                     f"services or settings behind it (Auto-Post Machine promo: keep the recipe in the course)")
+    if COURSE_WORD.search(words):
+        errs.append('says "course": say "instructions" instead (the user\'s call, Dec 25, 2026)')
     if not SKILL_FILES.search(words):
-        errs.append('never says the course includes the entire skill files (copy and paste into Claude); every reel must')
+        errs.append('never says the instructions include the entire skill files (copy and paste into Claude); every reel must')
     if spec.get("style") in ("explainer", "blocky_explainer"):  # text-only checks (explainer.py episodes too)
         return errs, warns, 0.0
     if spec.get("style") == "info":
@@ -956,10 +960,10 @@ def cmd_endcard(a):
 
 
 FACT_PROMO_LINES = (
-    "AI made and posted this video. My course shows you how, skill files included. Link in bio.",
-    "No one filmed or edited this. AI did. The course has the entire skill files. Link in bio.",
-    "This video was made and posted by AI. Get the course, with the entire skill files. Link in bio.",
-    "AI found these facts, made this video and posted it. The skill files are in my course. Link in bio.",
+    "AI made and posted this video. My step-by-step instructions show you how, skill files included. Link in bio.",
+    "No one filmed or edited this. AI did. The instructions include the entire skill files. Link in bio.",
+    "This video was made and posted by AI. Get the full instructions, with the entire skill files. Link in bio.",
+    "AI found these facts, made this video and posted it. The skill files are in my instructions. Link in bio.",
 )
 
 
