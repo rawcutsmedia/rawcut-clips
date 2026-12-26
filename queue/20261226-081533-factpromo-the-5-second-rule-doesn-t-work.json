@@ -1,0 +1,23 @@
+{
+ "title": "The 5-second rule doesn't work",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "The five-second rule doesn't save your snack.",
+ "topic": "food",
+ "fact_video": "20261226-081533-the-5-second-rule-doesn-t-work.mp4",
+ "fact_look": "film3d",
+ "spec": "facts/2026-12-26/01.json",
+ "promo_line": "AI made and posted this video. My step-by-step instructions show you how, skill files included. Link in bio.",
+ "duration": 32.35,
+ "sources": [
+  "https://nationalgeographic.com/culture/article/140315-five-second-rule-bacteria-food-safety",
+  "https://www.rutgers.edu/news/rutgers-researchers-debunk-five-second-rule-eating-food-floor-isnt-safe"
+ ],
+ "transcript": "The five-second rule doesn't save your snack. Some germs climb on in less than one second. Researchers checked it with 2,560 measurements. Wet food is the worst. Watermelon picked up the most. Gummy candy picked up the least. And here's the strange part. Carpet passes on fewer germs than tile. Waiting longer usually makes it worse. So the safest number is zero. AI made and posted this video. My step-by-step instructions show you how, skill files included. Link in bio.",
+ "voice": "kokoro:af_heart",
+ "promo_voice": "kokoro:af_heart",
+ "ai_generated": true
+}

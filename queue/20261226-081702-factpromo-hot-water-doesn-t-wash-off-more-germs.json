@@ -1,0 +1,24 @@
+{
+ "title": "Hot water doesn't wash off more germs",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "Hot water doesn't wash off more germs.",
+ "topic": "body",
+ "fact_video": "20261226-081702-hot-water-doesn-t-wash-off-more-germs.mp4",
+ "fact_look": "film3d",
+ "spec": "facts/2026-12-26/02.json",
+ "promo_line": "AI found these facts, made this video and posted it. The skill files are in my instructions. Link in bio.",
+ "duration": 29.56,
+ "sources": [
+  "https://my.clevelandclinic.org/health/treatments/17474-hand-washing",
+  "https://www.cdc.gov/clean-hands/faq",
+  "https://www.rutgers.edu/news/handwashing-cool-water-effective-hot-removing-germs"
+ ],
+ "transcript": "Hot water doesn't wash off more germs. Cold and warm water remove the same amount. Scientists put harmless germs on 21 people's hands. They washed in water from cool to hot, up to 100 degrees. The temperature made no difference. What does the work is soap, and scrubbing. Give it a full 20 seconds. And a cooler tap saves energy, too. AI found these facts, made this video and posted it. The skill files are in my instructions. Link in bio.",
+ "voice": "kokoro:af_heart",
+ "promo_voice": "gemini:Algieba",
+ "ai_generated": true
+}

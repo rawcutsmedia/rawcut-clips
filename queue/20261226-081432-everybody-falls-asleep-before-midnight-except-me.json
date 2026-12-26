@@ -1,0 +1,32 @@
+{
+ "title": "Everybody falls asleep before midnight. Except me",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-26/01.json",
+ "hook": "In this town, everybody falls asleep before midnight on New Year's Eve.",
+ "theme": "new-years-midnight",
+ "mood": "hype",
+ "premise": "The whole town falls asleep before midnight on New Year's Eve: Dad makes it to eight fifteen, Grandma falls asleep mid-word, the mayor snores through his own countdown. One kid trains to stay up, makes it to midnight, shouts happy New Year to nobody, and then sleeps until February.",
+ "duration": 19.32,
+ "words": 65,
+ "beats": 10,
+ "sets": [
+  "home",
+  "night",
+  "park",
+  "room",
+  "square"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Nobody in this town has ever seen midnight \ud83d\ude34",
+ "topic_tag": "#huss",
+ "format": "huss",
+ "headline": "Everybody sleeps through New Year's. Except me",
+ "transcript": "In this town, everybody falls asleep before midnight on New Year's Eve. Dad makes it to eight fifteen. Grandma falls asleep halfway through the word happy. The mayor starts the countdown. He's snoring by seven. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. Three. Two. One. I made it. I yelled happy New Year. Somebody snored. So I took one little nap. It's February.",
+ "voice_engine": "kokoro",
+ "ai_generated": true,
+ "render_minutes": 1.0,
+ "shots_fixed": 1
+}
