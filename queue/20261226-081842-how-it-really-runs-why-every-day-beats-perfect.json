@@ -1,0 +1,25 @@
+{
+ "title": "How it really runs: why every day beats perfect",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "howitruns",
+ "look": "info",
+ "format": "explainer",
+ "series": "How it really runs",
+ "spec": "course/2026-12-26/01.json",
+ "hook": "My best story was about a kid with lost gloves.",
+ "theme": "every-day-beats-perfect",
+ "caption_hint": "My best video was one I never would have guessed.",
+ "duration": 38.59,
+ "words": 115,
+ "voice": "kokoro:af_heart",
+ "transcript": "My best story was about a kid with lost gloves. I never would have guessed it. It wasn't the first one I posted. It was number 37. Polish one video for a month, and you get one guess. Post every day, and you get a new guess every morning. And every guess leaves a clue. So what? You stop hunting for the perfect idea. But posting daily by hand eats your evenings. So AI makes the next video while I sleep. Then it goes out without me. And I include the entire skill files, ready to copy and paste into Claude. Show up every day. That's the machine. The full setup is in the instructions.",
+ "facts": [
+  "log/posts.jsonl: 'Everybody loses their gloves. Except me' (Dec 17, 2026) has the most views of the 50 block stories sent on TikTok.",
+  "log/posts.jsonl: sorted by post time, it is the 37th of 50 block stories sent on TikTok (Dec 7 to Dec 23, 2026).",
+  "campaigns.json course-autopost true_claims: the instructions include the entire skill files, ready to copy and paste into Claude."
+ ],
+ "ai_generated": true,
+ "render_minutes": 2.5,
+ "endcard": true
+}

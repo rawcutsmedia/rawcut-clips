@@ -1,0 +1,31 @@
+{
+ "title": "Nobody rides past the last stop",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-26/04.json",
+ "hook": "In this town, nobody who rides to the last stop comes back.",
+ "theme": "last-stop",
+ "mood": "sad",
+ "premise": "Nobody who rides the bus to the last stop comes back; Kai's sister Juno stayed on last summer, and every morning there's sand on the back seat, in a town with no beach. Kai stays on: the last stop is the best day you ever had, their beach trip, and Juno is still in it. Everyone gets off and stays; Kai wins by staying in his seat, and takes her home. Sting: Mom's shoes are full of sand.",
+ "duration": 64.58,
+ "words": 190,
+ "beats": 19,
+ "sets": [
+  "beach",
+  "bus",
+  "home",
+  "stop"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "What's past the last stop? \ud83d\ude8c",
+ "topic_tag": "#emotional",
+ "format": "short",
+ "headline": "Nobody comes back from the last stop",
+ "transcript": "In this town, nobody who rides to the last stop comes back. The driver says there's nothing out there but fog. The kids say the road falls off the edge of the world. I'm Kai. Last summer, my sister Juno stayed on. Mom sat by the door all night. She never came home. But every morning, there's sand on the back seat. And our town doesn't have a beach. It's only dust, honey. Leave it alone. So last night, I stayed on. Past the school, past the farms, past the very last lamp. Then the bus stopped. The doors opened. And I heard the ocean. It was our beach trip. The same sun, the same sandcastle, the same day. The last stop isn't a place. It's the best day you ever had. Stay, Kai. It never gets dark here. I wanted to. I really did. But back home, Mom was still by the door. Nobody comes back, because everybody gets off. So we got on, and we stayed on. Mom opened the door. She held us so tight. Then I looked down at her shoes. They were full of sand.",
+ "voice_engine": "chatterbox",
+ "ai_generated": true,
+ "render_minutes": 4.0,
+ "shots_fixed": 0
+}

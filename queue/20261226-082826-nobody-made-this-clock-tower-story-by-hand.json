@@ -1,0 +1,31 @@
+{
+ "title": "Nobody made this clock-tower story by hand",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "reveal",
+ "format": "promo",
+ "look": "story",
+ "spec": "course/2026-12-26/02.json",
+ "theme": "story-reveal",
+ "caption_hint": "Nobody goes inside the clock tower. And nobody made this story by hand: AI wrote, animated, voiced and posted it.",
+ "ai_generated": true,
+ "voice": "gemini:Algieba",
+ "hook": "Nobody goes inside the clock tower",
+ "scenes": [
+  "story",
+  "reveal",
+  "queue",
+  "schedule",
+  "text",
+  "end"
+ ],
+ "examples": [
+  "queue/20261225-194123-nobody-goes-inside-the-clock-tower.mp4",
+  "queue/20261225-194123-nobody-goes-inside-the-clock-tower.mp4",
+  "queue/20261225-193815-everybody-quits-their-new-year-s-resolution-exce.mp4"
+ ],
+ "transcript": "Stop. Nobody made this. / Tomorrow's are already made / And they post themselves / I include the entire skill files. / AI wrote it, animated it, voiced it and posted it. / Copy, paste into Claude. / Stop right there. Nobody made this by hand. AI came up with the story, animated every scene, voiced it, and posted it for me. / Tomorrow's videos are already made. / And they post themselves. / I include the entire skill files, ready to copy and paste into Claude.",
+ "data_stamp": "Real numbers from our own account, Dec 26",
+ "duration": 44.1,
+ "render_minutes": 0.7
+}

@@ -1,0 +1,32 @@
+{
+ "title": "Everybody saves homework for the last night. Except me",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "story": "stories3d/2026-12-26/03.json",
+ "hook": "In this town, everybody saves winter homework for the very last night.",
+ "theme": "last-night-homework",
+ "mood": "hype",
+ "premise": "The whole town saves winter break homework for the last night: Leo writes his book report off a cereal box, his sister does math in her sleep, the principal is still on last year's report cards. One kid trains and finishes on day one, hands it in proudly, and the teacher says: what homework?",
+ "duration": 19.59,
+ "words": 68,
+ "beats": 11,
+ "sets": [
+  "class",
+  "home",
+  "office",
+  "park",
+  "room"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Winter break homework check \ud83d\udcda",
+ "topic_tag": "#huss",
+ "format": "huss",
+ "headline": "Everybody does it the last night. Except me",
+ "transcript": "In this town, everybody saves winter homework for the very last night. Leo wrote his book report on a cereal box. My sister does math in her sleep. Badly. The principal is still writing last year's report cards. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. Done on day one. First day back, I slammed it on her desk. What homework? She forgot she gave us any.",
+ "voice_engine": "kokoro",
+ "ai_generated": true,
+ "render_minutes": 0.8,
+ "shots_fixed": 0
+}
