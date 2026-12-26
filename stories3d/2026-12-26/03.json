@@ -1,0 +1,192 @@
+{
+ "title": "Everybody saves homework for the last night. Except me",
+ "format": "huss",
+ "headline": "Everybody does it the last night. Except me",
+ "premise": "The whole town saves winter break homework for the last night: Leo writes his book report off a cereal box, his sister does math in her sleep, the principal is still on last year's report cards. One kid trains and finishes on day one, hands it in proudly, and the teacher says: what homework?",
+ "theme": "last-night-homework",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Winter break homework check 📚",
+ "cast": {
+  "max": {
+   "skin": "#f1c27d",
+   "shirt": "#e63946",
+   "pants": "#264653",
+   "hair": "swoop",
+   "hair_color": "#6b3e1f",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ffffff"
+  },
+  "leo": {
+   "skin": "#c68642",
+   "shirt": "#06a77d",
+   "pants": "#1d3557",
+   "hair": "spiky",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "tee"
+  },
+  "sis": {
+   "skin": "#f1c27d",
+   "shirt": "#ff70a6",
+   "pants": "#3d405b",
+   "hair": "ponytail",
+   "hair_color": "#6b3e1f",
+   "size": 0.7,
+   "outfit": "sweater",
+   "sleeves": true
+  },
+  "principal": {
+   "skin": "#8d5524",
+   "shirt": "#5a189a",
+   "pants": "#2b2d42",
+   "hair": "short",
+   "hair_color": "#777777",
+   "outfit": "suit",
+   "accent": "#ffd166",
+   "extra": [
+    "glasses",
+    "tie"
+   ]
+  },
+  "teacher": {
+   "skin": "#e0ac69",
+   "shirt": "#118ab2",
+   "pants": "#3d405b",
+   "hair": "bun",
+   "hair_color": "#3b2414",
+   "outfit": "sweater",
+   "sleeves": true,
+   "extra": [
+    "glasses"
+   ],
+   "voice": "af_sarah"
+  }
+ },
+ "sets": {
+  "room": {
+   "prefab": "room",
+   "time": "indoor",
+   "wall": "#4f8fd6"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "office": {
+   "prefab": "office",
+   "time": "indoor"
+  },
+  "park": {
+   "prefab": "park",
+   "time": "day"
+  },
+  "class": {
+   "prefab": "classroom",
+   "time": "indoor",
+   "board": "WELCOME BACK"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody saves winter homework for the very last *night*.",
+   "set": "room",
+   "cast": [
+    "leo@center shocked scared hold:book"
+   ],
+   "shot": "close:leo",
+   "sfx": "alarm@0"
+  },
+  {
+   "say": "Leo wrote his book report on a cereal *box*.",
+   "set": "home",
+   "cast": [
+    "leo@center type worried"
+   ],
+   "shot": "medium:leo",
+   "sfx": "crunch"
+  },
+  {
+   "say": "My sister does math in her *sleep*. Badly.",
+   "set": "room",
+   "cast": [
+    "sis@bed sleep sleepy"
+   ],
+   "shot": "high:sis",
+   "sfx": "pop"
+  },
+  {
+   "say": "The principal is still writing *last* year's report cards.",
+   "set": "office",
+   "cast": [
+    "principal@center cry sad hold:letter"
+   ],
+   "shot": "medium:principal",
+   "sfx": "thud"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "park",
+   "cast": [
+    "max@front idle determined"
+   ],
+   "shot": "close:max",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "max@front type determined"
+   ],
+   "shot": "full:max",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "max@front run determined"
+   ],
+   "shot": "track:max"
+  },
+  {
+   "say": "Done on day *one*.",
+   "cast": [
+    "max@front cheer grin hold:book"
+   ],
+   "shot": "low:max",
+   "sfx": "ding",
+   "fx": [
+    "sparkle"
+   ]
+  },
+  {
+   "say": "First day back, I slammed it on her *desk*.",
+   "set": "class",
+   "cast": [
+    "max@-2.2,-7 point grin",
+    "teacher@2.2,-7 talk surprised"
+   ],
+   "shot": "medium:max",
+   "sfx": "slam"
+  },
+  {
+   "line": "What homework?",
+   "who": "teacher",
+   "cast": [
+    "teacher@2.2,-7 shrug confused"
+   ],
+   "shot": "close:teacher",
+   "music": "stop",
+   "hold": 0.4
+  },
+  {
+   "say": "She forgot she *gave* us any.",
+   "cast": [
+    "max@-2.2,-7 idle suspicious"
+   ],
+   "shot": "close:max",
+   "hold": 0.5
+  }
+ ]
+}

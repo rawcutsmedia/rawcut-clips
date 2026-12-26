@@ -1,0 +1,15 @@
+{
+ "title": "Nobody made this clock-tower story by hand",
+ "style": "reveal",
+ "theme": "story-reveal",
+ "mood": "hype",
+ "caption": "Nobody goes inside the clock tower. And nobody made this story by hand: AI wrote, animated, voiced and posted it.",
+ "scenes": [
+  {"type": "story", "bg": "queue/20261225-194123-nobody-goes-inside-the-clock-tower.mp4", "start": 0, "dur": 22},
+  {"type": "reveal", "text": "Stop. *Nobody* made this.", "sub": "AI wrote it, animated it, voiced it and posted it.", "bg": "queue/20261225-194123-nobody-goes-inside-the-clock-tower.mp4", "start": 22, "say": "Stop right there. Nobody made this by hand. AI came up with the story, animated every scene, voiced it, and posted it for me.", "dur": 3.4},
+  {"type": "queue", "text": "Tomorrow's are already *made*", "say": "Tomorrow's videos are already made.", "dur": 3.0},
+  {"type": "schedule", "text": "And they *post* themselves", "say": "And they post themselves.", "dur": 3.0},
+  {"type": "text", "text": "I include the entire *skill files*.", "sub": "Copy, paste into Claude.", "bg": "queue/20261225-193815-everybody-quits-their-new-year-s-resolution-exce.mp4", "start": 6, "say": "I include the entire skill files, ready to copy and paste into Claude.", "dur": 3.0},
+  {"type": "end", "dur": 2.6}
+ ]
+}

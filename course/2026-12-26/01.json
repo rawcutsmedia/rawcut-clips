@@ -1,0 +1,176 @@
+{
+ "title": "How it really runs: why every day beats perfect",
+ "style": "howitruns",
+ "format": "explainer",
+ "series": "How it really runs",
+ "kicker": "HOW IT REALLY RUNS",
+ "word": "Every day",
+ "theme": "every-day-beats-perfect",
+ "mood": "wholesome",
+ "caption": "My best video was one I never would have guessed.",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "phones",
+   "kind": "phones",
+   "at": 0.1
+  },
+  {
+   "id": "folder",
+   "kind": "folder",
+   "at": 0.24
+  },
+  {
+   "id": "chart",
+   "kind": "chart",
+   "at": 0.4
+  },
+  {
+   "id": "clock",
+   "kind": "clock",
+   "at": 0.58
+  },
+  {
+   "id": "render",
+   "kind": "renderer",
+   "at": 0.72
+  },
+  {
+   "id": "sched",
+   "kind": "scheduler",
+   "at": 0.86
+  }
+ ],
+ "beats": [
+  {
+   "say": "My best story was about a kid with lost *gloves*.",
+   "at": 0.0,
+   "cam": "front",
+   "fact": "log/posts.jsonl: 'Everybody loses their gloves. Except me' (Dec 17, 2026) has the most views of the 50 block stories sent on TikTok."
+  },
+  {
+   "say": "I never would have *guessed* it.",
+   "at": 0.03,
+   "cam": "behind"
+  },
+  {
+   "say": "It wasn't the first one I posted. It was number *37*.",
+   "at": 0.09,
+   "cam": "side",
+   "badge": {
+    "text": "STORY 37 OF 50",
+    "color": "yellow"
+   },
+   "fact": "log/posts.jsonl: sorted by post time, it is the 37th of 50 block stories sent on TikTok (Dec 7 to Dec 23, 2026)."
+  },
+  {
+   "say": "Polish one video for a month, and you get one *guess*.",
+   "at": 0.22,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "ONE GUESS",
+     "on": "folder"
+    }
+   ]
+  },
+  {
+   "say": "Post every day, and you get a new guess every *morning*.",
+   "at": 0.3,
+   "cam": "behind"
+  },
+  {
+   "say": "And every guess leaves a *clue*.",
+   "at": 0.39,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "THE CLUE",
+     "on": "chart"
+    }
+   ]
+  },
+  {
+   "say": "So what? You stop hunting for the *perfect* idea.",
+   "at": 0.5,
+   "cam": "high"
+  },
+  {
+   "say": "But posting daily by hand eats your *evenings*.",
+   "at": 0.57,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "YOUR EVENING",
+     "on": "clock"
+    }
+   ]
+  },
+  {
+   "say": "So AI makes the next video while I *sleep*.",
+   "at": 0.71,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "TOMORROW'S VIDEO",
+     "on": "render"
+    }
+   ]
+  },
+  {
+   "say": "Then it goes out without *me*.",
+   "at": 0.85,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "POSTED",
+     "on": "sched"
+    }
+   ]
+  },
+  {
+   "say": "And I include the entire *skill files*, ready to copy and paste into Claude.",
+   "at": 0.93,
+   "cam": "high",
+   "fact": "campaigns.json course-autopost true_claims: the instructions include the entire skill files, ready to copy and paste into Claude."
+  },
+  {
+   "say": "Show up every day. That's the *machine*. The full setup is in the instructions.",
+   "at": 0.99,
+   "cam": "wide"
+  }
+ ]
+}

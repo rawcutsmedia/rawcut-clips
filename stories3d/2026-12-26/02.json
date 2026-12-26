@@ -1,0 +1,475 @@
+{
+ "title": "If your house clock stops, your family freezes (Part 2)",
+ "format": "part",
+ "series": "frozenclock",
+ "part": 2,
+ "part1_posted": "2026-12-20 https://tiktok.com/@mediarawcut/video/7721517250737458446",
+ "headline": "In this town, if the clock stops, you freeze",
+ "premise": "Part 2: Grandpa's empty pocket watch ticks faster the closer Ben gets to Grandpa's boarded-up house. The family says Grandpa moved away; inside, in total darkness, he is sitting frozen under a stopped clock. Everyone thought it was too late, but frozen is only forever after sunrise, and with the windows boarded the sunrise never got in. Ben's ticking watch restarts the clock and Grandpa wakes. Sting: the boards were nailed on from the outside.",
+ "theme": "frozen-clock-grandpa",
+ "mood": "sad",
+ "topic_tag": "#emotional",
+ "caption": "Part 2: The watch leads somewhere ⏱️",
+ "mystery": {
+  "question": "Why is the empty watch ticking, and where did Grandpa go?",
+  "answer_beat": 14
+ },
+ "cast": {
+  "ben": {
+   "skin": "#e0ac69",
+   "shirt": "#2e86de",
+   "pants": "#2c3e50",
+   "hair": "curly",
+   "hair_color": "#3b2414",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ecf0f1"
+  },
+  "mom": {
+   "skin": "#e0ac69",
+   "shirt": "#c0392b",
+   "pants": "#2c3e50",
+   "hair": "long",
+   "hair_color": "#3b2414",
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_heart"
+  },
+  "sis": {
+   "skin": "#e0ac69",
+   "shirt": "#e84393",
+   "pants": "#2c3e50",
+   "hair": "ponytail",
+   "hair_color": "#3b2414",
+   "size": 0.7,
+   "outfit": "sweater",
+   "sleeves": true
+  },
+  "gramps_ice": {
+   "skin": "#cfe3f2",
+   "shirt": "#a9cbe6",
+   "pants": "#8fb4d4",
+   "shoes": "#8fb4d4",
+   "hair": "short",
+   "hair_color": "#dbeaf6",
+   "outfit": "sweater",
+   "sleeves": true,
+   "extra": [
+    "beard"
+   ]
+  },
+  "gramps": {
+   "skin": "#e0ac69",
+   "shirt": "#d98e04",
+   "pants": "#5d4037",
+   "hair": "short",
+   "hair_color": "#ececec",
+   "outfit": "sweater",
+   "sleeves": true,
+   "extra": [
+    "beard"
+   ],
+   "voice": "bm_george",
+   "speed": 0.9
+  }
+ },
+ "sets": {
+  "room": {
+   "prefab": "room",
+   "time": "indoor",
+   "wall": "#4f8fd6"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "street": {
+   "prefab": "street",
+   "time": "golden"
+  },
+  "old": {
+   "prefab": "forest",
+   "time": "sunset",
+   "props": [
+    {
+     "type": "house",
+     "at": "0,-7",
+     "color": "#8d6e63"
+    },
+    {
+     "type": "door",
+     "at": "0,-3",
+     "color": "#5d4037"
+    },
+    {
+     "type": "light",
+     "at": "-6,1",
+     "color": "#ffd27a"
+    },
+    {
+     "type": "light",
+     "at": "6,1",
+     "color": "#ffd27a"
+    },
+    {
+     "type": "wall",
+     "at": "-3.33,-3.1",
+     "y": 2.2,
+     "size": 0.09,
+     "color": "#a9743f"
+    },
+    {
+     "type": "wall",
+     "at": "-3.33,-3.1",
+     "y": 3.5,
+     "size": 0.09,
+     "color": "#c08a50"
+    },
+    {
+     "type": "wall",
+     "at": "3.33,-3.1",
+     "y": 2.2,
+     "size": 0.09,
+     "color": "#a9743f"
+    },
+    {
+     "type": "wall",
+     "at": "3.33,-3.1",
+     "y": 3.5,
+     "size": 0.09,
+     "color": "#c08a50"
+    }
+   ]
+  },
+  "oldn": {
+   "prefab": "forest",
+   "time": "night",
+   "props": [
+    {
+     "type": "house",
+     "at": "0,-7",
+     "color": "#8d6e63"
+    },
+    {
+     "type": "door",
+     "at": "0,-3",
+     "color": "#5d4037"
+    },
+    {
+     "type": "light",
+     "at": "-6,1",
+     "color": "#ffd27a"
+    },
+    {
+     "type": "light",
+     "at": "6,1",
+     "color": "#ffd27a"
+    },
+    {
+     "type": "wall",
+     "at": "-3.33,-3.1",
+     "y": 2.2,
+     "size": 0.09,
+     "color": "#a9743f"
+    },
+    {
+     "type": "wall",
+     "at": "-3.33,-3.1",
+     "y": 3.5,
+     "size": 0.09,
+     "color": "#c08a50"
+    },
+    {
+     "type": "wall",
+     "at": "3.33,-3.1",
+     "y": 2.2,
+     "size": 0.09,
+     "color": "#a9743f"
+    },
+    {
+     "type": "wall",
+     "at": "3.33,-3.1",
+     "y": 3.5,
+     "size": 0.09,
+     "color": "#c08a50"
+    }
+   ]
+  },
+  "dark": {
+   "prefab": "living_room",
+   "time": "indoor_dark",
+   "props": [
+    {
+     "type": "screen",
+     "at": "0,-6",
+     "y": 3,
+     "text": "6:59",
+     "color": "#2c3e50"
+    },
+    {
+     "type": "wall",
+     "at": "-6,-8.3",
+     "y": 3.6,
+     "size": 0.16,
+     "color": "#7d5230"
+    },
+    {
+     "type": "wall",
+     "at": "-6,-8.3",
+     "y": 5.85,
+     "size": 0.16,
+     "color": "#8f6038"
+    },
+    {
+     "type": "wall",
+     "at": "6,-8.3",
+     "y": 3.6,
+     "size": 0.16,
+     "color": "#7d5230"
+    },
+    {
+     "type": "wall",
+     "at": "6,-8.3",
+     "y": 5.85,
+     "size": 0.16,
+     "color": "#8f6038"
+    }
+   ]
+  },
+  "lit": {
+   "prefab": "living_room",
+   "time": "indoor",
+   "props": [
+    {
+     "type": "screen",
+     "at": "0,-6",
+     "y": 3,
+     "text": "7:00",
+     "color": "#2c3e50"
+    },
+    {
+     "type": "wall",
+     "at": "-6,-8.3",
+     "y": 3.6,
+     "size": 0.16,
+     "color": "#7d5230"
+    },
+    {
+     "type": "wall",
+     "at": "-6,-8.3",
+     "y": 5.85,
+     "size": 0.16,
+     "color": "#8f6038"
+    },
+    {
+     "type": "wall",
+     "at": "6,-8.3",
+     "y": 3.6,
+     "size": 0.16,
+     "color": "#7d5230"
+    },
+    {
+     "type": "wall",
+     "at": "6,-8.3",
+     "y": 5.85,
+     "size": 0.16,
+     "color": "#8f6038"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, if your house clock stops, you *freeze*. And Grandpa's empty watch just started ticking.",
+   "set": "room",
+   "cast": [
+    "ben@center shocked shocked hold:orb"
+   ],
+   "shot": [
+    "close:ben",
+    "medium:ben"
+   ],
+   "sfx": "boom@0"
+  },
+  {
+   "say": "No spring. No battery. Just *ticking*.",
+   "cast": [
+    "ben@center look_around scared hold:orb"
+   ],
+   "shot": "extreme:ben",
+   "sfx": "tick",
+   "music": "down"
+  },
+  {
+   "say": "Mom says Grandpa moved away, seven years ago.",
+   "set": "home",
+   "cast": [
+    "mom@-2.4,2 talk worried",
+    "ben@2.4,2 think suspicious"
+   ],
+   "shot": "two:mom,ben"
+  },
+  {
+   "say": "My sister says he's a *ghost*. Nobody ever says where he went.",
+   "cast": [
+    "sis@center point scared"
+   ],
+   "shot": "close:sis",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "But the closer I walked to the old end of town, the *faster* it ticked.",
+   "set": "street",
+   "cast": [
+    "ben@road run>far worried hold:orb"
+   ],
+   "shot": "track:ben",
+   "sfx": "tick",
+   "music": "up"
+  },
+  {
+   "say": "It stopped me at Grandpa's house. Every window was *boarded*.",
+   "set": "old",
+   "cast": [
+    "ben@0,3 idle scared yaw:3.14"
+   ],
+   "shot": "back:ben"
+  },
+  {
+   "line": "Ben! Nobody goes in there.",
+   "who": "mom",
+   "cast": [
+    "mom@-3,4 point scared",
+    "ben@2,4 shocked shocked"
+   ],
+   "shot": "close:mom",
+   "sfx": "whoosh"
+  },
+  {
+   "say": "I asked her why. She just started to *cry*.",
+   "cast": [
+    "mom@-3,4 cry sad"
+   ],
+   "shot": "medium:mom",
+   "music": "down"
+  },
+  {
+   "say": "So that night, I went *back*.",
+   "set": "oldn",
+   "cast": [
+    "ben@0,5 sneak>0,0 determined hold:flashlight"
+   ],
+   "shot": "back:ben",
+   "sfx": "footsteps"
+  },
+  {
+   "say": "Inside, it was pitch black. Not one crack of light.",
+   "set": "dark",
+   "cast": [
+    "ben@2.6,3 look_around scared hold:flashlight"
+   ],
+   "shot": "medium:ben",
+   "sfx": "door"
+  },
+  {
+   "say": "The clock on the wall had stopped at six *fifty-nine*.",
+   "cast": [
+    "ben@front idle scared yaw:3.14"
+   ],
+   "shot": "back:ben",
+   "sfx": "tick"
+  },
+  {
+   "say": "And under it, somebody was *sitting*.",
+   "cast": [
+    "ben@2.6,3 shocked scared"
+   ],
+   "shot": "close:ben",
+   "music": "stop",
+   "sfx": "heartbeat",
+   "pause": 0.6
+  },
+  {
+   "say": "It was Grandpa.",
+   "cast": [
+    "gramps_ice@-1,0 sit sleepy",
+    "ben@3.2,2 cry shocked"
+   ],
+   "shot": [
+    "medium:gramps_ice",
+    "close:gramps_ice"
+   ],
+   "sfx": "boom",
+   "hold": 0.4
+  },
+  {
+   "say": "He never moved away. He *froze*, and they all thought it was too late.",
+   "cast": [
+    "gramps_ice@-1,0 sit sleepy",
+    "ben@3.2,2 cry cry"
+   ],
+   "shot": "two:gramps_ice,ben",
+   "music": "down"
+  },
+  {
+   "say": "Frozen past sunrise is forever. But in here, the sunrise never got *in*.",
+   "cast": [
+    "ben@3.2,2 think surprised"
+   ],
+   "shot": "close:ben",
+   "music": "up"
+  },
+  {
+   "say": "I pressed the ticking watch against his clock. Come on. Come *on*.",
+   "cast": [
+    "ben@front push determined hold:orb"
+   ],
+   "shot": "low:ben",
+   "sfx": "tick",
+   "pause": 0.6
+  },
+  {
+   "say": "*Tick.*",
+   "set": "lit",
+   "cast": [
+    "gramps@-1,0 sit surprised",
+    "ben@3.2,2 shocked happy"
+   ],
+   "shot": "medium:gramps",
+   "fx": [
+    "flash"
+   ],
+   "sfx": "tick"
+  },
+  {
+   "line": "Ben? Look how *tall* you got.",
+   "who": "gramps",
+   "cast": [
+    "gramps@-1,0 sit happy"
+   ],
+   "shot": "close:gramps"
+  },
+  {
+   "say": "I hugged him until we both *cried*.",
+   "cast": [
+    "ben@-1.6,2 cry happy",
+    "gramps@1.6,2 cry happy"
+   ],
+   "shot": "two:ben,gramps",
+   "fx": [
+    "hearts"
+   ]
+  },
+  {
+   "say": "But those windows were boarded from the *outside*.",
+   "set": "old",
+   "cast": [
+    "ben@0,3 idle worried"
+   ],
+   "shot": "close:ben",
+   "music": "stop",
+   "sfx": "heartbeat",
+   "hold": 0.7
+  }
+ ]
+}

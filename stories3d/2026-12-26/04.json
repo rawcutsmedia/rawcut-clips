@@ -1,0 +1,312 @@
+{
+ "title": "Nobody rides past the last stop",
+ "format": "short",
+ "headline": "Nobody comes back from the last stop",
+ "premise": "Nobody who rides the bus to the last stop comes back; Kai's sister Juno stayed on last summer, and every morning there's sand on the back seat, in a town with no beach. Kai stays on: the last stop is the best day you ever had, their beach trip, and Juno is still in it. Everyone gets off and stays; Kai wins by staying in his seat, and takes her home. Sting: Mom's shoes are full of sand.",
+ "theme": "last-stop",
+ "mood": "sad",
+ "topic_tag": "#emotional",
+ "caption": "What's past the last stop? 🚌",
+ "mystery": {
+  "question": "What is at the last stop, and why does nobody come back?",
+  "answer_beat": 14
+ },
+ "cast": {
+  "kai": {
+   "skin": "#c68642",
+   "shirt": "#06a77d",
+   "pants": "#1d3557",
+   "hair": "spiky",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "jacket",
+   "accent": "#ffffff"
+  },
+  "juno": {
+   "skin": "#c68642",
+   "shirt": "#ff9f1c",
+   "pants": "#118ab2",
+   "hair": "ponytail",
+   "hair_color": "#1a1a1a",
+   "size": 0.9,
+   "outfit": "tee",
+   "voice": "af_bella"
+  },
+  "mom": {
+   "skin": "#c68642",
+   "shirt": "#9b5de5",
+   "pants": "#3d405b",
+   "hair": "bun",
+   "hair_color": "#1a1a1a",
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_heart"
+  },
+  "driver": {
+   "skin": "#f1c27d",
+   "shirt": "#1d4e89",
+   "pants": "#22223b",
+   "hair": "short",
+   "hair_color": "#dddddd",
+   "hat": "cap",
+   "hat_color": "#1d4e89",
+   "outfit": "uniform",
+   "extra": [
+    "mask"
+   ]
+  }
+ },
+ "sets": {
+  "stop": {
+   "prefab": "street",
+   "time": "golden",
+   "props": [
+    {
+     "type": "sign",
+     "at": "4,-1",
+     "text": "LAST BUS"
+    },
+    {
+     "type": "car",
+     "at": "-6,-5",
+     "yaw": 1.57,
+     "color": "#f2b705"
+    }
+   ]
+  },
+  "bus": {
+   "prefab": "hallway",
+   "time": "indoor",
+   "wall": "#f2b705",
+   "floor": "#4a5568",
+   "tiles": "#414b5c",
+   "doors": "#8fd0f5",
+   "props": [
+    {
+     "type": "bench",
+     "at": "0,1"
+    },
+    {
+     "type": "sign",
+     "at": "0,-12",
+     "y": 7.6,
+     "text": "LAST STOP",
+     "color": "#b3261e",
+     "glow": true
+    },
+    {
+     "type": "bench",
+     "at": "-2.8,-3.5"
+    },
+    {
+     "type": "bench",
+     "at": "-2.8,-6.5"
+    },
+    {
+     "type": "bench",
+     "at": "-2.8,-9.5"
+    },
+    {
+     "type": "bench",
+     "at": "2.8,-3.5"
+    },
+    {
+     "type": "bench",
+     "at": "2.8,-6.5"
+    },
+    {
+     "type": "bench",
+     "at": "2.8,-9.5"
+    }
+   ]
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "beach": {
+   "prefab": "beach",
+   "time": "day"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, nobody who rides to the last *stop* comes back.",
+   "set": "stop",
+   "cast": [
+    "kai@center shocked scared"
+   ],
+   "shot": "medium:kai",
+   "sfx": "boom@0"
+  },
+  {
+   "say": "The driver says there's nothing out there but *fog*.",
+   "cast": [
+    "driver@center point"
+   ],
+   "shot": "low:driver",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "The kids say the road falls off the edge of the *world*.",
+   "cast": [
+    "crowd:6@center scared"
+   ],
+   "shot": "crowd"
+  },
+  {
+   "say": "I'm Kai. Last summer, my sister Juno stayed *on*.",
+   "set": "bus",
+   "cast": [
+    "juno@front wave happy"
+   ],
+   "shot": "medium:juno",
+   "music": "down"
+  },
+  {
+   "say": "Mom sat by the door all night. She never came home.",
+   "set": "home",
+   "cast": [
+    "mom@door sad sad",
+    "kai@center sad sad"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "But every morning, there's *sand* on the back seat.",
+   "set": "bus",
+   "cast": [
+    "kai@front shocked shocked"
+   ],
+   "shot": "high:kai",
+   "sfx": "ding"
+  },
+  {
+   "say": "And our town doesn't have a *beach*.",
+   "cast": [
+    "kai@front think suspicious"
+   ],
+   "shot": "extreme:kai",
+   "music": "stop",
+   "hold": 0.3
+  },
+  {
+   "line": "It's only dust, honey. Leave it alone.",
+   "who": "mom",
+   "set": "home",
+   "cast": [
+    "mom@center talk worried",
+    "kai@3.4,2 idle suspicious"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "So last night, I stayed *on*.",
+   "set": "bus",
+   "cast": [
+    "kai@0,1 sit determined"
+   ],
+   "shot": "medium:kai",
+   "music": "up"
+  },
+  {
+   "say": "Past the school, past the farms, past the very last *lamp*.",
+   "cast": [
+    "kai@0,1 sit scared"
+   ],
+   "shot": "close:kai",
+   "fx": [
+    "shake"
+   ],
+   "sfx": "whoosh"
+  },
+  {
+   "say": "Then the bus stopped. The doors opened.",
+   "cast": [
+    "kai@front idle scared"
+   ],
+   "shot": "low:kai",
+   "sfx": "door"
+  },
+  {
+   "say": "And I heard the *ocean*.",
+   "cast": [
+    "kai@front idle surprised"
+   ],
+   "shot": "extreme:kai",
+   "music": "stop",
+   "sfx": "splash",
+   "pause": 0.7
+  },
+  {
+   "say": "It was our beach trip. The same sun, the same sandcastle, the same *day*.",
+   "set": "beach",
+   "cast": [
+    "juno@-2,2 laugh happy",
+    "mom@3,0 wave happy"
+   ],
+   "shot": "wide",
+   "music": "up",
+   "fx": [
+    "sparkle"
+   ]
+  },
+  {
+   "say": "The last stop isn't a place. It's the best day you ever *had*.",
+   "cast": [
+    "kai@front cry surprised"
+   ],
+   "shot": "close:kai"
+  },
+  {
+   "line": "Stay, Kai. It never gets dark here.",
+   "who": "juno",
+   "cast": [
+    "juno@center talk smile"
+   ],
+   "shot": "close:juno"
+  },
+  {
+   "say": "I wanted to. I really did. But back home, Mom was still by the *door*.",
+   "cast": [
+    "kai@-2.4,2 cry sad",
+    "juno@2.4,2 sad sad"
+   ],
+   "shot": "two:kai,juno",
+   "music": "down"
+  },
+  {
+   "say": "Nobody comes back, because everybody gets off. So we got on, and we stayed *on*.",
+   "set": "bus",
+   "cast": [
+    "kai@-1.2,1 sit determined",
+    "juno@1.2,1 sit happy"
+   ],
+   "shot": "two:kai,juno",
+   "music": "up"
+  },
+  {
+   "say": "Mom opened the door. She held us so *tight*.",
+   "set": "home",
+   "cast": [
+    "mom@center cry happy",
+    "kai@-3,2 cry happy",
+    "juno@3,2 cry happy"
+   ],
+   "shot": "full:mom",
+   "fx": [
+    "hearts"
+   ]
+  },
+  {
+   "say": "Then I looked down at her shoes. They were full of *sand*.",
+   "cast": [
+    "kai@front shocked shocked"
+   ],
+   "shot": "close:kai",
+   "music": "stop",
+   "sfx": "heartbeat",
+   "hold": 0.7
+  }
+ ]
+}

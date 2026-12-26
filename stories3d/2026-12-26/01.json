@@ -1,0 +1,184 @@
+{
+ "title": "Everybody falls asleep before midnight. Except me",
+ "format": "huss",
+ "headline": "Everybody sleeps through New Year's. Except me",
+ "premise": "The whole town falls asleep before midnight on New Year's Eve: Dad makes it to eight fifteen, Grandma falls asleep mid-word, the mayor snores through his own countdown. One kid trains to stay up, makes it to midnight, shouts happy New Year to nobody, and then sleeps until February.",
+ "theme": "new-years-midnight",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Nobody in this town has ever seen midnight 😴",
+ "cast": {
+  "ty": {
+   "skin": "#8d5524",
+   "shirt": "#ffb703",
+   "pants": "#1d3557",
+   "hair": "curly",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ffffff"
+  },
+  "dad": {
+   "skin": "#8d5524",
+   "shirt": "#2a9d8f",
+   "pants": "#3d405b",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "outfit": "sweater",
+   "sleeves": true
+  },
+  "gran": {
+   "skin": "#8d5524",
+   "shirt": "#c77dff",
+   "pants": "#5a4a78",
+   "hair": "bun",
+   "hair_color": "#e8e8e8",
+   "outfit": "sweater",
+   "sleeves": true,
+   "extra": [
+    "glasses"
+   ],
+   "hat": "party",
+   "hat_color": "#ffd166"
+  },
+  "mayor": {
+   "skin": "#f1c27d",
+   "shirt": "#2b2d42",
+   "pants": "#2b2d42",
+   "hair": "short",
+   "hair_color": "#777777",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a",
+   "outfit": "suit",
+   "accent": "#e63946"
+  }
+ },
+ "sets": {
+  "square": {
+   "prefab": "town_square",
+   "time": "golden"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "park": {
+   "prefab": "snow",
+   "time": "day"
+  },
+  "night": {
+   "prefab": "town_square",
+   "time": "night",
+   "props": [
+    {
+     "type": "light",
+     "at": "-5,2",
+     "color": "#ffd27a"
+    },
+    {
+     "type": "light",
+     "at": "5,2",
+     "color": "#ffd27a"
+    }
+   ]
+  },
+  "room": {
+   "prefab": "room",
+   "time": "indoor"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody falls asleep before midnight on New Year's *Eve*.",
+   "set": "square",
+   "cast": [
+    "mayor@front talk sleepy",
+    "crowd:10@back sleep sleepy"
+   ],
+   "shot": "medium:mayor",
+   "sfx": "thud@0"
+  },
+  {
+   "say": "Dad makes it to eight *fifteen*.",
+   "set": "home",
+   "cast": [
+    "dad@center sit sleepy"
+   ],
+   "shot": "medium:dad",
+   "sfx": "thud"
+  },
+  {
+   "say": "Grandma falls asleep halfway through the word *happy*.",
+   "cast": [
+    "gran@center talk sleepy"
+   ],
+   "shot": "close:gran",
+   "sfx": "pop"
+  },
+  {
+   "say": "The mayor starts the countdown. He's snoring by *seven*.",
+   "set": "square",
+   "cast": [
+    "mayor@front sleep sleepy",
+    "crowd:8@back sleep sleepy"
+   ],
+   "shot": "high:mayor",
+   "sfx": "slam"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "park",
+   "cast": [
+    "ty@front idle determined"
+   ],
+   "shot": "close:ty",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "ty@front push determined"
+   ],
+   "shot": "full:ty",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "ty@front run determined"
+   ],
+   "shot": "track:ty"
+  },
+  {
+   "say": "Three. Two. One. I *made* it.",
+   "set": "night",
+   "cast": [
+    "ty@front cheer grin",
+    "crowd:10@back sleep sleepy"
+   ],
+   "shot": "low:ty",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "bell"
+  },
+  {
+   "say": "I yelled happy New Year. Somebody *snored*.",
+   "cast": [
+    "ty@front shrug confused"
+   ],
+   "shot": "medium:ty",
+   "music": "stop"
+  },
+  {
+   "say": "So I took one little nap. It's *February*.",
+   "set": "room",
+   "cast": [
+    "ty@front shocked shocked"
+   ],
+   "shot": "close:ty",
+   "sfx": "alarm",
+   "hold": 0.5
+  }
+ ]
+}
