@@ -1,0 +1,1175 @@
+{
+ "title": "Cracking your knuckles doesn't cause arthritis",
+ "kicker": "FACT A DAY",
+ "word": "Knuckles",
+ "topic": "human body",
+ "mood": "playful",
+ "caption": "One doctor cracked only his left hand for 60 years.",
+ "caption_style": "tease",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "hand",
+   "kind": "model",
+   "at": 0.05,
+   "scale": 0.8,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0.0,
+      1.5,
+      0
+     ],
+     "size": [
+      2.4,
+      2.4,
+      0.9
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.93,
+      3.05,
+      0
+     ],
+     "size": [
+      0.52,
+      1.3,
+      0.75
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.31,
+      3.25,
+      0
+     ],
+     "size": [
+      0.52,
+      1.7,
+      0.75
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.31,
+      3.2,
+      0
+     ],
+     "size": [
+      0.52,
+      1.6,
+      0.75
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.93,
+      3.0,
+      0
+     ],
+     "size": [
+      0.52,
+      1.2,
+      0.75
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.6,
+      1.7,
+      0
+     ],
+     "size": [
+      0.6,
+      1.5,
+      0.75
+     ],
+     "color": "#f2b98a",
+     "rot": [
+      0,
+      0,
+      38
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      0.35,
+      0
+     ],
+     "size": [
+      1.7,
+      0.7,
+      1.2
+     ],
+     "color": "#4aa3df"
+    }
+   ],
+   "mood": "smile",
+   "face": {
+    "at": [
+     0,
+     1.5,
+     0.5
+    ],
+    "size": 1.0
+   }
+  },
+  {
+   "id": "joint",
+   "kind": "model",
+   "at": 0.18,
+   "scale": 1.0,
+   "anim": "pulse",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.3,
+      -0.35
+     ],
+     "size": [
+      4.3,
+      3.6,
+      1.0
+     ],
+     "color": "#bfe3ff"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.75,
+      2.3,
+      0.1
+     ],
+     "size": [
+      1.7,
+      1.0,
+      0.9
+     ],
+     "color": "#fff4dc"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -0.95,
+      2.65,
+      0.1
+     ],
+     "size": [
+      1.0,
+      1.0,
+      0.9
+     ],
+     "color": "#fff4dc"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -0.95,
+      1.95,
+      0.1
+     ],
+     "size": [
+      1.0,
+      1.0,
+      0.9
+     ],
+     "color": "#fff4dc"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.75,
+      2.3,
+      0.1
+     ],
+     "size": [
+      1.7,
+      1.0,
+      0.9
+     ],
+     "color": "#fff4dc"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.95,
+      2.65,
+      0.1
+     ],
+     "size": [
+      1.0,
+      1.0,
+      0.9
+     ],
+     "color": "#fff4dc"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.95,
+      1.95,
+      0.1
+     ],
+     "size": [
+      1.0,
+      1.0,
+      0.9
+     ],
+     "color": "#fff4dc"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.3,
+      0.6
+     ],
+     "size": [
+      1.5,
+      1.5,
+      1.0
+     ],
+     "color": "#5cc3ff",
+     "glow": 0.25
+    }
+   ],
+   "mood": "happy",
+   "face": {
+    "at": [
+     0,
+     2.35,
+     1.1
+    ],
+    "size": 0.45
+   },
+   "fx": "bubbles",
+   "fx_at": [
+    0,
+    2.6,
+    0.9
+   ]
+  },
+  {
+   "id": "two",
+   "kind": "model",
+   "at": 0.33,
+   "scale": 1.0,
+   "anim": "hop",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      -1.3,
+      1.08,
+      0
+     ],
+     "size": [
+      1.73,
+      1.73,
+      0.65
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.97,
+      2.2,
+      0
+     ],
+     "size": [
+      0.37,
+      0.94,
+      0.54
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.52,
+      2.34,
+      0
+     ],
+     "size": [
+      0.37,
+      1.22,
+      0.54
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.08,
+      2.3,
+      0
+     ],
+     "size": [
+      0.37,
+      1.15,
+      0.54
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.63,
+      2.16,
+      0
+     ],
+     "size": [
+      0.37,
+      0.86,
+      0.54
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.15,
+      1.22,
+      0
+     ],
+     "size": [
+      0.43,
+      1.08,
+      0.54
+     ],
+     "color": "#f2b98a",
+     "rot": [
+      0,
+      0,
+      -38
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      -1.3,
+      0.252,
+      0
+     ],
+     "size": [
+      1.224,
+      0.504,
+      0.864
+     ],
+     "color": "#ef5350"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.3,
+      1.08,
+      0
+     ],
+     "size": [
+      1.73,
+      1.73,
+      0.65
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.63,
+      2.2,
+      0
+     ],
+     "size": [
+      0.37,
+      0.94,
+      0.54
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.08,
+      2.34,
+      0
+     ],
+     "size": [
+      0.37,
+      1.22,
+      0.54
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.52,
+      2.3,
+      0
+     ],
+     "size": [
+      0.37,
+      1.15,
+      0.54
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.97,
+      2.16,
+      0
+     ],
+     "size": [
+      0.37,
+      0.86,
+      0.54
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.15,
+      1.22,
+      0
+     ],
+     "size": [
+      0.43,
+      1.08,
+      0.54
+     ],
+     "color": "#f2b98a",
+     "rot": [
+      0,
+      0,
+      38
+     ]
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      1.3,
+      0.252,
+      0
+     ],
+     "size": [
+      1.224,
+      0.504,
+      0.864
+     ],
+     "color": "#42a5f5"
+    }
+   ],
+   "mood": "worried",
+   "face": {
+    "at": [
+     -1.3,
+     1.1,
+     0.36
+    ],
+    "size": 0.7
+   }
+  },
+  {
+   "id": "xr",
+   "kind": "model",
+   "at": 0.49,
+   "scale": 0.8,
+   "anim": "bob",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.9,
+      4.4,
+      0.4
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.4,
+      0.1
+     ],
+     "size": [
+      4.5,
+      4.0,
+      0.35
+     ],
+     "color": "#1f3a63"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.8,
+      1.35,
+      0.3
+     ],
+     "size": [
+      0.2,
+      0.9,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.8,
+      2.45,
+      0.3
+     ],
+     "size": [
+      0.2,
+      1.0,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.43,
+      1.35,
+      0.3
+     ],
+     "size": [
+      0.2,
+      0.9,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.43,
+      2.58,
+      0.3
+     ],
+     "size": [
+      0.2,
+      1.25,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.07,
+      1.35,
+      0.3
+     ],
+     "size": [
+      0.2,
+      0.9,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.07,
+      2.55,
+      0.3
+     ],
+     "size": [
+      0.2,
+      1.2,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.7,
+      1.35,
+      0.3
+     ],
+     "size": [
+      0.2,
+      0.9,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.7,
+      2.4,
+      0.3
+     ],
+     "size": [
+      0.2,
+      0.9,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.7,
+      1.35,
+      0.3
+     ],
+     "size": [
+      0.2,
+      0.9,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.7,
+      2.45,
+      0.3
+     ],
+     "size": [
+      0.2,
+      1.0,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.07,
+      1.35,
+      0.3
+     ],
+     "size": [
+      0.2,
+      0.9,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.07,
+      2.58,
+      0.3
+     ],
+     "size": [
+      0.2,
+      1.25,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.43,
+      1.35,
+      0.3
+     ],
+     "size": [
+      0.2,
+      0.9,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.43,
+      2.55,
+      0.3
+     ],
+     "size": [
+      0.2,
+      1.2,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.8,
+      1.35,
+      0.3
+     ],
+     "size": [
+      0.2,
+      0.9,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.8,
+      2.4,
+      0.3
+     ],
+     "size": [
+      0.2,
+      0.9,
+      0.15
+     ],
+     "color": "#e8f6ff",
+     "glow": 0.5
+    }
+   ],
+   "mood": "smile"
+  },
+  {
+   "id": "ppl",
+   "kind": "model",
+   "at": 0.65,
+   "scale": 0.8,
+   "anim": "hop",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      -2,
+      0.9,
+      0
+     ],
+     "size": [
+      0.8,
+      1.3,
+      0.6
+     ],
+     "color": "#f2695c"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -2,
+      2.0,
+      0
+     ],
+     "size": [
+      0.85,
+      0.9,
+      0.8
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1,
+      0.9,
+      0.5
+     ],
+     "size": [
+      0.8,
+      1.3,
+      0.6
+     ],
+     "color": "#4aa8f0"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1,
+      2.0,
+      0.5
+     ],
+     "size": [
+      0.85,
+      0.9,
+      0.8
+     ],
+     "color": "#8d5524"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      0.8,
+      1.3,
+      0.6
+     ],
+     "color": "#ffb03a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      0.85,
+      0.9,
+      0.8
+     ],
+     "color": "#e0ac69"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1,
+      0.9,
+      0.5
+     ],
+     "size": [
+      0.8,
+      1.3,
+      0.6
+     ],
+     "color": "#5fbf6a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1,
+      2.0,
+      0.5
+     ],
+     "size": [
+      0.85,
+      0.9,
+      0.8
+     ],
+     "color": "#c68642"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      2,
+      0.9,
+      0
+     ],
+     "size": [
+      0.8,
+      1.3,
+      0.6
+     ],
+     "color": "#9b7be0"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      2,
+      2.0,
+      0
+     ],
+     "size": [
+      0.85,
+      0.9,
+      0.8
+     ],
+     "color": "#f1c27d"
+    }
+   ],
+   "mood": "happy",
+   "face": {
+    "at": [
+     0,
+     2.0,
+     0.42
+    ],
+    "size": 0.42
+   },
+   "fx": "sparkles",
+   "fx_at": [
+    0,
+    3,
+    0.8
+   ]
+  },
+  {
+   "id": "tro",
+   "kind": "model",
+   "at": 0.81,
+   "scale": 1.0,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      2.4,
+      0.7,
+      1.8
+     ],
+     "color": "#5a3d2b"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      0.6,
+      1.0,
+      0.6
+     ],
+     "color": "#ffcf3f"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      2.8,
+      2.8,
+      2.2
+     ],
+     "color": "#ffcf3f",
+     "glow": 0.12
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      2.7,
+      0.5,
+      2.2
+     ],
+     "color": "#ffe07a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.6,
+      2.8,
+      0
+     ],
+     "size": [
+      0.9,
+      1.2,
+      0.4
+     ],
+     "color": "#ffcf3f"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.6,
+      2.8,
+      0
+     ],
+     "size": [
+      0.9,
+      1.2,
+      0.4
+     ],
+     "color": "#ffcf3f"
+    }
+   ],
+   "mood": "happy",
+   "face": {
+    "at": [
+     0,
+     2.65,
+     1.08
+    ],
+    "size": 1.0
+   },
+   "fx": "confetti",
+   "fx_at": [
+    0,
+    4,
+    0
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "say": "Cracking your knuckles doesn't give you *arthritis*.",
+   "at": 0.045,
+   "cam": "hero:hand",
+   "face": {
+    "hand": "shock"
+   },
+   "sfx": "crunch@0.2",
+   "fact": "No evidence that cracking knuckles causes arthritis (Johns Hopkins; Harvard; Cleveland Clinic)"
+  },
+  {
+   "say": "That pop is just *gas*, in the fluid around your joint.",
+   "at": 0.175,
+   "cam": "hero:joint",
+   "sfx": "pop@0.3",
+   "fact": "Gas bubbles in the joint fluid make the sound (Harvard; Johns Hopkins)"
+  },
+  {
+   "say": "One doctor even tested it on *himself*.",
+   "at": 0.32,
+   "cam": "hero:two",
+   "sfx": "whoosh@0",
+   "fact": "A California physician reported on himself (Harvard)"
+  },
+  {
+   "say": "He cracked only his left hand, for about *60 years*.",
+   "at": 0.33,
+   "cam": "hero:two",
+   "badge": {
+    "text": "60 YEARS",
+    "color": "yellow"
+   },
+   "face": {
+    "two": "shock"
+   },
+   "sfx": "crunch@0.4",
+   "fact": "Left hand every day for more than sixty years, never the right (Improbable Research; The Tech, MIT)"
+  },
+  {
+   "say": "Then he compared *both* hands on X-rays.",
+   "at": 0.485,
+   "cam": "hero:xr",
+   "sfx": "zap@0.3",
+   "fact": "He compared his hands' x-rays (Harvard)"
+  },
+  {
+   "say": "He found no *difference*.",
+   "at": 0.49,
+   "cam": "hero:xr",
+   "badge": {
+    "text": "LEFT = RIGHT",
+    "color": "blue"
+   },
+   "sfx": "ding@0.4",
+   "fact": "Found no difference in arthritis between his hands (Harvard)"
+  },
+  {
+   "say": "Bigger studies found no *link* either.",
+   "at": 0.645,
+   "cam": "hero:ppl",
+   "sfx": "pop@0.3",
+   "fact": "Several studies failed to show an association (Cleveland Clinic; Harvard)"
+  },
+  {
+   "say": "And he won an *Ig Nobel*, the prize for science that makes you laugh.",
+   "at": 0.805,
+   "cam": "hero:tro",
+   "sfx": "ding@0.4",
+   "fact": "Unger won the 2009 Ig Nobel Prize in Medicine (Improbable Research; The Tech, MIT)"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Studies have found no link between knuckle cracking and arthritis",
+   "sources": [
+    "https://www.harvardhealth.org/blog/knuckle-cracking-annoying-and-harmful-or-just-annoying-2018051413797",
+    "https://www.hopkinsarthritis.org/arthritis-news/knuckle-cracking-q-a-from/",
+    "https://health.clevelandclinic.org/will-cracking-knuckles-give-arthritis/"
+   ]
+  },
+  {
+   "claim": "The pop comes from gas bubbles in the joint fluid",
+   "sources": [
+    "https://www.harvardhealth.org/blog/knuckle-cracking-annoying-and-harmful-or-just-annoying-2018051413797",
+    "https://www.hopkinsarthritis.org/arthritis-news/knuckle-cracking-q-a-from/"
+   ]
+  },
+  {
+   "claim": "Dr. Donald Unger cracked only his left hand's knuckles for about 60 years, found no difference in arthritis between his hands and won an Ig Nobel prize",
+   "sources": [
+    "https://improbable.com/2009/11/05/interview-with-dr-knuckle-cracker/",
+    "https://thetech.com/2009/10/02/ignobels-v129-n41",
+    "https://www.harvardhealth.org/blog/knuckle-cracking-annoying-and-harmful-or-just-annoying-2018051413797"
+   ]
+  }
+ ]
+}

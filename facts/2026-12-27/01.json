@@ -1,0 +1,1007 @@
+{
+ "title": "Your TV still uses power when it's off",
+ "kicker": "FACT A DAY",
+ "word": "Standby",
+ "topic": "everyday",
+ "mood": "playful",
+ "caption": "Is your TV really off right now?",
+ "caption_style": "question",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "tv",
+   "kind": "model",
+   "at": 0.05,
+   "scale": 0.8,
+   "anim": "none",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      4.6,
+      2.9,
+      0.5
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.3,
+      0.2
+     ],
+     "size": [
+      4.1,
+      2.4,
+      0.3
+     ],
+     "color": "#6fb4f5"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      0.7,
+      0.7,
+      0.4
+     ],
+     "color": "#aab7c6"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      2.4,
+      0.3,
+      1.4
+     ],
+     "color": "#aab7c6"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.9,
+      1.0,
+      0.4
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.2
+     ],
+     "color": "#ff4b4b",
+     "glow": 0.9
+    }
+   ],
+   "mood": "smile",
+   "face": {
+    "at": [
+     0,
+     2.2,
+     0.38
+    ],
+    "size": 1.0
+   }
+  },
+  {
+   "id": "rem",
+   "kind": "model",
+   "at": 0.17,
+   "scale": 0.85,
+   "anim": "hop",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      1.9,
+      4.4,
+      0.8
+     ],
+     "color": "#2b3346"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      4.0,
+      0.42
+     ],
+     "size": [
+      0.55,
+      0.55,
+      0.25
+     ],
+     "color": "#ff4b4b",
+     "glow": 0.6
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -0.5,
+      1.3,
+      0.42
+     ],
+     "size": [
+      0.36,
+      0.36,
+      0.2
+     ],
+     "color": "#ffd166"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      1.3,
+      0.42
+     ],
+     "size": [
+      0.36,
+      0.36,
+      0.2
+     ],
+     "color": "#ffd166"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.5,
+      1.3,
+      0.42
+     ],
+     "size": [
+      0.36,
+      0.36,
+      0.2
+     ],
+     "color": "#ffd166"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -0.5,
+      0.75,
+      0.42
+     ],
+     "size": [
+      0.36,
+      0.36,
+      0.2
+     ],
+     "color": "#7cc6ee"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      0.75,
+      0.42
+     ],
+     "size": [
+      0.36,
+      0.36,
+      0.2
+     ],
+     "color": "#7cc6ee"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.5,
+      0.75,
+      0.42
+     ],
+     "size": [
+      0.36,
+      0.36,
+      0.2
+     ],
+     "color": "#7cc6ee"
+    }
+   ],
+   "mood": "happy",
+   "face": {
+    "at": [
+     0,
+     2.65,
+     0.45
+    ],
+    "size": 0.75
+   }
+  },
+  {
+   "id": "mw",
+   "kind": "model",
+   "at": 0.29,
+   "scale": 0.85,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      4.6,
+      3.0,
+      2.4
+     ],
+     "color": "#f3f6fa"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.6,
+      1.8,
+      1.15
+     ],
+     "size": [
+      2.9,
+      2.3,
+      0.25
+     ],
+     "color": "#46587a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.6,
+      2.7,
+      1.18
+     ],
+     "size": [
+      0.95,
+      0.5,
+      0.2
+     ],
+     "color": "#9dffb0",
+     "glow": 0.8
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.35,
+      1.9,
+      1.2
+     ],
+     "size": [
+      0.32,
+      0.32,
+      0.2
+     ],
+     "color": "#aab7c6"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.85,
+      1.9,
+      1.2
+     ],
+     "size": [
+      0.32,
+      0.32,
+      0.2
+     ],
+     "color": "#aab7c6"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.35,
+      1.4,
+      1.2
+     ],
+     "size": [
+      0.32,
+      0.32,
+      0.2
+     ],
+     "color": "#aab7c6"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.85,
+      1.4,
+      1.2
+     ],
+     "size": [
+      0.32,
+      0.32,
+      0.2
+     ],
+     "color": "#aab7c6"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.35,
+      0.9,
+      1.2
+     ],
+     "size": [
+      0.32,
+      0.32,
+      0.2
+     ],
+     "color": "#aab7c6"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.85,
+      0.9,
+      1.2
+     ],
+     "size": [
+      0.32,
+      0.32,
+      0.2
+     ],
+     "color": "#aab7c6"
+    }
+   ],
+   "mood": "smile",
+   "face": {
+    "at": [
+     -0.6,
+     1.95,
+     1.32
+    ],
+    "size": 0.9
+   }
+  },
+  {
+   "id": "ch",
+   "kind": "model",
+   "at": 0.41,
+   "scale": 1.0,
+   "anim": "hop",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      2.6,
+      2.6,
+      1.6
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.5,
+      3.4,
+      0
+     ],
+     "size": [
+      0.3,
+      0.9,
+      0.3
+     ],
+     "color": "#aab7c6"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.5,
+      3.4,
+      0
+     ],
+     "size": [
+      0.3,
+      0.9,
+      0.3
+     ],
+     "color": "#aab7c6"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      1.7,
+      0.35,
+      0.4
+     ],
+     "size": [
+      1.5,
+      0.25,
+      1.5
+     ],
+     "color": "#4aa3df"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      1.7,
+      0.55,
+      0.4
+     ],
+     "size": [
+      1.1,
+      0.25,
+      1.1
+     ],
+     "color": "#7cc6ee"
+    }
+   ],
+   "mood": "smile",
+   "face": {
+    "at": [
+     0,
+     1.9,
+     0.84
+    ],
+    "size": 1.0
+   },
+   "fx": "sparkles",
+   "fx_at": [
+    0,
+    3.2,
+    0.8
+   ]
+  },
+  {
+   "id": "house",
+   "kind": "model",
+   "at": 0.55,
+   "scale": 0.8,
+   "anim": "pulse",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      3.5,
+      -0.1
+     ],
+     "size": [
+      2.2,
+      2.2,
+      2.0
+     ],
+     "color": "#ffcf87",
+     "rot": [
+      0,
+      0,
+      45
+     ]
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      3.6,
+      3.0,
+      2.4
+     ],
+     "color": "#ffcf87"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.0,
+      3.55,
+      0
+     ],
+     "size": [
+      2.9,
+      0.4,
+      2.8
+     ],
+     "color": "#ef6f5e",
+     "rot": [
+      0,
+      0,
+      36
+     ]
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.0,
+      3.55,
+      0
+     ],
+     "size": [
+      2.9,
+      0.4,
+      2.8
+     ],
+     "color": "#ef6f5e",
+     "rot": [
+      0,
+      0,
+      -36
+     ]
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.3,
+      4.3,
+      -0.3
+     ],
+     "size": [
+      0.5,
+      1.1,
+      0.5
+     ],
+     "color": "#c9584a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.35,
+      0.5,
+      1.3
+     ],
+     "size": [
+      0.8,
+      0.9,
+      0.6
+     ],
+     "color": "#5fbf6a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.35,
+      0.5,
+      1.3
+     ],
+     "size": [
+      0.8,
+      0.9,
+      0.6
+     ],
+     "color": "#5fbf6a"
+    }
+   ],
+   "mood": "worried",
+   "face": {
+    "at": [
+     0,
+     1.35,
+     1.24
+    ],
+    "size": 0.9
+   }
+  },
+  {
+   "id": "pig",
+   "kind": "model",
+   "at": 0.69,
+   "scale": 0.75,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      3.7,
+      3.0,
+      2.6
+     ],
+     "color": "#ff9ecb"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      1.9,
+      1.35
+     ],
+     "size": [
+      1.1,
+      0.4,
+      0.85
+     ],
+     "color": "#ff7eb6",
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.0,
+      3.5,
+      0.2
+     ],
+     "size": [
+      0.7,
+      0.8,
+      0.4
+     ],
+     "color": "#ff7eb6"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.0,
+      3.5,
+      0.2
+     ],
+     "size": [
+      0.7,
+      0.8,
+      0.4
+     ],
+     "color": "#ff7eb6"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1,
+      0.5,
+      0.4
+     ],
+     "size": [
+      0.7,
+      1,
+      0.7
+     ],
+     "color": "#ff7eb6"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1,
+      0.5,
+      0.4
+     ],
+     "size": [
+      0.7,
+      1,
+      0.7
+     ],
+     "color": "#ff7eb6"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      4.2,
+      0
+     ],
+     "size": [
+      1.2,
+      0.25,
+      1.2
+     ],
+     "color": "#ffcf3f",
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "glow": 0.2
+    }
+   ],
+   "mood": "sad",
+   "face": {
+    "at": [
+     0,
+     2.75,
+     1.2
+    ],
+    "size": 0.7
+   },
+   "fx": "drops",
+   "fx_at": [
+    0,
+    3,
+    1.4
+   ]
+  },
+  {
+   "id": "strip",
+   "kind": "model",
+   "at": 0.83,
+   "scale": 0.8,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      4.8,
+      2.4,
+      1.0
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.75,
+      2.0,
+      0.5
+     ],
+     "size": [
+      0.8,
+      1.2,
+      0.4
+     ],
+     "color": "#ff5a4f",
+     "glow": 0.5
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.95,
+      2.45,
+      0.5
+     ],
+     "size": [
+      0.12,
+      0.4,
+      0.1
+     ],
+     "color": "#2b3346"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.7,
+      2.45,
+      0.5
+     ],
+     "size": [
+      0.12,
+      0.4,
+      0.1
+     ],
+     "color": "#2b3346"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.75,
+      2.45,
+      0.5
+     ],
+     "size": [
+      0.12,
+      0.4,
+      0.1
+     ],
+     "color": "#2b3346"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.5,
+      2.45,
+      0.5
+     ],
+     "size": [
+      0.12,
+      0.4,
+      0.1
+     ],
+     "color": "#2b3346"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.45,
+      2.45,
+      0.5
+     ],
+     "size": [
+      0.12,
+      0.4,
+      0.1
+     ],
+     "color": "#2b3346"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.7,
+      2.45,
+      0.5
+     ],
+     "size": [
+      0.12,
+      0.4,
+      0.1
+     ],
+     "color": "#2b3346"
+    }
+   ],
+   "mood": "smile",
+   "face": {
+    "at": [
+     -0.4,
+     1.45,
+     0.54
+    ],
+    "size": 0.75
+   },
+   "fx": "confetti",
+   "fx_at": [
+    0,
+    3.4,
+    0.4
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "say": "Your TV still uses power when it's *off*.",
+   "at": 0.045,
+   "cam": "hero:tv",
+   "face": {
+    "tv": "shock"
+   },
+   "sfx": "zap@0.3",
+   "fact": "Standby power is used by devices when switched off; TVs named (LBNL)"
+  },
+  {
+   "say": "It stays half awake, waiting for the *remote*.",
+   "at": 0.165,
+   "cam": "hero:rem",
+   "sfx": "pop@0.3",
+   "fact": "Almost any product with a remote control draws power continuously (LBNL)"
+  },
+  {
+   "say": "Your microwave does it too, just to show the *clock*.",
+   "at": 0.285,
+   "cam": "hero:mw",
+   "face": {
+    "mw": "shock"
+   },
+   "sfx": "ding@0.4",
+   "fact": "Microwaves and continuous displays draw standby power (LBNL)"
+  },
+  {
+   "say": "Even a charger can sip a little, all *day*.",
+   "at": 0.405,
+   "cam": "hero:ch",
+   "sfx": "pop@0.3",
+   "fact": "Almost any product with an external power supply draws power continuously (LBNL)"
+  },
+  {
+   "say": "Added up, that's about *5 to 10 percent* of a home's electricity.",
+   "at": 0.545,
+   "cam": "hero:house",
+   "badge": {
+    "text": "5-10%",
+    "color": "yellow"
+   },
+   "face": {
+    "house": "shock"
+   },
+   "sfx": "whoosh@0",
+   "fact": "5-10% of residential electricity use (LBNL; US DOE)"
+  },
+  {
+   "say": "It can cost up to a *hundred dollars* a year.",
+   "at": 0.685,
+   "cam": "hero:pig",
+   "badge": {
+    "text": "UP TO $100",
+    "color": "yellow"
+   },
+   "sfx": "cash@0.4",
+   "fact": "Could cost the average US household as much as $100 per year (US DOE)"
+  },
+  {
+   "say": "The fix is a power strip with a *switch*.",
+   "at": 0.825,
+   "cam": "hero:strip",
+   "sfx": "pop@0.4",
+   "fact": "Use a switchable power strip for clusters of computer or video products (LBNL)"
+  },
+  {
+   "say": "One click, and off finally means *off*.",
+   "at": 0.83,
+   "cam": "hero:strip",
+   "face": {
+    "strip": "happy"
+   },
+   "sfx": "ding@0.3",
+   "fact": "One switch can cut all of them to zero (LBNL)"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Many devices, including TVs, microwaves, chargers and anything with a remote or a display, draw standby power while off",
+   "sources": [
+    "https://standby.lbl.gov/node/7",
+    "https://standby.lbl.gov/",
+    "https://www.nationalgeographic.com/science/article/150507-home-energy-hogs-vampires-use-electricity-idle-loads"
+   ]
+  },
+  {
+   "claim": "Standby power is about 5-10% of home electricity use and can cost the average US household up to $100 a year (US DOE)",
+   "sources": [
+    "https://content.govdelivery.com/accounts/USEERE/bulletins/309dea2",
+    "https://standby.lbl.gov/node/7"
+   ]
+  },
+  {
+   "claim": "A switchable power strip cuts the standby power of everything plugged into it",
+   "sources": [
+    "https://standby.lbl.gov/node/7",
+    "https://www.nationalgeographic.com/science/article/150507-home-energy-hogs-vampires-use-electricity-idle-loads"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "title": "Everybody quits halfway up the hill. Except me",
+ "format": "huss",
+ "headline": "Everybody quits halfway up. Except me",
+ "premise": "The whole town quits halfway up Giant Hill: Dad has been tying his shoe since Monday, Grandma moved into a tent there, the mayor put a sign halfway and called it the top. One kid trains, reaches the real top, and finds an elevator.",
+ "theme": "giant-hill",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Would you make it to the top? 🏔️",
+ "cast": {
+  "cole": {
+   "skin": "#c68642",
+   "shirt": "#ff7b00",
+   "pants": "#1d3557",
+   "hair": "spiky",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "jacket",
+   "accent": "#ffffff"
+  },
+  "dad": {
+   "skin": "#c68642",
+   "shirt": "#2a9d8f",
+   "pants": "#3d405b",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "outfit": "sweater",
+   "sleeves": true,
+   "hat": "beanie",
+   "hat_color": "#e63946"
+  },
+  "gran": {
+   "skin": "#c68642",
+   "shirt": "#c77dff",
+   "pants": "#5a4a78",
+   "hair": "bun",
+   "hair_color": "#e8e8e8",
+   "outfit": "sweater",
+   "sleeves": true,
+   "extra": [
+    "glasses"
+   ]
+  },
+  "mayor": {
+   "skin": "#f1c27d",
+   "shirt": "#2b2d42",
+   "pants": "#2b2d42",
+   "hair": "short",
+   "hair_color": "#777777",
+   "hat": "top_hat",
+   "hat_color": "#1a1a1a",
+   "outfit": "suit",
+   "accent": "#e63946"
+  }
+ },
+ "sets": {
+  "hill": {
+   "prefab": "snow",
+   "time": "day",
+   "props": [
+    {
+     "type": "sign",
+     "at": "3.4,-2",
+     "text": "HALFWAY"
+    }
+   ]
+  },
+  "camp": {
+   "prefab": "snow",
+   "time": "golden",
+   "props": [
+    {
+     "type": "fire",
+     "at": "3.5,1"
+    },
+    {
+     "type": "chair",
+     "at": "0,2"
+    }
+   ]
+  },
+  "half": {
+   "prefab": "snow",
+   "time": "day",
+   "props": [
+    {
+     "type": "sign",
+     "at": "2.6,-1",
+     "text": "THE TOP"
+    }
+   ]
+  },
+  "top": {
+   "prefab": "snow",
+   "time": "golden",
+   "props": [
+    {
+     "type": "sign",
+     "at": "3.4,-2",
+     "text": "REAL TOP"
+    }
+   ]
+  },
+  "lift": {
+   "prefab": "snow",
+   "time": "golden",
+   "props": [
+    {
+     "type": "door",
+     "at": "2.6,-2",
+     "color": "#3fa7e0"
+    },
+    {
+     "type": "sign",
+     "at": "-2.8,-2",
+     "text": "ELEVATOR"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody quits *halfway* up Giant Hill.",
+   "set": "hill",
+   "cast": [
+    "dad@-1.2,1 shocked shocked",
+    "crowd:7@back sleep sleepy"
+   ],
+   "shot": "medium:dad",
+   "sfx": "thud@0"
+  },
+  {
+   "say": "Dad stopped to tie his shoe. On *Monday*.",
+   "cast": [
+    "dad@center kneel nervous"
+   ],
+   "shot": "high:dad",
+   "sfx": "pop"
+  },
+  {
+   "say": "Grandma got tired and just *moved* there.",
+   "set": "camp",
+   "cast": [
+    "gran@0,2 sit happy hold:cup"
+   ],
+   "shot": "medium:gran",
+   "sfx": "ding"
+  },
+  {
+   "say": "The mayor put up a sign and called it the *top*.",
+   "set": "half",
+   "cast": [
+    "mayor@-1.5,1 cheer grin"
+   ],
+   "shot": "wide",
+   "sfx": "slam"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "hill",
+   "cast": [
+    "cole@front idle determined"
+   ],
+   "shot": "close:cole",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "cole@front push determined"
+   ],
+   "shot": "full:cole",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "cole@front run determined"
+   ],
+   "shot": "track:cole"
+  },
+  {
+   "say": "Six hours later, I made it. The *real* top.",
+   "set": "top",
+   "cast": [
+    "cole@-1,1 cheer grin"
+   ],
+   "shot": "full:cole",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "Then I heard a *ding*.",
+   "cast": [
+    "cole@front idle confused"
+   ],
+   "shot": "close:cole",
+   "music": "stop",
+   "sfx": "bell"
+  },
+  {
+   "say": "There's an *elevator*.",
+   "set": "lift",
+   "cast": [
+    "cole@0,1 shocked shocked"
+   ],
+   "shot": "wide",
+   "sfx": "door",
+   "hold": 0.6
+  }
+ ]
+}

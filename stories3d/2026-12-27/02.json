@@ -1,0 +1,252 @@
+{
+ "title": "Nobody comes back from floor thirteen",
+ "format": "short",
+ "headline": "Nobody comes back from floor 13",
+ "premise": "Nobody who presses thirteen in the elevator comes back; Noah's dad pressed it two years ago, and every night at nine something knocks three times on their ceiling, Dad's goodnight knock. Noah leaves a shoe in the door and rides up: it's the same home, and Dad thinks Noah and Mom are the ones who vanished. The shoe held the door, so they come home. That night the knocks come from the floor below.",
+ "theme": "floor-thirteen",
+ "mood": "sad",
+ "topic_tag": "#emotional",
+ "caption": "Would you press 13?",
+ "mystery": {
+  "question": "What is on floor thirteen, and who is knocking?",
+  "answer_beat": 13
+ },
+ "cast": {
+  "noah": {
+   "skin": "#f1c27d",
+   "shirt": "#e63946",
+   "pants": "#1d3557",
+   "hair": "curly",
+   "hair_color": "#5a3418",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ffffff"
+  },
+  "dad": {
+   "skin": "#f1c27d",
+   "shirt": "#2a9d8f",
+   "pants": "#3d405b",
+   "hair": "short",
+   "hair_color": "#5a3418",
+   "outfit": "sweater",
+   "sleeves": true,
+   "extra": [
+    "beard"
+   ],
+   "voice": "am_michael"
+  },
+  "mom": {
+   "skin": "#f1c27d",
+   "shirt": "#ffb703",
+   "pants": "#3d405b",
+   "hair": "long",
+   "hair_color": "#5a3418",
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_heart"
+  }
+ },
+ "sets": {
+  "lobby": {
+   "prefab": "lobby",
+   "time": "indoor",
+   "number": "13",
+   "wall": "#2f9fc4",
+   "floor": "#d9a05b",
+   "tiles": "#e3b070"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "room": {
+   "prefab": "room",
+   "time": "indoor",
+   "wall": "#4f8fd6"
+  },
+  "up": {
+   "prefab": "living_room",
+   "time": "golden",
+   "props": [
+    {
+     "type": "lamp",
+     "at": "5,-2"
+    }
+   ]
+  },
+  "dark": {
+   "prefab": "lobby",
+   "time": "alarm",
+   "number": "13"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, nobody who presses *thirteen* comes back.",
+   "set": "lobby",
+   "cast": [
+    "noah@-5,-4 shocked scared"
+   ],
+   "shot": "low:noah",
+   "sfx": "boom@0"
+  },
+  {
+   "say": "Some say it's a fire. Some say there's no floor at *all*.",
+   "cast": [
+    "noah@-5,-1 look_around scared yaw:3.14"
+   ],
+   "shot": "back:noah",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "I'm Noah. Two years ago, my dad *pressed* it.",
+   "cast": [
+    "dad@-5,-4 talk smile"
+   ],
+   "shot": "medium:dad",
+   "sfx": "door",
+   "music": "down"
+  },
+  {
+   "say": "Mom still sets his *plate*.",
+   "set": "home",
+   "cast": [
+    "mom@center sad sad"
+   ],
+   "shot": "close:mom"
+  },
+  {
+   "say": "But every night at nine, something knocks on our *ceiling*. Three times.",
+   "set": "room",
+   "cast": [
+    "noah@center look_around scared"
+   ],
+   "shot": "high:noah",
+   "sfx": "knock@1.5"
+  },
+  {
+   "line": "It's only the pipes, baby.",
+   "who": "mom",
+   "cast": [
+    "mom@-2.4,1 talk worried",
+    "noah@2.4,1 idle suspicious"
+   ],
+   "shot": "two:mom,noah"
+  },
+  {
+   "say": "But three knocks was how Dad said *goodnight*.",
+   "cast": [
+    "noah@center cry sad"
+   ],
+   "shot": "close:noah",
+   "music": "stop",
+   "hold": 0.3
+  },
+  {
+   "say": "So last night, I left my shoe in the doors, and I pressed *thirteen*.",
+   "set": "lobby",
+   "cast": [
+    "noah@-5,-3 idle determined"
+   ],
+   "shot": "low:noah",
+   "music": "up",
+   "sfx": "ding"
+  },
+  {
+   "say": "Ten. Eleven. Twelve. Then the lights went out.",
+   "set": "dark",
+   "cast": [
+    "noah@front idle scared"
+   ],
+   "shot": "low:noah",
+   "fx": [
+    "shake"
+   ],
+   "sfx": "glitch"
+  },
+  {
+   "say": "The doors opened, and it was *our* living room.",
+   "set": "up",
+   "cast": [
+    "noah@front shocked surprised yaw:3.14"
+   ],
+   "shot": "back:noah",
+   "music": "stop",
+   "pause": 0.5,
+   "sfx": "door"
+  },
+  {
+   "say": "And there was Dad, knocking on the *floor*.",
+   "cast": [
+    "dad@center kneel sad"
+   ],
+   "shot": "full:dad",
+   "sfx": "knock"
+  },
+  {
+   "line": "Noah? I've been looking for you for two years.",
+   "who": "dad",
+   "cast": [
+    "dad@center cry surprised"
+   ],
+   "shot": "close:dad"
+  },
+  {
+   "say": "We thought he vanished. Up there, *we're* the ones who did.",
+   "cast": [
+    "noah@2.4,1 cry shocked",
+    "dad@-2.4,1 cry sad"
+   ],
+   "shot": "two:dad,noah",
+   "music": "down"
+  },
+  {
+   "say": "Nobody comes back, because the doors close behind you.",
+   "set": "dark",
+   "cast": [
+    "noah@front worried"
+   ],
+   "shot": "low:noah",
+   "sfx": "thud"
+  },
+  {
+   "say": "But mine were stuck on a *shoe*.",
+   "set": "lobby",
+   "cast": [
+    "noah@-1.6,1 cheer grin",
+    "dad@2.4,1 laugh happy"
+   ],
+   "shot": "two:noah,dad",
+   "music": "up"
+  },
+  {
+   "say": "Mom opened the door, and she didn't say a word. She just held *on*.",
+   "set": "home",
+   "cast": [
+    "mom@center cry happy",
+    "dad@3.2,0 cry happy",
+    "noah@-2.8,2 cry happy"
+   ],
+   "shot": "wide"
+  },
+  {
+   "say": "Tonight, at nine, we heard three *knocks*.",
+   "set": "home",
+   "cast": [
+    "noah@front idle surprised"
+   ],
+   "shot": "medium:noah",
+   "sfx": "knock@1.4",
+   "music": "stop"
+  },
+  {
+   "say": "From the floor *below*.",
+   "cast": [
+    "noah@front shocked scared"
+   ],
+   "shot": "extreme:noah",
+   "sfx": "heartbeat",
+   "hold": 0.7
+  }
+ ]
+}
