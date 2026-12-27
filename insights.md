@@ -1,18 +1,20 @@
 # What's working (updated by the evening job; each section daily once there's data)
 
-## Block stories (updated Dec 24, 2026; 40 measured posts, avg 204 views)
-- Format: huss 253 avg views (18 posts, 40% watched: best retention), part 220 (11, 17%), short 110 (11, 18%).
-- Length: <=15s 340 (2, 55% watched), 16-25s 242 (16, 37%), 36-60s 173 (21, 17%). Under 60 words watch best (46%).
-- Post time: 17:00 277 (12) > 20:00 233 (12) > 12:00 175 (7) > 07:00 93 (9). Evenings win.
-- Mood: sad 340 (4), hype 253 (18, 40% watched), horror 122 (12), mystery 128 (3), epic 140 (3).
-- Caption: question 230 (18) vs teaser 183 (22). Cliffhanger 110 (7) vs none 225 (33).
-- Rules: keep evening slots; make more huss and sad/emotional premises under 25 s; shorts/parts watch only ~17%, so tighter middles and a faster first second; skip cliffhanger endings.
+## Block stories (updated Dec 26, 2026; 29 measured posts, avg 266 views)
+- Format: huss 300 avg views (15 posts, 37% watched: best retention), part 299 (7, 14%), short 158 (7, 18%).
+- Length: 16-25s 294 (13, 34% watched) vs 36-60s 236 (13, 16%). Under 60 words watch best (44%).
+- Post time: 17:00 350 (10) > 20:00 279 (10); evenings win.
+- Mood: sad 340 (4), hype 300 (15, 37% watched), horror 200 (6), mystery 174 (3).
+- Caption: question 314 (13) vs teaser 226 (16). Cliffhanger 211 (4) vs none 274 (25).
+- Hashtags: #huss 300 (15, 37% watched); #scarystories 178 (8).
+- Rules: keep evening slots; make most stories huss/hype or sad under 25 s; shorts/parts watch only ~16%, so tighter middles and a faster first second; prefer question captions; skip cliffhanger endings.
 
-## Course reels (updated Dec 21, 2026; 11 measured posts, avg 66 views)
-- Style: fact copies 85 avg views (5 posts, 4.6% eng), How it really runs 21 (3, 7.2% eng); reveal, blocky_explainer, hooks have 1 post each (too early).
-- Look: fact 85 (5), blocky 64 (2), info 21 (3).
-- CTA: link_in_bio 79 (5, 5.3% eng) vs offer 55 (6, 6.6% eng): no clear difference. No DMs or sales reported.
-- Rules: keep fact copies as the 3-in-4 base; How it really runs is weakest on views, so favour a bolder first line; need 3+ posts per bucket before drawing more.
+## Course reels (updated Dec 26, 2026; 17 measured posts, avg 72 views)
+- Style: fact copies 91 avg views (8 posts, 1.6% eng), How it really runs 32 (4, 3.8% eng); reveal 114 (2), blocky_explainer/hooks/sleep 1 post each (too early).
+- Look: fact 91 (8), blocky 45 (3), info 32 (4), story 114 (2).
+- Post time: 12:00 85 (8) vs 18:00 54 (8).
+- CTA: link_in_bio 85 (8, 2.3% eng) vs offer 60 (9, 3.7% eng): no clear difference. No DMs or sales reported.
+- Rules: keep fact copies as the 3-in-4 base; How it really runs is weakest on views, so favour a bolder first line; reveal looks promising but needs 3+ posts.
 
 ## Simulations (sim-battles on @mediarawcut, started Nov 27, 2026)
 - 48 measured posts (Dec 6): avg 178 views. Game-day 223 avg (22) vs evergreen 140 (26); median for sports is only 40, a few big college games carry it (Michigan-OSU 874 avg, Iron Bowl 461, SDSU-Boise 556).
