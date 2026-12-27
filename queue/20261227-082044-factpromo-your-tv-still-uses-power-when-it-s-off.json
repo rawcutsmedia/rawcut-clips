@@ -1,0 +1,25 @@
+{
+ "title": "Your TV still uses power when it's off",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "Your TV still uses power when it's off.",
+ "topic": "everyday",
+ "fact_video": "20261227-082044-your-tv-still-uses-power-when-it-s-off.mp4",
+ "fact_look": "film3d",
+ "spec": "facts/2026-12-27/01.json",
+ "promo_line": "AI found these facts, made this video and posted it. The skill files are in my instructions. Link in bio.",
+ "duration": 30.29,
+ "sources": [
+  "https://content.govdelivery.com/accounts/USEERE/bulletins/309dea2",
+  "https://standby.lbl.gov/",
+  "https://standby.lbl.gov/node/7",
+  "https://www.nationalgeographic.com/science/article/150507-home-energy-hogs-vampires-use-electricity-idle-loads"
+ ],
+ "transcript": "Your TV still uses power when it's off. It stays half awake, waiting for the remote. Your microwave does it too, just to show the clock. Even a charger can sip a little, all day. Added up, that's about 5 to 10 percent of a home's electricity. It can cost up to a hundred dollars a year. The fix is a power strip with a switch. One click, and off finally means off. AI found these facts, made this video and posted it. The skill files are in my instructions. Link in bio.",
+ "voice": "kokoro:af_heart",
+ "promo_voice": "gemini:Algieba",
+ "ai_generated": true
+}

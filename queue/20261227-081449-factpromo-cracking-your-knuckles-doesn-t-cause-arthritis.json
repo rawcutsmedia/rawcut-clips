@@ -1,0 +1,26 @@
+{
+ "title": "Cracking your knuckles doesn't cause arthritis",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "Cracking your knuckles doesn't give you arthritis.",
+ "topic": "human body",
+ "fact_video": "20261227-081449-cracking-your-knuckles-doesn-t-cause-arthritis.mp4",
+ "fact_look": "film3d",
+ "spec": "facts/2026-12-27/02.json",
+ "promo_line": "No one filmed or edited this. AI did. The instructions include the entire skill files. Link in bio.",
+ "duration": 30.72,
+ "sources": [
+  "https://health.clevelandclinic.org/will-cracking-knuckles-give-arthritis/",
+  "https://improbable.com/2009/11/05/interview-with-dr-knuckle-cracker/",
+  "https://thetech.com/2009/10/02/ignobels-v129-n41",
+  "https://www.harvardhealth.org/blog/knuckle-cracking-annoying-and-harmful-or-just-annoying-2018051413797",
+  "https://www.hopkinsarthritis.org/arthritis-news/knuckle-cracking-q-a-from/"
+ ],
+ "transcript": "Cracking your knuckles doesn't give you arthritis. That pop is just gas, in the fluid around your joint. One doctor even tested it on himself. He cracked only his left hand, for about 60 years. Then he compared both hands on X-rays. He found no difference. Bigger studies found no link either. And he won an Ig Nobel, the prize for science that makes you laugh. No one filmed or edited this. AI did. The instructions include the entire skill files. Link in bio.",
+ "voice": "kokoro:af_heart",
+ "promo_voice": "gemini:Algieba",
+ "ai_generated": true
+}

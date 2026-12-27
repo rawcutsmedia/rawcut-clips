@@ -1,12 +1,12 @@
 {
- "run_at": "2026-12-26T08:29:28+00:00",
- "need": 4,
- "made": 4,
+ "run_at": "2026-12-27T08:22:07+00:00",
+ "need": 2,
+ "made": 2,
  "fact_need": 2,
  "fact_made": 2,
- "course_need": 2,
- "course_made": 2,
+ "course_need": 0,
+ "course_made": 0,
  "step_failed": null,
  "error": null,
- "note": "no Cloudflare: picture videos skipped (both fact videos are film3d). Narrator: Chatterbox loaded fine for short/part. Gemini voice returned HTTP 503 once, so the 5-second-rule promo line uses Kokoro af_heart."
+ "note": "no Cloudflare: picture videos skipped (both fact videos are film3d). Narrator: Chatterbox loaded fine for the short. Standby film: audio peak went over the limit, fixed with a limiter on the queued copy."
 }
