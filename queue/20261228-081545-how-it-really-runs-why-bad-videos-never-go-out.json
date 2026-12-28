@@ -1,0 +1,31 @@
+{
+ "title": "How it really runs: why bad videos never go out",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "howitruns",
+ "look": "info",
+ "format": "explainer",
+ "series": "How it really runs",
+ "spec": "course/2026-12-28/01.json",
+ "hook": "My AI throws away its own bad videos.",
+ "theme": "quality-check",
+ "caption_hint": "My AI throws away its own bad videos.",
+ "duration": 37.71,
+ "words": 109,
+ "voice": "kokoro:af_heart",
+ "transcript": "My AI throws away its own bad videos. Before you ever see them. First, it listens to its own voice. If a word comes out wrong, it says the line again. Then it looks at the pictures. Somebody floating? Words cut off? It gets fixed, or it gets deleted. So what? By hand, this is the part I'd skip. The machine never gets tired of checking. Only the ones that pass get through. Then they post without me. And I include the entire skill files, ready to copy and paste into Claude. It makes them, checks them, posts them. That's the machine. The full setup is in the instructions.",
+ "facts": [
+  "CLAUDE.md clip factory steps: every new video is looked at before it is queued, and a broken one is deleted, fixed and made once more.",
+  "CLAUDE.md clip factory steps: every new video is looked at before it is queued, and a broken one is deleted, fixed and made once more.",
+  "config.json block_story.retakes: a speech recogniser checks every narrated line and unclear ones are recorded again.",
+  "config.json block_story.retakes: a speech recogniser checks every narrated line and unclear ones are recorded again.",
+  "CLAUDE.md clip factory steps: every new video is looked at before it is queued, and a broken one is deleted, fixed and made once more.",
+  "CLAUDE.md clip factory steps: every new video is looked at before it is queued, and a broken one is deleted, fixed and made once more.",
+  "CLAUDE.md clip factory steps: every new video is looked at before it is queued, and a broken one is deleted, fixed and made once more.",
+  "log/posts.jsonl: posts are scheduled and sent automatically.",
+  "campaigns.json course-autopost true_claims"
+ ],
+ "ai_generated": true,
+ "render_minutes": 1.5,
+ "endcard": true
+}

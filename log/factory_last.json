@@ -1,12 +1,12 @@
 {
- "run_at": "2026-12-27T08:22:07+00:00",
+ "run_at": "2026-12-28T08:23:07+00:00",
  "need": 2,
  "made": 2,
- "fact_need": 2,
- "fact_made": 2,
- "course_need": 0,
- "course_made": 0,
+ "fact_need": 1,
+ "fact_made": 1,
+ "course_need": 1,
+ "course_made": 1,
  "step_failed": null,
  "error": null,
- "note": "no Cloudflare: picture videos skipped (both fact videos are film3d). Narrator: Chatterbox loaded fine for the short. Standby film: audio peak went over the limit, fixed with a limiter on the queued copy."
+ "note": "no Cloudflare: picture videos skipped (the fact video is film3d). Narrator: Chatterbox loaded for the short. Explainer audio peak was over the limit, fixed with a limiter on the queued copy."
 }

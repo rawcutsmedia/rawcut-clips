@@ -1,0 +1,26 @@
+{
+ "title": "The lint in your dryer can catch fire",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "The fluff in your dryer can catch fire.",
+ "topic": "everyday",
+ "fact_video": "20261228-081437-the-lint-in-your-dryer-can-catch-fire.mp4",
+ "fact_look": "film3d",
+ "spec": "facts/2026-12-28/01.json",
+ "promo_line": "No one filmed or edited this. AI did. The instructions include the entire skill files. Link in bio.",
+ "duration": 29.86,
+ "sources": [
+  "https://charleston-sc.gov/697/Clothes-Dryers-Washing-Machines",
+  "https://floydcofirein.gov/safety/clothes-dryer-fire-safety/",
+  "https://www.energy.gov/sites/default/files/2016/06/f32/NFPA_DryerFactSheet.pdf",
+  "https://www.nps.gov/articles/p52-dryer-fires.htm",
+  "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/appliance-and-electrical/index.html"
+ ],
+ "transcript": "The fluff in your dryer can catch fire. That's lint, and it builds up as your clothes dry. It chokes the airflow, so the dryer can overheat. Not cleaning it is the top factor in home dryer fires. It's behind about 31 percent of them. The fix is easy. Empty the lint screen with every load. And get the vent pipe cleaned once a year. So, when did you last check yours? No one filmed or edited this. AI did. The instructions include the entire skill files. Link in bio.",
+ "voice": "kokoro:af_heart",
+ "promo_voice": "gemini:Algieba",
+ "ai_generated": true
+}

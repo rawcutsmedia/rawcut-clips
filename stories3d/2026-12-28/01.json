@@ -1,0 +1,189 @@
+{
+ "title": "Everybody writes the wrong year. Except me",
+ "format": "huss",
+ "headline": "Everybody writes the wrong year. Except me",
+ "premise": "The whole town writes the wrong year: Dad's check is from 2009, Grandma's calendar says 1962, the teacher dates every test 1875. One kid trains all winter break to write the new year, does it perfectly and gets a zero, because the answer key is from 1875.",
+ "theme": "wrong-year",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "What year did you write today? 📅",
+ "cast": {
+  "max": {
+   "skin": "#8d5524",
+   "shirt": "#06d6a0",
+   "pants": "#1d3557",
+   "hair": "afro",
+   "hair_color": "#1a1a1a",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ffffff"
+  },
+  "dad": {
+   "skin": "#8d5524",
+   "shirt": "#ff6b6b",
+   "pants": "#3d405b",
+   "hair": "short",
+   "hair_color": "#1a1a1a",
+   "outfit": "sweater",
+   "sleeves": true
+  },
+  "gran": {
+   "skin": "#8d5524",
+   "shirt": "#c77dff",
+   "pants": "#5a4a78",
+   "hair": "bun",
+   "hair_color": "#e8e8e8",
+   "outfit": "sweater",
+   "sleeves": true,
+   "extra": [
+    "glasses"
+   ]
+  },
+  "teacher": {
+   "skin": "#f1c27d",
+   "shirt": "#2b6cb0",
+   "pants": "#2b2d42",
+   "hair": "swoop",
+   "hair_color": "#777777",
+   "outfit": "suit",
+   "accent": "#ffd166",
+   "extra": [
+    "glasses"
+   ]
+  }
+ },
+ "sets": {
+  "bank": {
+   "prefab": "town_square",
+   "time": "golden"
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor",
+   "props": [
+    {
+     "type": "sign",
+     "at": "0,-3",
+     "y": 7.0,
+     "size": 0.7,
+     "text": "1962",
+     "color": "#8e44ad"
+    }
+   ]
+  },
+  "class": {
+   "prefab": "classroom",
+   "time": "indoor",
+   "board": "1875"
+  },
+  "park": {
+   "prefab": "snow",
+   "time": "day"
+  },
+  "room": {
+   "prefab": "room",
+   "time": "indoor"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody writes the *wrong* year.",
+   "set": "class",
+   "cast": [
+    "teacher@0,-6 shocked confused"
+   ],
+   "shot": "medium:teacher",
+   "sfx": "thud@0"
+  },
+  {
+   "say": "Dad paid the bank with a check from two thousand *nine*.",
+   "set": "bank",
+   "cast": [
+    "dad@front shrug grin hold:letter"
+   ],
+   "shot": "medium:dad",
+   "sfx": "cash"
+  },
+  {
+   "say": "Grandma's calendar says nineteen *sixty-two*.",
+   "set": "home",
+   "cast": [
+    "gran@0,1 point happy"
+   ],
+   "shot": "full:gran",
+   "sfx": "pop"
+  },
+  {
+   "say": "Our teacher dates every test eighteen *seventy-five*.",
+   "set": "class",
+   "cast": [
+    "teacher@-3,-6 point smile"
+   ],
+   "shot": "full:teacher",
+   "sfx": "slam"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "set": "park",
+   "cast": [
+    "max@front idle determined"
+   ],
+   "shot": "close:max",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "max@front push determined"
+   ],
+   "shot": "full:max",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "max@front run determined"
+   ],
+   "shot": "track:max"
+  },
+  {
+   "say": "I practiced the new year all winter *break*.",
+   "set": "room",
+   "cast": [
+    "max@front cheer grin hold:book"
+   ],
+   "shot": "medium:max",
+   "sfx": "ding"
+  },
+  {
+   "say": "First day back, I wrote it *perfectly*.",
+   "set": "class",
+   "cast": [
+    "max@0,-6 cheer happy hold:letter"
+   ],
+   "shot": "medium:max",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "I got a *zero*.",
+   "cast": [
+    "max@0,-6 idle shocked hold:letter"
+   ],
+   "shot": "close:max",
+   "music": "stop",
+   "sfx": "thud"
+  },
+  {
+   "say": "The answer key is from eighteen *seventy-five*.",
+   "cast": [
+    "teacher@-3,-6 shrug smile hold:book",
+    "max@3,-6 facepalm sad"
+   ],
+   "shot": "medium:teacher",
+   "hold": 0.6
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "title": "How it really runs: why bad videos never go out",
+ "style": "howitruns",
+ "format": "explainer",
+ "series": "How it really runs",
+ "kicker": "HOW IT REALLY RUNS",
+ "word": "Bad videos",
+ "theme": "quality-check",
+ "mood": "wholesome",
+ "caption": "My AI throws away its own bad videos.",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "render",
+   "kind": "renderer",
+   "at": 0.08
+  },
+  {
+   "id": "voice",
+   "kind": "voice",
+   "at": 0.24
+  },
+  {
+   "id": "laptop",
+   "kind": "laptop",
+   "at": 0.4
+  },
+  {
+   "id": "clock",
+   "kind": "clock",
+   "at": 0.57
+  },
+  {
+   "id": "lock",
+   "kind": "lock",
+   "at": 0.72
+  },
+  {
+   "id": "phones",
+   "kind": "phones",
+   "at": 0.87
+  }
+ ],
+ "beats": [
+  {
+   "say": "My AI throws away its own *bad* videos.",
+   "at": 0.07,
+   "cam": "side",
+   "fact": "CLAUDE.md clip factory steps: every new video is looked at before it is queued, and a broken one is deleted, fixed and made once more."
+  },
+  {
+   "say": "Before you ever *see* them.",
+   "at": 0.085,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "NEW VIDEO",
+     "on": "render"
+    }
+   ],
+   "fact": "CLAUDE.md clip factory steps: every new video is looked at before it is queued, and a broken one is deleted, fixed and made once more."
+  },
+  {
+   "say": "First, it listens to its own *voice*.",
+   "at": 0.23,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "THE NARRATOR",
+     "on": "voice"
+    }
+   ],
+   "fact": "config.json block_story.retakes: a speech recogniser checks every narrated line and unclear ones are recorded again."
+  },
+  {
+   "say": "If a word comes out wrong, it says the line *again*.",
+   "at": 0.25,
+   "cam": "side",
+   "fact": "config.json block_story.retakes: a speech recogniser checks every narrated line and unclear ones are recorded again."
+  },
+  {
+   "say": "Then it looks at the *pictures*.",
+   "at": 0.39,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "SECOND LOOK",
+     "on": "laptop"
+    }
+   ],
+   "fact": "CLAUDE.md clip factory steps: every new video is looked at before it is queued, and a broken one is deleted, fixed and made once more."
+  },
+  {
+   "say": "Somebody floating? Words cut off? It gets fixed, or it gets *deleted*.",
+   "at": 0.41,
+   "cam": "side",
+   "fact": "CLAUDE.md clip factory steps: every new video is looked at before it is queued, and a broken one is deleted, fixed and made once more."
+  },
+  {
+   "say": "So what? By hand, this is the part I'd *skip*.",
+   "at": 0.56,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "LATE AT NIGHT",
+     "on": "clock"
+    }
+   ]
+  },
+  {
+   "say": "The machine never gets *tired* of checking.",
+   "at": 0.585,
+   "cam": "side"
+  },
+  {
+   "say": "Only the ones that pass get *through*.",
+   "at": 0.71,
+   "cam": "station",
+   "labels": [
+    {
+     "text": "THE GATE",
+     "on": "lock"
+    }
+   ],
+   "fact": "CLAUDE.md clip factory steps: every new video is looked at before it is queued, and a broken one is deleted, fixed and made once more."
+  },
+  {
+   "say": "Then they post without *me*.",
+   "at": 0.86,
+   "cam": "side",
+   "labels": [
+    {
+     "text": "POSTED",
+     "on": "phones:1"
+    }
+   ],
+   "fact": "log/posts.jsonl: posts are scheduled and sent automatically."
+  },
+  {
+   "say": "And I include the entire *skill files*, ready to copy and paste into Claude.",
+   "at": 0.93,
+   "cam": "high",
+   "fact": "campaigns.json course-autopost true_claims"
+  },
+  {
+   "say": "It makes them, checks them, posts them. That's the *machine*. The full setup is in the instructions.",
+   "at": 0.99,
+   "cam": "wide"
+  }
+ ]
+}
