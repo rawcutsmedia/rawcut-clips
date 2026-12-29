@@ -340,7 +340,8 @@ enough Instagram copies of fact videos for the course queue (F2).
 B0. **The look (since Dec 29, 2026): every story is `toon3d`**, made with `tools/toon_film.py`. Follow B1-B8 with these
     changes; the steps' `block_story.py` commands are only for the fallback.
     - Setup: B1, plus `pip install -q --break-system-packages pillow opencv-python-headless` and
-      `python tools/toon_film.py setup` (try twice).
+      `python tools/toon_film.py setup` (try twice). `block_story.py doctor` (B1) only matters for the fallback: if its
+      OpenGL check fails but Blender works, carry on.
     - How many: at most `block_story.max_per_run` (2) a run, usually one `huss` and one `short`, or two `huss` when insights
       favour it. A two-part series is at most once a week and is the whole run. A `short` has 28 shots or fewer.
     - Write: B2 and B3 as they are, but the JSON is the toon format (docstring of `tools/toon_film.py`, "THE TOON3D LOOK" in
@@ -348,7 +349,7 @@ B0. **The look (since Dec 29, 2026): every story is `toon3d`**, made with `tools
     - Look (instead of B4): `python tools/toon_film.py stills <file> --out $CLIPKIT_WORK/stills/<NN>` and look at sheet.png as
       in F6. Fix until every shot is right.
     - Render (instead of B5): `python tools/toon_film.py render <file>` in the background with a log, one film at a time
-      (about 20 minutes for a huss, 55 for a short). Check the log with waits of a few minutes and don't end the run while
+      (about 20 minutes for a huss, 45 for a short). Check the log with waits of a few minutes and don't end the run while
       it's going, because the workspace stops soon after. Then `python tools/toon_film.py make <file> --out queue`.
     - Check: B6 as it is, plus `python tools/video_qa.py`. Log: B7 with `"look": "toon3d"`.
     - Commit and push (B8, privacy scan first) after **each** finished story, so a run that stops early loses nothing.
