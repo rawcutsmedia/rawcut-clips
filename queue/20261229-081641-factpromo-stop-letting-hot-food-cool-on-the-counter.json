@@ -1,0 +1,24 @@
+{
+ "title": "Stop letting hot food cool on the counter",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "Stop letting hot food cool on the counter.",
+ "headline": "STOP letting hot food cool on the counter",
+ "topic": "food",
+ "fact_video": "20261229-165815-stop-letting-hot-food-cool-on-the-counter.mp4",
+ "fact_look": "toon3d",
+ "spec": "facts/2026-12-29/03.json",
+ "promo_line": "AI made this video. Auto-Post Machine: step-by-step instructions and the entire skill files. Link in bio.",
+ "promo_voice": null,
+ "duration": 19.52,
+ "sources": [
+  "https://www.foodsafetynews.com/2026/11/leftovers-can-be-dangerous-prolong-the-feast-safely/",
+  "https://www.ndsu.edu/agriculture/node/2178"
+ ],
+ "transcript": "Stop letting hot food cool on the counter. That's when germs take off. Between forty and one-forty degrees, they multiply fast. Put it in the fridge while it's still warm. You've got two hours, max. Big pot of soup? Split it into small, shallow containers, so the middle cools down fast. Now enjoy round two.",
+ "voice": "kokoro:af_heart",
+ "ai_generated": true
+}

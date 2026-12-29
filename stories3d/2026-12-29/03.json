@@ -1,0 +1,1566 @@
+{
+ "kind": "blockstory",
+ "format": "short",
+ "title": "Nobody comes down from the lighthouse",
+ "premise": "Nobody who climbs the lighthouse comes down, and the town doesn't even have a sea. Wes's mom climbed it last winter, but its light blinks her goodnight signal on his wall. He climbs past the clouds and finds Mom turning the lamp by hand: the whole town is floating, lost in the sky, and the light is there so somebody can find them. Wes brings the whole town up to take turns, Mom comes home, and something in the clouds blinks the signal back.",
+ "theme": "lighthouse-no-sea",
+ "mood": "mystery",
+ "topic_tag": "#mystery",
+ "caption": "Would you climb it?",
+ "mystery": {
+  "question": "Who is the lighthouse for, in a town with no sea?",
+  "answer_beat": 13
+ },
+ "hook_text": [
+  "Nobody comes down",
+  "FROM THE LIGHTHOUSE"
+ ],
+ "cast": {
+  "dad": {
+   "voice": "am_michael"
+  },
+  "mom": {
+   "voice": "af_heart"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, nobody who climbs the *lighthouse* ever comes down.",
+   "shots": [
+    {
+     "set": "nature",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "scared"
+      ],
+      "face": true
+     },
+     "mood": "shock",
+     "props": [
+      {
+       "parts": [
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          3
+         ],
+         "size": [
+          2.2,
+          2.2,
+          6
+         ],
+         "color": "#ffffff"
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          1.6
+         ],
+         "size": [
+          2.26,
+          2.26,
+          1.1
+         ],
+         "color": "#e8362c"
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          4.0
+         ],
+         "size": [
+          2.26,
+          2.26,
+          1.1
+         ],
+         "color": "#e8362c"
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          6.1
+         ],
+         "size": [
+          2.9,
+          2.9,
+          0.25
+         ],
+         "color": "#2b3350"
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          6.8
+         ],
+         "size": [
+          1.6,
+          1.6,
+          1.3
+         ],
+         "color": "#ffe27a",
+         "glow": 3
+        },
+        {
+         "shape": "cone",
+         "at": [
+          0,
+          0,
+          7.9
+         ],
+         "size": [
+          2.3,
+          2.3,
+          1.1
+         ],
+         "color": "#e8362c"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          -1.05,
+          0.6
+         ],
+         "size": [
+          0.7,
+          0.3,
+          1.2
+         ],
+         "color": "#7a4a2a"
+        }
+       ],
+       "at": [
+        2.6,
+        4.5
+       ],
+       "size": 4.6
+      }
+     ]
+    },
+    {
+     "at": "ever",
+     "set": "nature",
+     "on": "floor",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         3
+        ],
+        "size": [
+         2.2,
+         2.2,
+         6
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.6
+        ],
+        "size": [
+         2.26,
+         2.26,
+         1.1
+        ],
+        "color": "#e8362c"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         4.0
+        ],
+        "size": [
+         2.26,
+         2.26,
+         1.1
+        ],
+        "color": "#e8362c"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         6.1
+        ],
+        "size": [
+         2.9,
+         2.9,
+         0.25
+        ],
+        "color": "#2b3350"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         6.8
+        ],
+        "size": [
+         1.6,
+         1.6,
+         1.3
+        ],
+        "color": "#ffe27a",
+        "glow": 3
+       },
+       {
+        "shape": "cone",
+        "at": [
+         0,
+         0,
+         7.9
+        ],
+        "size": [
+         2.3,
+         2.3,
+         1.1
+        ],
+        "color": "#e8362c"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.05,
+         0.6
+        ],
+        "size": [
+         0.7,
+         0.3,
+         1.2
+        ],
+        "color": "#7a4a2a"
+       }
+      ]
+     },
+     "cam": "low",
+     "move": "still"
+    }
+   ]
+  },
+  {
+   "say": "Some say it's haunted. Some say the stairs never *end*.",
+   "shots": [
+    {
+     "set": "street",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ff4d43",
+       "pants": "#33405f",
+       "skin": "light",
+       "hair": "bun",
+       "hair_color": "#eceaf0",
+       "glasses": true
+      },
+      "poses": [
+       "shrug"
+      ],
+      "face": true
+     },
+     "mood": "worry",
+     "props": [
+      {
+       "kid": {
+        "shirt": "#8a5cf0",
+        "pants": "#2b2f45",
+        "skin": "dark",
+        "hair": "curly",
+        "hair_color": "#1c1210",
+        "pose": "think"
+       },
+       "at": [
+        1.9,
+        1.2
+       ],
+       "size": 2.6,
+       "mood": "worry"
+      }
+     ]
+    },
+    {
+     "at": "stairs",
+     "set": "tower",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#8a5cf0",
+       "pants": "#2b2f45",
+       "skin": "dark",
+       "hair": "curly",
+       "hair_color": "#1c1210"
+      },
+      "poses": [
+       "scared"
+      ],
+      "face": true
+     },
+     "mood": "shock",
+     "cam": "wide"
+    }
+   ]
+  },
+  {
+   "say": "But the strangest part is, we don't even have a *sea*.",
+   "pause": 0.4,
+   "shots": [
+    {
+     "set": "nature",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "shrug"
+      ],
+      "face": true
+     },
+     "mood": [
+      "worry",
+      "calm"
+     ],
+     "cam": "close"
+    }
+   ]
+  },
+  {
+   "say": "I'm Wes. Last winter, my mom *climbed* it.",
+   "shots": [
+    {
+     "set": "street",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "wave",
+       "wave2"
+      ],
+      "face": true,
+      "loop": 4
+     },
+     "mood": "calm"
+    },
+    {
+     "at": "last",
+     "set": "nature",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ec3f93",
+       "pants": "#3d405b",
+       "skin": "tan",
+       "hair": "long",
+       "hair_color": "#3b2314"
+      },
+      "poses": [
+       "walk",
+       "walk2"
+      ],
+      "face": true,
+      "loop": 4
+     },
+     "mood": "calm",
+     "time": "night",
+     "fx": [
+      "snow"
+     ],
+     "props": [
+      {
+       "parts": [
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          3
+         ],
+         "size": [
+          2.2,
+          2.2,
+          6
+         ],
+         "color": "#ffffff"
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          1.6
+         ],
+         "size": [
+          2.26,
+          2.26,
+          1.1
+         ],
+         "color": "#e8362c"
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          4.0
+         ],
+         "size": [
+          2.26,
+          2.26,
+          1.1
+         ],
+         "color": "#e8362c"
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          6.1
+         ],
+         "size": [
+          2.9,
+          2.9,
+          0.25
+         ],
+         "color": "#2b3350"
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          6.8
+         ],
+         "size": [
+          1.6,
+          1.6,
+          1.3
+         ],
+         "color": "#ffe27a",
+         "glow": 3
+        },
+        {
+         "shape": "cone",
+         "at": [
+          0,
+          0,
+          7.9
+         ],
+         "size": [
+          2.3,
+          2.3,
+          1.1
+         ],
+         "color": "#e8362c"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          -1.05,
+          0.6
+         ],
+         "size": [
+          0.7,
+          0.3,
+          1.2
+         ],
+         "color": "#7a4a2a"
+        }
+       ],
+       "at": [
+        -2.4,
+        5
+       ],
+       "size": 4.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "She moved away, Wes. Forget about that light.",
+   "who": "dad",
+   "shots": [
+    {
+     "set": "living",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ff8a1f",
+       "pants": "#3d405b",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "beard": true
+      },
+      "poses": [
+       "hips"
+      ],
+      "face": true
+     },
+     "mood": "sad",
+     "props": [
+      {
+       "kid": {
+        "shirt": "#12b0e6",
+        "pants": "#22365c",
+        "skin": "tan",
+        "hair": "short",
+        "hair_color": "#3b2314",
+        "hoodie": true,
+        "pose": "sad"
+       },
+       "at": [
+        2.0,
+        0.7
+       ],
+       "size": 2.2,
+       "mood": "sad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "But every night, it blinks on my wall. Three short, one *long*.",
+   "shots": [
+    {
+     "set": "bedroom",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "stand"
+      ],
+      "face": true
+     },
+     "mood": [
+      "sleepy",
+      "worry"
+     ],
+     "time": "night"
+    },
+    {
+     "at": "three",
+     "set": "bedroom",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "point"
+      ],
+      "face": true
+     },
+     "mood": "shock",
+     "time": "night",
+     "cam": "close",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "That's how Mom always said *goodnight*.",
+   "pause": 0.3,
+   "shots": [
+    {
+     "set": "bedroom",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ec3f93",
+       "pants": "#3d405b",
+       "skin": "tan",
+       "hair": "long",
+       "hair_color": "#3b2314"
+      },
+      "poses": [
+       "wave",
+       "wave2"
+      ],
+      "face": true,
+      "loop": 4
+     },
+     "mood": "happy",
+     "time": "night",
+     "fx": [
+      "hearts"
+     ],
+     "props": [
+      {
+       "kid": {
+        "shirt": "#12b0e6",
+        "pants": "#22365c",
+        "skin": "tan",
+        "hair": "short",
+        "hair_color": "#3b2314",
+        "hoodie": true,
+        "pose": "stand"
+       },
+       "at": [
+        1.9,
+        0.5
+       ],
+       "size": 2.2,
+       "mood": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "So last night, I took a flashlight, and I *climbed*.",
+   "shots": [
+    {
+     "set": "forest",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "walk",
+       "walk2"
+      ],
+      "face": true,
+      "loop": 5
+     },
+     "mood": "angry",
+     "time": "night",
+     "props": [
+      {
+       "parts": [
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          3
+         ],
+         "size": [
+          2.2,
+          2.2,
+          6
+         ],
+         "color": "#ffffff"
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          1.6
+         ],
+         "size": [
+          2.26,
+          2.26,
+          1.1
+         ],
+         "color": "#e8362c"
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          4.0
+         ],
+         "size": [
+          2.26,
+          2.26,
+          1.1
+         ],
+         "color": "#e8362c"
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          6.1
+         ],
+         "size": [
+          2.9,
+          2.9,
+          0.25
+         ],
+         "color": "#2b3350"
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          6.8
+         ],
+         "size": [
+          1.6,
+          1.6,
+          1.3
+         ],
+         "color": "#ffe27a",
+         "glow": 3
+        },
+        {
+         "shape": "cone",
+         "at": [
+          0,
+          0,
+          7.9
+         ],
+         "size": [
+          2.3,
+          2.3,
+          1.1
+         ],
+         "color": "#e8362c"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          -1.05,
+          0.6
+         ],
+         "size": [
+          0.7,
+          0.3,
+          1.2
+         ],
+         "color": "#7a4a2a"
+        }
+       ],
+       "at": [
+        2.6,
+        12
+       ],
+       "size": 7
+      }
+     ]
+    },
+    {
+     "at": "climbed",
+     "set": "tower",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "walk",
+       "walk2"
+      ],
+      "face": true,
+      "loop": 5
+     },
+     "mood": "worry",
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "say": "Past the rooftops, past the birds, past the *clouds*.",
+   "pause": 0.5,
+   "shots": [
+    {
+     "set": "tower",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "walk",
+       "walk2"
+      ],
+      "face": true,
+      "loop": 5
+     },
+     "mood": "worry",
+     "cam": "low",
+     "time": "night"
+    },
+    {
+     "at": "clouds",
+     "set": "clouds",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "scared"
+      ],
+      "face": true
+     },
+     "mood": "shock",
+     "time": "night",
+     "move": "grow"
+    }
+   ]
+  },
+  {
+   "say": "At the very top, somebody was turning the lamp by *hand*.",
+   "music": "stop",
+   "shots": [
+    {
+     "set": "clouds",
+     "on": "floor",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.5
+        ],
+        "size": [
+         1.6,
+         1.6,
+         1.0
+        ],
+        "color": "#2b3350"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.8
+        ],
+        "size": [
+         1.4,
+         1.4,
+         1.7
+        ],
+        "color": "#ffe27a",
+        "glow": 4
+       },
+       {
+        "shape": "cone",
+        "at": [
+         0,
+         0,
+         3.0
+        ],
+        "size": [
+         1.9,
+         1.9,
+         0.8
+        ],
+        "color": "#e8362c"
+       }
+      ]
+     },
+     "time": "night",
+     "move": "still",
+     "fx": [
+      "sparkles"
+     ]
+    },
+    {
+     "at": "turning",
+     "set": "clouds",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "stand"
+      ],
+      "face": true
+     },
+     "mood": "shock",
+     "time": "night",
+     "cam": "close"
+    }
+   ]
+  },
+  {
+   "say": "It was *Mom*.",
+   "pause": 0.4,
+   "shots": [
+    {
+     "set": "clouds",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ec3f93",
+       "pants": "#3d405b",
+       "skin": "tan",
+       "hair": "long",
+       "hair_color": "#3b2314"
+      },
+      "poses": [
+       "carry"
+      ],
+      "face": true
+     },
+     "mood": [
+      "worry",
+      "happy"
+     ],
+     "time": "night",
+     "props": [
+      {
+       "parts": [
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          0.5
+         ],
+         "size": [
+          1.6,
+          1.6,
+          1.0
+         ],
+         "color": "#2b3350"
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          1.8
+         ],
+         "size": [
+          1.4,
+          1.4,
+          1.7
+         ],
+         "color": "#ffe27a",
+         "glow": 4
+        },
+        {
+         "shape": "cone",
+         "at": [
+          0,
+          0,
+          3.0
+         ],
+         "size": [
+          1.9,
+          1.9,
+          0.8
+         ],
+         "color": "#e8362c"
+        }
+       ],
+       "at": [
+        1.9,
+        0.8
+       ],
+       "size": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "I couldn't leave it, Wes. Look down.",
+   "who": "mom",
+   "pause": 0.4,
+   "shots": [
+    {
+     "set": "clouds",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ec3f93",
+       "pants": "#3d405b",
+       "skin": "tan",
+       "hair": "long",
+       "hair_color": "#3b2314"
+      },
+      "poses": [
+       "point"
+      ],
+      "face": true
+     },
+     "mood": "sad",
+     "time": "night",
+     "cam": "close"
+    }
+   ]
+  },
+  {
+   "say": "There was no ground. Our whole town was *floating*, lost in the sky.",
+   "music": "stop",
+   "shots": [
+    {
+     "set": "clouds",
+     "on": "top",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "scared"
+      ],
+      "face": true
+     },
+     "mood": "shock",
+     "time": "night"
+    },
+    {
+     "at": "whole",
+     "set": "clouds",
+     "on": "top",
+     "cam": "wide",
+     "move": "still",
+     "time": "night",
+     "hero": {
+      "model": "building_B"
+     },
+     "props": [
+      {
+       "model": "building_D",
+       "at": [
+        1.5,
+        0.6
+       ],
+       "size": 1.6
+      },
+      {
+       "model": "building_A",
+       "at": [
+        -1.5,
+        0.6
+       ],
+       "size": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "The light is so somebody can *find* us. If it stops, nobody ever will.",
+   "shots": [
+    {
+     "set": "clouds",
+     "on": "floor",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         3
+        ],
+        "size": [
+         2.2,
+         2.2,
+         6
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.6
+        ],
+        "size": [
+         2.26,
+         2.26,
+         1.1
+        ],
+        "color": "#e8362c"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         4.0
+        ],
+        "size": [
+         2.26,
+         2.26,
+         1.1
+        ],
+        "color": "#e8362c"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         6.1
+        ],
+        "size": [
+         2.9,
+         2.9,
+         0.25
+        ],
+        "color": "#2b3350"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         6.8
+        ],
+        "size": [
+         1.6,
+         1.6,
+         1.3
+        ],
+        "color": "#ffe27a",
+        "glow": 3
+       },
+       {
+        "shape": "cone",
+        "at": [
+         0,
+         0,
+         7.9
+        ],
+        "size": [
+         2.3,
+         2.3,
+         1.1
+        ],
+        "color": "#e8362c"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.05,
+         0.6
+        ],
+        "size": [
+         0.7,
+         0.3,
+         1.2
+        ],
+        "color": "#7a4a2a"
+       }
+      ]
+     },
+     "time": "night",
+     "move": "still",
+     "fx": [
+      "sparkles"
+     ]
+    },
+    {
+     "at": "stops",
+     "set": "clouds",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ec3f93",
+       "pants": "#3d405b",
+       "skin": "tan",
+       "hair": "long",
+       "hair_color": "#3b2314"
+      },
+      "poses": [
+       "sad"
+      ],
+      "face": true
+     },
+     "mood": "sad",
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "say": "Nobody comes down, because somebody has to *stay*.",
+   "pause": 0.3,
+   "shots": [
+    {
+     "set": "clouds",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "think"
+      ],
+      "face": true
+     },
+     "mood": [
+      "worry",
+      "calm"
+     ],
+     "time": "night",
+     "cam": "close"
+    }
+   ]
+  },
+  {
+   "say": "So I brought the whole town up, and now we take *turns*.",
+   "music": "up",
+   "shots": [
+    {
+     "set": "clouds",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "cheer"
+      ],
+      "face": true
+     },
+     "mood": "happy",
+     "fx": [
+      "confetti"
+     ],
+     "props": [
+      {
+       "kid": {
+        "shirt": "#ff8a1f",
+        "pants": "#3d405b",
+        "skin": "tan",
+        "hair": "short",
+        "hair_color": "#3b2314",
+        "beard": true,
+        "pose": "cheer"
+       },
+       "at": [
+        -2,
+        1
+       ],
+       "size": 2.6,
+       "mood": "happy"
+      },
+      {
+       "kid": {
+        "shirt": "#8a5cf0",
+        "pants": "#2b2f45",
+        "skin": "dark",
+        "hair": "curly",
+        "hair_color": "#1c1210",
+        "pose": "wave"
+       },
+       "at": [
+        2,
+        1
+       ],
+       "size": 2.6,
+       "mood": "happy"
+      },
+      {
+       "kid": {
+        "shirt": "#ff4d43",
+        "pants": "#33405f",
+        "skin": "light",
+        "hair": "bun",
+        "hair_color": "#eceaf0",
+        "glasses": true,
+        "pose": "cheer"
+       },
+       "at": [
+        -3.6,
+        1.6
+       ],
+       "size": 2.6,
+       "mood": "happy"
+      },
+      {
+       "kid": {
+        "shirt": "#ec3f93",
+        "pants": "#3d405b",
+        "skin": "tan",
+        "hair": "long",
+        "hair_color": "#3b2314",
+        "pose": "wave"
+       },
+       "at": [
+        3.6,
+        1.6
+       ],
+       "size": 2.6,
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "at": "take",
+     "set": "clouds",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ec3f93",
+       "pants": "#3d405b",
+       "skin": "tan",
+       "hair": "long",
+       "hair_color": "#3b2314"
+      },
+      "poses": [
+       "wave",
+       "wave2"
+      ],
+      "loop": 5,
+      "face": true
+     },
+     "mood": "happy",
+     "cam": "close",
+     "fx": [
+      "hearts"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "This morning, Mom made *pancakes*.",
+   "shots": [
+    {
+     "set": "kitchen",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ec3f93",
+       "pants": "#3d405b",
+       "skin": "tan",
+       "hair": "long",
+       "hair_color": "#3b2314"
+      },
+      "poses": [
+       "cheer"
+      ],
+      "face": true
+     },
+     "mood": "happy",
+     "fx": [
+      "steam"
+     ],
+     "props": [
+      {
+       "kid": {
+        "shirt": "#12b0e6",
+        "pants": "#22365c",
+        "skin": "tan",
+        "hair": "short",
+        "hair_color": "#3b2314",
+        "hoodie": true,
+        "pose": "cheer"
+       },
+       "at": [
+        -1.9,
+        0.8
+       ],
+       "size": 2.2,
+       "mood": "happy"
+      },
+      {
+       "kid": {
+        "shirt": "#ff8a1f",
+        "pants": "#3d405b",
+        "skin": "tan",
+        "hair": "short",
+        "hair_color": "#3b2314",
+        "beard": true,
+        "pose": "wave"
+       },
+       "at": [
+        2,
+        1.0
+       ],
+       "size": 2.6,
+       "mood": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "And tonight, far out in the clouds, something blinked *back*.",
+   "music": "stop",
+   "pause": 0.3,
+   "shots": [
+    {
+     "set": "clouds",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "point"
+      ],
+      "face": true
+     },
+     "mood": "shock",
+     "time": "night",
+     "props": [
+      {
+       "parts": [
+        {
+         "shape": "ball",
+         "at": [
+          0,
+          0,
+          0.5
+         ],
+         "size": [
+          1,
+          1,
+          1
+         ],
+         "color": "#fff1b8",
+         "glow": 6
+        }
+       ],
+       "at": [
+        2.6,
+        9
+       ],
+       "size": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Three short. One *long*.",
+   "hold": 0.8,
+   "shots": [
+    {
+     "set": "clouds",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#12b0e6",
+       "pants": "#22365c",
+       "skin": "tan",
+       "hair": "short",
+       "hair_color": "#3b2314",
+       "hoodie": true
+      },
+      "poses": [
+       "stand"
+      ],
+      "face": true
+     },
+     "mood": [
+      "shock",
+      "worry"
+     ],
+     "time": "night",
+     "cam": "close",
+     "fx": [
+      "sparkles"
+     ],
+     "move": "still"
+    }
+   ]
+  }
+ ]
+}

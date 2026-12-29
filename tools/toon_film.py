@@ -40,16 +40,22 @@ units, standing on z=0, front facing -y: {"shape": "rbox|box|ball|cyl|cone|torus
 "color": "#hex", "rot": [0, 0, 0], "glow": 0}. The thing is scaled to fit by itself. "face": true puts eyes and a mouth
 on the front ("y": how high, 0-1; "x": sideways, -0.5-0.5). The camera frames the hero by itself.
 A person: "hero": {"kid": {"shirt": "#ff5a4d", "pants": "#3d5a98", "skin": "light|tan|brown|dark", "hair": "short|curly|long|
-bun|cap|tophat|none", "hair_color": "#4a2c1d"}, "poses": ["walk", "walk2"], "loop": 6, "face": true}: our own blocky toy kid.
+bun|cap|tophat|none", "hair_color": "#4a2c1d", "hoodie": true, "glasses": true, "beard": true}, "poses": ["walk", "walk2"], "loop": 6, "face": true}: our own blocky toy kid.
 Poses: stand cheer point shrug walk walk2 scared hips wave wave2 carry think sit sad (one, or several to move between).
 Kids can be "props" too (a crowd), each with its own "mood".
 Signs: {"shape": "text", "text": "LINE STARTS|BACK THERE", "at": [x, y, z], "size": [width, 0, 0]} is raised lettering.
-"set": "studio" takes "colour": blue yellow pink green purple orange.
+Sets: kitchen living bedroom bathroom street nature space studio classroom hallway forest clouds cave tower.
+"set": "studio" takes "colour": blue yellow pink green purple orange. "time": "night" works in every set (moon, stars, dark
+windows). "doors": ["#e2503f", "#23232f"] (1-3)
+colours the hallway doors. Anything a story needs that isn't there (a lighthouse, a bus, a well) is a prop made of "parts",
+standing behind the hero: {"parts": [...], "at": [2.5, 6], "size": 4}.
 
 Block stories in this look (kids as heroes): add "kind": "blockstory", "format": "huss" or "short", "mood": "hype", and
 "theme", "premise", "topic_tag". Then hook_text is the pinned headline (on screen the whole time), the lines are read by the
 block-story narrator of that format, "Huss. Huss. Huss." beats play the real huss sound with the music silent, "music":
-"stop"/"up" and "hold": 0.7 work on a beat as in tools/block_story.py, no facts are needed, and the sidecar is a block story's.
+"stop"/"up", "hold": 0.7 and "pause": 0.5 work on a beat as in tools/block_story.py, a character speaks with {"line": "...",
+"who": "dad"} and "cast": {"dad": {"voice": "am_michael"}} in the film (voices: BLOCK_STORY_PROMPT.txt), "short" and "part" also
+carry "mystery" (and "series", "part"), no facts are needed, and the sidecar is a block story's.
 """
 import argparse
 import hashlib
@@ -73,12 +79,12 @@ ROOT = Path(__file__).resolve().parent.parent
 WORK = Path(os.environ.get("CLIPKIT_WORK", Path.home() / "rawcut-work"))
 VENV = WORK / "blender"
 W, H, FPS = 1080, 1920, 30
-SETS = ("kitchen", "living", "bedroom", "bathroom", "street", "nature", "space", "studio")
+SETS = ("kitchen", "living", "bedroom", "bathroom", "street", "nature", "space", "studio", "classroom", "hallway", "forest", "clouds", "cave", "tower")
 CAMS = ("hero", "close", "low", "high", "wide")
 MOODS = ("shock", "worry", "sad", "angry", "calm", "sleepy", "happy")
 MOVES = ("bounce", "shake", "hop", "drop", "spin", "grow", "still")
 FX = ("steam", "germs", "confetti", "snow", "sparkles", "rain", "hearts", "bolts", "dust", "zzz", "bubbles")
-SHAPES = ("rbox", "box", "ball", "cyl", "cone", "torus", "text")
+SHAPES = ("rbox", "box", "ball", "cyl", "cone", "torus", "ring", "text")
 BADGES = {"orange": (255, 90, 40), "blue": (38, 110, 255), "green": (24, 160, 88), "red": (228, 44, 52), "purple": (128, 72, 232)}
 CARD = 2.4
 POSES = ("stand", "cheer", "point", "shrug", "walk", "walk2", "scared", "hips", "wave", "wave2", "carry", "think", "sit", "sad")
@@ -93,7 +99,11 @@ def ffmpeg():
 
 
 def load(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    film = json.loads(Path(path).read_text(encoding="utf-8"))
+    for b in film.get("beats", []):     # a character's spoken "line" is captioned like the narrator's "say"
+        if b.get("line") and not b.get("say"):
+            b["say"] = b["line"]
+    return film
 
 
 def models():
@@ -141,6 +151,9 @@ def shot_jobs(film):
             j = {"set": s["set"], "on": s.get("on", "top"), "cam": s.get("cam", "hero"), "colour": s.get("colour"), "fill": s.get("fill", 1),
                  "hero": hero, "moods": list(dict.fromkeys(mood if isinstance(mood, list) else [mood])),
                  "props": s.get("props", []), "items": [{k: v for k, v in i.items() if k != "word"} for i in s.get("items", [])]}
+            for key in ("time", "doors"):
+                if s.get(key):
+                    j[key] = s[key]
             j["id"] = hashlib.sha1((json.dumps(j, sort_keys=True) + "v3").encode()).hexdigest()[:12]
             j["seed"] = int(j["id"][:6], 16)
             jobs.append(j)
@@ -210,8 +223,18 @@ def check(film):
     if len(" ".join(film.get("hook_text", [])).split()) < 3:
         errs.append("hook_text: say the claim (\"STOP letting hot food / cool on the counter\"), not the subject (\"Leftovers\")")
     if tale:
-        if film.get("format") not in ("huss", "short", "part"):
+        fmt = film.get("format")
+        if fmt not in ("huss", "short", "part"):
             errs.append("format: huss, short or part")
+        for key in ("theme", "premise", "mood", "topic_tag", "caption"):
+            if not film.get(key):
+                errs.append(f"{key}: missing (the caption, the log and the learning use it)")
+        if re.search(r"roblox", json.dumps(film), re.I):
+            errs.append("never name Roblox: these are our own blocky characters")
+        if fmt in ("short", "part") and not (film.get("mystery") or {}).get("question"):
+            warns.append("mystery: {\"question\", \"answer_beat\"} is missing (THE MYSTERY HOOK in BLOCK_STORY_PROMPT.txt)")
+        if fmt == "part" and (film.get("part") not in (1, 2) or not film.get("series")):
+            errs.append("a part needs \"part\": 1 or 2 and \"series\"")
     elif not film.get("facts") or any(len(f.get("sources", [])) < 2 for f in film.get("facts", [])):
         errs.append("facts: every fact needs 2+ sources opened this run")
     looks, prev, faces = set(), None, 0
@@ -221,14 +244,16 @@ def check(film):
         words += n
         if not say:
             errs.append(f"beat {i + 1}: no say")
-        if n > 12:
+        if b.get("line") and not film.get("cast", {}).get(b.get("who"), {}).get("voice"):
+            errs.append(f"beat {i + 1}: a \"line\" needs \"who\", and that name in \"cast\" with a \"voice\"")
+        if n > (18 if film.get("format") in ("short", "part") else 12):
             warns.append(f"beat {i + 1}: {n} words; 12 or fewer keeps the pace")
         if re.search(r"\b(course|instructions|link in bio|skill files)\b", say, re.I):
             errs.append(f"beat {i + 1}: the film never mentions the product; the end card does")
         shots = b.get("shots", [])
         if not 1 <= len(shots) <= 2:
             errs.append(f"beat {i + 1}: 1 or 2 shots")
-        if n >= 9 and len(shots) == 1:
+        if n >= (12 if film.get("format") in ("short", "part") else 9) and len(shots) == 1:
             warns.append(f"beat {i + 1}: {n} words on one shot (over 2.5 s); split it in 2 shots")
         shown = say + " " + " ".join((s.get("badge") or {}).get("text", "") for s in shots)
         if (re.search(r"\d", shown) or any(s.get("badge") for s in shots)) and not b.get("fact") and not tale:
@@ -238,6 +263,10 @@ def check(film):
             for key, ok, d in (("set", SETS, None), ("cam", CAMS, "hero"), ("move", MOVES, "bounce"), ("on", ("top", "floor"), "top")):
                 if s.get(key, d) not in ok:
                     errs.append(f"{w}: {key} one of {', '.join(ok)}")
+            if s.get("time", "day") not in ("day", "night"):
+                errs.append(f"{w}: time is day or night")
+            if i == 0 and tale and s.get("time") == "night":
+                warns.append(f"{w}: the first shot is the thumbnail; daylight works better")
             mood = s.get("mood", "happy")
             for m in mood if isinstance(mood, list) else [mood]:
                 if m not in MOODS:
@@ -268,12 +297,16 @@ def check(film):
     total = sum(len(b.get("shots", [])) for b in film.get("beats", []))
     if film.get("beats") and not faces >= total / 2:
         warns.append("give the hero a face in at least half of the shots: it's what people look at")
-    if not 8 <= total <= (30 if tale else 14):
-        warns.append(f"{total} shots; 9-12 is right for 15-25 seconds")
+    if not 8 <= total <= (34 if tale else 14):
+        warns.append(f"{total} shots; 9-14 is right for 15-25 seconds, up to 30 for a minute")
     if not tale and not 38 <= words <= 75:
         warns.append(f"{words} words; aim for 40-65 (15-24 s)")
-    if film.get("beats") and len(film["beats"][0].get("say", "").split()) > 11:
-        warns.append("line 1 is the hook: 11 words or fewer")
+    lo_hi = {"huss": (30, 75), "short": (90, 190), "part": (90, 180)}.get(film.get("format")) if tale else None
+    if lo_hi and not lo_hi[0] <= words <= lo_hi[1]:
+        warns.append(f"{words} words; a {film['format']} runs {lo_hi[0]}-{lo_hi[1]}")
+    top = 18 if film.get("format") in ("short", "part") else 12 if tale else 11
+    if film.get("beats") and len(film["beats"][0].get("say", "").split()) > top:
+        warns.append(f"line 1 is the hook: {top} words or fewer")
     return errs, warns, words
 
 
@@ -286,7 +319,8 @@ def voice(film):
     import story_maker as sm
     if film.get("kind") == "blockstory":
         bs._FORMAT["name"] = film["format"]
-        story = {"title": film["title"], "format": film["format"], "cast": {}, "beats": [{k: b[k] for k in ("say", "music", "hold", "pause") if k in b} for b in film["beats"]]}
+        story = {"title": film["title"], "format": film["format"], "cast": film.get("cast", {}), "beats": [
+            {**{k: b[k] for k in ("music", "hold", "pause", "who") if k in b}, ("line" if b.get("line") else "say"): b["say"]} for b in film["beats"]]}
         voiced = bs.voice_beats(story, *bs.get_voice_engine())
         line, total = bs.build_timeline(story, voiced)
         buf = np.zeros(int((total + .3) * bs.SR), np.float32)

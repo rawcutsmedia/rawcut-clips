@@ -256,3 +256,26 @@ SELF-CHECK (rewrite until every answer is yes)
 - Headline set and under ~45 characters? No real people/brands/"Roblox"? Kid-safe? Narrator a boy?
 - python tools/block_story.py check <file> shows no errors and no warnings?
 - python tools/block_story.py physics <file> says "ok": true (nobody in lava, on nothing, or overlapping)?
+
+THE TOON3D LOOK (since Dec 29, 2026, the user's call: every new story is made with tools/toon_film.py)
+All the writing rules above stay: THE FIRST SECOND, THE MYSTERY HOOK, THE VOICE, THE FORMATS, STYLE. Only the JSON and the
+pictures change. "THE JSON", "CAST STYLE KEYS", "SETS" and the two block_story.py checks above are for the old renderer
+(the fallback). The new format is in the docstring of tools/toon_film.py; copy stories3d/toon3d-example.json (huss) or
+stories3d/2026-12-29/03.json (short).
+- "hook_text" is the pinned headline: 2 lines, 26 characters each at most, the punch in line 2 (it's drawn in yellow):
+  ["Everybody cuts in line.", "EXCEPT ME"], ["Nobody comes down", "FROM THE LIGHTHOUSE"].
+- One shot per short line, two for a line of 12+ words (9+ in a huss). The second shot starts on the word in its "at".
+- BIG FACES: "cam": "close" for "Except me", for every reveal and for the last line. The face is what people watch.
+- Every character keeps one bright shirt colour and one hair style for the whole story, and the shirt must stand out from
+  the place: no green in nature or forest, no orange in living, no purple in cave, no blue in clouds at night.
+- One hero in the middle; the others are "props" at x -2 and 2 (then -3.6 and 3.6), y 0.5-1.5, "size" 2.6 (children 2.1),
+  each with its own "mood" and pose. A crowd that feels something else than the hero is funnier.
+- Change the place, the camera or the hero on every cut. Move: walk + walk2, wave + wave2, carry + cheer with "loop" 4-6.
+- Build what the story is about from "parts" (lighthouse, well, bus stop, sign, lamp) and show it alone, big, once. Put it
+  behind the hero in the shots before ("at": [2.6, 4.5], "size": 4.6).
+- "time": "night" for the scary or tender middle; the first shot in daylight (it's the thumbnail). Don't put "snow" or
+  "rain" on a night shot: it gets too dark.
+- Nothing readable is behind the headline (top 27% of the picture). Signs stand lower, beside or instead of the hero.
+- Places it has: kitchen living bedroom bathroom street nature forest classroom hallway clouds cave tower space studio.
+  Pick premises that fit them, or that need one extra object.
+- python tools/toon_film.py check <file> shows no errors and no warnings; then look at the stills before rendering.

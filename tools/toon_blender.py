@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 KIT = {p.stem: p for p in (ROOT / "assets" / "kaykit").glob("*/*.gltf")}
 S = None
 MATS = {}
+NIGHT = False
 WHITE, INK, CHEEK = (.95, .95, .95), (.012, .012, .02), (1, .36, .4)
 
 
@@ -58,7 +59,16 @@ def reset(q):
     S.view_settings.exposure = -.5
 
 
+def dusk(col):
+    """A bright backdrop colour (sky, clouds, far hills) as it looks at night."""
+    c = lin(col)
+    c = [a * .1 + b for a, b in zip(c, (.006, .012, .06))]
+    return "#" + "".join(f"{int(255 * min(1, (12.92 * x if x <= .0031308 else 1.055 * x ** (1 / 2.4) - .055))):02x}" for x in c)
+
+
 def sky(col, k):
+    if NIGHT:
+        col, k = "#4a5cb8", k * .75
     b = S.world.node_tree.nodes["Background"]
     b.inputs[0].default_value, b.inputs[1].default_value = (*lin(col), 1), k
 
@@ -98,6 +108,8 @@ def words3d(txt, at, width, col, rot=(0, 0, 0)):
 
 def prim(kind, at, size, col, rot=(0, 0, 0), rough=.35, glow=0., bevel=None):
     """A simple shape: box, rbox (soft edges), ball, cyl, cone, torus. `at` is its centre."""
+    if NIGHT and .5 < glow < 1.4 and at[1] > 2:     # the glowing backdrops of the sets
+        col = dusk(col)
     o = bpy.ops.mesh
     if kind == "ball":
         o.primitive_uv_sphere_add(segments=48, ring_count=24, radius=.5, location=at)
@@ -109,6 +121,8 @@ def prim(kind, at, size, col, rot=(0, 0, 0), rough=.35, glow=0., bevel=None):
         o.primitive_cone_add(vertices=64, radius1=.5, radius2=.04, depth=1, location=at)
     elif kind == "torus":
         o.primitive_torus_add(major_segments=64, minor_segments=20, major_radius=.38, minor_radius=.12, location=at)
+    elif kind == "ring":        # a thin torus
+        o.primitive_torus_add(major_segments=48, minor_segments=12, major_radius=.46, minor_radius=.05, location=at)
     else:
         raise SystemExit(f"unknown shape {kind}")
     ob = bpy.context.object
@@ -179,6 +193,8 @@ def area(at, to, power, size, col):
 
 
 def sun(power, tilt=58, turn=-20, col=(1, .87, .66), soft=.05):
+    if NIGHT:
+        power, col = power * .3, (.5, .66, 1)
     d = bpy.data.lights.new("s", "SUN")
     d.energy, d.angle, d.color = power, soft, col
     o = bpy.data.objects.new("s", d)
@@ -186,12 +202,15 @@ def sun(power, tilt=58, turn=-20, col=(1, .87, .66), soft=.05):
     o.rotation_euler = (math.radians(tilt), 0, math.radians(turn))
 
 
-def key_lights(p, k=1.):
+def key_lights(p, k=1., tall=False):
     """Warm key from the left, cool fill from the right, a small warm light above: the look of every set."""
     x, y, z = p
     area((x - 3.7, y - 3.65, z + 3.8), (x, y, z + .3), 330 * k, 2, (1, .88, .74))
     area((x + 4, y - 4.1, z + 1.9), (x, y, z + .3), 150 * k, 3, (.75, .85, 1))
-    area((x + .7, y + .75, z + 2.8), (x, y, z + .4), 70 * k, 1, (1, .82, .6))
+    if tall:        # a person: the light above would sit between the arms, so it goes over the head
+        area((x + .9, y + 1.6, z + 5.6), (x, y, z + 2.), 150 * k, 1.4, (1, .82, .6))
+    else:
+        area((x + .7, y + .75, z + 2.8), (x, y, z + .4), 70 * k, 1, (1, .82, .6))
 
 
 # ----------------------------------------------------------------------------- sets
@@ -399,7 +418,148 @@ def set_studio(on, r, colour="blue"):
     return (0, -2.4, 0.)
 
 
-SETS = {"kitchen": set_kitchen, "living": set_living, "bedroom": set_bedroom, "bathroom": set_bathroom,
+def set_classroom(on, r):
+    prim("box", (0, -4, -.05), (40, 34, .1), "#e0b070", rough=.45)
+    wall("#fff0c9", trim="#ffffff")
+    prim("rbox", (0, 2.3, 4.0), (8.4, .2, 4.0), "#c98f5a", bevel=.06)
+    prim("rbox", (0, 2.2, 4.0), (8.0, .16, 3.6), "#2c8560", rough=.7, bevel=.03)
+    prim("rbox", (0, 2.1, 2.1), (3.2, .3, .12), "#c98f5a", bevel=.03)
+    prim("cyl", (4.9, 2.3, 6.2), (1.3, 1.3, .2), "#ff5d5d", (90, 0, 0))
+    prim("cyl", (4.9, 2.2, 6.2), (1.05, 1.05, .14), "#ffffff", (90, 0, 0))
+    for x, y in ((-3.3, .6), (3.3, .6), (-4.3, -1.6), (4.3, -1.6)):
+        prim("rbox", (x, y, 1.15), (1.9, 1.2, .16), "#ffb84d", rough=.3)
+        for a, b in ((-.75, -.4), (.75, -.4), (-.75, .4), (.75, .4)):
+            prim("cyl", (x + a, y + b, .55), (.12, .12, 1.1), "#7c8aa5")
+        prim("rbox", (x + .3, y, 1.3), (.7, .5, .14), r.choice(("#4aa3ff", "#ff6b6b", "#38c793")), (0, 0, 12), bevel=.03)
+    sun(2.8)
+    sky("#fff3d6", .6)
+    if on == "top":
+        prim("rbox", (0, -2.5, .55), (3.4, 1.8, 1.1), "#c98f5a")
+        return (0, -2.5, 1.1)
+    return (0, -2.8, 0.)
+
+
+def set_hallway(on, r, doors=None):
+    """A back wall with doors in the colours of `doors` (1-3), lockers between them."""
+    doors = doors or ["#e2503f", "#3d7bff", "#ffc52e"]
+    for i in range(-8, 9):
+        for j in range(-10, 3):
+            prim("box", (i * 1.3, j * 1.3, -.05), (1.28, 1.28, .1), "#f3ead8" if (i + j) % 2 else "#7fb6c9", rough=.2)
+    wall("#cfe8ee", trim="#ffffff")
+    n = len(doors)
+    xs = [(i - (n - 1) / 2) * 3.5 for i in range(n)]
+    for x, c in zip(xs, doors):
+        prim("rbox", (x, 2.25, 2.2), (2.5, .3, 4.6), "#ffffff", bevel=.06)
+        prim("rbox", (x, 2.12, 2.1), (2.1, .3, 4.2), c, rough=.3, bevel=.05)
+        for z in (1.15, 3.0):
+            prim("rbox", (x, 1.95, z), (1.4, .08, 1.3), c, rough=.25, bevel=.03)
+        prim("ball", (x + .78, 1.85, 2.0), (.24, .24, .24), "#ffe08a", rough=.12)
+    for x in (-7.2, -6.0, 6.0, 7.2):
+        prim("rbox", (x, 2.0, 2.0), (1.1, .9, 4.0), "#ff9f5a" if x < 0 else "#58c4a8", bevel=.06)
+        prim("rbox", (x + .3, 1.5, 2.1), (.12, .1, .5), "#ffffff", bevel=.02)
+    sun(2.6)
+    sky("#eaf6ff", .6)
+    if on == "top":
+        prim("cyl", (0, -2.6, .35), (3.0, 3.0, .7), "#ffffff")
+        return (0, -2.6, .7)
+    return (0, -2.8, 0.)
+
+
+def pine(x, y, s, col):
+    prim("cyl", (x, y, .7 * s), (.36 * s, .36 * s, 1.5 * s), "#8a5533")
+    for z, w in ((1.7, 2.1), (2.7, 1.7), (3.6, 1.2)):
+        prim("cone", (x, y, z * s), (w * s, w * s, 1.5 * s), col, rough=.6)
+
+
+def set_forest(on, r):
+    prim("cyl", (0, 0, -.5), (70, 70, 1), "#4f9f45", rough=.85)
+    prim("rbox", (0, 2, -.01), (3.0, 26, .06), "#c69a63", rough=.8)
+    for x, y, w, h, c in ((-10, 18, 20, 13, "#2f7f4a"), (10, 21, 24, 16, "#2a7352")):
+        prim("ball", (x, y, -.6), (w, 6, h), c, rough=.95)
+    for i, (x, y) in enumerate(((-3.6, 1.5), (3.8, 2.2), (-4.6, 5), (4.9, 6), (-3.0, 9), (3.1, 10), (-7, 3.5), (7.2, 4), (-6.5, 9), (6.8, 10), (0.4, 15), (-2.4, 14), (2.8, 15))):
+        pine(x, y, r.uniform(1.25, 1.8), r.choice(("#2f9f55", "#3fae5a", "#268a56")))
+    for x, y, w in ((-2.3, -1.2, .5), (2.5, -.8, .6), (-3.2, -2.6, .7)):
+        prim("cyl", (x, y, w * .4), (w * .4, w * .4, w * .9), "#fff3df")
+        prim("ball", (x, y, w * .95), (w * 1.2, w * 1.2, w * .7), "#ff5a52")
+    prim("box", (0, 45, 14), (170, .1, 90), "#8fd0ff", rough=1, glow=1.0)
+    sun(3.8, 46, -32)
+    sky("#cbe8d8", .65)
+    if on == "top":
+        prim("cyl", (0, -2.4, .4), (3.0, 3.0, .9), "#a4683a", rough=.7)
+        prim("cyl", (0, -2.4, .87), (2.7, 2.7, .06), "#e8bd84", rough=.6)
+        return (0, -2.4, .9)
+    return (0, -2.6, .03)
+
+
+def set_clouds(on, r):
+    """High above everything: the hero stands on a cloud ("floor") or a small floating island ("top")."""
+    prim("box", (0, 45, 6), (170, .1, 130), "#5fb6ff", rough=1, glow=1.0)
+    for x, y, z, w in ((-5, 9, -.6, 5), (5.5, 11, .4, 6), (0, 17, 1.8, 7), (-9, 20, 5, 6), (9, 24, 7, 7), (-3.4, 3, -1.6, 4.4), (4, 3.5, -1.8, 4.6), (-3, 30, 12, 6)):
+        for dx, dz, k in ((-.38, -.05, .62), (0, .1, 1), (.36, -.03, .7), (.12, -.18, .8)):
+            prim("ball", (x + dx * w, y, z + dz * w), (w * .6 * k, w * .5 * k, w * .42 * k), "#ffffff", rough=.95)
+    sun(3.6, 50, -30)
+    sky("#cfe6ff", .85)
+    if on == "top":
+        prim("ball", (0, -2.4, -.85), (4.8, 4.0, 2.4), "#a4683a", rough=.8)
+        prim("cyl", (0, -2.4, .3), (4.7, 3.9, .5), "#6cc84e", rough=.7)
+        return (0, -2.4, .55)
+    for dx, dy, k in ((0, 0, 1), (-1.5, .3, .72), (1.55, .2, .78), (-.6, -.7, .6), (.8, -.7, .62), (-2.6, .5, .5), (2.7, .5, .52)):
+        prim("ball", (dx, -2.4 + dy, -.75 * k - .02), (3.0 * k, 2.4 * k, 1.6 * k), "#ffffff", rough=.95)
+    return (0, -2.4, -.04)
+
+
+def set_cave(on, r):
+    prim("box", (0, 0, -.05), (60, 50, .1), "#6b5a8a", rough=.8)
+    prim("box", (0, 14, 8), (60, .2, 40), "#3d3168", rough=.9)
+    for x, y, w, h in ((-6.4, 1, 6, 15), (6.6, 1.5, 6, 16), (-4.4, 6, 5, 11), (4.8, 7, 5, 12), (-9, -3, 6, 16), (9, -3, 6, 16)):
+        prim("ball", (x, y, 2), (w, w, h), "#6a5796", rough=.9)
+    for i in range(9):
+        x = -5.4 + i * 1.35
+        prim("cone", (x, r.uniform(2, 6), 9.6 - r.uniform(0, 1.0)), (1.1, 1.1, r.uniform(2.6, 4.6)), "#5c4a88", (180, 0, 0), rough=.9)
+    for x, y, h, c in ((-2.6, 1.8, 1.7, "#4fe3ff"), (-3.2, 1.3, 1.0, "#4fe3ff"), (2.9, 2.0, 1.9, "#ff7af0"), (3.5, 1.4, 1.1, "#ff7af0"), (.9, 5, 1.5, "#8dff9a")):
+        prim("cone", (x, y, h / 2), (.6, .6, h), c, (0, r.uniform(-12, 12), 0), rough=.15, glow=1.6)
+        area((x, y - .5, h + .4), (x, y - 2, 0), 60, 1, tuple(lin(c)))
+    sky("#8a7ae0", .8)
+    if on == "top":
+        prim("cyl", (0, -2.4, .35), (3.2, 3.2, .7), "#8574b0", rough=.7)
+        return (0, -2.4, .7)
+    return (0, -2.6, 0.)
+
+
+def set_tower(on, r):
+    """Inside a stone tower: steps climbing the back wall past a small window."""
+    prim("cyl", (0, 0, -.1), (30, 30, .2), "#b9a48c", rough=.7)
+    for k in range(9):
+        for i in range(-6, 7):
+            if k in (4, 5) and i == 2:
+                continue
+            prim("rbox", (i * 1.5 + (k % 2) * .75, 2.7, k * .95 + .45), (1.46, .5, .91), r.choice(("#c9b59a", "#bfa98d", "#d3c1a8")), rough=.8, bevel=.05)
+    window(3.2, 2.75, 4.7, 1.2, 1.7)
+    for i in range(11):
+        prim("rbox", (-5.4 + i * 1.0, 1.75, .3 + i * .62), (1.25, 1.5, .34), "#a4683a", rough=.45, bevel=.05)
+    for x in (-3.4, 4.6):
+        z = 3.9 if x < 0 else 2.4
+        prim("cyl", (x, 2.2, z), (.16, .16, .8), "#6b4a2f")
+        prim("ball", (x, 2.2, z + .55), (.42, .42, .6), "#ffb02e", glow=4)
+        area((x, 1.2, z + .6), (x * .4, -2, 1), 130, .6, (1, .66, .3))
+    sun(1.6)
+    sky("#ffe6c4", .42)
+    if on == "top":
+        prim("rbox", (0, -2.5, .45), (3.2, 2.0, .9), "#a4683a")
+        return (0, -2.5, .9)
+    return (0, -2.8, 0.)
+
+
+def night_sky(r, y):
+    """A moon and stars over the outdoor sets, just in front of the backdrop at `y`."""
+    for i in range(70):
+        k = r.choice((.1, .14, .2))
+        prim("ball", (r.uniform(-12, 12), y, r.uniform(5, 30)), (k, k, k), "#fff6d8", glow=4)
+    prim("ball", (6.4, y, 12.4), (2.7, .3, 2.7), "#fff1c4", rough=1, glow=1.7)
+
+
+SETS = {"classroom": set_classroom, "hallway": set_hallway, "forest": set_forest, "clouds": set_clouds, "cave": set_cave,
+        "tower": set_tower, "kitchen": set_kitchen, "living": set_living, "bedroom": set_bedroom, "bathroom": set_bathroom,
         "street": set_street, "nature": set_nature, "space": set_space, "studio": set_studio}
 
 
@@ -451,6 +611,12 @@ def kid(k):
         o = prim("rbox", (0, -.35, .78), (.42, .06, .42), k["badge"], bevel=.05)
         o.parent = top
         out.append(o)
+    if k.get("hoodie"):
+        for kind, at, size, col in (("rbox", (0, -.35, .33), (.82, .08, .42), shirt), ("cyl", (-.14, -.37, 1.0), (.05, .05, .36), "#ffffff"), ("cyl", (.14, -.37, 1.0), (.05, .05, .36), "#ffffff"),
+                                    ("rbox", (0, .12, 1.24), (1.0, .8, .22), shirt)):
+            o = prim(kind, at, size, col, rough=.4)
+            o.parent = top
+            out.append(o)
     for sx, f, sd in ((-1, lf, ls), (1, rf, rs)):
         a = limb((sx * .82, 0, 1.14), f, -sx * sd, [("rbox", (0, 0, -.27), (.42, .5, .72), shirt), ("rbox", (0, 0, -.76), (.38, .44, .44), skin)])
         a.parent = top
@@ -464,6 +630,16 @@ def kid(k):
             "bun": [("rbox", (0, .06, 1.22), (1.54, 1.3, .38), 0), ("rbox", (0, .46, .9), (1.54, .5, .8), 0), ("ball", (0, .2, 1.62), (.66, .66, .62), 0)],
             "tophat": [("cyl", (0, .02, 1.3), (1.95, 1.95, .12), 0), ("cyl", (0, .02, 1.78), (1.3, 1.3, .95), 0)],
             "cap": [("rbox", (0, .04, 1.26), (1.54, 1.3, .44), 0), ("rbox", (0, -.82, 1.12), (1.2, .62, .12), 0)], "none": []}[k.get("hair", "short")]
+    if k.get("beard"):
+        hair = hair + [("rbox", (0, -.42, .1), (1.5, .52, .3), 0)]
+    if k.get("glasses"):        # sit around the eyes that face() draws
+        for x in (-.18, .18):
+            o = prim("ring", (x * 1.06, -.7, .6), (.4, .46, .5), "#2b2f45", (90, 0, 0), rough=.2)
+            o.parent = h
+            out.append(o)
+        o = prim("rbox", (0, -.7, .6), (.07, .04, .04), "#2b2f45")
+        o.parent = h
+        out.append(o)
     for kind, at, size, turn in hair:
         o = prim(kind, at, size, hc, (0, turn, 0), rough=.45, bevel=.2 * min(size) if kind == "rbox" else None)
         o.parent = h
@@ -649,12 +825,19 @@ def shot(s, out, q):
     done = out / f"{s['id']}.json"
     if done.exists():
         return
+    global NIGHT
     t0 = time.time()
     reset(q)
     r = random.Random(s.get("seed", 1))
     kw = {"colour": s["colour"]} if s["set"] == "studio" and s.get("colour") else {}
+    if s.get("doors") and s["set"] == "hallway":
+        kw["doors"] = s["doors"]
+    NIGHT = s.get("time") == "night"
     at = SETS[s["set"]](s.get("on", "top"), r, **kw)
-    key_lights(at, .55 if s["set"] in ("street", "nature") else .8 if s["set"] == "space" else 1.)
+    if NIGHT and s["set"] in ("street", "nature", "forest", "clouds"):
+        night_sky(r, 39.4 if s["set"] == "street" else 44.4)
+    NIGHT = False
+    key_lights(at, .55 if s["set"] in ("street", "nature", "forest", "clouds") else .8 if s["set"] == "space" else 1., bool(s["hero"].get("kid")))
     size = 2.45 if s.get("on", "top") == "top" else 3.0
     poses = s["hero"].get("poses") if s["hero"].get("kid") else None
     bodies = [build({**s["hero"], "kid": {**s["hero"]["kid"], "pose": p}}, at, size) for p in poses] if poses else [build(s["hero"], at, size)]

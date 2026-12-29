@@ -57,7 +57,12 @@ python tools/toon_film.py make   facts/<date>/<NN>.json --out <dir>
 python tools/video_qa.py <video> --out <dir>                     # look at grid.jpg and hook.jpg
 python tools/toon_film.py endcard <video> --out <dir>            # the Instagram copy
 ```
-It also makes `huss` and `short` block stories with our own blocky kids ("Block stories in this look" in its docstring).
+
+## Making a blocky story (toon3d, the default since Dec 29, 2026)
+Same tool, same commands, no end card. Read BLOCK_STORY_PROMPT.txt in full (its last section, "THE TOON3D LOOK", has the
+picture rules) and `## Block stories` in insights.md. Copy `stories3d/toon3d-example.json` (huss, 15-25 s) or
+`stories3d/2026-12-29/03.json` (short). Write it as `stories3d/<date>/<NN>.json`. CLAUDE.md B0 has the nightly steps.
+Use `tools/block_story.py` only as the fallback, or if the user asks for the old look.
 
 ## Making a fact video with the older looks
 1. **Read first:** `campaigns.json` → `facts`, `## Fact videos` in insights.md, `tools/FACT_VIDEO_PROMPT.txt`,
