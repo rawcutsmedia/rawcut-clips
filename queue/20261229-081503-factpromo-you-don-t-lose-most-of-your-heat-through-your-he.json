@@ -1,0 +1,24 @@
+{
+ "title": "You don't lose most of your heat through your head",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "You don't lose most of your heat through your head.",
+ "topic": "human body",
+ "fact_video": "20261229-081503-you-don-t-lose-most-of-your-heat-through-your-he.mp4",
+ "fact_look": "film3d",
+ "spec": "facts/2026-12-29/01.json",
+ "promo_line": "AI made and posted this video. My step-by-step instructions show you how, skill files included. Link in bio.",
+ "duration": 33.03,
+ "sources": [
+  "https://www.cbsnews.com/minnesota/news/gq-body-heat-head",
+  "https://www.grough.co.uk/magazine/2008/12/19/hats-heads-and-heat-medics-debunk-decades-old-myth",
+  "https://www.irishtimes.com/news/health/that-s-the-why-1.13803"
+ ],
+ "transcript": "You don't lose most of your heat through your head. With nothing covered, it's only about 10 percent. Because your head is only about 10 percent of your body's surface. The myth may come from old military tests. Volunteers wore warm suits in the cold, with their heads left bare. So naturally, the heat escaped from the top. Any part you leave uncovered loses heat. So keep the hat. Just don't forget the pants. AI made and posted this video. My step-by-step instructions show you how, skill files included. Link in bio.",
+ "voice": "kokoro:af_heart",
+ "promo_voice": "gemini:Algieba",
+ "ai_generated": true
+}
