@@ -835,13 +835,15 @@ def stereo(film, ed, voice_audio, end, path):
             hit("tone-ding-mid", t0 + .1, .3)
         for i, it in enumerate(s.get("items", [])):
             hit("pop-medium-in", ed.said(it.get("word"), bi, a + .15 + .28 * i) + .12, .6, (-.6, .6, 0)[i % 3])
+    for h in getattr(ed, "hits", []):       # footsteps, doors and shoves of moving scenes (tools/toon_motion.py)
+        hit(*h)
     x = np.stack(mixd, 1)
     x = np.tanh(x * 1.05) / math.tanh(1.05)
     q = int(.12 * SR)
     x[-q:] *= np.linspace(1, 0, q)[:, None]
     raw = Path(path).with_suffix(".raw.wav")
     wavfile.write(raw, SR * 2, resample_poly(x, 2, 1, axis=0).astype(np.float32))
-    subprocess.run([ffmpeg(), "-y", "-v", "error", "-i", str(raw), "-af", f"loudnorm=I={-12 if film.get('kind') == 'blockstory' else -14}:TP=-1.5:LRA=11", "-ar", "48000", str(path)], check=True)
+    subprocess.run([ffmpeg(), "-y", "-v", "error", "-i", str(raw), "-af", f"loudnorm=I={-12 if film.get('kind') == 'blockstory' else -14}:TP=-1.5:LRA=11,alimiter=limit=.79:attack=2:release=60:level=false", "-ar", "48000", str(path)], check=True)
     raw.unlink()
 
 
@@ -914,6 +916,29 @@ def cmd_render(a):
     print(json.dumps({"pictures": str(folder), "minutes": round((time.time() - t0) / 60, 1)}))
 
 
+def sidecar(film, path, end, words, shots, sets, minutes):
+    """What the posting and learning jobs need to know about the finished video."""
+    try:
+        rel = Path(path).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        rel = Path(path).name
+    side = {"title": film["title"], "campaign": "facts", "kind": "fact", "format": "film", "look": "toon3d", "spec": rel,
+            "topic": film.get("topic", ""), "hook": film["beats"][0]["say"].replace("*", ""), "headline": " ".join(film["hook_text"]),
+            "caption_hint": film.get("caption", ""), "caption_style": film.get("caption_style", "tease"), "accent": "toon3d",
+            "duration": round(end, 2), "words": words, "shots": shots, "voice": "kokoro:" + film.get("voice", "af_heart"),
+            "transcript": " ".join(b["say"].replace("*", "") for b in film["beats"]),
+            "facts": [f["claim"] for f in film.get("facts", [])], "sources": sorted({u for f in film.get("facts", []) for u in f["sources"]}),
+            "ai_generated": True, "render_minutes": minutes}
+    if film.get("kind") == "blockstory":
+        side = {"title": film["title"], "campaign": "block-stories", "kind": "blockstory", "look": "toon3d", "story": rel, "hook": film["beats"][0]["say"].replace("*", ""),
+                "theme": film.get("theme", ""), "mood": film.get("mood", ""), "premise": film.get("premise", ""), "duration": round(end, 2), "words": words,
+                "beats": len(film["beats"]), "sets": sets, "series": film.get("series"), "part": film.get("part"),
+                "part1_posted": film.get("part1_posted"), "caption_hint": film.get("caption", ""), "topic_tag": film.get("topic_tag", "#storytime"), "format": film["format"],
+                "headline": " ".join(film["hook_text"]), "transcript": " ".join(b["say"].replace("*", "") for b in film["beats"]),
+                "ai_generated": True, "render_minutes": minutes}
+    return side
+
+
 def cmd_make(a):
     import block_story as bs
     t0 = time.time()
@@ -929,24 +954,7 @@ def cmd_make(a):
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-{tag}.mp4"
     encode((ed.frame(k / FPS) for k in range(int(end * FPS))), wav, out)
-    try:
-        rel = Path(a.film).resolve().relative_to(ROOT).as_posix()
-    except ValueError:
-        rel = Path(a.film).name
-    side = {"title": film["title"], "campaign": "facts", "kind": "fact", "format": "film", "look": "toon3d", "spec": rel,
-            "topic": film.get("topic", ""), "hook": film["beats"][0]["say"].replace("*", ""), "headline": " ".join(film["hook_text"]),
-            "caption_hint": film.get("caption", ""), "caption_style": film.get("caption_style", "tease"), "accent": "toon3d",
-            "duration": round(end, 2), "words": words, "shots": len(ed.shots), "voice": "kokoro:" + film.get("voice", "af_heart"),
-            "transcript": " ".join(b["say"].replace("*", "") for b in film["beats"]),
-            "facts": [f["claim"] for f in film.get("facts", [])], "sources": sorted({u for f in film.get("facts", []) for u in f["sources"]}),
-            "ai_generated": True, "render_minutes": round((time.time() - t0) / 60, 1)}
-    if film.get("kind") == "blockstory":
-        side = {"title": film["title"], "campaign": "block-stories", "kind": "blockstory", "look": "toon3d", "story": rel, "hook": film["beats"][0]["say"].replace("*", ""),
-                "theme": film.get("theme", ""), "mood": film.get("mood", ""), "premise": film.get("premise", ""), "duration": round(end, 2), "words": words,
-                "beats": len(film["beats"]), "sets": sorted({s["set"] for b in film["beats"] for s in b["shots"]}), "series": film.get("series"), "part": film.get("part"),
-                "part1_posted": film.get("part1_posted"), "caption_hint": film.get("caption", ""), "topic_tag": film.get("topic_tag", "#storytime"), "format": film["format"],
-                "headline": " ".join(film["hook_text"]), "transcript": " ".join(b["say"].replace("*", "") for b in film["beats"]),
-                "ai_generated": True, "render_minutes": round((time.time() - t0) / 60, 1)}
+    side = sidecar(film, a.film, end, words, len(ed.shots), sorted({x["set"] for b in film["beats"] for x in b["shots"]}), round((time.time() - t0) / 60, 1))
     out.with_suffix(".json").write_text(json.dumps(side, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"video": str(out), "duration": round(end, 1), "words": words, "warnings": warns, "minutes": side["render_minutes"]}, indent=1))
 

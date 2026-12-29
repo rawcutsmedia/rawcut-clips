@@ -82,8 +82,8 @@
    580
   ],
   "max_per_run": 2,
-  "look": "toon3d",
-  "_look_note": "Dec 29, 2026 (the user's call): every new block story is made with tools/toon_film.py (Blender). tools/block_story.py is the fallback; the voice settings here are used by both. max_per_run went from 6 to 2 because a story now renders for 20-55 minutes; the channel posts 2 a day.",
+  "look": "motion",
+  "_look_note": "Dec 29, 2026, evening (the user's call): every new block story is made with tools/toon_motion.py (Blender, real movement), two huss a night; short and part are paused because a minute of this look renders for about 2 hours. Fallbacks: tools/toon_film.py, then tools/block_story.py. The voice settings here are used by all three.",
   "narrator_fixed": true,
   "beat_tail": 0.12,
   "punch_speed": 0.9,

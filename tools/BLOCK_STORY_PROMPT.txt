@@ -257,7 +257,7 @@ SELF-CHECK (rewrite until every answer is yes)
 - python tools/block_story.py check <file> shows no errors and no warnings?
 - python tools/block_story.py physics <file> says "ok": true (nobody in lava, on nothing, or overlapping)?
 
-THE TOON3D LOOK (since Dec 29, 2026, the user's call: every new story is made with tools/toon_film.py)
+THE TOON3D LOOK (pictures, tools/toon_film.py; since the evening of Dec 29, 2026 the fallback, see SCENES THAT MOVE)
 All the writing rules above stay: THE FIRST SECOND, THE MYSTERY HOOK, THE VOICE, THE FORMATS, STYLE. Only the JSON and the
 pictures change. "THE JSON", "CAST STYLE KEYS", "SETS" and the two block_story.py checks above are for the old renderer
 (the fallback). The new format is in the docstring of tools/toon_film.py; copy stories3d/toon3d-example.json (huss) or
@@ -279,3 +279,32 @@ stories3d/2026-12-29/03.json (short).
 - Places it has: kitchen living bedroom bathroom street nature forest classroom hallway clouds cave tower space studio.
   Pick premises that fit them, or that need one extra object.
 - python tools/toon_film.py check <file> shows no errors and no warnings; then look at the stills before rendering.
+
+SCENES THAT MOVE (since the evening of Dec 29, 2026, the user's call: every new story is made with tools/toon_motion.py)
+The user on the picture version: "they almost look like slide shows where they jump from just background to background";
+on the first moving one: "definitely better however it is a little glitchy". So: real movement, few cuts, never rushed.
+All the writing rules above stay (huss only for now). "hook_text", shirt colours and moods work as in THE TOON3D LOOK. The
+JSON is in the docstring of tools/toon_motion.py; copy stories3d/motion-example.json.
+THINK IN TAKES, NOT PICTURES
+- A take is one unbroken shot over 1-4 lines. A huss has 5-6 takes, never more. Before a cut, ask: can the camera, a door or
+  a walk get us there instead?
+- Connect places: two rooms with a door ("rooms": ["living", "kitchen"]) and someone who walks through it, or one long
+  street where the camera leaves one group and finds the next (a parade passes and the hero is standing there).
+- In every take somebody does something to somebody: shoves, cuts in, hands over, scares, passes by. The others react.
+- The last take holds the whole ending: the win, the camera turning to the punchline, the hero's face.
+MAKE IT EASY TO FOLLOW
+- One thing at a time. A walk covers 3-6 steps of distance (units) in a line, a run up to 9. A person takes about 1.5 s to
+  walk through a door and arrive. Loops are 1.5-2 a second at most.
+- Give a line with a lot going on "pause": .2 or .3 after it.
+- Doors open .1-.3 s after the take starts and at least .05 s before anyone reaches them.
+- 1-3 camera keys a take, at least half a second apart. The first key frames the person who moves first. Let it follow
+  ("look": a name); use "dist" 14-17 for one or two people, 19-21 when something tall is in the shot.
+- People who pass each other are at least .8 apart in y: put the hero in front (y -.8) and passers-by behind him (y 1.1).
+- Give everyone the camera can see a small act (look, shrug, hips), but only one big one at a time.
+- A sign in someone's hands: "hold" with a short text (4-6 letters), "z": .9, and "turn": 26 on the walk.
+LOOK AT THE SHEET (preview): in order, two pictures a second
+- The person the line is about is in the frame, facing us enough to see the face, and the headline covers nobody's head
+  (more "dist", or a higher "look" point, moves everything down).
+- Nobody walks through a person, a wall or a thing; nobody hides the hero; nobody is cut off for a whole line.
+- Words on signs fit on the sign and are readable. The action happens on its word.
+- Two pictures in a row that are blended or smeared are normal in the preview; the real render draws those frames.

@@ -58,11 +58,19 @@ python tools/video_qa.py <video> --out <dir>                     # look at grid.
 python tools/toon_film.py endcard <video> --out <dir>            # the Instagram copy
 ```
 
-## Making a blocky story (toon3d, the default since Dec 29, 2026)
-Same tool, same commands, no end card. Read BLOCK_STORY_PROMPT.txt in full (its last section, "THE TOON3D LOOK", has the
-picture rules) and `## Block stories` in insights.md. Copy `stories3d/toon3d-example.json` (huss, 15-25 s) or
-`stories3d/2026-12-29/03.json` (short). Write it as `stories3d/<date>/<NN>.json`. CLAUDE.md B0 has the nightly steps.
-Use `tools/block_story.py` only as the fallback, or if the user asks for the old look.
+## Making a blocky story (moving scenes, the default since the evening of Dec 29, 2026)
+Real movement: people walk through doors, shove, climb, and the camera travels along. Read BLOCK_STORY_PROMPT.txt ("SCENES
+THAT MOVE" at the end), the docstring of `tools/toon_motion.py` and `## Block stories` in insights.md; copy
+`stories3d/motion-example.json`. Write it as `stories3d/<date>/<NN>.json`. CLAUDE.md B0 has the nightly steps.
+```bash
+python tools/toon_film.py setup                               # Blender, about a minute
+python tools/toon_motion.py check   <story.json>              # until no errors or warnings
+python tools/toon_motion.py preview <story.json> --out <dir>  # about 3 minutes: LOOK at sheet.png, fix, repeat
+nohup python tools/toon_motion.py render <story.json> > render.log 2>&1 &   # 30-40 min for 18 s; rerun = continue
+python tools/toon_motion.py make    <story.json> --out <dir>  # about 8 minutes: smoothing, blur, voice, captions
+python tools/video_qa.py <video> --out <dir>
+```
+Fallbacks: `tools/toon_film.py` (pictures), then `tools/block_story.py`; or when the user asks for an older look.
 
 ## Making a fact video with the older looks
 1. **Read first:** `campaigns.json` → `facts`, `## Fact videos` in insights.md, `tools/FACT_VIDEO_PROMPT.txt`,

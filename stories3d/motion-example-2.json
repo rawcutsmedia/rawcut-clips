@@ -1,0 +1,1908 @@
+{
+ "kind": "blockstory",
+ "format": "huss",
+ "title": "Everybody writes the wrong year. Except me",
+ "theme": "wrong-year",
+ "premise": "The whole town writes the wrong year: Dad's check is from 2009, Grandma's calendar says 1962, the teacher dates every test 1875. One kid trains all winter break to write the new year, does it perfectly and gets a zero, because the answer key is from 1875.",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "What year did you write today? 📅",
+ "hook_text": [
+  "Everybody writes the",
+  "WRONG YEAR"
+ ],
+ "people": {
+  "ty": {
+   "shirt": "#ffcf2e",
+   "pants": "#2f66c9",
+   "skin": "brown",
+   "hair": "curly",
+   "hair_color": "#2c1a12"
+  },
+  "dad": {
+   "shirt": "#ff4d43",
+   "pants": "#33405f",
+   "skin": "brown",
+   "hair": "short",
+   "hair_color": "#2c1a12"
+  },
+  "gran": {
+   "shirt": "#b06bf5",
+   "pants": "#4a4f8a",
+   "skin": "brown",
+   "hair": "bun",
+   "hair_color": "#eceaf0",
+   "glasses": true
+  },
+  "mayor": {
+   "shirt": "#2b6cd0",
+   "pants": "#22304f",
+   "skin": "light",
+   "hair": "tophat",
+   "hair_color": "#23232f",
+   "badge": "#ffcf2e"
+  },
+  "mia": {
+   "shirt": "#18c0a8",
+   "pants": "#4a4f8a",
+   "skin": "light",
+   "hair": "long",
+   "hair_color": "#b5532a"
+  },
+  "bo": {
+   "shirt": "#ff8a1f",
+   "pants": "#2b2f45",
+   "skin": "dark",
+   "hair": "curly",
+   "hair_color": "#1c1210"
+  },
+  "kay": {
+   "shirt": "#f0509a",
+   "pants": "#3a66c0",
+   "skin": "tan",
+   "hair": "long",
+   "hair_color": "#5a3520"
+  },
+  "zed": {
+   "shirt": "#38c26b",
+   "pants": "#33405f",
+   "skin": "tan",
+   "hair": "cap",
+   "hair_color": "#3b6fe0"
+  },
+  "teach": {
+   "shirt": "#e8483f",
+   "pants": "#2b2f45",
+   "skin": "light",
+   "hair": "bun",
+   "hair_color": "#8a4b2a",
+   "glasses": true
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody writes the *wrong* year."
+  },
+  {
+   "say": "Dad paid the bank with a check from two thousand *nine*.",
+   "pause": 0.2
+  },
+  {
+   "say": "Grandma's calendar says nineteen *sixty-two*.",
+   "pause": 0.25
+  },
+  {
+   "say": "Our teacher dates every test eighteen *seventy-five*."
+  },
+  {
+   "say": "Everybody. Except me.",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss."
+  },
+  {
+   "say": "Huss. Huss. Huss."
+  },
+  {
+   "say": "I practiced the new year all winter *break*."
+  },
+  {
+   "say": "First day back, I wrote it *perfectly*."
+  },
+  {
+   "say": "I got a *zero*.",
+   "music": "stop"
+  },
+  {
+   "say": "The answer key is from eighteen *seventy-five*.",
+   "hold": 0.6
+  }
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "rooms": [
+    "street"
+   ],
+   "cast": [
+    {
+     "who": "dad",
+     "at": [
+      -1.6,
+      0
+     ],
+     "face": 30,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        3.2,
+        0
+       ],
+       "by": "2",
+       "arms": "carry",
+       "turn": 26
+      }
+     ],
+     "hold": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.65
+        ],
+        "size": [
+         2.5,
+         0.14,
+         1.3
+        ],
+        "color": "#ffb02e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         0.65
+        ],
+        "size": [
+         2.3,
+         0.12,
+         1.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "2009",
+        "at": [
+         0,
+         -0.13,
+         0.65
+        ],
+        "size": [
+         1.7,
+         0,
+         0
+        ],
+        "color": "#22304f"
+       }
+      ],
+      "size": 2.2,
+      "z": 0.9
+     }
+    },
+    {
+     "who": "gran",
+     "at": [
+      -4.4,
+      -0.1
+     ],
+     "face": 30,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        0.4,
+        -0.1
+       ],
+       "by": "2",
+       "arms": "carry",
+       "turn": 26
+      }
+     ],
+     "hold": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.65
+        ],
+        "size": [
+         2.5,
+         0.14,
+         1.3
+        ],
+        "color": "#ffb02e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         0.65
+        ],
+        "size": [
+         2.3,
+         0.12,
+         1.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "1962",
+        "at": [
+         0,
+         -0.13,
+         0.65
+        ],
+        "size": [
+         1.7,
+         0,
+         0
+        ],
+        "color": "#7a3bd0"
+       }
+      ],
+      "size": 2.2,
+      "z": 0.9
+     }
+    },
+    {
+     "who": "zed",
+     "at": [
+      1.2,
+      0.1
+     ],
+     "face": 30,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        6.0,
+        0.1
+       ],
+       "by": "2",
+       "arms": "carry",
+       "turn": 26
+      }
+     ],
+     "hold": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.65
+        ],
+        "size": [
+         2.5,
+         0.14,
+         1.3
+        ],
+        "color": "#ffb02e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         0.65
+        ],
+        "size": [
+         2.3,
+         0.12,
+         1.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "1999",
+        "at": [
+         0,
+         -0.13,
+         0.65
+        ],
+        "size": [
+         1.7,
+         0,
+         0
+        ],
+        "color": "#1f9d55"
+       }
+      ],
+      "size": 2.2,
+      "z": 0.9
+     }
+    },
+    {
+     "who": "mayor",
+     "at": [
+      -7.2,
+      0
+     ],
+     "face": 30,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -2.4,
+        0
+       ],
+       "by": "2",
+       "arms": "carry",
+       "turn": 26
+      }
+     ],
+     "hold": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.65
+        ],
+        "size": [
+         2.5,
+         0.14,
+         1.3
+        ],
+        "color": "#ffb02e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         0.65
+        ],
+        "size": [
+         2.3,
+         0.12,
+         1.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "1804",
+        "at": [
+         0,
+         -0.13,
+         0.65
+        ],
+        "size": [
+         1.7,
+         0,
+         0
+        ],
+        "color": "#2b6cd0"
+       }
+      ],
+      "size": 2.2,
+      "z": 0.9
+     }
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": "dad",
+     "shot": "hero",
+     "dist": 16.5,
+     "side": 7,
+     "dx": -0.2,
+     "orbit": -3
+    },
+    {
+     "at": "1:wrong",
+     "look": "gran",
+     "shot": "hero",
+     "dist": 15,
+     "side": 0,
+     "dx": 0.4
+    }
+   ]
+  },
+  {
+   "from": 2,
+   "rooms": [
+    "hallway",
+    "living"
+   ],
+   "doors_back": [
+    "#ffc52e"
+   ],
+   "doors": [
+    {
+     "color": "#18a07a",
+     "wall": "#ffe0b5",
+     "open": "2:two+.1"
+    }
+   ],
+   "things": [
+    {
+     "name": "counter",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.95
+        ],
+        "size": [
+         3.2,
+         1.0,
+         1.9
+        ],
+        "color": "#3d7bff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         1.95
+        ],
+        "size": [
+         3.5,
+         1.3,
+         0.18
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.54,
+         1.0
+        ],
+        "size": [
+         2.2,
+         0.1,
+         0.8
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "BANK",
+        "at": [
+         0,
+         -0.62,
+         1.0
+        ],
+        "size": [
+         1.7,
+         0,
+         0
+        ],
+        "color": "#2b6cd0"
+       }
+      ]
+     },
+     "at": [
+      -0.2,
+      1.5
+     ],
+     "size": 3.5
+    }
+   ],
+   "cast": [
+    {
+     "who": "dad",
+     "at": [
+      -3.4,
+      -0.2
+     ],
+     "face": 40,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -1.5,
+        -0.2
+       ],
+       "by": "2:the+.1",
+       "arms": "carry",
+       "turn": 40
+      },
+      {
+       "at": "2:the+.1",
+       "do": "carry",
+       "face": 12
+      }
+     ],
+     "hold": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.65
+        ],
+        "size": [
+         2.5,
+         0.14,
+         1.3
+        ],
+        "color": "#ffb02e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         0.65
+        ],
+        "size": [
+         2.3,
+         0.12,
+         1.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "2009",
+        "at": [
+         0,
+         -0.13,
+         0.65
+        ],
+        "size": [
+         1.7,
+         0,
+         0
+        ],
+        "color": "#22304f"
+       }
+      ],
+      "size": 2.2,
+      "z": 0.9
+     }
+    },
+    {
+     "who": "mayor",
+     "at": [
+      0.1,
+      2.8
+     ],
+     "face": -15,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "2:check",
+       "do": "flail",
+       "mood": "shock"
+      },
+      {
+       "at": "2:two",
+       "do": [
+        "scared",
+        "flail"
+       ],
+       "loop": 1.6
+      }
+     ]
+    },
+    {
+     "who": "mia",
+     "at": [
+      1.7,
+      -0.2
+     ],
+     "face": -40,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "2:check",
+       "do": "shrug",
+       "mood": "worry"
+      },
+      {
+       "at": "2:two",
+       "do": "walk",
+       "to": [
+        6.9,
+        0
+       ],
+       "by": "3:calendar"
+      },
+      {
+       "at": "3:says",
+       "do": "scared",
+       "face": 62,
+       "mood": "shock"
+      }
+     ]
+    },
+    {
+     "who": "gran",
+     "at": [
+      9.3,
+      0
+     ],
+     "face": 0,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": "3",
+       "face": -22
+      },
+      {
+       "at": "3:nineteen",
+       "do": "carry",
+       "face": -8
+      },
+      {
+       "at": "3:sixty-two",
+       "do": "jump",
+       "high": 0.35,
+       "times": 2
+      }
+     ],
+     "hold": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.65
+        ],
+        "size": [
+         2.5,
+         0.14,
+         1.3
+        ],
+        "color": "#ffb02e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         0.65
+        ],
+        "size": [
+         2.3,
+         0.12,
+         1.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "1962",
+        "at": [
+         0,
+         -0.13,
+         0.65
+        ],
+        "size": [
+         1.7,
+         0,
+         0
+        ],
+        "color": "#7a3bd0"
+       }
+      ],
+      "size": 2.5,
+      "z": 0.9
+     }
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      "dad",
+      "mayor"
+     ],
+     "shot": "hero",
+     "dist": 16.5,
+     "side": 5,
+     "dz": -0.2
+    },
+    {
+     "at": "2:two",
+     "look": "mia",
+     "shot": "hero",
+     "dist": 15.5,
+     "side": -3,
+     "dx": 0.7
+    },
+    {
+     "at": "3:calendar",
+     "look": [
+      "mia",
+      "gran"
+     ],
+     "shot": "hero",
+     "dist": 15
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "rooms": [
+    "classroom"
+   ],
+   "things": [
+    {
+     "name": "test",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.6
+        ],
+        "size": [
+         3.5,
+         0.2,
+         2.5
+        ],
+        "color": "#22304f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.08,
+         1.6
+        ],
+        "size": [
+         3.25,
+         0.16,
+         2.25
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "TEST|1875",
+        "at": [
+         0,
+         -0.19,
+         1.6
+        ],
+        "size": [
+         1.7,
+         0,
+         0
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.2,
+         0.1,
+         0.2
+        ],
+        "size": [
+         0.16,
+         0.16,
+         0.9
+        ],
+        "color": "#a4683a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.2,
+         0.1,
+         0.2
+        ],
+        "size": [
+         0.16,
+         0.16,
+         0.9
+        ],
+        "color": "#a4683a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      1.5,
+      1.2
+     ],
+     "size": 3.5
+    }
+   ],
+   "cast": [
+    {
+     "who": "teach",
+     "at": [
+      -3.0,
+      0
+     ],
+     "face": 50,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -0.9,
+        0.2
+       ],
+       "by": "4:every"
+      },
+      {
+       "at": "4:every",
+       "do": "point",
+       "face": 30
+      },
+      {
+       "at": "4:eighteen",
+       "do": [
+        "cheer",
+        "cheer2"
+       ],
+       "loop": 1.6,
+       "face": 0
+      }
+     ]
+    },
+    {
+     "who": "bo",
+     "at": [
+      3.6,
+      -0.7
+     ],
+     "face": -40,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "4:test",
+       "mood": "shock",
+       "do": "flail"
+      },
+      {
+       "at": "4:eighteen+.2",
+       "do": "shrug",
+       "mood": "worry",
+       "face": -10
+      }
+     ],
+     "size": 0.75
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": "teach",
+     "shot": "hero",
+     "dist": 15.5,
+     "side": -4,
+     "dx": 0.7
+    },
+    {
+     "at": "4:test",
+     "look": [
+      0.6,
+      0.6,
+      1.9
+     ],
+     "dist": 15.5,
+     "side": 3
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "rooms": [
+    "nature"
+   ],
+   "cast": [
+    {
+     "who": "ty",
+     "at": [
+      -5.5,
+      -0.8
+     ],
+     "face": 0,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": 0,
+       "look": -25
+      },
+      {
+       "at": "5+.5",
+       "look": 25
+      },
+      {
+       "at": "5:except-.1",
+       "look": 0
+      },
+      {
+       "at": "6",
+       "do": [
+        "flex",
+        "push"
+       ],
+       "loop": 1.7,
+       "mood": "angry"
+      },
+      {
+       "at": "7",
+       "do": "run",
+       "to": [
+        3.6,
+        -0.8
+       ],
+       "by": "end+.1"
+      }
+     ]
+    },
+    {
+     "who": "dad",
+     "at": [
+      -10.5,
+      1.2
+     ],
+     "face": 30,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        2,
+        1.2
+       ],
+       "by": 3.0,
+       "arms": "carry",
+       "turn": 26
+      }
+     ],
+     "hold": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.65
+        ],
+        "size": [
+         2.5,
+         0.14,
+         1.3
+        ],
+        "color": "#ffb02e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         0.65
+        ],
+        "size": [
+         2.3,
+         0.12,
+         1.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "2009",
+        "at": [
+         0,
+         -0.13,
+         0.65
+        ],
+        "size": [
+         1.7,
+         0,
+         0
+        ],
+        "color": "#22304f"
+       }
+      ],
+      "size": 2.2,
+      "z": 0.9
+     }
+    },
+    {
+     "who": "gran",
+     "at": [
+      -13.3,
+      1.2
+     ],
+     "face": 30,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -0.8,
+        1.2
+       ],
+       "by": 3.0,
+       "arms": "carry",
+       "turn": 26
+      }
+     ],
+     "hold": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.65
+        ],
+        "size": [
+         2.5,
+         0.14,
+         1.3
+        ],
+        "color": "#ffb02e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         0.65
+        ],
+        "size": [
+         2.3,
+         0.12,
+         1.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "1962",
+        "at": [
+         0,
+         -0.13,
+         0.65
+        ],
+        "size": [
+         1.7,
+         0,
+         0
+        ],
+        "color": "#7a3bd0"
+       }
+      ],
+      "size": 2.2,
+      "z": 0.9
+     }
+    },
+    {
+     "who": "zed",
+     "at": [
+      -16.0,
+      1.2
+     ],
+     "face": 30,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -3.5,
+        1.2
+       ],
+       "by": 3.0,
+       "arms": "carry",
+       "turn": 26
+      },
+      {
+       "at": 3.0,
+       "do": "stand",
+       "face": 20
+      }
+     ],
+     "hold": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.65
+        ],
+        "size": [
+         2.5,
+         0.14,
+         1.3
+        ],
+        "color": "#ffb02e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         0.65
+        ],
+        "size": [
+         2.3,
+         0.12,
+         1.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "1999",
+        "at": [
+         0,
+         -0.13,
+         0.65
+        ],
+        "size": [
+         1.7,
+         0,
+         0
+        ],
+        "color": "#1f9d55"
+       }
+      ],
+      "size": 2.2,
+      "z": 0.9
+     }
+    }
+   ],
+   "fx": [
+    {
+     "fx": "dust",
+     "at": "7",
+     "for": 0.8,
+     "on": "ty"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": "ty",
+     "shot": "hero",
+     "dist": 14.5,
+     "side": 5
+    },
+    {
+     "at": "5:except-.15",
+     "look": "ty",
+     "shot": "close",
+     "side": -4,
+     "orbit": 1
+    },
+    {
+     "at": "6",
+     "look": "ty",
+     "shot": "low",
+     "dist": 12.5,
+     "side": -7,
+     "orbit": 8
+    },
+    {
+     "at": "7",
+     "look": "ty",
+     "shot": "hero",
+     "dist": 14.5,
+     "side": 8,
+     "dx": 0.6
+    }
+   ]
+  },
+  {
+   "from": 8,
+   "rooms": [
+    "bedroom"
+   ],
+   "timelapse": {
+    "at": "8:the",
+    "until": "end",
+    "days": 2
+   },
+   "things": [
+    {
+     "name": "page",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.6
+        ],
+        "size": [
+         3.5,
+         0.2,
+         2.5
+        ],
+        "color": "#22304f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.08,
+         1.6
+        ],
+        "size": [
+         3.25,
+         0.16,
+         2.25
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "2027",
+        "at": [
+         0,
+         -0.19,
+         1.6
+        ],
+        "size": [
+         2.4,
+         0,
+         0
+        ],
+        "color": "#1f9d55"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.2,
+         0.1,
+         0.2
+        ],
+        "size": [
+         0.16,
+         0.16,
+         0.9
+        ],
+        "color": "#a4683a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.2,
+         0.1,
+         0.2
+        ],
+        "size": [
+         0.16,
+         0.16,
+         0.9
+        ],
+        "color": "#a4683a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      1.5,
+      0.9
+     ],
+     "size": 3.3,
+     "acts": [
+      {
+       "at": "8:new",
+       "grow": true
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "ty",
+     "at": [
+      -1.3,
+      0
+     ],
+     "face": 35,
+     "mood": "angry",
+     "acts": [
+      {
+       "at": 0,
+       "do": [
+        "reach",
+        "point"
+       ],
+       "loop": 2.0
+      },
+      {
+       "at": "8:winter",
+       "mood": "sleepy",
+       "do": "think"
+      },
+      {
+       "at": "8:break",
+       "do": [
+        "reach",
+        "point"
+       ],
+       "loop": 2.0,
+       "mood": "happy"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fx": "snow",
+     "at": "8:all",
+     "for": 3,
+     "on": "ty"
+    },
+    {
+     "fx": "sparkles",
+     "at": "8:new",
+     "for": 0.9,
+     "on": "page"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      -0.2,
+      0.3,
+      2.0
+     ],
+     "dist": 15,
+     "side": 9,
+     "orbit": -6
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "rooms": [
+    "classroom"
+   ],
+   "things": [
+    {
+     "name": "key",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.6
+        ],
+        "size": [
+         3.5,
+         0.2,
+         2.5
+        ],
+        "color": "#22304f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.08,
+         1.6
+        ],
+        "size": [
+         3.25,
+         0.16,
+         2.25
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "ANSWER|KEY|1875",
+        "at": [
+         0,
+         -0.19,
+         1.6
+        ],
+        "size": [
+         1.9,
+         0,
+         0
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.2,
+         0.1,
+         0.2
+        ],
+        "size": [
+         0.16,
+         0.16,
+         0.9
+        ],
+        "color": "#a4683a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.2,
+         0.1,
+         0.2
+        ],
+        "size": [
+         0.16,
+         0.16,
+         0.9
+        ],
+        "color": "#a4683a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      6.3,
+      0.1
+     ],
+     "size": 3.4
+    }
+   ],
+   "cast": [
+    {
+     "who": "ty",
+     "at": [
+      -3.4,
+      0
+     ],
+     "face": 30,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -0.9,
+        0
+       ],
+       "by": "9:wrote+.1",
+       "arms": "carry",
+       "turn": 28
+      },
+      {
+       "at": "9:wrote+.15",
+       "do": "carry",
+       "face": 0
+      },
+      {
+       "at": "9:it",
+       "do": "jump",
+       "high": 0.5,
+       "times": 2,
+       "time": 0.45
+      },
+      {
+       "at": "10:zero",
+       "mood": "shock"
+      },
+      {
+       "at": "11:seventy-five+.2",
+       "mood": "sad",
+       "nod": 6
+      }
+     ],
+     "hold": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.65
+        ],
+        "size": [
+         2.5,
+         0.14,
+         1.3
+        ],
+        "color": "#ffb02e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         0.65
+        ],
+        "size": [
+         2.3,
+         0.12,
+         1.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "2027",
+        "at": [
+         0,
+         -0.13,
+         0.65
+        ],
+        "size": [
+         1.7,
+         0,
+         0
+        ],
+        "color": "#1f9d55"
+       }
+      ],
+      "size": 2.2,
+      "z": 0.9
+     }
+    },
+    {
+     "who": "teach",
+     "at": [
+      3.9,
+      -0.5
+     ],
+     "face": -50,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "10",
+       "do": "walk",
+       "to": [
+        1.7,
+        -0.3
+       ],
+       "by": "10:a+.1",
+       "arms": "carry",
+       "turn": 24
+      },
+      {
+       "at": "10:a+.1",
+       "do": "carry",
+       "face": -12
+      },
+      {
+       "at": "11",
+       "do": "walk",
+       "to": [
+        3.1,
+        -0.3
+       ],
+       "by": "11:is+.3",
+       "arms": "carry",
+       "turn": 30
+      },
+      {
+       "at": "11:is+.3",
+       "face": 0,
+       "mood": "happy"
+      }
+     ],
+     "hold": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.65
+        ],
+        "size": [
+         2.5,
+         0.14,
+         1.3
+        ],
+        "color": "#ffb02e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         0.65
+        ],
+        "size": [
+         2.3,
+         0.12,
+         1.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "0",
+        "at": [
+         0,
+         -0.13,
+         0.65
+        ],
+        "size": [
+         0.5,
+         0,
+         0
+        ],
+        "color": "#e2322f"
+       }
+      ],
+      "size": 1.9,
+      "z": 0.9
+     }
+    }
+   ],
+   "fx": [
+    {
+     "fx": "confetti",
+     "at": "9:perfectly",
+     "for": 1.4,
+     "on": "ty"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": "ty",
+     "shot": "hero",
+     "dist": 14,
+     "side": 6
+    },
+    {
+     "at": "10",
+     "look": [
+      "ty",
+      "teach"
+     ],
+     "shot": "hero",
+     "dist": 14.5,
+     "side": -2
+    },
+    {
+     "at": "11:answer-.1",
+     "look": [
+      5.6,
+      0.3,
+      2.0
+     ],
+     "dist": 14.5,
+     "side": -3
+    },
+    {
+     "at": "11:seventy-five+.15",
+     "look": "ty",
+     "shot": "hero",
+     "dist": 12.8,
+     "side": -4
+    }
+   ]
+  }
+ ]
+}

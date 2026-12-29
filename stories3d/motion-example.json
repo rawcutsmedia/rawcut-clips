@@ -1,0 +1,1608 @@
+{
+ "kind": "blockstory",
+ "format": "huss",
+ "title": "Everybody cuts in line. Except me",
+ "theme": "cut-in-line",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Would you wait a whole year? 🧍",
+ "premise": "The whole town cuts in line: Dad at the slide, Grandma in her own kitchen, the mayor in front of a parade. One kid trains to wait, stands in line for a whole year and reaches the front, where a sign says the line starts at the back, over there.",
+ "hook_text": [
+  "Everybody cuts in line.",
+  "EXCEPT ME"
+ ],
+ "people": {
+  "ty": {
+   "shirt": "#ffcf2e",
+   "pants": "#2f66c9",
+   "skin": "brown",
+   "hair": "curly",
+   "hair_color": "#2c1a12"
+  },
+  "dad": {
+   "shirt": "#ff4d43",
+   "pants": "#33405f",
+   "skin": "brown",
+   "hair": "short",
+   "hair_color": "#2c1a12"
+  },
+  "gran": {
+   "shirt": "#b06bf5",
+   "pants": "#4a4f8a",
+   "skin": "brown",
+   "hair": "bun",
+   "hair_color": "#eceaf0",
+   "glasses": true
+  },
+  "mayor": {
+   "shirt": "#2b6cd0",
+   "pants": "#22304f",
+   "skin": "light",
+   "hair": "tophat",
+   "hair_color": "#23232f",
+   "badge": "#ffcf2e"
+  },
+  "mia": {
+   "shirt": "#18c0a8",
+   "pants": "#4a4f8a",
+   "skin": "light",
+   "hair": "long",
+   "hair_color": "#b5532a"
+  },
+  "bo": {
+   "shirt": "#ff8a1f",
+   "pants": "#2b2f45",
+   "skin": "dark",
+   "hair": "curly",
+   "hair_color": "#1c1210"
+  },
+  "kay": {
+   "shirt": "#f0509a",
+   "pants": "#3a66c0",
+   "skin": "tan",
+   "hair": "long",
+   "hair_color": "#5a3520"
+  },
+  "zed": {
+   "shirt": "#38c26b",
+   "pants": "#33405f",
+   "skin": "tan",
+   "hair": "cap",
+   "hair_color": "#3b6fe0"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody cuts in *line*.",
+   "pause": 0.15
+  },
+  {
+   "say": "Dad cuts the line for the *slide*.",
+   "pause": 0.3
+  },
+  {
+   "say": "Grandma cuts the line in her own *kitchen*.",
+   "pause": 0.3
+  },
+  {
+   "say": "The mayor cut in front of a *parade*."
+  },
+  {
+   "say": "Everybody. Except me.",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss."
+  },
+  {
+   "say": "Huss. Huss. Huss."
+  },
+  {
+   "say": "I waited in one line for a whole *year*."
+  },
+  {
+   "say": "Today, I finally reached the *front*."
+  },
+  {
+   "say": "There was just a *sign*.",
+   "music": "stop"
+  },
+  {
+   "say": "The line starts back *there*.",
+   "hold": 0.7
+  }
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "rooms": [
+    "street"
+   ],
+   "things": [
+    {
+     "name": "booth",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.0
+        ],
+        "size": [
+         2.4,
+         1.4,
+         2.0
+        ],
+        "color": "#ff5a4d",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         2.1
+        ],
+        "size": [
+         2.7,
+         1.7,
+         0.2
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.1,
+         0.5,
+         3.2
+        ],
+        "size": [
+         0.16,
+         0.16,
+         2.2
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.1,
+         0.5,
+         3.2
+        ],
+        "size": [
+         0.16,
+         0.16,
+         2.2
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         4.5
+        ],
+        "size": [
+         3.0,
+         2.0,
+         0.35
+        ],
+        "color": "#ffcf2e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.02,
+         4.0
+        ],
+        "size": [
+         2.8,
+         0.12,
+         0.8
+        ],
+        "color": "#3d7bff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "TICKETS",
+        "at": [
+         0,
+         -1.12,
+         4.0
+        ],
+        "size": [
+         2.2,
+         0,
+         0
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     "at": [
+      6.6,
+      0.6
+     ],
+     "size": 3.0
+    }
+   ],
+   "cast": [
+    {
+     "who": "dad",
+     "at": [
+      -4.2,
+      -1.8
+     ],
+     "face": 60,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        2.6,
+        -1.7
+       ],
+       "by": "1:cuts-.15"
+      },
+      {
+       "at": "1:cuts-.15",
+       "do": "walk",
+       "to": [
+        4.0,
+        -0.1
+       ],
+       "by": "1:cuts+.3"
+      },
+      {
+       "at": "1:cuts+.42",
+       "do": [
+        "cheer",
+        "cheer2"
+       ],
+       "loop": 1.6,
+       "face": 0
+      }
+     ]
+    },
+    {
+     "who": "mia",
+     "at": [
+      3.2,
+      0.2
+     ],
+     "face": 60,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "1:cuts+.05",
+       "do": "shoved",
+       "to": [
+        1.9,
+        0.4
+       ],
+       "by": "1:cuts+.5",
+       "mood": "shock"
+      },
+      {
+       "at": "1:line-.05",
+       "do": "hips",
+       "mood": "angry",
+       "face": 40
+      }
+     ]
+    },
+    {
+     "who": "kay",
+     "at": [
+      0.6,
+      0.2
+     ],
+     "face": 60,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "1:town",
+       "look": -30
+      },
+      {
+       "at": "1:cuts+.2",
+       "do": "shoved",
+       "to": [
+        -0.3,
+        0.4
+       ],
+       "by": "1:cuts+.6",
+       "mood": "angry"
+      }
+     ]
+    },
+    {
+     "who": "bo",
+     "at": [
+      -2.0,
+      0.2
+     ],
+     "face": 60,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "1:this",
+       "look": -30
+      },
+      {
+       "at": "1:everybody",
+       "look": 10,
+       "do": "shrug",
+       "mood": "worry"
+      }
+     ]
+    },
+    {
+     "who": "zed",
+     "at": [
+      -4.5,
+      0.2
+     ],
+     "face": 60,
+     "mood": "sleepy",
+     "acts": [
+      {
+       "at": "1:this",
+       "mood": "shock",
+       "look": 10
+      }
+     ]
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": "dad",
+     "shot": "hero",
+     "dist": 16.5,
+     "dx": 0.7,
+     "side": 7,
+     "orbit": -2
+    },
+    {
+     "at": "1:cuts",
+     "look": [
+      "dad",
+      "mia"
+     ],
+     "shot": "hero",
+     "dist": 14.5,
+     "side": -3
+    }
+   ]
+  },
+  {
+   "from": 2,
+   "rooms": [
+    "nature"
+   ],
+   "things": [
+    {
+     "name": "slide",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         -1.75,
+         0,
+         3.0
+        ],
+        "size": [
+         1.5,
+         1.5,
+         0.2
+        ],
+        "color": "#ffcf2e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.72,
+         0,
+         1.72
+        ],
+        "size": [
+         4.4,
+         1.3,
+         0.16
+        ],
+        "color": "#ff5a4d",
+        "rot": [
+         0,
+         37.5,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.72,
+         -0.7,
+         1.95
+        ],
+        "size": [
+         4.4,
+         0.14,
+         0.5
+        ],
+        "color": "#ffcf2e",
+        "rot": [
+         0,
+         37.5,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.72,
+         0.7,
+         1.95
+        ],
+        "size": [
+         4.4,
+         0.14,
+         0.5
+        ],
+        "color": "#ffcf2e",
+        "rot": [
+         0,
+         37.5,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -2.4,
+         -0.6,
+         1.9
+        ],
+        "size": [
+         0.18,
+         0.18,
+         3.8
+        ],
+        "color": "#3d7bff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -2.4,
+         0.6,
+         1.9
+        ],
+        "size": [
+         0.18,
+         0.18,
+         3.8
+        ],
+        "color": "#3d7bff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.1,
+         -0.6,
+         1.5
+        ],
+        "size": [
+         0.18,
+         0.18,
+         3.0
+        ],
+        "color": "#3d7bff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.1,
+         0.6,
+         1.5
+        ],
+        "size": [
+         0.18,
+         0.18,
+         3.0
+        ],
+        "color": "#3d7bff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.75,
+         0.68,
+         3.7
+        ],
+        "size": [
+         1.5,
+         0.12,
+         0.14
+        ],
+        "color": "#3d7bff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -2.4,
+         0,
+         0.5
+        ],
+        "size": [
+         0.16,
+         1.2,
+         0.16
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -2.4,
+         0,
+         1.0
+        ],
+        "size": [
+         0.16,
+         1.2,
+         0.16
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -2.4,
+         0,
+         1.5
+        ],
+        "size": [
+         0.16,
+         1.2,
+         0.16
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -2.4,
+         0,
+         2.0
+        ],
+        "size": [
+         0.16,
+         1.2,
+         0.16
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -2.4,
+         0,
+         2.5
+        ],
+        "size": [
+         0.16,
+         1.2,
+         0.16
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      1.4,
+      1.3
+     ],
+     "size": 5.0
+    }
+   ],
+   "cast": [
+    {
+     "who": "dad",
+     "at": [
+      -3.6,
+      0.4
+     ],
+     "face": 60,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -1.7,
+        0.9
+       ],
+       "by": "2:cuts+.05"
+      },
+      {
+       "at": "2:cuts+.05",
+       "do": "reach",
+       "to": [
+        -0.35,
+        1.3,
+        3.1
+       ],
+       "by": "2:line"
+      },
+      {
+       "at": "2:line",
+       "do": "cheer",
+       "face": 45
+      },
+      {
+       "at": "2:for",
+       "do": "slide",
+       "to": [
+        3.4,
+        1.3,
+        0.45
+       ],
+       "by": "2:slide+.25",
+       "face": 60
+      },
+      {
+       "at": "2:slide+.25",
+       "do": "walk",
+       "to": [
+        3.9,
+        0.2
+       ],
+       "by": "2:slide+.6"
+      },
+      {
+       "at": "2:slide+.55",
+       "do": "cheer",
+       "face": 0
+      }
+     ]
+    },
+    {
+     "who": "kay",
+     "at": [
+      -1.7,
+      0.2
+     ],
+     "face": 60,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "2:cuts-.15",
+       "do": "shoved",
+       "to": [
+        -2.6,
+        2.3
+       ],
+       "by": "2:cuts+.35",
+       "mood": "shock"
+      },
+      {
+       "at": "2:line",
+       "do": "sad",
+       "mood": "sad",
+       "face": 30
+      }
+     ],
+     "size": 0.72
+    },
+    {
+     "who": "mia",
+     "at": [
+      -4.3,
+      1.2
+     ],
+     "face": 60,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "2:line",
+       "do": "hips",
+       "mood": "angry",
+       "face": 30
+      }
+     ],
+     "size": 0.72
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      0.5,
+      0.9,
+      3.5
+     ],
+     "dist": 21.5,
+     "side": 5,
+     "orbit": -2
+    },
+    {
+     "at": "2:for",
+     "look": [
+      1.6,
+      0.9,
+      3.3
+     ],
+     "dist": 21,
+     "side": -1,
+     "speed": "slow"
+    }
+   ]
+  },
+  {
+   "from": 3,
+   "rooms": [
+    "living",
+    "kitchen"
+   ],
+   "doors": [
+    {
+     "color": "#e2503f",
+     "wall": "#ffe0b5",
+     "open": "3+.1"
+    }
+   ],
+   "cast": [
+    {
+     "who": "gran",
+     "at": [
+      0.6,
+      0
+     ],
+     "face": 50,
+     "mood": "angry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        7.0,
+        0
+       ],
+       "by": "3:own"
+      },
+      {
+       "at": "3:own-.02",
+       "do": "push",
+       "face": 62
+      },
+      {
+       "at": "3:kitchen+.2",
+       "do": "hips",
+       "face": 0,
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "bo",
+     "at": [
+      8.6,
+      0.1
+     ],
+     "face": 62,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "3:cuts",
+       "look": -70,
+       "mood": "worry"
+      },
+      {
+       "at": "3:own+.05",
+       "do": "shoved",
+       "to": [
+        10.2,
+        -0.2
+       ],
+       "by": "3:own+.55",
+       "mood": "shock"
+      },
+      {
+       "at": "3:kitchen+.2",
+       "do": "shrug",
+       "mood": "worry",
+       "face": -20
+      }
+     ]
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": "gran",
+     "shot": "hero",
+     "dist": 16.5,
+     "dx": 1.2,
+     "side": -4,
+     "orbit": 1.5
+    },
+    {
+     "at": "3:her",
+     "look": [
+      "gran",
+      "bo"
+     ],
+     "shot": "hero",
+     "dist": 15
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "rooms": [
+    "street"
+   ],
+   "timelapse": {
+    "at": "8:in",
+    "until": "end",
+    "days": 2
+   },
+   "cast": [
+    {
+     "who": "mayor",
+     "at": [
+      -14.6,
+      -3.6
+     ],
+     "face": 60,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "run",
+       "to": [
+        -8.6,
+        1.0
+       ],
+       "by": "4:in+.05"
+      },
+      {
+       "at": "4:in+.05",
+       "do": "walk",
+       "to": [
+        2.5,
+        1.0
+       ],
+       "by": "5+1.2",
+       "arms": "cheer",
+       "turn": 40
+      },
+      {
+       "at": "5+1.2",
+       "do": "walk",
+       "to": [
+        24,
+        1.0
+       ],
+       "by": 6.2
+      }
+     ]
+    },
+    {
+     "who": "bo",
+     "at": [
+      -15.6,
+      1.1
+     ],
+     "face": 60,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        22,
+        1.1
+       ],
+       "by": 6.2,
+       "arms": "carry"
+      },
+      {
+       "at": "4:front",
+       "mood": "angry"
+      }
+     ],
+     "hold": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.5
+        ],
+        "size": [
+         1.0,
+         1.0,
+         0.7
+        ],
+        "color": "#e2322f",
+        "rot": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.36,
+         0.5
+        ],
+        "size": [
+         1.04,
+         1.04,
+         0.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         90,
+         0,
+         0
+        ]
+       }
+      ],
+      "size": 1.5
+     }
+    },
+    {
+     "who": "mia",
+     "at": [
+      -18.0,
+      1.1
+     ],
+     "face": 60,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        19.6,
+        1.1
+       ],
+       "by": 6.2,
+       "arms": "wave"
+      },
+      {
+       "at": "4:front",
+       "mood": "shock"
+      },
+      {
+       "at": "5",
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "kay",
+     "at": [
+      -20.4,
+      1.1
+     ],
+     "face": 60,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        17.2,
+        1.1
+       ],
+       "by": 6.2,
+       "arms": "cheer"
+      }
+     ]
+    },
+    {
+     "who": "ty",
+     "at": [
+      -6,
+      -1.0
+     ],
+     "face": 10,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": 0,
+       "look": -45
+      },
+      {
+       "at": "5",
+       "look": -30
+      },
+      {
+       "at": "5+.55",
+       "look": 40
+      },
+      {
+       "at": "5:except-.1",
+       "look": 0,
+       "face": 0
+      },
+      {
+       "at": "6",
+       "do": [
+        "flex",
+        "push"
+       ],
+       "loop": 1.7,
+       "mood": "angry"
+      },
+      {
+       "at": "7",
+       "do": "run",
+       "to": [
+        3.2,
+        -0.4
+       ],
+       "by": "8:waited"
+      },
+      {
+       "at": "8",
+       "do": "stand",
+       "face": 45,
+       "mood": "calm"
+      },
+      {
+       "at": "8:one",
+       "do": "walk",
+       "to": [
+        3.7,
+        -0.4
+       ],
+       "by": "8:one+.4"
+      },
+      {
+       "at": "8:a",
+       "do": "walk",
+       "to": [
+        4.2,
+        -0.4
+       ],
+       "by": "8:a+.4",
+       "mood": "sleepy"
+      },
+      {
+       "at": "8:year",
+       "do": "sad",
+       "nod": 8
+      }
+     ]
+    },
+    {
+     "who": "gran",
+     "at": [
+      5.7,
+      -0.4
+     ],
+     "face": 45,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "8:one-.1",
+       "do": "walk",
+       "to": [
+        6.2,
+        -0.4
+       ],
+       "by": "8:one+.2"
+      },
+      {
+       "at": "8:a-.1",
+       "do": "walk",
+       "to": [
+        6.7,
+        -0.4
+       ],
+       "by": "8:a+.2",
+       "mood": "sleepy"
+      }
+     ]
+    },
+    {
+     "who": "dad",
+     "at": [
+      8.1,
+      -0.4
+     ],
+     "face": 45,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "8:one-.2",
+       "do": "walk",
+       "to": [
+        8.6,
+        -0.4
+       ],
+       "by": "8:one+.1"
+      }
+     ]
+    },
+    {
+     "who": "zed",
+     "at": [
+      -2.6,
+      2.6
+     ],
+     "face": 45,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "7",
+       "do": "run",
+       "to": [
+        0.7,
+        -0.4
+       ],
+       "by": "8:waited+.35"
+      },
+      {
+       "at": "8:one+.1",
+       "do": "walk",
+       "to": [
+        1.2,
+        -0.4
+       ],
+       "by": "8:one+.5"
+      },
+      {
+       "at": "8:a+.1",
+       "do": "walk",
+       "to": [
+        1.7,
+        -0.4
+       ],
+       "by": "8:a+.4",
+       "mood": "sleepy"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fx": "confetti",
+     "at": "4:front",
+     "for": 1.6,
+     "on": "mayor"
+    },
+    {
+     "fx": "dust",
+     "at": "7",
+     "for": 0.8,
+     "on": "ty"
+    },
+    {
+     "fx": "snow",
+     "at": "8:whole",
+     "for": 3,
+     "on": "ty"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": "bo",
+     "shot": "hero",
+     "dist": 16.5,
+     "dx": 0.6,
+     "side": 10,
+     "orbit": -3
+    },
+    {
+     "at": "4:cut",
+     "look": [
+      "mayor",
+      "bo"
+     ],
+     "shot": "hero",
+     "dist": 15.5,
+     "side": 2
+    },
+    {
+     "at": "5-.15",
+     "look": "ty",
+     "shot": "hero",
+     "dist": 13.5,
+     "side": 4
+    },
+    {
+     "at": "5:except-.2",
+     "look": "ty",
+     "shot": "close",
+     "side": -4,
+     "orbit": 1
+    },
+    {
+     "at": "6-.05",
+     "look": "ty",
+     "shot": "low",
+     "dist": 12,
+     "side": -8,
+     "orbit": 10
+    },
+    {
+     "at": "7",
+     "look": "ty",
+     "shot": "hero",
+     "dist": 14.5,
+     "side": 10,
+     "dx": 0.7
+    },
+    {
+     "at": "8",
+     "look": "ty",
+     "shot": "hero",
+     "dist": 16,
+     "side": 12,
+     "orbit": -9
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "rooms": [
+    "nature"
+   ],
+   "things": [
+    {
+     "name": "sign",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.5
+        ],
+        "size": [
+         0.3,
+         0.3,
+         3.0
+        ],
+        "color": "#a4683a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.2,
+         3.2
+        ],
+        "size": [
+         3.6,
+         0.22,
+         1.7
+        ],
+        "color": "#e2322f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.12,
+         3.2
+        ],
+        "size": [
+         3.85,
+         0.2,
+         1.95
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "LINE STARTS|BACK THERE",
+        "at": [
+         0,
+         -0.34,
+         3.2
+        ],
+        "size": [
+         3.0,
+         0,
+         0
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     "at": [
+      4.3,
+      0.3
+     ],
+     "size": 3.9
+    }
+   ],
+   "cast": [
+    {
+     "who": "ty",
+     "at": [
+      -3.6,
+      0
+     ],
+     "face": 50,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        0,
+        0
+       ],
+       "by": "9:finally+.2",
+       "mood": "happy"
+      },
+      {
+       "at": "9:reached",
+       "do": "jump",
+       "times": 2,
+       "high": 0.7,
+       "time": 0.5,
+       "face": 0
+      },
+      {
+       "at": "9:reached+.02",
+       "do": "cheer"
+      },
+      {
+       "at": "10",
+       "do": "stand",
+       "face": 55,
+       "mood": "shock"
+      },
+      {
+       "at": "11:there-.1",
+       "face": -60,
+       "mood": "sad",
+       "do": "sad"
+      },
+      {
+       "at": "11:there+.35",
+       "do": "walk",
+       "to": [
+        -5.4,
+        -0.8
+       ],
+       "by": "end+.3",
+       "turn": 85
+      }
+     ]
+    },
+    {
+     "who": "mia",
+     "at": [
+      1.9,
+      0.2
+     ],
+     "face": 50,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "run",
+       "to": [
+        9.5,
+        1.2
+       ],
+       "by": "9:reached"
+      }
+     ]
+    },
+    {
+     "who": "bo",
+     "at": [
+      -7.6,
+      0.4
+     ],
+     "face": 50,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "11:there+.5",
+       "do": [
+        "wave",
+        "wave2"
+       ],
+       "loop": 2,
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "kay",
+     "at": [
+      -9.9,
+      0.4
+     ],
+     "face": 50,
+     "mood": "calm",
+     "acts": []
+    },
+    {
+     "who": "dad",
+     "at": [
+      -12.2,
+      0.4
+     ],
+     "face": 50,
+     "mood": "calm",
+     "acts": []
+    },
+    {
+     "who": "gran",
+     "at": [
+      -14.4,
+      0.4
+     ],
+     "face": 50,
+     "mood": "calm",
+     "acts": []
+    }
+   ],
+   "fx": [
+    {
+     "fx": "confetti",
+     "at": "9:reached",
+     "for": 1.6,
+     "on": "ty"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": "ty",
+     "shot": "hero",
+     "dist": 13.5,
+     "side": 8
+    },
+    {
+     "at": "10-.1",
+     "look": [
+      4.3,
+      0.3,
+      2.6
+     ],
+     "dist": 11,
+     "side": -3
+    },
+    {
+     "at": "11-.15",
+     "look": "ty",
+     "shot": "close",
+     "side": -5
+    },
+    {
+     "at": "11:there+.3",
+     "look": "ty",
+     "shot": "wide",
+     "dist": 21,
+     "dx": -2.6,
+     "side": 4
+    }
+   ]
+  }
+ ]
+}

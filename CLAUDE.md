@@ -24,13 +24,16 @@ choice, and report what you did in the final message and the email.
   `toon_film.py setup` or its render fails in a run: make the film3d version, and put the exact error in the trace.
 - The rules for the look are in "TOON3D" (section 9) of `tools/FACT_VIDEO_PROMPT.txt`; the JSON format is in the
   docstring of `tools/toon_film.py`; steps F1-F9 below use it.
-- **Every new block story is `toon3d` too** (the user, Dec 29, after seeing "Everybody cuts in line" remade: "Change the
-  skill to now automatically make videos like these"): `huss`, `short` and `part`, made with the same tool and our own
-  blocky kids ("Block stories in this look" in its docstring; rules in "THE TOON3D LOOK" at the end of
-  `tools/BLOCK_STORY_PROMPT.txt`). Approved patterns: `stories3d/toon3d-example.json` (huss) and
-  `stories3d/2026-12-29/03.json` (short: spoken lines, night scenes, a lighthouse built from parts).
-  `tools/block_story.py` is the **fallback**: when Blender fails, or when time runs short (B0). The voices, formats,
-  hooks, captions and posting rules don't change.
+- **Every new block story is a moving one** (the user, Dec 29, evening: the first toon3d stories "almost look like slide
+  shows"; then "Yes, switch them"): the same blocky kids and places, but filmed as real movement by
+  `tools/toon_motion.py`, with doors, walking, a travelling camera, in-between frames and motion blur (B0). Approved
+  pattern: `stories3d/motion-example.json`. Two `huss` a night; the one-minute formats (`short`, `part`) are paused, because
+  they'd take hours, and huss does better anyway. The voices, hooks, captions and posting rules don't change.
+- Fallbacks for block stories (B0): `tools/toon_film.py` (pictures; "THE TOON3D LOOK" in `tools/BLOCK_STORY_PROMPT.txt`,
+  `stories3d/toon3d-example.json`), then `tools/block_story.py`.
+- The in-between frames come from `assets/models/rife-4.25.onnx` (RIFE, MIT; only data, audited Dec 29, 2026). Never delete
+  it, and never swap it for a tool or model from another repo without the user's OK: they want every repo audited first.
+- Fact videos stay pictures (`toon_film.py`) for now; their heroes are objects, which `toon_motion.py` can't animate yet.
 
 ## The plan since Dec 17, 2026 (evening; the user's call, overrides older notes below)
 - **TikTok `@mediarawcut` = block stories only, for good.** The user: "keep sticking with the Roblox storylines on
@@ -319,7 +322,7 @@ enough Instagram copies of fact videos for the course queue (F2).
    Before rendering anything, check you can push (`git push --dry-run origin HEAD:main`); if refused, write the
    trace with the exact error and stop.
 1. `git pull --rebase origin main`, then `python scripts/ledger.py summary`. need = target −
-   `queue_clips`, at most `block_story.max_per_run` (2 since Dec 29, 2026: the new look renders for 20-55 min each)
+   `queue_clips`, at most `block_story.max_per_run` (2 since Dec 29, 2026: a moving story takes about 45 min)
    or `factory.max_clips_per_run` for sims. If need is 0, stop and say "Queue is full" (for sims:
    still do S2 and make the game-day videos for the next 2 days first).
    **Always leave a trace:** before finishing, whatever happened (success, "Queue is full", or a
@@ -337,26 +340,35 @@ enough Instagram copies of fact videos for the course queue (F2).
    what's good and record the failed step.
 
 ### Block story factory (while `block-stories` is active)
-B0. **The look (since Dec 29, 2026): every story is `toon3d`**, made with `tools/toon_film.py`. Follow B1-B8 with these
-    changes; the steps' `block_story.py` commands are only for the fallback.
+B0. **The look (since the evening of Dec 29, 2026, the user's call): every story really moves**, made with
+    `tools/toon_motion.py`: people walk, open doors, shove and climb in real 3D rooms and the camera travels with them (the
+    user on the stills version: "they almost look like slide shows"). Follow B1-B8 with these changes; the steps'
+    `block_story.py` commands are only for the last fallback.
     - Setup: B1, plus `pip install -q --break-system-packages pillow opencv-python-headless` and
-      `python tools/toon_film.py setup` (try twice). `block_story.py doctor` (B1) only matters for the fallback: if its
-      OpenGL check fails but Blender works, carry on.
-    - How many: at most `block_story.max_per_run` (2) a run, usually one `huss` and one `short`, or two `huss` when insights
-      favour it. A two-part series is at most once a week and is the whole run. A `short` has 28 shots or fewer.
-    - Write: B2 and B3 as they are, but the JSON is the toon format (docstring of `tools/toon_film.py`, "THE TOON3D LOOK" in
-      BLOCK_STORY_PROMPT.txt). Then `python tools/toon_film.py check <file>` until no errors or warnings.
-    - Look (instead of B4): `python tools/toon_film.py stills <file> --out $CLIPKIT_WORK/stills/<NN>` and look at sheet.png as
-      in F6. Fix until every shot is right.
-    - Render (instead of B5): `python tools/toon_film.py render <file>` in the background with a log, one film at a time
-      (about 20 minutes for a huss, 45 for a short). Check the log with waits of a few minutes and don't end the run while
-      it's going, because the workspace stops soon after. Then `python tools/toon_film.py make <file> --out queue`.
-    - Check: B6 as it is, plus `python tools/video_qa.py`. Log: B7 with `"look": "toon3d"`.
+      `python tools/toon_film.py setup` (Blender; try twice). `block_story.py doctor` (B1) only matters for the last fallback:
+      if its OpenGL check fails but Blender works, carry on.
+    - How many: at most `block_story.max_per_run` (2) a run, **both `huss`**, 15-20 s each. `short` and `part` stories are
+      **paused** until the user brings them back (a minute of this look renders for about 2 hours), so skip the format mix in
+      B2 and never start a two-part series.
+    - Write: B2 and B3 for the story itself, but the JSON is the moving format: read the docstring of `tools/toon_motion.py`
+      and "SCENES THAT MOVE" at the end of BLOCK_STORY_PROMPT.txt, and copy the shape of `stories3d/motion-example.json` (the
+      approved pattern) and `stories3d/motion-example-2.json`. Then `python tools/toon_motion.py check <file>` until there are
+      no errors and no warnings (it makes the voice first, about a minute).
+    - Look (instead of B4): `python tools/toon_motion.py preview <file> --out $CLIPKIT_WORK/pv/<NN>` (about 3 minutes) and look
+      at sheet.png, which shows two pictures a second in order. Fix the JSON and preview again until every item of the
+      "LOOK AT THE SHEET" list in the prompt is right; unchanged scenes are kept, so a second preview is quick. At most 4 rounds.
+    - Render (instead of B5): `python tools/toon_motion.py render <file>` in the background with a log, one film at a time
+      (30-40 minutes). Check the log with waits of a few minutes and don't end the run while it's going, because the workspace
+      stops soon after. If it stops, run it again: it continues. Then `python tools/toon_motion.py make <file> --out queue`
+      (about 8 minutes; also in the background, never two at once).
+    - Check: B6 as it is, plus `python tools/video_qa.py`. Log: B7 with `"look": "toon3d"` and `"motion": true`.
     - Commit and push (B8, privacy scan first) after **each** finished story, so a run that stops early loses nothing.
-    - Order of the run: the huss, then the fact films (F), then the short. The morning job starts at 6:07 AM: start no new
-      render after 5:00 AM New York time.
-    - Fallback: if Blender can't be set up, or `queue/` would still hold fewer than 2 block stories at 5:00 AM, make what's
-      missing with `tools/block_story.py` (B3-B6 as written, minutes each) and say so in the trace.
+    - Order of the run: write and preview story 1, render it; while it renders, write story 2 (no preview then); then story 2;
+      then the fact films (F). If `course_fact_clips` is 2 or less, make one fact film before story 2. The morning job starts
+      at 6:07 AM: start no new render after 5:00 AM New York time.
+    - Fallback, in this order, and say so in the trace with the exact error: a moving story that can't be finished is made with
+      `tools/toon_film.py` (the same story as pictures, about 20 minutes); if Blender can't be set up, or `queue/` would still
+      hold fewer than 2 block stories at 5:00 AM, with `tools/block_story.py` (B3-B6 as written, minutes each).
 B1. Set up: `pip install -q --break-system-packages moderngl glcontext pygame-ce numpy scipy
     imageio-ffmpeg soundfile sherpa-onnx kokoro-onnx==0.6.1 onnxruntime "tokenizers<1" huggingface_hub`, then (the renderer needs Mesa's EGL, which a
     fresh workspace lacks) `ldconfig -p | grep -q libEGL.so.1 || (apt-get update -qq && apt-get install -y -qq
@@ -704,7 +716,7 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
     learn what wins. For block stories add, from the sidecar, `--features '{"format": "<huss|short|part>",
     "part": <1|2|null>, "theme": "<theme>", "mood": "<mood>", "seconds": <duration>, "words": <words>,
     "beats": <beats>, "post_time": "<HH:MM>", "caption_style": "<teaser|question>",
-    "cliffhanger": <true if the story ends on an open question>}'`.
+    "cliffhanger": <true if the story ends on an open question>, "motion": <true if the sidecar says so, else false>}'`.
     For course reels (`--platform instagram_course --campaign course-autopost`) add `--features
     '{"style": "<blocky_explainer|hooks|sleep|info|howitruns|reveal|fact>", "fact_look": "<toon3d|film3d|photo, fact copies only>", "format": "<explainer|promo>" (the sidecar's
     `format`: explainer = How it really runs, promo = every other course reel), "look": "<blocky|info|story|fact>", "hook": "<the reel's hook>",

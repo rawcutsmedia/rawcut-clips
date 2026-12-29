@@ -27,6 +27,7 @@ KIT = {p.stem: p for p in (ROOT / "assets" / "kaykit").glob("*/*.gltf")}
 S = None
 MATS = {}
 NIGHT = False
+RIG = {}      # head name -> the joints of a kid, for tools/toon_motion_blender.py
 WHITE, INK, CHEEK = (.95, .95, .95), (.012, .012, .02), (1, .36, .4)
 
 
@@ -651,6 +652,7 @@ def kid(k):
             j.parent = e
     e.rotation_euler = (0, 0, math.radians(float(k.get("turn", 0))))
     bpy.context.view_layer.update()
+    RIG[head.name] = {"root": e, "legs": joints[:2], "top": top, "arms": joints[3:5], "head": h}
     return out, head
 
 
