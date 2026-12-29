@@ -1,0 +1,1015 @@
+{
+ "title": "You don't lose most of your heat through your head",
+ "kicker": "FACT A DAY",
+ "word": "Hats",
+ "topic": "human body",
+ "mood": "playful",
+ "caption": "Do you really need that hat?",
+ "caption_style": "question",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "head",
+   "kind": "model",
+   "at": 0.05,
+   "scale": 0.85,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      3.2,
+      3.3,
+      2.7
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.6,
+      1.8,
+      0
+     ],
+     "size": [
+      0.6,
+      0.9,
+      0.5
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.6,
+      1.8,
+      0
+     ],
+     "size": [
+      0.6,
+      0.9,
+      0.5
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.0,
+      -0.15
+     ],
+     "size": [
+      3.2,
+      1.6,
+      2.7
+     ],
+     "color": "#5a3418"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -0.6,
+      3.6,
+      0.2
+     ],
+     "size": [
+      1.3,
+      0.8,
+      1.2
+     ],
+     "color": "#5a3418"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.7,
+      3.6,
+      0.1
+     ],
+     "size": [
+      1.3,
+      0.8,
+      1.2
+     ],
+     "color": "#5a3418"
+    }
+   ],
+   "mood": "smile",
+   "face": {
+    "at": [
+     0,
+     1.8,
+     1.35
+    ],
+    "size": 1.05
+   },
+   "fx": "steam",
+   "fx_at": [
+    0,
+    4.0,
+    0.3
+   ]
+  },
+  {
+   "id": "body",
+   "kind": "model",
+   "at": 0.2,
+   "scale": 0.8,
+   "anim": "hop",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      -0.368,
+      0.69,
+      0
+     ],
+     "size": [
+      0.575,
+      1.38,
+      0.69
+     ],
+     "color": "#4aa3df",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.368,
+      0.69,
+      0
+     ],
+     "size": [
+      0.575,
+      1.38,
+      0.69
+     ],
+     "color": "#4aa3df",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.1849999999999996,
+      0
+     ],
+     "size": [
+      1.7249999999999999,
+      1.8399999999999999,
+      1.0924999999999998
+     ],
+     "color": "#f2b98a",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.15,
+      2.1849999999999996,
+      0
+     ],
+     "size": [
+      0.48299999999999993,
+      1.6099999999999999,
+      0.69
+     ],
+     "color": "#f2b98a",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.15,
+      2.1849999999999996,
+      0
+     ],
+     "size": [
+      0.48299999999999993,
+      1.6099999999999999,
+      0.69
+     ],
+     "color": "#f2b98a",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.9099999999999997,
+      0
+     ],
+     "size": [
+      1.8399999999999999,
+      1.8399999999999999,
+      1.6099999999999999
+     ],
+     "color": "#f2b98a",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      4.5424999999999995,
+      -0.1
+     ],
+     "size": [
+      1.8399999999999999,
+      0.9199999999999999,
+      1.6099999999999999
+     ],
+     "color": "#5a3418",
+     "glow": 0.22
+    }
+   ],
+   "mood": "smile",
+   "face": {
+    "at": [
+     0,
+     3.9,
+     0.82
+    ],
+    "size": 0.55
+   }
+  },
+  {
+   "id": "army",
+   "kind": "model",
+   "at": 0.36,
+   "scale": 0.78,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      -2.054,
+      0.57,
+      0
+     ],
+     "size": [
+      0.475,
+      1.14,
+      0.57
+     ],
+     "color": "#7aa860",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.446,
+      0.57,
+      0
+     ],
+     "size": [
+      0.475,
+      1.14,
+      0.57
+     ],
+     "color": "#7aa860",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.75,
+      1.805,
+      0
+     ],
+     "size": [
+      1.4249999999999998,
+      1.52,
+      0.9025
+     ],
+     "color": "#8fc070",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -2.7,
+      1.805,
+      0
+     ],
+     "size": [
+      0.39899999999999997,
+      1.3299999999999998,
+      0.57
+     ],
+     "color": "#8fc070",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.8,
+      1.805,
+      0
+     ],
+     "size": [
+      0.39899999999999997,
+      1.3299999999999998,
+      0.57
+     ],
+     "color": "#8fc070",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.75,
+      3.23,
+      0
+     ],
+     "size": [
+      1.52,
+      1.52,
+      1.3299999999999998
+     ],
+     "color": "#f2b98a",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.75,
+      3.7525,
+      -0.1
+     ],
+     "size": [
+      1.52,
+      0.76,
+      1.3299999999999998
+     ],
+     "color": "#5a3418",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.446,
+      0.57,
+      0
+     ],
+     "size": [
+      0.475,
+      1.14,
+      0.57
+     ],
+     "color": "#7aa860",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      2.054,
+      0.57,
+      0
+     ],
+     "size": [
+      0.475,
+      1.14,
+      0.57
+     ],
+     "color": "#7aa860",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.75,
+      1.805,
+      0
+     ],
+     "size": [
+      1.4249999999999998,
+      1.52,
+      0.9025
+     ],
+     "color": "#8fc070",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.8,
+      1.805,
+      0
+     ],
+     "size": [
+      0.39899999999999997,
+      1.3299999999999998,
+      0.57
+     ],
+     "color": "#8fc070",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      2.7,
+      1.805,
+      0
+     ],
+     "size": [
+      0.39899999999999997,
+      1.3299999999999998,
+      0.57
+     ],
+     "color": "#8fc070",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.75,
+      3.23,
+      0
+     ],
+     "size": [
+      1.52,
+      1.52,
+      1.3299999999999998
+     ],
+     "color": "#f2b98a",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.75,
+      3.7525,
+      -0.1
+     ],
+     "size": [
+      1.52,
+      0.76,
+      1.3299999999999998
+     ],
+     "color": "#2b1b10",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.5,
+      3.3,
+      0.62
+     ],
+     "size": [
+      0.2,
+      0.26,
+      0.14
+     ],
+     "color": "#1c2333",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      2.0,
+      3.3,
+      0.62
+     ],
+     "size": [
+      0.2,
+      0.26,
+      0.14
+     ],
+     "color": "#1c2333",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.75,
+      2.92,
+      0.62
+     ],
+     "size": [
+      0.24,
+      0.12,
+      0.12
+     ],
+     "color": "#7a2f35",
+     "glow": 0.22
+    }
+   ],
+   "mood": "worried",
+   "face": {
+    "at": [
+     -1.75,
+     3.25,
+     0.68
+    ],
+    "size": 0.48
+   },
+   "fx": "steam",
+   "fx_at": [
+    0,
+    4.0,
+    0.3
+   ]
+  },
+  {
+   "id": "snow",
+   "kind": "model",
+   "at": 0.53,
+   "scale": 0.9,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      3.2,
+      2.6,
+      2.6
+     ],
+     "color": "#f4f9ff",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.1,
+      0
+     ],
+     "size": [
+      2.3,
+      2.1,
+      2.0
+     ],
+     "color": "#ffffff",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.25,
+      0.05
+     ],
+     "size": [
+      2.0,
+      0.4,
+      1.8
+     ],
+     "color": "#ef5350",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.75,
+      1.6,
+      1.05
+     ],
+     "size": [
+      0.45,
+      1.2,
+      0.3
+     ],
+     "color": "#ef5350",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.9,
+      1.7,
+      0
+     ],
+     "size": [
+      1.5,
+      0.18,
+      0.18
+     ],
+     "color": "#8b5a2b",
+     "rot": [
+      0,
+      0,
+      -30
+     ],
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.9,
+      1.7,
+      0
+     ],
+     "size": [
+      1.5,
+      0.18,
+      0.18
+     ],
+     "color": "#8b5a2b",
+     "rot": [
+      0,
+      0,
+      30
+     ],
+     "glow": 0.22
+    }
+   ],
+   "mood": "shock",
+   "face": {
+    "at": [
+     0,
+     3.15,
+     1.0
+    ],
+    "size": 0.75
+   },
+   "fx": "sparkles",
+   "fx_at": [
+    0,
+    3.8,
+    0.8
+   ]
+  },
+  {
+   "id": "hand",
+   "kind": "model",
+   "at": 0.69,
+   "scale": 0.8,
+   "anim": "hop",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      2.4,
+      2.4,
+      0.9
+     ],
+     "color": "#f2b98a",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.93,
+      3.05,
+      0
+     ],
+     "size": [
+      0.52,
+      1.3,
+      0.75
+     ],
+     "color": "#f2b98a",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -0.31,
+      3.25,
+      0
+     ],
+     "size": [
+      0.52,
+      1.7,
+      0.75
+     ],
+     "color": "#f2b98a",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.31,
+      3.2,
+      0
+     ],
+     "size": [
+      0.52,
+      1.6,
+      0.75
+     ],
+     "color": "#f2b98a",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.93,
+      3.0,
+      0
+     ],
+     "size": [
+      0.52,
+      1.2,
+      0.75
+     ],
+     "color": "#f2b98a",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.6,
+      1.7,
+      0
+     ],
+     "size": [
+      0.6,
+      1.5,
+      0.75
+     ],
+     "color": "#f2b98a",
+     "rot": [
+      0,
+      0,
+      38
+     ],
+     "glow": 0.22
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      0.35,
+      0
+     ],
+     "size": [
+      1.7,
+      0.7,
+      1.2
+     ],
+     "color": "#ffb03a",
+     "glow": 0.22
+    }
+   ],
+   "mood": "worried",
+   "face": {
+    "at": [
+     0,
+     1.5,
+     0.5
+    ],
+    "size": 1.0
+   },
+   "fx": "steam",
+   "fx_at": [
+    0,
+    4.0,
+    0.3
+   ]
+  },
+  {
+   "id": "hat",
+   "kind": "model",
+   "at": 0.85,
+   "scale": 0.8,
+   "anim": "hop",
+   "parts": [
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      3.2,
+      3.3,
+      2.7
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.6,
+      1.8,
+      0
+     ],
+     "size": [
+      0.6,
+      0.9,
+      0.5
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.6,
+      1.8,
+      0
+     ],
+     "size": [
+      0.6,
+      0.9,
+      0.5
+     ],
+     "color": "#f2b98a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.35,
+      0
+     ],
+     "size": [
+      3.3,
+      2.3,
+      2.9
+     ],
+     "color": "#ef5350"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      3.0,
+      0.05
+     ],
+     "size": [
+      3.5,
+      0.75,
+      3.0
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      4.7,
+      0
+     ],
+     "size": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "color": "#ffffff"
+    }
+   ],
+   "mood": "happy",
+   "face": {
+    "at": [
+     0,
+     1.65,
+     1.35
+    ],
+    "size": 1.0
+   },
+   "fx": "confetti",
+   "fx_at": [
+    0,
+    5,
+    0.4
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "say": "You don't lose *most* of your heat through your head.",
+   "at": 0.045,
+   "cam": "hero:head",
+   "face": {
+    "head": "shock"
+   },
+   "sfx": "whoosh@0",
+   "fact": "A BMJ review by Vreeman and Carroll calls it a myth (grough; CBS; Irish Times)"
+  },
+  {
+   "say": "With nothing covered, it's only about *10 percent*.",
+   "at": 0.195,
+   "cam": "hero:body",
+   "badge": {
+    "text": "ABOUT 10%",
+    "color": "yellow"
+   },
+   "sfx": "pop@0.4",
+   "fact": "Unclothed, the head accounts for about 10% of heat loss (CBS/St. Catherine University; BMJ via grough)"
+  },
+  {
+   "say": "Because your head is only about 10 percent of your body's *surface*.",
+   "at": 0.2,
+   "cam": "hero:body",
+   "face": {
+    "body": "happy"
+   },
+   "sfx": "ding@0.4",
+   "fact": "The head accounts for 10 percent of the body's surface (CBS/St. Catherine University)"
+  },
+  {
+   "say": "The myth may come from old *military* tests.",
+   "at": 0.355,
+   "cam": "hero:army",
+   "sfx": "whoosh@0",
+   "fact": "The idea may have come from military experiments (Irish Times citing BMJ, NYT)"
+  },
+  {
+   "say": "Volunteers wore warm suits in the cold, with their heads left *bare*.",
+   "at": 0.36,
+   "cam": "hero:army",
+   "face": {
+    "army": "shock"
+   },
+   "sfx": "pop@0.5",
+   "fact": "Hat-less subjects wore polar survival suits in cold conditions (Irish Times)"
+  },
+  {
+   "say": "So naturally, the heat escaped from the *top*.",
+   "at": 0.525,
+   "cam": "hero:snow",
+   "sfx": "ding@0.4",
+   "fact": "Most of the body was protected by the suit, so heat left through the head (Irish Times)"
+  },
+  {
+   "say": "Any part you leave *uncovered* loses heat.",
+   "at": 0.685,
+   "cam": "hero:hand",
+   "sfx": "pop@0.3",
+   "fact": "Any uncovered part of the body loses heat (Vreeman and Carroll, BMJ)"
+  },
+  {
+   "say": "So keep the hat. Just don't forget the *pants*.",
+   "at": 0.845,
+   "cam": "hero:hat",
+   "sfx": "pop@0.3",
+   "fact": "Bundled up without a hat, head loss is more significant: wear a hat when it's cold (CBS)"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "With no clothes on, the head accounts for only about 10% of body heat loss, in line with its roughly 10% share of the body's surface",
+   "sources": [
+    "https://www.cbsnews.com/minnesota/news/gq-body-heat-head",
+    "https://www.grough.co.uk/magazine/2008/12/19/hats-heads-and-heat-medics-debunk-decades-old-myth"
+   ]
+  },
+  {
+   "claim": "The myth may come from military experiments where people wore survival suits in the cold with bare heads",
+   "sources": [
+    "https://www.irishtimes.com/news/health/that-s-the-why-1.13803",
+    "https://www.grough.co.uk/magazine/2008/12/19/hats-heads-and-heat-medics-debunk-decades-old-myth"
+   ]
+  },
+  {
+   "claim": "Any uncovered part of the body loses heat, so a hat still helps when the rest is bundled up",
+   "sources": [
+    "https://www.irishtimes.com/news/health/that-s-the-why-1.13803",
+    "https://www.cbsnews.com/minnesota/news/gq-body-heat-head"
+   ]
+  }
+ ]
+}

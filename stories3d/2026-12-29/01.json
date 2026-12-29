@@ -1,0 +1,292 @@
+{
+ "title": "Everybody cuts in line. Except me",
+ "format": "huss",
+ "headline": "Everybody cuts in line. Except me",
+ "premise": "The whole town cuts in line: Dad at the slide, Grandma in her own kitchen, the mayor in front of a parade. One kid trains to wait, stands in line for a whole year and reaches the front, where a sign says the line starts at the back, over there.",
+ "theme": "cut-in-line",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Would you wait a whole year? 🧍",
+ "cast": {
+  "ty": {
+   "skin": "#c68642",
+   "shirt": "#ffd60a",
+   "pants": "#1d3557",
+   "hair": "curly",
+   "hair_color": "#2b1b10",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ffffff"
+  },
+  "dad": {
+   "skin": "#c68642",
+   "shirt": "#ff6b6b",
+   "pants": "#3d405b",
+   "hair": "short",
+   "hair_color": "#2b1b10",
+   "outfit": "tee"
+  },
+  "gran": {
+   "skin": "#c68642",
+   "shirt": "#c77dff",
+   "pants": "#3d405b",
+   "hair": "bun",
+   "hair_color": "#e8e8e8",
+   "outfit": "sweater",
+   "sleeves": true,
+   "extra": [
+    "glasses"
+   ]
+  },
+  "mayor": {
+   "skin": "#f1c27d",
+   "shirt": "#2b6cb0",
+   "pants": "#3d405b",
+   "hair": "swoop",
+   "hair_color": "#777777",
+   "outfit": "suit",
+   "accent": "#ffd166",
+   "hat": "top_hat",
+   "hat_color": "#222222"
+  },
+  "p1": {
+   "skin": "#f1c27d",
+   "shirt": "#06d6a0",
+   "pants": "#3d405b",
+   "hair": "ponytail",
+   "hair_color": "#8a4b1f",
+   "outfit": "jacket"
+  },
+  "p2": {
+   "skin": "#8d5524",
+   "shirt": "#ff9f1c",
+   "pants": "#3d405b",
+   "hair": "afro",
+   "hair_color": "#1a1a1a",
+   "outfit": "hoodie"
+  },
+  "k1": {
+   "skin": "#f1c27d",
+   "shirt": "#e84393",
+   "pants": "#3d405b",
+   "hair": "ponytail",
+   "hair_color": "#8a4b1f",
+   "outfit": "tee",
+   "size": 0.75
+  }
+ },
+ "sets": {
+  "shop": {
+   "prefab": "town_square",
+   "time": "golden"
+  },
+  "park": {
+   "prefab": "park",
+   "time": "day"
+  },
+  "kitchen": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "street": {
+   "prefab": "street",
+   "time": "day"
+  },
+  "line": {
+   "prefab": "street",
+   "time": "golden",
+   "props": [
+    {
+     "type": "sign",
+     "at": "0,-1.5",
+     "y": 4.6,
+     "size": 0.74,
+     "text": "LINE STARTS BACK THERE",
+     "color": "#d63031"
+    },
+    {
+     "type": "crate",
+     "at": "0,-1.8",
+     "y": 0,
+     "size": 0.16,
+     "color": "#8b5a2b"
+    },
+    {
+     "type": "crate",
+     "at": "0,-1.8",
+     "y": 0.4,
+     "size": 0.16,
+     "color": "#8b5a2b"
+    },
+    {
+     "type": "crate",
+     "at": "0,-1.8",
+     "y": 0.8,
+     "size": 0.16,
+     "color": "#8b5a2b"
+    },
+    {
+     "type": "crate",
+     "at": "0,-1.8",
+     "y": 1.2,
+     "size": 0.16,
+     "color": "#8b5a2b"
+    },
+    {
+     "type": "crate",
+     "at": "0,-1.8",
+     "y": 1.6,
+     "size": 0.16,
+     "color": "#8b5a2b"
+    },
+    {
+     "type": "crate",
+     "at": "0,-1.8",
+     "y": 2.0,
+     "size": 0.16,
+     "color": "#8b5a2b"
+    },
+    {
+     "type": "crate",
+     "at": "0,-1.8",
+     "y": 2.4,
+     "size": 0.16,
+     "color": "#8b5a2b"
+    },
+    {
+     "type": "crate",
+     "at": "0,-1.8",
+     "y": 2.8,
+     "size": 0.16,
+     "color": "#8b5a2b"
+    },
+    {
+     "type": "crate",
+     "at": "0,-1.8",
+     "y": 3.2,
+     "size": 0.16,
+     "color": "#8b5a2b"
+    },
+    {
+     "type": "crate",
+     "at": "0,-1.8",
+     "y": 3.6,
+     "size": 0.16,
+     "color": "#8b5a2b"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody cuts in *line*.",
+   "cast": [
+    "dad@0,3.4 cheer happy",
+    "p1@3.9,.8 angry angry",
+    "p2@-3.9,.8 shocked shocked"
+   ],
+   "shot": "full:dad",
+   "set": "shop",
+   "sfx": "whoosh@0"
+  },
+  {
+   "say": "Dad cuts the line for the *slide*.",
+   "cast": [
+    "dad@slide_top cheer happy",
+    "k1@7.6,-11 cry sad"
+   ],
+   "shot": "full:dad",
+   "set": "park",
+   "sfx": "pop"
+  },
+  {
+   "say": "Grandma cuts the line in her own *kitchen*.",
+   "cast": [
+    "gran@-1,2 push evil",
+    "dad@3.8,1.6 shocked confused"
+   ],
+   "shot": "two:gran,dad",
+   "set": "kitchen",
+   "sfx": "thud"
+  },
+  {
+   "say": "The mayor cut in front of a *parade*.",
+   "cast": [
+    "mayor@0,2 wave grin",
+    "crowd:10@0,-6 angry angry"
+   ],
+   "shot": "full:mayor",
+   "set": "street",
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "Everybody. Except me.",
+   "cast": [
+    "ty@0,3 idle determined"
+   ],
+   "shot": "close:ty",
+   "set": "shop",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "ty@0,3 push determined"
+   ],
+   "shot": "full:ty",
+   "set": "park",
+   "music": "up"
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "cast": [
+    "ty@0,3 run determined"
+   ],
+   "shot": "track:ty"
+  },
+  {
+   "say": "I waited in one line for a whole *year*.",
+   "cast": [
+    "ty@0,3 idle determined",
+    "p1@4.6,2 look_around sleepy",
+    "p2@-4.6,2 idle sleepy"
+   ],
+   "shot": "wide",
+   "set": "street",
+   "fx": [
+    "snow"
+   ],
+   "sfx": "tick"
+  },
+  {
+   "say": "Today, I finally reached the *front*.",
+   "cast": [
+    "ty@0,3 cheer happy"
+   ],
+   "shot": "medium:ty",
+   "set": "shop",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "There was just a *sign*.",
+   "cast": [
+    "ty@3.4,3 look_around confused yaw:3.6"
+   ],
+   "shot": "at:0,-1.5,4.2",
+   "set": "line",
+   "music": "stop",
+   "sfx": "thud"
+  },
+  {
+   "say": "The line starts back *there*.",
+   "cast": [
+    "ty@0,6 idle shocked"
+   ],
+   "shot": "close:ty",
+   "hold": 0.7
+  }
+ ]
+}

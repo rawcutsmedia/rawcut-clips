@@ -1,0 +1,826 @@
+{
+ "title": "You don't have to cool hot food before the fridge",
+ "kicker": "FACT A DAY",
+ "word": "Leftovers",
+ "topic": "food",
+ "mood": "wholesome",
+ "caption": "Do you let leftovers cool on the counter first?",
+ "caption_style": "question",
+ "track": [
+  [
+   0,
+   0
+  ],
+  [
+   18,
+   -2
+  ],
+  [
+   34,
+   4
+  ],
+  [
+   40,
+   18
+  ],
+  [
+   34,
+   32
+  ],
+  [
+   18,
+   38
+  ],
+  [
+   0,
+   36
+  ],
+  [
+   -8,
+   20
+  ]
+ ],
+ "stations": [
+  {
+   "id": "pot",
+   "kind": "model",
+   "at": 0.05,
+   "scale": 0.85,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      1.7,
+      0
+     ],
+     "size": [
+      3.6,
+      2.6,
+      3.0
+     ],
+     "color": "#ef6f5e"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      3.05,
+      0
+     ],
+     "size": [
+      3.8,
+      0.35,
+      3.2
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      3.3,
+      0.25,
+      2.7
+     ],
+     "color": "#ffb84d"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -2.1,
+      2.3,
+      0
+     ],
+     "size": [
+      0.7,
+      0.4,
+      0.8
+     ],
+     "color": "#5b6b7a"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      2.1,
+      2.3,
+      0
+     ],
+     "size": [
+      0.7,
+      0.4,
+      0.8
+     ],
+     "color": "#5b6b7a"
+    }
+   ],
+   "mood": "smile",
+   "face": {
+    "at": [
+     0,
+     1.75,
+     1.55
+    ],
+    "size": 1.0
+   },
+   "fx": "steam",
+   "fx_at": [
+    0,
+    3.6,
+    0.3
+   ]
+  },
+  {
+   "id": "fr",
+   "kind": "model",
+   "at": 0.19,
+   "scale": 0.8,
+   "anim": "hop",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.7,
+      0
+     ],
+     "size": [
+      3.3,
+      5.2,
+      2.4
+     ],
+     "color": "#d6ecfa"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      4.35,
+      1.15
+     ],
+     "size": [
+      3.1,
+      1.6,
+      0.3
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.75,
+      1.15
+     ],
+     "size": [
+      3.1,
+      3.3,
+      0.3
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.2,
+      4.2,
+      1.42
+     ],
+     "size": [
+      0.2,
+      0.9,
+      0.22
+     ],
+     "color": "#8fa3b8"
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.2,
+      2.6,
+      1.42
+     ],
+     "size": [
+      0.2,
+      1.3,
+      0.22
+     ],
+     "color": "#8fa3b8"
+    }
+   ],
+   "mood": "happy",
+   "face": {
+    "at": [
+     -0.15,
+     2.15,
+     1.36
+    ],
+    "size": 0.95
+   },
+   "fx": "sparkles",
+   "fx_at": [
+    0,
+    4.6,
+    1.2
+   ]
+  },
+  {
+   "id": "ctr",
+   "kind": "model",
+   "at": 0.34,
+   "scale": 0.64,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      0.75,
+      0
+     ],
+     "size": [
+      4.8,
+      1.4,
+      2.4
+     ],
+     "color": "#c98f5a",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.55,
+      0
+     ],
+     "size": [
+      5.1,
+      0.3,
+      2.7
+     ],
+     "color": "#fff4dc",
+     "glow": 0.22
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      2.0,
+      0.1
+     ],
+     "size": [
+      3.2,
+      0.6,
+      2.2
+     ],
+     "color": "#7cc6ee",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -0.6,
+      2.6,
+      0.1
+     ],
+     "size": [
+      1.5,
+      1.3,
+      1.4
+     ],
+     "color": "#ffb84d",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0.6,
+      2.6,
+      0.1
+     ],
+     "size": [
+      1.5,
+      1.3,
+      1.4
+     ],
+     "color": "#ffa23a",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      3.05,
+      0.1
+     ],
+     "size": [
+      1.4,
+      1.2,
+      1.4
+     ],
+     "color": "#ffc466",
+     "glow": 0.22
+    }
+   ],
+   "mood": "worried",
+   "face": {
+    "at": [
+     0,
+     2.65,
+     0.95
+    ],
+    "size": 0.7
+   },
+   "fx": "germs",
+   "fx_at": [
+    0,
+    3.4,
+    0.9
+   ]
+  },
+  {
+   "id": "clk",
+   "kind": "model",
+   "at": 0.49,
+   "scale": 0.72,
+   "anim": "wobble",
+   "parts": [
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      4.0,
+      0.7,
+      4.0
+     ],
+     "color": "#ef5350",
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "glow": 0.22
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      2.5,
+      0.25
+     ],
+     "size": [
+      3.4,
+      0.5,
+      3.4
+     ],
+     "color": "#ffffff",
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      3.4,
+      0.55
+     ],
+     "size": [
+      0.2,
+      1.1,
+      0.12
+     ],
+     "color": "#2b3346",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0.5,
+      3.15,
+      0.55
+     ],
+     "size": [
+      0.2,
+      0.95,
+      0.12
+     ],
+     "color": "#ef5350",
+     "rot": [
+      0,
+      0,
+      -60
+     ],
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.3,
+      4.5,
+      0
+     ],
+     "size": [
+      1.1,
+      0.9,
+      0.8
+     ],
+     "color": "#ffcf3f",
+     "glow": 0.22
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.3,
+      4.5,
+      0
+     ],
+     "size": [
+      1.1,
+      0.9,
+      0.8
+     ],
+     "color": "#ffcf3f",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      -1.1,
+      0.4,
+      0
+     ],
+     "size": [
+      0.4,
+      1.0,
+      0.5
+     ],
+     "color": "#5b6b7a",
+     "rot": [
+      0,
+      0,
+      -20
+     ],
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      1.1,
+      0.4,
+      0
+     ],
+     "size": [
+      0.4,
+      1.0,
+      0.5
+     ],
+     "color": "#5b6b7a",
+     "rot": [
+      0,
+      0,
+      20
+     ],
+     "glow": 0.22
+    }
+   ],
+   "mood": "shock",
+   "face": {
+    "at": [
+     0,
+     1.9,
+     0.53
+    ],
+    "size": 0.85
+   }
+  },
+  {
+   "id": "box",
+   "kind": "model",
+   "at": 0.66,
+   "scale": 0.95,
+   "anim": "hop",
+   "parts": [
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      3.8,
+      0.95,
+      2.4
+     ],
+     "color": "#ffd166",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.15,
+      0
+     ],
+     "size": [
+      4.0,
+      0.28,
+      2.6
+     ],
+     "color": "#ef6f5e",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      1.85,
+      0
+     ],
+     "size": [
+      3.8,
+      0.95,
+      2.4
+     ],
+     "color": "#8fdb9a",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      2.4000000000000004,
+      0
+     ],
+     "size": [
+      4.0,
+      0.28,
+      2.6
+     ],
+     "color": "#4aa3df",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      3.1,
+      0
+     ],
+     "size": [
+      3.8,
+      0.95,
+      2.4
+     ],
+     "color": "#ff9ecb",
+     "glow": 0.22
+    },
+    {
+     "shape": "rbox",
+     "at": [
+      0,
+      3.6500000000000004,
+      0
+     ],
+     "size": [
+      4.0,
+      0.28,
+      2.6
+     ],
+     "color": "#9b7be0",
+     "glow": 0.22
+    }
+   ],
+   "mood": "happy",
+   "face": {
+    "at": [
+     0,
+     1.82,
+     1.23
+    ],
+    "size": 0.6
+   },
+   "fx": "steam",
+   "fx_at": [
+    0,
+    4.3,
+    0.3
+   ]
+  },
+  {
+   "id": "plate",
+   "kind": "model",
+   "at": 0.83,
+   "scale": 1.0,
+   "anim": "hop",
+   "parts": [
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      0.35,
+      0
+     ],
+     "size": [
+      4.4,
+      0.4,
+      3.2
+     ],
+     "color": "#ffffff"
+    },
+    {
+     "shape": "cyl",
+     "at": [
+      0,
+      0.55,
+      0
+     ],
+     "size": [
+      3.5,
+      0.25,
+      2.5
+     ],
+     "color": "#7cc6ee"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      1.7,
+      0
+     ],
+     "size": [
+      2.8,
+      2.3,
+      2.0
+     ],
+     "color": "#ffc466"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      -1.3,
+      1.0,
+      0.5
+     ],
+     "size": [
+      1.0,
+      0.9,
+      0.9
+     ],
+     "color": "#5fbf6a"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      1.35,
+      1.0,
+      0.5
+     ],
+     "size": [
+      1.0,
+      0.9,
+      0.9
+     ],
+     "color": "#ef5350"
+    },
+    {
+     "shape": "sphere",
+     "at": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      1.6,
+      0.7,
+      1.3
+     ],
+     "color": "#fff4dc"
+    }
+   ],
+   "mood": "happy",
+   "face": {
+    "at": [
+     0,
+     1.7,
+     1.0
+    ],
+    "size": 0.9
+   },
+   "fx": "confetti",
+   "fx_at": [
+    0,
+    3.6,
+    0.4
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "say": "You don't have to let hot food *cool* before the fridge.",
+   "at": 0.045,
+   "cam": "hero:pot",
+   "face": {
+    "pot": "shock"
+   },
+   "sfx": "whoosh@0",
+   "fact": "Hot food can be placed in the refrigerator (NDSU); leftovers can go in while still warm (Food Safety News)"
+  },
+  {
+   "say": "It can go in while it's still *warm*.",
+   "at": 0.185,
+   "cam": "hero:fr",
+   "sfx": "pop@0.3",
+   "fact": "Leftovers can be placed in the refrigerator or freezer while still warm (Food Safety News)"
+  },
+  {
+   "say": "The risky part is leaving it on the *counter*.",
+   "at": 0.335,
+   "cam": "hero:ctr",
+   "sfx": "thud@0.3",
+   "fact": "Bacteria multiply rapidly at 40-140 F (NDSU; Food Safety News)"
+  },
+  {
+   "say": "Between 40 and 140 degrees *Fahrenheit*, germs multiply fast.",
+   "at": 0.34,
+   "cam": "hero:ctr",
+   "badge": {
+    "text": "40-140°F",
+    "color": "yellow"
+   },
+   "face": {
+    "ctr": "shock"
+   },
+   "sfx": "pop@0.4",
+   "fact": "Danger zone 40-140 F (NDSU; Food Safety News)"
+  },
+  {
+   "say": "So get leftovers in the fridge within two *hours*.",
+   "at": 0.485,
+   "cam": "hero:clk",
+   "badge": {
+    "text": "2 HOURS",
+    "color": "blue"
+   },
+   "sfx": "ding@0.4",
+   "fact": "Refrigerate within two hours (NDSU; Food Safety News)"
+  },
+  {
+   "say": "Got a big pot of soup? Split it into small, *shallow* containers.",
+   "at": 0.655,
+   "cam": "hero:box",
+   "sfx": "pop@0.4",
+   "fact": "Divide into small portions in shallow containers (NDSU; Food Safety News)"
+  },
+  {
+   "say": "That way, the middle cools down *faster* too.",
+   "at": 0.66,
+   "cam": "hero:box",
+   "sfx": "whoosh@0.2",
+   "fact": "A large portion cools too slowly, giving bacteria a chance to grow (Food Safety News)"
+  },
+  {
+   "say": "Then enjoy round *two*.",
+   "at": 0.825,
+   "cam": "hero:plate",
+   "sfx": "pop@0.3"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Hot food can go into the refrigerator while still warm",
+   "sources": [
+    "https://www.ndsu.edu/agriculture/node/2178",
+    "https://www.foodsafetynews.com/2026/11/leftovers-can-be-dangerous-prolong-the-feast-safely/"
+   ]
+  },
+  {
+   "claim": "Bacteria multiply rapidly between 40 and 140 F; refrigerate leftovers within two hours",
+   "sources": [
+    "https://www.ndsu.edu/agriculture/node/2178",
+    "https://www.foodsafetynews.com/2026/11/leftovers-can-be-dangerous-prolong-the-feast-safely/"
+   ]
+  },
+  {
+   "claim": "Divide large amounts into small, shallow containers, since big portions cool too slowly",
+   "sources": [
+    "https://www.ndsu.edu/agriculture/node/2178",
+    "https://www.foodsafetynews.com/2026/11/leftovers-can-be-dangerous-prolong-the-feast-safely/"
+   ]
+  }
+ ]
+}

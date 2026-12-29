@@ -1,0 +1,689 @@
+{
+ "title": "Nobody comes down from the lighthouse",
+ "format": "short",
+ "headline": "Nobody comes down from the lighthouse",
+ "premise": "Nobody who climbs the lighthouse comes down, and the town doesn't even have a sea. Wes's mom climbed it last winter, but its light blinks her goodnight signal on his wall. He climbs past the clouds and finds Mom turning the lamp by hand: the whole town is floating, lost in the sky, and the light is there so somebody can find them. Wes brings the whole town up to take turns, Mom comes home, and something in the clouds blinks the signal back.",
+ "theme": "lighthouse-no-sea",
+ "mood": "mystery",
+ "topic_tag": "#mystery",
+ "caption": "Would you climb it?",
+ "mystery": {
+  "question": "Who is the lighthouse for, in a town with no sea?",
+  "answer_beat": 13
+ },
+ "cast": {
+  "wes": {
+   "skin": "#e0ac69",
+   "shirt": "#00b4d8",
+   "pants": "#1d3557",
+   "hair": "spiky",
+   "hair_color": "#3b2314",
+   "size": 0.8,
+   "outfit": "hoodie",
+   "accent": "#ffffff"
+  },
+  "dad": {
+   "skin": "#e0ac69",
+   "shirt": "#f77f00",
+   "pants": "#3d405b",
+   "hair": "short",
+   "hair_color": "#3b2314",
+   "outfit": "sweater",
+   "sleeves": true,
+   "extra": [
+    "beard"
+   ],
+   "voice": "am_michael"
+  },
+  "mom": {
+   "skin": "#e0ac69",
+   "shirt": "#e84393",
+   "pants": "#3d405b",
+   "hair": "long",
+   "hair_color": "#3b2314",
+   "outfit": "sweater",
+   "sleeves": true,
+   "voice": "af_heart"
+  }
+ },
+ "sets": {
+  "hill": {
+   "prefab": "farm",
+   "time": "golden",
+   "props": [
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 0,
+     "size": 1.9,
+     "color": "#e63946"
+    },
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 4.73,
+     "size": 1.8,
+     "color": "#ffffff"
+    },
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 9.21,
+     "size": 1.7,
+     "color": "#e63946"
+    },
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 13.44,
+     "size": 1.6,
+     "color": "#ffffff"
+    },
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 17.42,
+     "size": 1.5,
+     "color": "#e63946"
+    },
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 21.15,
+     "size": 1.4,
+     "color": "#ffffff"
+    },
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 24.63,
+     "size": 0.9501,
+     "color": "#fff3b0"
+    },
+    {
+     "type": "orb",
+     "at": "0,-10",
+     "y": 26.23,
+     "size": 2.6,
+     "color": "#ffe08a"
+    }
+   ]
+  },
+  "hillnight": {
+   "prefab": "farm",
+   "time": "night",
+   "props": [
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 0,
+     "size": 1.9,
+     "color": "#e63946"
+    },
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 4.73,
+     "size": 1.8,
+     "color": "#ffffff"
+    },
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 9.21,
+     "size": 1.7,
+     "color": "#e63946"
+    },
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 13.44,
+     "size": 1.6,
+     "color": "#ffffff"
+    },
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 17.42,
+     "size": 1.5,
+     "color": "#e63946"
+    },
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 21.15,
+     "size": 1.4,
+     "color": "#ffffff"
+    },
+    {
+     "type": "crate",
+     "at": "0,-10",
+     "y": 24.63,
+     "size": 0.9501,
+     "color": "#fff3b0"
+    },
+    {
+     "type": "orb",
+     "at": "0,-10",
+     "y": 26.23,
+     "size": 2.6,
+     "color": "#ffe08a"
+    }
+   ]
+  },
+  "home": {
+   "prefab": "living_room",
+   "time": "indoor"
+  },
+  "room": {
+   "prefab": "room",
+   "time": "night",
+   "props": [
+    {
+     "type": "orb",
+     "at": "-3,-3",
+     "y": 6.5,
+     "size": 0.9,
+     "color": "#ffe08a"
+    }
+   ]
+  },
+  "stairs": {
+   "prefab": "stairwell",
+   "time": "indoor_dark",
+   "sign": "KEEP OUT",
+   "props": [
+    {
+     "type": "light",
+     "at": "0,2",
+     "y": 7,
+     "color": "#ffd27a",
+     "power": 1.6
+    }
+   ]
+  },
+  "clouds": {
+   "prefab": "sky_island",
+   "time": "night",
+   "props": [
+    {
+     "type": "orb",
+     "at": "0,-6",
+     "y": 3.4,
+     "size": 1.8,
+     "color": "#ffe08a"
+    },
+    {
+     "type": "crate",
+     "at": "0,-6",
+     "y": 0,
+     "size": 0.8,
+     "color": "#e63946"
+    }
+   ]
+  },
+  "float": {
+   "prefab": "sky_island",
+   "time": "golden",
+   "props": [
+    {
+     "type": "boat",
+     "at": "70,0",
+     "y": 5,
+     "yaw": 1.5708,
+     "size": 0.62,
+     "color": "#4caf50"
+    },
+    {
+     "type": "boat",
+     "at": "70,0",
+     "y": 4.25,
+     "yaw": 1.5708,
+     "size": 0.5,
+     "color": "#8d5a34"
+    },
+    {
+     "type": "boat",
+     "at": "70,0",
+     "y": 3.65,
+     "yaw": 1.5708,
+     "size": 0.36,
+     "color": "#7a4b2a"
+    },
+    {
+     "type": "boat",
+     "at": "70,0",
+     "y": 3.2,
+     "yaw": 1.5708,
+     "size": 0.22,
+     "color": "#6b3f22"
+    },
+    {
+     "type": "crate",
+     "at": "68.0,0.5",
+     "y": 6.28,
+     "size": 0.24,
+     "color": "#ffb4a2"
+    },
+    {
+     "type": "crate",
+     "at": "68.0,0.5",
+     "y": 6.86,
+     "size": 0.15,
+     "yaw": 0.78,
+     "color": "#c0392b"
+    },
+    {
+     "type": "crate",
+     "at": "68.9,-0.5",
+     "y": 6.28,
+     "size": 0.24,
+     "color": "#a2d2ff"
+    },
+    {
+     "type": "crate",
+     "at": "68.9,-0.5",
+     "y": 6.86,
+     "size": 0.15,
+     "yaw": 0.78,
+     "color": "#c0392b"
+    },
+    {
+     "type": "crate",
+     "at": "69.8,0.6",
+     "y": 6.28,
+     "size": 0.24,
+     "color": "#ffd166"
+    },
+    {
+     "type": "crate",
+     "at": "69.8,0.6",
+     "y": 6.86,
+     "size": 0.15,
+     "yaw": 0.78,
+     "color": "#c0392b"
+    },
+    {
+     "type": "crate",
+     "at": "70.6,-0.4",
+     "y": 6.28,
+     "size": 0.24,
+     "color": "#cdb4db"
+    },
+    {
+     "type": "crate",
+     "at": "70.6,-0.4",
+     "y": 6.86,
+     "size": 0.15,
+     "yaw": 0.78,
+     "color": "#c0392b"
+    },
+    {
+     "type": "crate",
+     "at": "68.5,1.0",
+     "y": 6.28,
+     "size": 0.06,
+     "color": "#6b3f22"
+    },
+    {
+     "type": "crate",
+     "at": "68.5,1.0",
+     "y": 6.42,
+     "size": 0.16,
+     "color": "#2e9e4f"
+    },
+    {
+     "type": "crate",
+     "at": "70.3,1.0",
+     "y": 6.28,
+     "size": 0.06,
+     "color": "#6b3f22"
+    },
+    {
+     "type": "crate",
+     "at": "70.3,1.0",
+     "y": 6.42,
+     "size": 0.16,
+     "color": "#2e9e4f"
+    },
+    {
+     "type": "crate",
+     "at": "71.0,0.9",
+     "y": 6.28,
+     "size": 0.06,
+     "color": "#6b3f22"
+    },
+    {
+     "type": "crate",
+     "at": "71.0,0.9",
+     "y": 6.42,
+     "size": 0.16,
+     "color": "#2e9e4f"
+    },
+    {
+     "type": "crate",
+     "at": "71.9,0",
+     "y": 6.28,
+     "size": 0.24,
+     "color": "#e63946"
+    },
+    {
+     "type": "crate",
+     "at": "71.9,0",
+     "y": 6.88,
+     "size": 0.22499999999999998,
+     "color": "#ffffff"
+    },
+    {
+     "type": "crate",
+     "at": "71.9,0",
+     "y": 7.44,
+     "size": 0.21,
+     "color": "#e63946"
+    },
+    {
+     "type": "crate",
+     "at": "71.9,0",
+     "y": 7.97,
+     "size": 0.195,
+     "color": "#ffffff"
+    },
+    {
+     "type": "crate",
+     "at": "71.9,0",
+     "y": 8.46,
+     "size": 0.18,
+     "color": "#e63946"
+    },
+    {
+     "type": "crate",
+     "at": "71.9,0",
+     "y": 8.9,
+     "size": 0.16499999999999998,
+     "color": "#ffffff"
+    },
+    {
+     "type": "orb",
+     "at": "71.9,0",
+     "y": 9.67,
+     "size": 0.55,
+     "color": "#ffe08a"
+    },
+    {
+     "type": "crate",
+     "at": "10,-10",
+     "y": 0,
+     "size": 1.9,
+     "color": "#e63946"
+    },
+    {
+     "type": "crate",
+     "at": "10,-10",
+     "y": 4.73,
+     "size": 1.8,
+     "color": "#ffffff"
+    },
+    {
+     "type": "crate",
+     "at": "10,-10",
+     "y": 9.21,
+     "size": 1.7,
+     "color": "#e63946"
+    },
+    {
+     "type": "crate",
+     "at": "10,-10",
+     "y": 13.44,
+     "size": 1.6,
+     "color": "#ffffff"
+    },
+    {
+     "type": "crate",
+     "at": "10,-10",
+     "y": 17.42,
+     "size": 1.5,
+     "color": "#e63946"
+    },
+    {
+     "type": "crate",
+     "at": "10,-10",
+     "y": 21.15,
+     "size": 1.4,
+     "color": "#ffffff"
+    },
+    {
+     "type": "crate",
+     "at": "10,-10",
+     "y": 24.63,
+     "size": 0.9501,
+     "color": "#fff3b0"
+    },
+    {
+     "type": "orb",
+     "at": "10,-10",
+     "y": 26.23,
+     "size": 2.6,
+     "color": "#ffe08a"
+    },
+    {
+     "type": "house",
+     "at": "-12,-6",
+     "size": 0.7,
+     "color": "#ffb4a2"
+    },
+    {
+     "type": "house",
+     "at": "4,-20",
+     "size": 0.7,
+     "color": "#a2d2ff"
+    }
+   ]
+  },
+  "end": {
+   "prefab": "sky_island",
+   "time": "night",
+   "props": [
+    {
+     "type": "orb",
+     "at": "9.5,-60",
+     "y": 10,
+     "size": 3.6,
+     "color": "#7fffd4"
+    },
+    {
+     "type": "lamp",
+     "at": "-8,-2"
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, nobody who climbs the *lighthouse* ever comes down.",
+   "cast": [
+    "wes@0,4 shocked scared"
+   ],
+   "shot": "low:wes",
+   "set": "hill",
+   "sfx": "boom@0"
+  },
+  {
+   "say": "Some say it's haunted. Some say the stairs never *end*.",
+   "cast": [
+    "wes@0,5 look_around scared yaw:3.14"
+   ],
+   "shot": "back:wes",
+   "sfx": "heartbeat"
+  },
+  {
+   "say": "But the strangest part is, we don't even have a *sea*.",
+   "cast": [
+    "wes@0,4 shrug confused"
+   ],
+   "shot": "medium:wes",
+   "sfx": "ding"
+  },
+  {
+   "say": "I'm Wes. Last winter, my mom *climbed* it.",
+   "cast": [
+    "mom@0,4 look_around worried hold:flashlight"
+   ],
+   "shot": "low:mom",
+   "set": "hillnight",
+   "music": "down",
+   "sfx": "footsteps"
+  },
+  {
+   "line": "She moved away, Wes. Forget about that light.",
+   "who": "dad",
+   "set": "home",
+   "cast": [
+    "dad@-2.4,1 talk sad",
+    "wes@2.4,1 idle suspicious"
+   ],
+   "shot": "two:dad,wes"
+  },
+  {
+   "say": "But every night, it blinks on my wall. Three short, one *long*.",
+   "cast": [
+    "wes@center look_around surprised"
+   ],
+   "shot": "high:wes",
+   "set": "room",
+   "sfx": "tick@1.4"
+  },
+  {
+   "say": "That's how Mom always said *goodnight*.",
+   "cast": [
+    "wes@center cry sad"
+   ],
+   "shot": "close:wes",
+   "music": "stop",
+   "hold": 0.3
+  },
+  {
+   "say": "So last night, I took a flashlight, and I *climbed*.",
+   "cast": [
+    "wes@bottom run determined hold:flashlight"
+   ],
+   "shot": "low:wes",
+   "set": "stairs",
+   "music": "up",
+   "sfx": "whoosh"
+  },
+  {
+   "say": "Past the rooftops, past the birds, past the *clouds*.",
+   "cast": [
+    "wes@guard idle scared hold:flashlight"
+   ],
+   "shot": "medium:wes",
+   "sfx": "riser"
+  },
+  {
+   "say": "At the very top, somebody was turning the lamp by *hand*.",
+   "cast": [
+    "mom@-3.2,-3.6 push determined yaw:0.7"
+   ],
+   "shot": "full:mom",
+   "set": "clouds",
+   "music": "down",
+   "pause": 0.5
+  },
+  {
+   "say": "It was *Mom*.",
+   "cast": [
+    "mom@0,2 idle surprised"
+   ],
+   "shot": "close:mom",
+   "music": "stop",
+   "sfx": "heartbeat"
+  },
+  {
+   "line": "I couldn't leave it, Wes. Look down.",
+   "who": "mom",
+   "cast": [
+    "mom@-2.4,2 point sad",
+    "wes@2.4,2 cry shocked"
+   ],
+   "shot": "two:mom,wes"
+  },
+  {
+   "say": "There was no ground. Our whole town was *floating*, lost in the sky.",
+   "cast": [
+    "wes@0,8 shocked shocked"
+   ],
+   "shot": [
+    "at:70,0,7",
+    "low:wes"
+   ],
+   "set": "float",
+   "music": "up",
+   "sfx": "boom",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "say": "The light is so somebody can *find* us. If it stops, nobody ever will.",
+   "cast": [
+    "mom@-2.4,2 talk worried",
+    "wes@2.4,2 idle sad"
+   ],
+   "shot": "two:mom,wes",
+   "set": "clouds",
+   "music": "down"
+  },
+  {
+   "say": "Nobody comes down, because somebody has to *stay*.",
+   "cast": [
+    "mom@0,2 push sad"
+   ],
+   "shot": "medium:mom"
+  },
+  {
+   "say": "So I brought the whole town up, and now we take *turns*.",
+   "cast": [
+    "wes@0,5 cheer happy",
+    "crowd:10@0,-4 cheer happy"
+   ],
+   "shot": "wide",
+   "set": "float",
+   "music": "up",
+   "fx": [
+    "confetti"
+   ],
+   "sfx": "cheer_crowd"
+  },
+  {
+   "say": "This morning, Mom made *pancakes*.",
+   "cast": [
+    "mom@-2.4,1 laugh happy",
+    "wes@2.4,1 cheer happy",
+    "dad@6.6,-1 cry happy"
+   ],
+   "shot": "two:mom,wes",
+   "set": "home",
+   "sfx": "pop"
+  },
+  {
+   "say": "And tonight, far out in the clouds, something blinked *back*.",
+   "cast": [
+    "wes@5,-2 shocked surprised yaw:3.14"
+   ],
+   "shot": "back:wes",
+   "set": "end",
+   "music": "stop",
+   "sfx": "magic",
+   "pause": 0.3
+  },
+  {
+   "say": "Three short. One *long*.",
+   "cast": [
+    "wes@5,-2 shocked surprised"
+   ],
+   "shot": "extreme:wes",
+   "sfx": "heartbeat",
+   "hold": 0.8
+  }
+ ]
+}
