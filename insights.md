@@ -1,13 +1,13 @@
 # What's working (updated by the evening job; each section daily once there's data)
 
-## Block stories (updated Dec 26, 2026; 29 measured posts, avg 266 views)
-- Format: huss 300 avg views (15 posts, 37% watched: best retention), part 299 (7, 14%), short 158 (7, 18%).
-- Length: 16-25s 294 (13, 34% watched) vs 36-60s 236 (13, 16%). Under 60 words watch best (44%).
-- Post time: 17:00 350 (10) > 20:00 279 (10); evenings win.
-- Mood: sad 340 (4), hype 300 (15, 37% watched), horror 200 (6), mystery 174 (3).
-- Caption: question 314 (13) vs teaser 226 (16). Cliffhanger 211 (4) vs none 274 (25).
-- Hashtags: #huss 300 (15, 37% watched); #scarystories 178 (8).
-- Rules: keep evening slots; make most stories huss/hype or sad under 25 s; shorts/parts watch only ~16%, so tighter middles and a faster first second; prefer question captions; skip cliffhanger endings.
+## Block stories (updated Dec 28, 2026; 22 measured posts, avg 290 views)
+- Format: huss 407 avg views (10 posts, 41% watched: best), part 218 (6, 15%), short 168 (6, 21%).
+- Length: 16-25s 424 (8, 34% watched) vs 36-60s 211 (10, 19%). Under 60 words watch best (46%).
+- Post time: 17:00 367 (10) > 20:00 213 (10); evenings win, earlier slot better.
+- Mood: hype 407 (10, 41% watched), horror 212 (6), mystery 179 (3), sad 169 (3).
+- Caption: question 351 (11) vs teaser 230 (11). Cliffhanger 184 (6) vs none 330 (16).
+- Hashtags: #huss 407 (10, 41% watched); #animation 287 (6).
+- Rules: make most stories huss/hype under 25 s; shorts/parts watch only 15-21%, so tighter middles and a faster first second; prefer question captions; skip cliffhanger endings.
 
 ## Course reels (updated Dec 26, 2026; 17 measured posts, avg 72 views)
 - Style: fact copies 91 avg views (8 posts, 1.6% eng), How it really runs 32 (4, 3.8% eng); reveal 114 (2), blocky_explainer/hooks/sleep 1 post each (too early).
