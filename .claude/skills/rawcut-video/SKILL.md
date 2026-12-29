@@ -13,6 +13,9 @@ posted; if anything here disagrees with it, CLAUDE.md wins.
 - Since Dec 17, 2026: TikTok posts block stories only (`tools/block_story.py`, "THE FIRST SECOND" rules); fact
   videos go to Instagram only and alternate two looks: `film3d` (`tools/fact_film.py`, smooth toy-3D animated
   film; FACT_VIDEO_PROMPT.txt section 8) and `photo` (`tools/fact_video.py`). See CLAUDE.md "The plan since Dec 17".
+- **Since Dec 29, 2026 every new fact video is `toon3d`**: `tools/toon_film.py` (Blender scenes, a hero with a face, the
+  claim on screen first, 15-25 s). The two looks above no longer alternate; `film3d` is the fallback. Writing rules:
+  FACT_VIDEO_PROMPT.txt section 9; format: the tool's docstring; steps: "Making a fact video (toon3d)" below.
 - Since Dec 19, 2026: short/part block stories need a mystery hook ("THE MYSTERY HOOK", a `mystery` key), use the
   vivid colour grade (config `block_story.vivid`) and the am_fenrir storyteller narrator. See CLAUDE.md.
 - Fact videos: `tools/fact_video.py` (renderer), `tools/FACT_VIDEO_PROMPT.txt` (writing rules + JSON schema),
@@ -42,7 +45,21 @@ Pictures need `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the environm
 allowed in its network settings. Without them, say so plainly (run `doctor`, quote its output) and stop;
 don't invent a workaround. Voice models download from GitHub on first use (about 1 minute).
 
-## Making a fact video
+## Making a fact video (toon3d, the default since Dec 29, 2026)
+Read, research and write as in steps 1-3 of the next section, but write the film per FACT_VIDEO_PROMPT.txt section 9.
+```bash
+pip install -q --break-system-packages opencv-python-headless
+python tools/toon_film.py setup                                  # Blender, about a minute
+python tools/toon_film.py check  facts/<date>/<NN>.json          # until ok
+python tools/toon_film.py stills facts/<date>/<NN>.json --out <dir>   # LOOK at sheet.png, fix, repeat
+nohup python tools/toon_film.py render facts/<date>/<NN>.json > render.log 2>&1 &   # 15-25 min; rerun = continue
+python tools/toon_film.py make   facts/<date>/<NN>.json --out <dir>
+python tools/video_qa.py <video> --out <dir>                     # look at grid.jpg and hook.jpg
+python tools/toon_film.py endcard <video> --out <dir>            # the Instagram copy
+```
+It also makes `huss` and `short` block stories with our own blocky kids ("Block stories in this look" in its docstring).
+
+## Making a fact video with the older looks
 1. **Read first:** `campaigns.json` → `facts`, `## Fact videos` in insights.md, `tools/FACT_VIDEO_PROMPT.txt`,
    and the tail of `facts/log.jsonl` (no repeated facts, hooks or back-to-back topics/accents).
 2. **Research (parallel):** pick a topic and 3-4 candidate facts. If you can spawn subagents, give each

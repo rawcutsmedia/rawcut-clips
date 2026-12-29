@@ -1,0 +1,585 @@
+{
+ "kind": "blockstory",
+ "format": "huss",
+ "title": "Everybody cuts in line. Except me",
+ "theme": "cut-in-line",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Would you wait a whole year? 🧍",
+ "premise": "Remake of stories3d/2026-12-29/01.json in the toon3d look.",
+ "hook_text": [
+  "Everybody cuts in line.",
+  "EXCEPT ME"
+ ],
+ "beats": [
+  {
+   "say": "In this town, everybody cuts in *line*.",
+   "shots": [
+    {
+     "set": "street",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ff4d43",
+       "pants": "#33405f",
+       "skin": "brown",
+       "hair": "short",
+       "hair_color": "#2c1a12"
+      },
+      "poses": [
+       "cheer"
+      ],
+      "face": true
+     },
+     "mood": "happy",
+     "move": "drop",
+     "props": [
+      {
+       "kid": {
+        "shirt": "#18c0a8",
+        "pants": "#4a4f8a",
+        "skin": "light",
+        "hair": "long",
+        "hair_color": "#b5532a",
+        "pose": "hips"
+       },
+       "at": [
+        1.9,
+        1.5
+       ],
+       "size": 2.6,
+       "mood": "angry",
+       "turn": 0
+      },
+      {
+       "kid": {
+        "shirt": "#ff8a1f",
+        "pants": "#2b2f45",
+        "skin": "dark",
+        "hair": "curly",
+        "hair_color": "#1c1210",
+        "pose": "shrug"
+       },
+       "at": [
+        -1.9,
+        1.5
+       ],
+       "size": 2.6,
+       "mood": "shock",
+       "turn": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Dad cuts the line for the *slide*.",
+   "shots": [
+    {
+     "set": "nature",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ff4d43",
+       "pants": "#33405f",
+       "skin": "brown",
+       "hair": "short",
+       "hair_color": "#2c1a12"
+      },
+      "poses": [
+       "cheer",
+       "wave2"
+      ],
+      "face": true,
+      "loop": 5
+     },
+     "mood": "happy",
+     "move": "hop",
+     "props": [
+      {
+       "kid": {
+        "shirt": "#f0509a",
+        "pants": "#3a66c0",
+        "skin": "tan",
+        "hair": "long",
+        "hair_color": "#5a3520",
+        "pose": "sad"
+       },
+       "at": [
+        1.8,
+        0.9
+       ],
+       "size": 2.1,
+       "mood": "sad",
+       "turn": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Grandma cuts the line in her own *kitchen*.",
+   "shots": [
+    {
+     "set": "kitchen",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#b06bf5",
+       "pants": "#4a4f8a",
+       "skin": "brown",
+       "hair": "bun",
+       "hair_color": "#eceaf0"
+      },
+      "poses": [
+       "carry"
+      ],
+      "face": true
+     },
+     "mood": "angry",
+     "move": "shake",
+     "props": [
+      {
+       "kid": {
+        "shirt": "#ff4d43",
+        "pants": "#33405f",
+        "skin": "brown",
+        "hair": "short",
+        "hair_color": "#2c1a12",
+        "pose": "scared"
+       },
+       "at": [
+        1.9,
+        1.2
+       ],
+       "size": 2.6,
+       "mood": "shock",
+       "turn": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "The mayor cut in front of a *parade*.",
+   "shots": [
+    {
+     "set": "street",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#2b6cd0",
+       "pants": "#22304f",
+       "skin": "light",
+       "hair": "tophat",
+       "hair_color": "#23232f",
+       "badge": "#ffcf2e"
+      },
+      "poses": [
+       "wave",
+       "wave2"
+      ],
+      "face": true,
+      "loop": 5
+     },
+     "mood": "happy",
+     "props": [
+      {
+       "kid": {
+        "shirt": "#ff8a1f",
+        "pants": "#2b2f45",
+        "skin": "dark",
+        "hair": "curly",
+        "hair_color": "#1c1210",
+        "pose": "hips"
+       },
+       "at": [
+        -2.0,
+        1.5
+       ],
+       "size": 2.6,
+       "mood": "angry",
+       "turn": 0
+      },
+      {
+       "kid": {
+        "shirt": "#18c0a8",
+        "pants": "#4a4f8a",
+        "skin": "light",
+        "hair": "long",
+        "hair_color": "#b5532a",
+        "pose": "hips"
+       },
+       "at": [
+        2.0,
+        1.5
+       ],
+       "size": 2.6,
+       "mood": "angry",
+       "turn": 0
+      },
+      {
+       "kid": {
+        "shirt": "#f0509a",
+        "pants": "#3a66c0",
+        "skin": "tan",
+        "hair": "long",
+        "hair_color": "#5a3520",
+        "pose": "hips"
+       },
+       "at": [
+        -3.6,
+        2.0
+       ],
+       "size": 2.6,
+       "mood": "angry",
+       "turn": 0
+      },
+      {
+       "kid": {
+        "shirt": "#ff4d43",
+        "pants": "#33405f",
+        "skin": "brown",
+        "hair": "short",
+        "hair_color": "#2c1a12",
+        "pose": "shrug"
+       },
+       "at": [
+        3.6,
+        2.0
+       ],
+       "size": 2.6,
+       "mood": "worry",
+       "turn": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Everybody. Except me.",
+   "music": "stop",
+   "shots": [
+    {
+     "set": "street",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ffcf2e",
+       "pants": "#2f66c9",
+       "skin": "brown",
+       "hair": "curly",
+       "hair_color": "#2c1a12"
+      },
+      "poses": [
+       "stand"
+      ],
+      "face": true
+     },
+     "mood": "calm",
+     "cam": "close"
+    }
+   ]
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "shots": [
+    {
+     "set": "nature",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ffcf2e",
+       "pants": "#2f66c9",
+       "skin": "brown",
+       "hair": "curly",
+       "hair_color": "#2c1a12"
+      },
+      "poses": [
+       "carry",
+       "cheer"
+      ],
+      "face": true,
+      "loop": 4.3
+     },
+     "mood": "angry",
+     "move": "hop"
+    }
+   ]
+  },
+  {
+   "say": "Huss. Huss. Huss.",
+   "shots": [
+    {
+     "set": "nature",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ffcf2e",
+       "pants": "#2f66c9",
+       "skin": "brown",
+       "hair": "curly",
+       "hair_color": "#2c1a12"
+      },
+      "poses": [
+       "walk",
+       "walk2"
+      ],
+      "face": true,
+      "loop": 6
+     },
+     "mood": "angry",
+     "cam": "low",
+     "fx": [
+      "dust"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "I waited in one line for a whole *year*.",
+   "shots": [
+    {
+     "set": "street",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ffcf2e",
+       "pants": "#2f66c9",
+       "skin": "brown",
+       "hair": "curly",
+       "hair_color": "#2c1a12"
+      },
+      "poses": [
+       "stand"
+      ],
+      "face": true
+     },
+     "mood": "calm",
+     "move": "still",
+     "props": [
+      {
+       "kid": {
+        "shirt": "#18c0a8",
+        "pants": "#4a4f8a",
+        "skin": "light",
+        "hair": "long",
+        "hair_color": "#b5532a",
+        "pose": "stand"
+       },
+       "at": [
+        1.7,
+        0.5
+       ],
+       "size": 2.6,
+       "mood": "calm",
+       "turn": 0
+      },
+      {
+       "kid": {
+        "shirt": "#ff8a1f",
+        "pants": "#2b2f45",
+        "skin": "dark",
+        "hair": "curly",
+        "hair_color": "#1c1210",
+        "pose": "stand"
+       },
+       "at": [
+        -1.7,
+        0.5
+       ],
+       "size": 2.6,
+       "mood": "calm",
+       "turn": 0
+      }
+     ],
+     "cam": "wide"
+    },
+    {
+     "set": "street",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ffcf2e",
+       "pants": "#2f66c9",
+       "skin": "brown",
+       "hair": "curly",
+       "hair_color": "#2c1a12"
+      },
+      "poses": [
+       "stand"
+      ],
+      "face": true
+     },
+     "mood": "sleepy",
+     "move": "still",
+     "fx": [
+      "snow"
+     ],
+     "props": [
+      {
+       "kid": {
+        "shirt": "#18c0a8",
+        "pants": "#4a4f8a",
+        "skin": "light",
+        "hair": "long",
+        "hair_color": "#b5532a",
+        "pose": "stand"
+       },
+       "at": [
+        1.7,
+        0.5
+       ],
+       "size": 2.6,
+       "mood": "sleepy",
+       "turn": 0
+      },
+      {
+       "kid": {
+        "shirt": "#ff8a1f",
+        "pants": "#2b2f45",
+        "skin": "dark",
+        "hair": "curly",
+        "hair_color": "#1c1210",
+        "pose": "stand"
+       },
+       "at": [
+        -1.7,
+        0.5
+       ],
+       "size": 2.6,
+       "mood": "sleepy",
+       "turn": 0
+      }
+     ],
+     "at": "whole"
+    }
+   ]
+  },
+  {
+   "say": "Today, I finally reached the *front*.",
+   "shots": [
+    {
+     "set": "nature",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ffcf2e",
+       "pants": "#2f66c9",
+       "skin": "brown",
+       "hair": "curly",
+       "hair_color": "#2c1a12"
+      },
+      "poses": [
+       "cheer"
+      ],
+      "face": true
+     },
+     "mood": "happy",
+     "move": "hop",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "There was just a *sign*.",
+   "music": "stop",
+   "shots": [
+    {
+     "set": "nature",
+     "on": "floor",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.5
+        ],
+        "size": [
+         0.3,
+         0.3,
+         3.0
+        ],
+        "color": "#a4683a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.2,
+         3.2
+        ],
+        "size": [
+         3.6,
+         0.22,
+         1.7
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.12,
+         3.2
+        ],
+        "size": [
+         3.85,
+         0.2,
+         1.95
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "text",
+        "text": "LINE STARTS|BACK THERE",
+        "at": [
+         0,
+         -0.34,
+         3.2
+        ],
+        "size": [
+         3.0,
+         0,
+         0
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     "move": "grow"
+    }
+   ]
+  },
+  {
+   "say": "The line starts back *there*.",
+   "hold": 0.7,
+   "shots": [
+    {
+     "set": "nature",
+     "on": "floor",
+     "hero": {
+      "kid": {
+       "shirt": "#ffcf2e",
+       "pants": "#2f66c9",
+       "skin": "brown",
+       "hair": "curly",
+       "hair_color": "#2c1a12"
+      },
+      "poses": [
+       "stand"
+      ],
+      "face": true
+     },
+     "mood": "shock",
+     "cam": "close",
+     "move": "still"
+    }
+   ]
+  }
+ ]
+}

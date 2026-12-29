@@ -446,7 +446,7 @@
   "retakes": true,
   "retake_below": 0.9,
   "caption_y": 1290,
-  "max_per_run": 3,
+  "max_per_run": 2,
   "pictures_per_video": 12,
   "image_style": "cinematic documentary photograph, dramatic natural lighting, rich color, sharp focus, shallow depth of field, vertical 9:16 composition, the whole subject in the middle of the frame (between about 35% and 60% of the height), clear margin around the subject on every side, the scene's own background (sky, wall, room, space) above it and the same scene continuing naturally down to the bottom edge (a soft-focus surface, floor, water or sky), never a blank band or empty panel, no text, no letters, no watermark, no logo, no frame, no border",
   "motion": {
@@ -463,9 +463,8 @@
    "whip_px": 26
   },
   "looks_rotation": [
-   "film3d",
-   "photo"
+   "toon3d"
   ],
-  "_looks_note": "Dec 17, 2026 (the user's call): Instagram fact videos alternate one by one between film3d (tools/fact_film.py, smooth toy-3D animated film, free) and photo (tools/fact_video.py, AI pictures like the chicken video). The factory makes the look opposite the last line's look in facts/log.jsonl (no look = photo); the morning job posts the queued fact copy whose sidecar fact_look differs from the last posted one."
+  "_looks_note": "Dec 29, 2026 (the user's call): every new fact video is toon3d (tools/toon_film.py, real 3D scenes drawn with Blender). film3d (tools/fact_film.py) is only the fallback when Blender can't be set up in a run. From Dec 17 to Dec 29 film3d and photo alternated. max_per_run is 2 because a toon3d film renders for about 20 minutes."
  }
 }

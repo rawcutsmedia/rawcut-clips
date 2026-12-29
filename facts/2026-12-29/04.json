@@ -1,0 +1,1351 @@
+{
+ "title": "Cranking the thermostat won't heat your home faster",
+ "topic": "everyday",
+ "mood": "wholesome",
+ "caption": "Do you crank the heat when you're freezing?",
+ "caption_style": "question",
+ "hook_text": [
+  "Cranking the heat",
+  "won't warm you faster"
+ ],
+ "show_as": {
+  "seven": "7",
+  "ten": "10",
+  "eight": "8"
+ },
+ "beats": [
+  {
+   "say": "Cranking the thermostat won't heat your home faster.",
+   "fact": "The house does not warm up faster if the thermostat is raised higher (US DOE/NREL; MSU Extension)",
+   "shots": [
+    {
+     "set": "living",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.15
+        ],
+        "size": [
+         2.3,
+         0.5,
+         2.3
+        ],
+        "color": "#dfe7f5"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.25,
+         1.15
+        ],
+        "size": [
+         1.95,
+         1.95,
+         0.3
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#ff5a3c"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.38,
+         1.15
+        ],
+        "size": [
+         1.6,
+         1.6,
+         0.2
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.645,
+         -0.45,
+         1.77
+        ],
+        "size": [
+         0.2,
+         0.14,
+         0.2
+        ],
+        "color": "#1b1d2a"
+       }
+      ],
+      "face": {
+       "y": 0.46,
+       "size": 1.15
+      }
+     },
+     "mood": "shock",
+     "move": "grow",
+     "fx": [
+      "bolts"
+     ]
+    },
+    {
+     "set": "living",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.15
+        ],
+        "size": [
+         2.3,
+         0.5,
+         2.3
+        ],
+        "color": "#dfe7f5"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.25,
+         1.15
+        ],
+        "size": [
+         1.95,
+         1.95,
+         0.3
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#ff5a3c"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.38,
+         1.15
+        ],
+        "size": [
+         1.6,
+         1.6,
+         0.2
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.645,
+         -0.45,
+         1.77
+        ],
+        "size": [
+         0.2,
+         0.14,
+         0.2
+        ],
+        "color": "#1b1d2a"
+       }
+      ],
+      "face": {
+       "y": 0.46,
+       "size": 1.15
+      }
+     },
+     "cam": "close",
+     "mood": "worry",
+     "move": "shake"
+    }
+   ]
+  },
+  {
+   "say": "A furnace makes the same heat either way.",
+   "fact": "Furnaces put out the same amount of heat no matter how high the thermostat is set (US DOE/NREL)",
+   "shots": [
+    {
+     "set": "studio",
+     "colour": "orange",
+     "on": "floor",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.55
+        ],
+        "size": [
+         2.1,
+         1.5,
+         3.0
+        ],
+        "color": "#5a8dee"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.45,
+         0.1,
+         3.35
+        ],
+        "size": [
+         0.6,
+         0.6,
+         1.0
+        ],
+        "color": "#c9d3e6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.76,
+         0.55
+        ],
+        "size": [
+         1.3,
+         0.14,
+         0.6
+        ],
+        "color": "#26304a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.84,
+         0.55
+        ],
+        "size": [
+         1.1,
+         0.06,
+         0.42
+        ],
+        "color": "#ff6a10",
+        "glow": 1.1
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.55,
+         0,
+         0.03
+        ],
+        "size": [
+         0.4,
+         1.2,
+         0.16
+        ],
+        "color": "#26304a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.55,
+         0,
+         0.03
+        ],
+        "size": [
+         0.4,
+         1.2,
+         0.16
+        ],
+        "color": "#26304a"
+       }
+      ],
+      "face": {
+       "y": 0.5,
+       "size": 1.5
+      }
+     },
+     "mood": "calm",
+     "move": "drop"
+    }
+   ]
+  },
+  {
+   "say": "Set it higher, and it just runs longer.",
+   "fact": "Same output, so a higher setting only means more running and excess heating (US DOE/NREL)",
+   "shots": [
+    {
+     "set": "living",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.15
+        ],
+        "size": [
+         2.3,
+         0.5,
+         2.3
+        ],
+        "color": "#dfe7f5"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.25,
+         1.15
+        ],
+        "size": [
+         1.95,
+         1.95,
+         0.3
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#ff5a3c"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.38,
+         1.15
+        ],
+        "size": [
+         1.6,
+         1.6,
+         0.2
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.645,
+         -0.45,
+         1.77
+        ],
+        "size": [
+         0.2,
+         0.14,
+         0.2
+        ],
+        "color": "#1b1d2a"
+       }
+      ],
+      "face": {
+       "y": 0.46,
+       "size": 1.15
+      }
+     },
+     "cam": "low",
+     "mood": "angry"
+    },
+    {
+     "set": "studio",
+     "colour": "orange",
+     "on": "floor",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.55
+        ],
+        "size": [
+         2.1,
+         1.5,
+         3.0
+        ],
+        "color": "#5a8dee"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.45,
+         0.1,
+         3.35
+        ],
+        "size": [
+         0.6,
+         0.6,
+         1.0
+        ],
+        "color": "#c9d3e6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.76,
+         0.55
+        ],
+        "size": [
+         1.3,
+         0.14,
+         0.6
+        ],
+        "color": "#26304a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.84,
+         0.55
+        ],
+        "size": [
+         1.1,
+         0.06,
+         0.42
+        ],
+        "color": "#ff6a10",
+        "glow": 1.1
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.55,
+         0,
+         0.03
+        ],
+        "size": [
+         0.4,
+         1.2,
+         0.16
+        ],
+        "color": "#26304a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.55,
+         0,
+         0.03
+        ],
+        "size": [
+         0.4,
+         1.2,
+         0.16
+        ],
+        "color": "#26304a"
+       }
+      ],
+      "face": {
+       "y": 0.5,
+       "size": 1.5
+      }
+     },
+     "cam": "close",
+     "mood": [
+      "worry",
+      "shock"
+     ],
+     "move": "shake",
+     "fx": [
+      "steam"
+     ],
+     "at": "just"
+    }
+   ]
+  },
+  {
+   "say": "And you pay for it.",
+   "fact": "Could increase your energy costs (MSU Extension)",
+   "shots": [
+    {
+     "set": "studio",
+     "colour": "purple",
+     "hero": {
+      "parts": [
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.2
+        ],
+        "size": [
+         2.5,
+         2.3,
+         2.0
+        ],
+        "color": "#ff8fb5"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -1.1,
+         1.0
+        ],
+        "size": [
+         0.85,
+         0.62,
+         0.3
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cone",
+        "at": [
+         -0.75,
+         -0.35,
+         2.15
+        ],
+        "size": [
+         0.55,
+         0.4,
+         0.6
+        ],
+        "rot": [
+         0,
+         -22,
+         0
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cone",
+        "at": [
+         0.75,
+         -0.35,
+         2.15
+        ],
+        "size": [
+         0.55,
+         0.4,
+         0.6
+        ],
+        "rot": [
+         0,
+         22,
+         0
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         2.2
+        ],
+        "size": [
+         0.8,
+         0.2,
+         0.08
+        ],
+        "color": "#7a2a48"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -0.65,
+         -0.5,
+         0.2
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -0.65,
+         0.5,
+         0.2
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.65,
+         -0.5,
+         0.2
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.65,
+         0.5,
+         0.2
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#ff6f9f"
+       }
+      ],
+      "face": {
+       "y": 0.62,
+       "size": 1.0
+      }
+     },
+     "mood": "sad",
+     "move": "bounce",
+     "fx": [
+      "rain"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Want to save instead?",
+   "shots": [
+    {
+     "set": "living",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.15
+        ],
+        "size": [
+         2.3,
+         0.5,
+         2.3
+        ],
+        "color": "#dfe7f5"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.25,
+         1.15
+        ],
+        "size": [
+         1.95,
+         1.95,
+         0.3
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#2f9bff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.38,
+         1.15
+        ],
+        "size": [
+         1.6,
+         1.6,
+         0.2
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.645,
+         -0.45,
+         1.77
+        ],
+        "size": [
+         0.2,
+         0.14,
+         0.2
+        ],
+        "color": "#1b1d2a"
+       }
+      ],
+      "face": {
+       "y": 0.46,
+       "size": 1.15
+      }
+     },
+     "mood": "happy",
+     "move": "spin",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Turn it down seven to ten degrees for eight hours a day,",
+   "fact": "7-10 F back for 8 hours a day (US DOE; MSU Extension)",
+   "shots": [
+    {
+     "set": "living",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.15
+        ],
+        "size": [
+         2.3,
+         0.5,
+         2.3
+        ],
+        "color": "#dfe7f5"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.25,
+         1.15
+        ],
+        "size": [
+         1.95,
+         1.95,
+         0.3
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#2f9bff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.38,
+         1.15
+        ],
+        "size": [
+         1.6,
+         1.6,
+         0.2
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.645,
+         -0.45,
+         1.77
+        ],
+        "size": [
+         0.2,
+         0.14,
+         0.2
+        ],
+        "color": "#1b1d2a"
+       }
+      ],
+      "face": {
+       "y": 0.46,
+       "size": 1.15
+      }
+     },
+     "cam": "close",
+     "mood": "calm",
+     "badge": {
+      "text": "7–10°F LOWER",
+      "color": "blue",
+      "at": "seven"
+     }
+    },
+    {
+     "set": "bedroom",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.3
+        ],
+        "size": [
+         2.4,
+         2.4,
+         0.5
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#ef3f3a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.2,
+         1.3
+        ],
+        "size": [
+         2.0,
+         2.0,
+         0.3
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.4,
+         1.85
+        ],
+        "size": [
+         0.12,
+         0.1,
+         0.7
+        ],
+        "color": "#1b1d2a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.24,
+         -0.4,
+         1.62
+        ],
+        "size": [
+         0.13,
+         0.1,
+         0.5
+        ],
+        "rot": [
+         0,
+         60,
+         0
+        ],
+        "color": "#ef3f3a"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.75,
+         0,
+         2.45
+        ],
+        "size": [
+         0.7,
+         0.6,
+         0.6
+        ],
+        "color": "#ffcf3f"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.75,
+         0,
+         2.45
+        ],
+        "size": [
+         0.7,
+         0.6,
+         0.6
+        ],
+        "color": "#ffcf3f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.7,
+         0,
+         0.18
+        ],
+        "size": [
+         0.25,
+         0.4,
+         0.5
+        ],
+        "rot": [
+         0,
+         20,
+         0
+        ],
+        "color": "#ffcf3f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.7,
+         0,
+         0.18
+        ],
+        "size": [
+         0.25,
+         0.4,
+         0.5
+        ],
+        "rot": [
+         0,
+         -20,
+         0
+        ],
+        "color": "#ffcf3f"
+       }
+      ],
+      "face": {
+       "y": 0.37,
+       "size": 0.9
+      }
+     },
+     "mood": "happy",
+     "move": "hop",
+     "badge": {
+      "text": "8 HOURS A DAY",
+      "color": "purple",
+      "at": "eight"
+     },
+     "at": "for"
+    }
+   ]
+  },
+  {
+   "say": "like while you sleep.",
+   "shots": [
+    {
+     "set": "bedroom",
+     "on": "floor",
+     "hero": {
+      "model": "bed_single_A",
+      "face": {
+       "y": 0.3,
+       "size": 1.1
+      }
+     },
+     "mood": "sleepy",
+     "move": "still",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "That can save up to ten percent a year on heating and cooling.",
+   "fact": "As much as 10% a year on heating and cooling (US DOE)",
+   "shots": [
+    {
+     "set": "studio",
+     "colour": "green",
+     "hero": {
+      "parts": [
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.2
+        ],
+        "size": [
+         2.5,
+         2.3,
+         2.0
+        ],
+        "color": "#ff8fb5"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -1.1,
+         1.0
+        ],
+        "size": [
+         0.85,
+         0.62,
+         0.3
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cone",
+        "at": [
+         -0.75,
+         -0.35,
+         2.15
+        ],
+        "size": [
+         0.55,
+         0.4,
+         0.6
+        ],
+        "rot": [
+         0,
+         -22,
+         0
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cone",
+        "at": [
+         0.75,
+         -0.35,
+         2.15
+        ],
+        "size": [
+         0.55,
+         0.4,
+         0.6
+        ],
+        "rot": [
+         0,
+         22,
+         0
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         2.2
+        ],
+        "size": [
+         0.8,
+         0.2,
+         0.08
+        ],
+        "color": "#7a2a48"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -0.65,
+         -0.5,
+         0.2
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -0.65,
+         0.5,
+         0.2
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.65,
+         -0.5,
+         0.2
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.65,
+         0.5,
+         0.2
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#ff6f9f"
+       }
+      ],
+      "face": {
+       "y": 0.62,
+       "size": 1.0
+      }
+     },
+     "mood": "happy",
+     "move": "hop",
+     "badge": {
+      "text": "UP TO 10% A YEAR",
+      "color": "red",
+      "at": "ten"
+     },
+     "fx": [
+      "sparkles"
+     ]
+    },
+    {
+     "set": "studio",
+     "colour": "green",
+     "hero": {
+      "parts": [
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.2
+        ],
+        "size": [
+         2.5,
+         2.3,
+         2.0
+        ],
+        "color": "#ff8fb5"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -1.1,
+         1.0
+        ],
+        "size": [
+         0.85,
+         0.62,
+         0.3
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cone",
+        "at": [
+         -0.75,
+         -0.35,
+         2.15
+        ],
+        "size": [
+         0.55,
+         0.4,
+         0.6
+        ],
+        "rot": [
+         0,
+         -22,
+         0
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cone",
+        "at": [
+         0.75,
+         -0.35,
+         2.15
+        ],
+        "size": [
+         0.55,
+         0.4,
+         0.6
+        ],
+        "rot": [
+         0,
+         22,
+         0
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         2.2
+        ],
+        "size": [
+         0.8,
+         0.2,
+         0.08
+        ],
+        "color": "#7a2a48"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -0.65,
+         -0.5,
+         0.2
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -0.65,
+         0.5,
+         0.2
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.65,
+         -0.5,
+         0.2
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#ff6f9f"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.65,
+         0.5,
+         0.2
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#ff6f9f"
+       }
+      ],
+      "face": {
+       "y": 0.62,
+       "size": 1.0
+      }
+     },
+     "cam": "close",
+     "mood": "happy",
+     "fx": [
+      "confetti"
+     ],
+     "at": "heating"
+    }
+   ],
+   "show_as": {
+    "ten": "10%",
+    "percent": ""
+   }
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Setting the thermostat higher doesn't warm a home any faster; furnaces put out the same heat",
+   "sources": [
+    "https://www.nrel.gov/docs/legosti/fy97/6730.pdf",
+    "https://www.canr.msu.edu/news/new_or_upgraded_thermostats_can_pay_for_themselves"
+   ]
+  },
+  {
+   "claim": "Turning it back 7-10 F for 8 hours a day can save as much as 10% a year on heating and cooling (not for most heat pumps)",
+   "sources": [
+    "https://www.energy.gov/es/energysaver/thermostats",
+    "https://www.canr.msu.edu/news/new_or_upgraded_thermostats_can_pay_for_themselves"
+   ]
+  }
+ ]
+}

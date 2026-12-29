@@ -1,0 +1,799 @@
+{
+ "title": "Stop letting hot food cool on the counter",
+ "topic": "food",
+ "mood": "wholesome",
+ "caption": "Do you let leftovers cool on the counter first?",
+ "caption_style": "question",
+ "hook_text": [
+  "STOP letting hot food",
+  "cool on the counter"
+ ],
+ "show_as": {
+  "forty": "40",
+  "one-forty": "140°F",
+  "degrees": ""
+ },
+ "beats": [
+  {
+   "say": "Stop letting hot food cool on the counter.",
+   "fact": "Leftovers can go in the fridge while still warm; waiting can make them unsafe (Food Safety News)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "model": "pot_A_stew",
+      "color": "#e8362c",
+      "face": true
+     },
+     "mood": "shock",
+     "fx": [
+      "steam"
+     ],
+     "props": [
+      {
+       "model": "food_ingredient_tomato",
+       "at": [
+        -1.75,
+        -0.1
+       ],
+       "size": 0.6
+      }
+     ]
+    },
+    {
+     "set": "kitchen",
+     "hero": {
+      "model": "pot_A_stew",
+      "color": "#e8362c",
+      "face": true
+     },
+     "cam": "close",
+     "mood": "worry",
+     "move": "shake",
+     "fx": [
+      "steam"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "That's when germs take off.",
+   "fact": "Bacteria multiply rapidly at 40-140 F (NDSU)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "model": "food_dinner"
+     },
+     "cam": "hero",
+     "move": "still",
+     "fx": [
+      "germs:3"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Between forty and one-forty degrees, they multiply fast.",
+   "fact": "Danger zone 40-140 F (NDSU; Food Safety News)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "model": "pot_A_stew",
+      "color": "#e8362c",
+      "face": true
+     },
+     "cam": "low",
+     "mood": "shock",
+     "fx": [
+      "steam",
+      "germs:4"
+     ],
+     "badge": {
+      "text": "40°F – 140°F",
+      "color": "orange",
+      "at": "forty"
+     }
+    },
+    {
+     "set": "kitchen",
+     "hero": {
+      "model": "food_dinner"
+     },
+     "cam": "close",
+     "move": "still",
+     "fx": [
+      "germs:grow"
+     ],
+     "at": "they"
+    }
+   ]
+  },
+  {
+   "say": "Put it in the fridge while it's still warm.",
+   "fact": "Hot food can be placed in the refrigerator (NDSU)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "on": "floor",
+     "hero": {
+      "model": "fridge_A",
+      "face": {
+       "y": 0.36,
+       "x": 0.08
+      }
+     },
+     "mood": "happy",
+     "move": "hop"
+    },
+    {
+     "set": "kitchen",
+     "hero": {
+      "model": "pot_A_stew",
+      "color": "#e8362c",
+      "face": true
+     },
+     "cam": "hero",
+     "mood": "happy",
+     "move": "hop",
+     "fx": [
+      "steam",
+      "sparkles"
+     ],
+     "at": "while"
+    }
+   ]
+  },
+  {
+   "say": "You've got two hours, max.",
+   "fact": "Refrigerate within two hours (NDSU; Food Safety News)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.3
+        ],
+        "size": [
+         2.4,
+         2.4,
+         0.5
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#ef3f3a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.2,
+         1.3
+        ],
+        "size": [
+         2.0,
+         2.0,
+         0.3
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.4,
+         1.85
+        ],
+        "size": [
+         0.12,
+         0.1,
+         0.7
+        ],
+        "color": "#1b1d2a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.24,
+         -0.4,
+         1.62
+        ],
+        "size": [
+         0.13,
+         0.1,
+         0.5
+        ],
+        "rot": [
+         0,
+         60,
+         0
+        ],
+        "color": "#ef3f3a"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.75,
+         0,
+         2.45
+        ],
+        "size": [
+         0.7,
+         0.6,
+         0.6
+        ],
+        "color": "#ffcf3f"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.75,
+         0,
+         2.45
+        ],
+        "size": [
+         0.7,
+         0.6,
+         0.6
+        ],
+        "color": "#ffcf3f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.7,
+         0,
+         0.18
+        ],
+        "size": [
+         0.25,
+         0.4,
+         0.5
+        ],
+        "rot": [
+         0,
+         20,
+         0
+        ],
+        "color": "#ffcf3f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.7,
+         0,
+         0.18
+        ],
+        "size": [
+         0.25,
+         0.4,
+         0.5
+        ],
+        "rot": [
+         0,
+         -20,
+         0
+        ],
+        "color": "#ffcf3f"
+       }
+      ],
+      "face": {
+       "y": 0.37,
+       "size": 0.9
+      }
+     },
+     "mood": "shock",
+     "move": "shake",
+     "badge": {
+      "text": "2 HOURS MAX",
+      "color": "blue",
+      "at": "two"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Big pot of soup?",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "model": "pot_A_stew",
+      "color": "#e8362c",
+      "face": true
+     },
+     "cam": "high",
+     "mood": "worry",
+     "fx": [
+      "steam"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Split it into small, shallow containers,",
+   "fact": "Divide into small portions in shallow containers (NDSU; Food Safety News)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "cam": "high",
+     "move": "drop",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.6,
+         1.0,
+         0.4
+        ],
+        "color": "#1fb98a"
+       },
+       {
+        "shape": "box",
+        "at": [
+         0,
+         0,
+         0.41
+        ],
+        "size": [
+         1.36,
+         0.78,
+         0.03
+        ],
+        "color": "#f0862e"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.45,
+         0.15,
+         0.45
+        ],
+        "size": [
+         0.17,
+         0.17,
+         0.12
+        ],
+        "rot": [
+         10,
+         20,
+         20
+        ],
+        "color": "#ff6a3d"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.1,
+         -0.2,
+         0.45
+        ],
+        "size": [
+         0.17,
+         0.17,
+         0.12
+        ],
+        "rot": [
+         10,
+         20,
+         50
+        ],
+        "color": "#ffe08a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.42,
+         0.1,
+         0.45
+        ],
+        "size": [
+         0.17,
+         0.17,
+         0.12
+        ],
+        "rot": [
+         10,
+         20,
+         10
+        ],
+        "color": "#58bd4e"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.15,
+         0.22,
+         0.45
+        ],
+        "size": [
+         0.17,
+         0.17,
+         0.12
+        ],
+        "rot": [
+         10,
+         20,
+         70
+        ],
+        "color": "#58bd4e"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.4,
+         -0.2,
+         0.45
+        ],
+        "size": [
+         0.17,
+         0.17,
+         0.12
+        ],
+        "rot": [
+         10,
+         20,
+         35
+        ],
+        "color": "#ffe08a"
+       }
+      ],
+      "scale": 0.56
+     },
+     "items": [
+      {
+       "parts": [
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          0,
+          0.2
+         ],
+         "size": [
+          1.6,
+          1.0,
+          0.4
+         ],
+         "color": "#2f7bff"
+        },
+        {
+         "shape": "box",
+         "at": [
+          0,
+          0,
+          0.41
+         ],
+         "size": [
+          1.36,
+          0.78,
+          0.03
+         ],
+         "color": "#f0862e"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          -0.45,
+          0.15,
+          0.45
+         ],
+         "size": [
+          0.17,
+          0.17,
+          0.12
+         ],
+         "rot": [
+          10,
+          20,
+          20
+         ],
+         "color": "#ff6a3d"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0.1,
+          -0.2,
+          0.45
+         ],
+         "size": [
+          0.17,
+          0.17,
+          0.12
+         ],
+         "rot": [
+          10,
+          20,
+          50
+         ],
+         "color": "#ffe08a"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0.42,
+          0.1,
+          0.45
+         ],
+         "size": [
+          0.17,
+          0.17,
+          0.12
+         ],
+         "rot": [
+          10,
+          20,
+          10
+         ],
+         "color": "#58bd4e"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          -0.15,
+          0.22,
+          0.45
+         ],
+         "size": [
+          0.17,
+          0.17,
+          0.12
+         ],
+         "rot": [
+          10,
+          20,
+          70
+         ],
+         "color": "#58bd4e"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          -0.4,
+          -0.2,
+          0.45
+         ],
+         "size": [
+          0.17,
+          0.17,
+          0.12
+         ],
+         "rot": [
+          10,
+          20,
+          35
+         ],
+         "color": "#ffe08a"
+        }
+       ],
+       "at": [
+        -1.2,
+        0.35
+       ],
+       "size": 1.3,
+       "word": "small"
+      },
+      {
+       "parts": [
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          0,
+          0.2
+         ],
+         "size": [
+          1.6,
+          1.0,
+          0.4
+         ],
+         "color": "#ffc52e"
+        },
+        {
+         "shape": "box",
+         "at": [
+          0,
+          0,
+          0.41
+         ],
+         "size": [
+          1.36,
+          0.78,
+          0.03
+         ],
+         "color": "#f0862e"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          -0.45,
+          0.15,
+          0.45
+         ],
+         "size": [
+          0.17,
+          0.17,
+          0.12
+         ],
+         "rot": [
+          10,
+          20,
+          20
+         ],
+         "color": "#ff6a3d"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0.1,
+          -0.2,
+          0.45
+         ],
+         "size": [
+          0.17,
+          0.17,
+          0.12
+         ],
+         "rot": [
+          10,
+          20,
+          50
+         ],
+         "color": "#ffe08a"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0.42,
+          0.1,
+          0.45
+         ],
+         "size": [
+          0.17,
+          0.17,
+          0.12
+         ],
+         "rot": [
+          10,
+          20,
+          10
+         ],
+         "color": "#58bd4e"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          -0.15,
+          0.22,
+          0.45
+         ],
+         "size": [
+          0.17,
+          0.17,
+          0.12
+         ],
+         "rot": [
+          10,
+          20,
+          70
+         ],
+         "color": "#58bd4e"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          -0.4,
+          -0.2,
+          0.45
+         ],
+         "size": [
+          0.17,
+          0.17,
+          0.12
+         ],
+         "rot": [
+          10,
+          20,
+          35
+         ],
+         "color": "#ffe08a"
+        }
+       ],
+       "at": [
+        1.2,
+        0.35
+       ],
+       "size": 1.3,
+       "word": "shallow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "so the middle cools down fast.",
+   "fact": "A large portion cools too slowly (Food Safety News)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "on": "floor",
+     "hero": {
+      "model": "fridge_A",
+      "face": {
+       "y": 0.36,
+       "x": 0.08
+      }
+     },
+     "cam": "close",
+     "mood": "happy",
+     "fx": [
+      "snow"
+     ],
+     "badge": {
+      "text": "COOLS FASTER",
+      "color": "blue",
+      "at": "cools"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Now enjoy round two.",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "model": "food_stew",
+      "face": {
+       "y": 0.42,
+       "size": 0.85
+      }
+     },
+     "mood": "happy",
+     "move": "hop",
+     "fx": [
+      "steam",
+      "confetti"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Hot food can go in the fridge while it's still warm",
+   "sources": [
+    "https://www.ndsu.edu/agriculture/node/2178",
+    "https://www.foodsafetynews.com/2026/11/leftovers-can-be-dangerous-prolong-the-feast-safely/"
+   ]
+  },
+  {
+   "claim": "Bacteria multiply fast between 40 and 140 F; refrigerate within two hours; use small shallow containers",
+   "sources": [
+    "https://www.ndsu.edu/agriculture/node/2178",
+    "https://www.foodsafetynews.com/2026/11/leftovers-can-be-dangerous-prolong-the-feast-safely/"
+   ]
+  }
+ ]
+}
