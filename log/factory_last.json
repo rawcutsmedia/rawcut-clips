@@ -1,12 +1,12 @@
 {
- "run_at": "2026-12-30T08:44:58+00:00",
+ "run_at": "2026-12-30T09:13:56+00:00",
  "need": 2,
- "made": 1,
+ "made": 2,
  "fact_need": 0,
  "fact_made": 0,
  "course_need": 1,
  "course_made": 1,
  "step_failed": null,
- "error": "story 2 still rendering when this was written",
+ "error": null,
  "note": "no Cloudflare: picture videos skipped (none were due). Stories are moving toon3d huss (tools/toon_motion.py)."
 }
