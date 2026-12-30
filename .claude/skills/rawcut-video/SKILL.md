@@ -59,6 +59,7 @@ python tools/toon_film.py endcard <video> --out <dir>            # the Instagram
 ```
 
 ## Making a blocky story (moving scenes, the default since the evening of Dec 29, 2026)
+The full quality guide is the skill `.claude/skills/blocky-stories/SKILL.md` (the user's, Dec 30, 2026): read it first.
 Real movement: people walk through doors, shove, climb, and the camera travels along. Read BLOCK_STORY_PROMPT.txt ("SCENES
 THAT MOVE" at the end), the docstring of `tools/toon_motion.py` and `## Block stories` in insights.md; copy
 `stories3d/motion-example.json`. Write it as `stories3d/<date>/<NN>.json`. CLAUDE.md B0 has the nightly steps.

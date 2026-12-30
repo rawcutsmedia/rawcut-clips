@@ -340,7 +340,9 @@ enough Instagram copies of fact videos for the course queue (F2).
    what's good and record the failed step.
 
 ### Block story factory (while `block-stories` is active)
-B0. **The look (since the evening of Dec 29, 2026, the user's call): every story really moves**, made with
+B0. **Read the skill `.claude/skills/blocky-stories/SKILL.md` first** (the user's quality guide, Dec 30, 2026: takes,
+    timing, camera, faces, hooks, endings and the final checklist), then follow these steps.
+    **The look (since the evening of Dec 29, 2026, the user's call): every story really moves**, made with
     `tools/toon_motion.py`: people walk, open doors, shove and climb in real 3D rooms and the camera travels with them (the
     user on the stills version: "they almost look like slide shows"). Follow B1-B8 with these changes; the steps'
     `block_story.py` commands are only for the last fallback.
