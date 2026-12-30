@@ -3,7 +3,7 @@
     python tools/toon_motion.py check   film.json
     python tools/toon_motion.py preview film.json --out dir     # rough moving video + sheet.png, about 3 minutes: WATCH IT
     python tools/toon_motion.py render  film.json               # the good frames, 6-8 s each, about 35 minutes for 17 s; continues if stopped
-    python tools/toon_motion.py make    film.json --out dir     # voice, captions, music, edit -> video + sidecar
+    python tools/toon_motion.py make    film.json --out dir     # in-between frames, voice, captions, music -> video + sidecar; about 10 minutes, continues if stopped
 
 Same look, voices, captions and sidecars as tools/toon_film.py (use its `setup` and `endcard`). The film has "beats" with
 only what is said ("say", or "line" + "who", "music", "hold", "pause") and "scenes" with what happens. A scene is ONE take
@@ -47,7 +47,6 @@ import re
 import subprocess
 import sys
 import time
-from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -458,12 +457,14 @@ class Moving(tf.Edit):
             return self.pic(n, i)
         (a, ba), (b, bb) = self.pic(n, i - 1), self.pic(n, i + 1)
         f = d / f"m{i:05d}.jpg"
-        if f.exists():
-            p = cv2.imread(str(f))[:, :, ::-1].copy()
+        p = cv2.imread(str(f)) if f.exists() else None
+        if p is not None:
+            p = p[:, :, ::-1].copy()
         else:
             self._rife = self._rife or Rife()
             p = self._rife(a, b)
-            cv2.imwrite(str(f), p[:, :, ::-1], [cv2.IMWRITE_JPEG_QUALITY, 96])
+            cv2.imwrite(str(d / "part.jpg"), p[:, :, ::-1], [cv2.IMWRITE_JPEG_QUALITY, 96])
+            os.replace(d / "part.jpg", f)
         self._pic[n, i] = (p, {k: [(x + y) / 2 for x, y in zip(v, bb.get(k, v))] for k, v in ba.items()})
         return self._pic[n, i]
 
@@ -568,13 +569,11 @@ def cmd_make(a):
     tag = bs.slug(film["title"])
     wav = WORK / "toon" / f"{tag}.wav"
     tf.stereo(film, ed, au, end, wav)
-    out_dir = Path(a.out)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-{tag}.mp4"
-    tf.encode((ed.frame(k / FPS) for k in range(int(end * FPS))), wav, out)
+    tmp = WORK / "toon" / f"{tag}.mp4"
+    tf.encode((ed.frame(k / FPS) for k in range(int(end * FPS))), wav, tmp)
     side = tf.sidecar(film, a.film, end, words, len(js), sorted({r for s in film["scenes"] for r in s["rooms"]}), round((time.time() - t0) / 60, 1))
     side["motion"] = True
-    out.with_suffix(".json").write_text(json.dumps(side, indent=1, ensure_ascii=False), encoding="utf-8")
+    out = tf.deliver(film, tmp, side, a.out)
     print(json.dumps({"video": str(out), "duration": round(end, 1), "words": words, "warnings": warns, "minutes": side["render_minutes"]}, indent=1))
 
 

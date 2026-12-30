@@ -67,7 +67,7 @@ python tools/toon_film.py setup                               # Blender, about a
 python tools/toon_motion.py check   <story.json>              # until no errors or warnings
 python tools/toon_motion.py preview <story.json> --out <dir>  # about 3 minutes: LOOK at sheet.png, fix, repeat
 nohup python tools/toon_motion.py render <story.json> > render.log 2>&1 &   # 30-40 min for 18 s; rerun = continue
-python tools/toon_motion.py make    <story.json> --out <dir>  # about 8 minutes: smoothing, blur, voice, captions
+nohup python tools/toon_motion.py make <story.json> --out <dir> > make.log 2>&1 &   # about 10 minutes; rerun = continue
 python tools/video_qa.py <video> --out <dir>
 ```
 Fallbacks: `tools/toon_film.py` (pictures), then `tools/block_story.py`; or when the user asks for an older look.

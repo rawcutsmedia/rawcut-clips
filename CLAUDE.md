@@ -360,7 +360,8 @@ B0. **The look (since the evening of Dec 29, 2026, the user's call): every story
     - Render (instead of B5): `python tools/toon_motion.py render <file>` in the background with a log, one film at a time
       (30-40 minutes). Check the log with waits of a few minutes and don't end the run while it's going, because the workspace
       stops soon after. If it stops, run it again: it continues. Then `python tools/toon_motion.py make <file> --out queue`
-      (about 8 minutes; also in the background, never two at once).
+      (about 10 minutes, so always in the background, never two at once; run it again if it was cut off. The video only
+      appears in `queue/` when it's whole).
     - Check: B6 as it is, plus `python tools/video_qa.py`. Log: B7 with `"look": "toon3d"` and `"motion": true`.
     - Commit and push (B8, privacy scan first) after **each** finished story, so a run that stops early loses nothing.
     - Order of the run: write and preview story 1, render it; while it renders, write story 2 (no preview then); then story 2;

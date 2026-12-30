@@ -939,6 +939,20 @@ def sidecar(film, path, end, words, shots, sets, minutes):
     return side
 
 
+def deliver(film, tmp, side, folder):
+    """Puts a finished video and its sidecar in the folder. Only whole videos ever get there: a run that is cut off leaves nothing."""
+    import block_story as bs
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    out = folder / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-{bs.slug(film['title'])}.mp4"
+    part = out.with_suffix(".part")
+    shutil.copy(tmp, part)
+    out.with_suffix(".json").write_text(json.dumps(side, indent=1, ensure_ascii=False), encoding="utf-8")
+    os.replace(part, out)
+    tmp.unlink()
+    return out
+
+
 def cmd_make(a):
     import block_story as bs
     t0 = time.time()
@@ -950,12 +964,10 @@ def cmd_make(a):
     tag = bs.slug(film["title"])
     wav = WORK / "toon" / f"{tag}.wav"
     stereo(film, ed, au, end, wav)
-    out_dir = Path(a.out)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-{tag}.mp4"
-    encode((ed.frame(k / FPS) for k in range(int(end * FPS))), wav, out)
+    tmp = WORK / "toon" / f"{tag}.mp4"
+    encode((ed.frame(k / FPS) for k in range(int(end * FPS))), wav, tmp)
     side = sidecar(film, a.film, end, words, len(ed.shots), sorted({x["set"] for b in film["beats"] for x in b["shots"]}), round((time.time() - t0) / 60, 1))
-    out.with_suffix(".json").write_text(json.dumps(side, indent=1, ensure_ascii=False), encoding="utf-8")
+    out = deliver(film, tmp, side, a.out)
     print(json.dumps({"video": str(out), "duration": round(end, 1), "words": words, "warnings": warns, "minutes": side["render_minutes"]}, indent=1))
 
 
