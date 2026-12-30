@@ -1,0 +1,18 @@
+{
+ "title": "Videos I uploaded by hand: zero",
+ "style": "hooks",
+ "theme": "zero-uploads",
+ "mood": "hype",
+ "caption": "Videos I uploaded by hand: zero.",
+ "scenes": [
+  {"type": "hook", "text": "Videos I uploaded by hand: *zero*.", "sub": "AI makes them. AI posts them.", "bg": "queue/20261229-081504-everybody-cuts-in-line-except-me.mp4", "start": 0.3, "dur": 2.8},
+  {"type": "example", "label": "STORY ANIMATIONS", "bg": "queue/20261229-081929-nobody-comes-down-from-the-lighthouse.mp4", "start": 8, "dur": 1.8},
+  {"type": "example", "label": "FACT VIDEOS", "bg": "queue/20261229-081641-factpromo-stop-letting-hot-food-cool-on-the-counter.mp4", "start": 4, "dur": 1.8},
+  {"type": "example", "label": "PHYSICS SIMULATIONS", "bg": "queue_paused/20261130-190008_sim_pc-vs-console-escape.mp4", "start": 6, "dur": 1.8},
+  {"type": "text", "text": "You pick the content type. *Claude* builds the machine.", "bg": "media/2026-12-29/everybody-quits-halfway-up-the-hill-except-me.mp4", "start": 5, "dur": 2.6},
+  {"type": "queue", "text": "Overnight, it *makes* the videos", "dur": 3.4},
+  {"type": "schedule", "text": "Then it *posts* them for you", "dur": 3.4},
+  {"type": "text", "text": "I include the entire *skill files*.", "sub": "Copy, paste into Claude.", "bg": "media/2026-12-29/nobody-comes-back-from-floor-thirteen.mp4", "start": 20, "dur": 2.6},
+  {"type": "end", "dur": 2.8}
+ ]
+}

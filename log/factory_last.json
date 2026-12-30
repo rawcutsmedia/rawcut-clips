@@ -1,12 +1,12 @@
 {
- "run_at": "2026-12-29T08:23:14+00:00",
+ "run_at": "2026-12-30T08:20:40+00:00",
  "need": 2,
- "made": 2,
- "fact_need": 2,
- "fact_made": 2,
- "course_need": 0,
- "course_made": 0,
+ "made": 0,
+ "fact_need": 0,
+ "fact_made": 0,
+ "course_need": 1,
+ "course_made": 1,
  "step_failed": null,
- "error": null,
- "note": "no Cloudflare: picture videos skipped (both fact videos are film3d). Narrator: Chatterbox loaded for the short; Hugging Face warned that anonymous downloads from this address may be throttled later."
+ "error": "stories still rendering when this was written",
+ "note": "no Cloudflare: picture videos skipped (none were due). Stories are moving toon3d huss (tools/toon_motion.py)."
 }

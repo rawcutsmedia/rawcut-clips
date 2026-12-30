@@ -1,0 +1,2564 @@
+{
+ "kind": "blockstory",
+ "format": "huss",
+ "title": "Everybody runs from the goose. Except me",
+ "theme": "goose-chase",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Would you run from the goose? 🪿",
+ "premise": "The whole town runs from one goose: Dad locks the door but the goose has a key, and now the goose is the mayor. One kid trains to stand his ground and doesn't run, the goose stops and stares, and it turns out the goose was running too, from a giant goose.",
+ "hook_text": [
+  "Everybody runs from",
+  "THE GOOSE"
+ ],
+ "people": {
+  "ty": {
+   "shirt": "#ffcf2e",
+   "pants": "#2f66c9",
+   "skin": "brown",
+   "hair": "curly",
+   "hair_color": "#2c1a12"
+  },
+  "dad": {
+   "shirt": "#ff4d43",
+   "pants": "#33405f",
+   "skin": "brown",
+   "hair": "short",
+   "hair_color": "#2c1a12",
+   "beard": true
+  },
+  "gran": {
+   "shirt": "#b06bf5",
+   "pants": "#4a4f8a",
+   "skin": "brown",
+   "hair": "bun",
+   "hair_color": "#eceaf0",
+   "glasses": true
+  },
+  "mayor": {
+   "shirt": "#2b6cd0",
+   "pants": "#22304f",
+   "skin": "light",
+   "hair": "tophat",
+   "hair_color": "#23232f",
+   "badge": "#ffcf2e"
+  },
+  "mia": {
+   "shirt": "#18c0a8",
+   "pants": "#4a4f8a",
+   "skin": "light",
+   "hair": "long",
+   "hair_color": "#b5532a"
+  },
+  "bo": {
+   "shirt": "#ff8a1f",
+   "pants": "#2b2f45",
+   "skin": "dark",
+   "hair": "curly",
+   "hair_color": "#1c1210"
+  },
+  "kay": {
+   "shirt": "#f0509a",
+   "pants": "#3a66c0",
+   "skin": "tan",
+   "hair": "long",
+   "hair_color": "#5a3520"
+  },
+  "zed": {
+   "shirt": "#38c26b",
+   "pants": "#33405f",
+   "skin": "tan",
+   "hair": "cap",
+   "hair_color": "#3b6fe0"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, everybody runs from the *goose*.",
+   "pause": 0.15
+  },
+  {
+   "say": "Dad finally locked the *door*.",
+   "pause": 0.25
+  },
+  {
+   "say": "The goose has a *key*.",
+   "pause": 0.45
+  },
+  {
+   "say": "The goose is the *mayor* now.",
+   "pause": 0.3
+  },
+  {
+   "say": "Everybody. Except me.",
+   "music": "stop"
+  },
+  {
+   "say": "Huss. Huss. Huss."
+  },
+  {
+   "say": "Huss. Huss. Huss."
+  },
+  {
+   "say": "Today, I didn't *run*.",
+   "pause": 0.2
+  },
+  {
+   "say": "The goose just *stared* at me.",
+   "pause": 0.45
+  },
+  {
+   "say": "Turns out, he was running *too*.",
+   "music": "stop",
+   "pause": 0.2
+  },
+  {
+   "say": "From *her*.",
+   "hold": 1.5
+  }
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "rooms": [
+    "street"
+   ],
+   "things": [
+    {
+     "name": "goose",
+     "thing": {
+      "parts": [
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.55
+        ],
+        "size": [
+         2.6,
+         1.7,
+         1.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -1.25,
+         0,
+         1.95
+        ],
+        "size": [
+         1.1,
+         0.9,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         30,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.95,
+         0,
+         2.6
+        ],
+        "size": [
+         0.62,
+         0.62,
+         2.2
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         8,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.15,
+         0,
+         3.75
+        ],
+        "size": [
+         1.05,
+         0.95,
+         0.95
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cone",
+        "at": [
+         1.85,
+         0,
+         3.65
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.85
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         90,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.1,
+         -0.8,
+         1.65
+        ],
+        "size": [
+         1.5,
+         0.35,
+         1.0
+        ],
+        "color": "#e4e9f2",
+        "rot": [
+         0,
+         10,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.1,
+         0.8,
+         1.65
+        ],
+        "size": [
+         1.5,
+         0.35,
+         1.0
+        ],
+        "color": "#e4e9f2",
+        "rot": [
+         0,
+         10,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.2,
+         -0.35,
+         0.45
+        ],
+        "size": [
+         0.18,
+         0.18,
+         0.9
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.2,
+         0.35,
+         0.45
+        ],
+        "size": [
+         0.18,
+         0.18,
+         0.9
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.42,
+         -0.35,
+         0.07
+        ],
+        "size": [
+         0.75,
+         0.5,
+         0.14
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.42,
+         0.35,
+         0.07
+        ],
+        "size": [
+         0.75,
+         0.5,
+         0.14
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.35,
+         -0.42,
+         3.9
+        ],
+        "size": [
+         0.3,
+         0.2,
+         0.34
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.36,
+         -0.47040000000000004,
+         4.13
+        ],
+        "size": [
+         0.5,
+         0.14,
+         0.1
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         25,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.35,
+         0.42,
+         3.9
+        ],
+        "size": [
+         0.3,
+         0.2,
+         0.34
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.36,
+         0.47040000000000004,
+         4.13
+        ],
+        "size": [
+         0.5,
+         0.14,
+         0.1
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         25,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      -9.2,
+      -0.2
+     ],
+     "size": 3.12,
+     "face": -28,
+     "acts": [
+      {
+       "at": 0,
+       "do": "slide",
+       "to": [
+        4.6,
+        -0.2
+       ],
+       "by": "2-.05"
+      },
+      {
+       "at": 0.02,
+       "do": "jump",
+       "times": 9,
+       "high": 0.35,
+       "time": 0.24
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "dad",
+     "at": [
+      -6.1,
+      -0.4
+     ],
+     "face": 55,
+     "mood": "shock",
+     "acts": [
+      {
+       "at": 0,
+       "do": "run",
+       "to": [
+        7.4,
+        -0.4
+       ],
+       "by": "2-.05",
+       "arms": "cheer",
+       "turn": 42
+      }
+     ]
+    },
+    {
+     "who": "mia",
+     "at": [
+      -4.7,
+      1.0
+     ],
+     "face": 55,
+     "mood": "shock",
+     "acts": [
+      {
+       "at": 0,
+       "do": "run",
+       "to": [
+        8.8,
+        1.0
+       ],
+       "by": "2-.05",
+       "arms": "cheer",
+       "turn": 42
+      }
+     ]
+    },
+    {
+     "who": "bo",
+     "at": [
+      -3.2,
+      -0.4
+     ],
+     "face": 55,
+     "mood": "shock",
+     "acts": [
+      {
+       "at": 0,
+       "do": "run",
+       "to": [
+        10.3,
+        -0.4
+       ],
+       "by": "2-.05",
+       "arms": "cheer",
+       "turn": 42
+      }
+     ]
+    },
+    {
+     "who": "zed",
+     "at": [
+      -1.6,
+      1.0
+     ],
+     "face": 55,
+     "mood": "shock",
+     "acts": [
+      {
+       "at": 0,
+       "do": "run",
+       "to": [
+        11.9,
+        1.0
+       ],
+       "by": "2-.05",
+       "arms": "cheer",
+       "turn": 42
+      }
+     ]
+    },
+    {
+     "who": "gran",
+     "at": [
+      0.2,
+      -0.4
+     ],
+     "face": 55,
+     "mood": "shock",
+     "acts": [
+      {
+       "at": 0,
+       "do": "run",
+       "to": [
+        13.7,
+        -0.4
+       ],
+       "by": "2-.05",
+       "arms": "cheer",
+       "turn": 42
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fx": "dust",
+     "at": 0.05,
+     "for": 1.6,
+     "on": "dad"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      "goose",
+      "mia"
+     ],
+     "dist": 19.5,
+     "side": 8,
+     "dz": 0.9,
+     "dx": 0.3,
+     "orbit": -3
+    },
+    {
+     "at": "1:goose-.1",
+     "look": "goose",
+     "dist": 15.5,
+     "side": 4,
+     "dx": 0.5,
+     "dz": 0.8
+    }
+   ]
+  },
+  {
+   "from": 2,
+   "rooms": [
+    "living",
+    "kitchen"
+   ],
+   "doors": [
+    {
+     "color": "#e2503f",
+     "wall": "#ffe0b5",
+     "open": "3:has-.1"
+    }
+   ],
+   "things": [
+    {
+     "name": "goose",
+     "thing": {
+      "parts": [
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.55
+        ],
+        "size": [
+         2.6,
+         1.7,
+         1.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -1.25,
+         0,
+         1.95
+        ],
+        "size": [
+         1.1,
+         0.9,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         30,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.95,
+         0,
+         2.6
+        ],
+        "size": [
+         0.62,
+         0.62,
+         2.2
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         8,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.15,
+         0,
+         3.75
+        ],
+        "size": [
+         1.05,
+         0.95,
+         0.95
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cone",
+        "at": [
+         1.85,
+         0,
+         3.65
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.85
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         90,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.1,
+         -0.8,
+         1.65
+        ],
+        "size": [
+         1.5,
+         0.35,
+         1.0
+        ],
+        "color": "#e4e9f2",
+        "rot": [
+         0,
+         10,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.1,
+         0.8,
+         1.65
+        ],
+        "size": [
+         1.5,
+         0.35,
+         1.0
+        ],
+        "color": "#e4e9f2",
+        "rot": [
+         0,
+         10,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.2,
+         -0.35,
+         0.45
+        ],
+        "size": [
+         0.18,
+         0.18,
+         0.9
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.2,
+         0.35,
+         0.45
+        ],
+        "size": [
+         0.18,
+         0.18,
+         0.9
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.42,
+         -0.35,
+         0.07
+        ],
+        "size": [
+         0.75,
+         0.5,
+         0.14
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.42,
+         0.35,
+         0.07
+        ],
+        "size": [
+         0.75,
+         0.5,
+         0.14
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.35,
+         -0.42,
+         3.9
+        ],
+        "size": [
+         0.3,
+         0.2,
+         0.34
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.36,
+         -0.47040000000000004,
+         4.13
+        ],
+        "size": [
+         0.5,
+         0.14,
+         0.1
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         25,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.35,
+         0.42,
+         3.9
+        ],
+        "size": [
+         0.3,
+         0.2,
+         0.34
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.36,
+         0.47040000000000004,
+         4.13
+        ],
+        "size": [
+         0.5,
+         0.14,
+         0.1
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         25,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      1.6,
+      0
+     ],
+     "size": 3.12,
+     "face": -32,
+     "acts": [
+      {
+       "at": "3:has+.15",
+       "do": "slide",
+       "to": [
+        6.1,
+        0
+       ],
+       "by": "3:key"
+      },
+      {
+       "at": "3:has+.15",
+       "do": "jump",
+       "times": 4,
+       "high": 0.35,
+       "time": 0.24
+      },
+      {
+       "at": "3:key+.12",
+       "do": "jump",
+       "times": 3,
+       "high": 0.3,
+       "time": 0.24
+      }
+     ]
+    },
+    {
+     "name": "key",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.5
+        ],
+        "size": [
+         1.6,
+         0.16,
+         0.18
+        ],
+        "color": "#ffcf2e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "torus",
+        "at": [
+         -0.85,
+         0,
+         0.5
+        ],
+        "size": [
+         0.8,
+         0.8,
+         0.8
+        ],
+        "color": "#ffcf2e",
+        "rot": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.6,
+         0,
+         0.3
+        ],
+        "size": [
+         0.16,
+         0.16,
+         0.4
+        ],
+        "color": "#ffcf2e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.3,
+         0,
+         0.33
+        ],
+        "size": [
+         0.16,
+         0.16,
+         0.3
+        ],
+        "color": "#ffcf2e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      3.9,
+      -0.75,
+      1.9
+     ],
+     "size": 2.0,
+     "acts": [
+      {
+       "at": "3:has+.15",
+       "do": "slide",
+       "to": [
+        7.9,
+        -0.75,
+        1.9
+       ],
+       "by": "3:key"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "dad",
+     "at": [
+      7.6,
+      -0.1
+     ],
+     "face": -40,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "run",
+       "to": [
+        5.55,
+        -0.1
+       ],
+       "by": "2:locked-.02",
+       "arms": "push",
+       "turn": 60
+      },
+      {
+       "at": "2:locked",
+       "do": "push",
+       "face": -55
+      },
+      {
+       "at": "2:door",
+       "do": "hips",
+       "face": 0,
+       "mood": "happy"
+      },
+      {
+       "at": "3:has-.05",
+       "do": "run",
+       "to": [
+        10.2,
+        -0.2
+       ],
+       "by": "3:key",
+       "mood": "shock",
+       "turn": 40
+      },
+      {
+       "at": "3:key",
+       "do": "scared",
+       "face": -15
+      }
+     ]
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      6.9,
+      0,
+      2.6
+     ],
+     "dist": 16,
+     "side": 6
+    },
+    {
+     "at": "3:has",
+     "look": [
+      7.6,
+      0,
+      2.6
+     ],
+     "dist": 16.5,
+     "side": 5
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "rooms": [
+    "nature"
+   ],
+   "things": [
+    {
+     "name": "podium",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.6
+        ],
+        "size": [
+         3.4,
+         2.2,
+         1.2
+        ],
+        "color": "#3d7bff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.27
+        ],
+        "size": [
+         3.7,
+         2.4,
+         0.18
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.12,
+         0.62
+        ],
+        "size": [
+         2.9,
+         0.1,
+         0.8
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "text",
+        "text": "MAYOR",
+        "at": [
+         0,
+         -1.2,
+         0.62
+        ],
+        "size": [
+         2.3,
+         0,
+         0
+        ],
+        "color": "#2b6cd0",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      1.0,
+      1.0
+     ],
+     "size": 3.7
+    },
+    {
+     "name": "goose",
+     "thing": {
+      "parts": [
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.55
+        ],
+        "size": [
+         2.6,
+         1.7,
+         1.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -1.25,
+         0,
+         1.95
+        ],
+        "size": [
+         1.1,
+         0.9,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         30,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.95,
+         0,
+         2.6
+        ],
+        "size": [
+         0.62,
+         0.62,
+         2.2
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         8,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.15,
+         0,
+         3.75
+        ],
+        "size": [
+         1.05,
+         0.95,
+         0.95
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cone",
+        "at": [
+         1.85,
+         0,
+         3.65
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.85
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         90,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.1,
+         -0.8,
+         1.65
+        ],
+        "size": [
+         1.5,
+         0.35,
+         1.0
+        ],
+        "color": "#e4e9f2",
+        "rot": [
+         0,
+         10,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.1,
+         0.8,
+         1.65
+        ],
+        "size": [
+         1.5,
+         0.35,
+         1.0
+        ],
+        "color": "#e4e9f2",
+        "rot": [
+         0,
+         10,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.2,
+         -0.35,
+         0.45
+        ],
+        "size": [
+         0.18,
+         0.18,
+         0.9
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.2,
+         0.35,
+         0.45
+        ],
+        "size": [
+         0.18,
+         0.18,
+         0.9
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.42,
+         -0.35,
+         0.07
+        ],
+        "size": [
+         0.75,
+         0.5,
+         0.14
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.42,
+         0.35,
+         0.07
+        ],
+        "size": [
+         0.75,
+         0.5,
+         0.14
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.35,
+         -0.42,
+         3.9
+        ],
+        "size": [
+         0.3,
+         0.2,
+         0.34
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.36,
+         -0.47040000000000004,
+         4.13
+        ],
+        "size": [
+         0.5,
+         0.14,
+         0.1
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         25,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.35,
+         0.42,
+         3.9
+        ],
+        "size": [
+         0.3,
+         0.2,
+         0.34
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.36,
+         0.47040000000000004,
+         4.13
+        ],
+        "size": [
+         0.5,
+         0.14,
+         0.1
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         25,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.1,
+         0,
+         4.2
+        ],
+        "size": [
+         1.3,
+         1.2,
+         0.14
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.1,
+         0,
+         4.7
+        ],
+        "size": [
+         0.85,
+         0.85,
+         0.95
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.1,
+         0,
+         4.4
+        ],
+        "size": [
+         0.9,
+         0.9,
+         0.2
+        ],
+        "color": "#e2322f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      0.9,
+      1.0,
+      1.36
+     ],
+     "size": 3.315,
+     "face": -55,
+     "acts": [
+      {
+       "at": "4:mayor",
+       "do": "jump",
+       "times": 3,
+       "high": 0.4,
+       "time": 0.24
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "mayor",
+     "at": [
+      -4.6,
+      -0.6
+     ],
+     "face": 50,
+     "mood": "sad",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -2.0,
+        -0.6
+       ],
+       "by": "4:the#2",
+       "turn": 40
+      },
+      {
+       "at": "4:the#2",
+       "do": "sad",
+       "face": 25
+      }
+     ]
+    },
+    {
+     "who": "gran",
+     "at": [
+      3.9,
+      -0.3
+     ],
+     "face": -25,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": [
+        "wave",
+        "wave2"
+       ],
+       "loop": 1.6
+      }
+     ]
+    },
+    {
+     "who": "zed",
+     "at": [
+      -3.8,
+      1.9
+     ],
+     "face": 20,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": [
+        "cheer",
+        "cheer2"
+       ],
+       "loop": 1.6
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fx": "confetti",
+     "at": "4:mayor",
+     "for": 1.2,
+     "on": "goose"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      0.2,
+      0.5,
+      2.45
+     ],
+     "dist": 19,
+     "side": -6,
+     "orbit": 4
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "rooms": [
+    "street"
+   ],
+   "cast": [
+    {
+     "who": "ty",
+     "at": [
+      -4.6,
+      -1.0
+     ],
+     "face": 0,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": 0,
+       "look": -25
+      },
+      {
+       "at": "5+.5",
+       "look": 25
+      },
+      {
+       "at": "5:except-.1",
+       "look": 0
+      },
+      {
+       "at": "6",
+       "do": [
+        "squat",
+        "flex"
+       ],
+       "loop": 1.7,
+       "mood": "angry"
+      },
+      {
+       "at": "7",
+       "do": "run",
+       "to": [
+        4.4,
+        -1.0
+       ],
+       "by": "end+.1",
+       "turn": 45
+      }
+     ]
+    },
+    {
+     "who": "dad",
+     "at": [
+      -9,
+      1.1
+     ],
+     "face": 55,
+     "mood": "shock",
+     "acts": [
+      {
+       "at": 0,
+       "do": "run",
+       "to": [
+        9,
+        1.1
+       ],
+       "by": 2.3,
+       "arms": "cheer",
+       "turn": 42
+      }
+     ]
+    },
+    {
+     "who": "mia",
+     "at": [
+      -11.5,
+      1.1
+     ],
+     "face": 55,
+     "mood": "shock",
+     "acts": [
+      {
+       "at": 0,
+       "do": "run",
+       "to": [
+        6.5,
+        1.1
+       ],
+       "by": 2.3,
+       "arms": "cheer",
+       "turn": 42
+      }
+     ]
+    },
+    {
+     "who": "bo",
+     "at": [
+      -14,
+      1.1
+     ],
+     "face": 55,
+     "mood": "shock",
+     "acts": [
+      {
+       "at": 0,
+       "do": "run",
+       "to": [
+        4,
+        1.1
+       ],
+       "by": 2.3,
+       "arms": "cheer",
+       "turn": 42
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fx": "dust",
+     "at": "7",
+     "for": 0.8,
+     "on": "ty"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": "ty",
+     "dist": 14.5,
+     "side": 5
+    },
+    {
+     "at": "5:except-.15",
+     "look": "ty",
+     "shot": "close",
+     "side": -4,
+     "orbit": 1
+    },
+    {
+     "at": "6",
+     "look": "ty",
+     "shot": "low",
+     "dist": 12.5,
+     "side": -7,
+     "orbit": 8
+    },
+    {
+     "at": "7",
+     "look": "ty",
+     "dist": 14.5,
+     "side": 8,
+     "dx": 0.6
+    }
+   ]
+  },
+  {
+   "from": 8,
+   "rooms": [
+    "street"
+   ],
+   "things": [
+    {
+     "name": "goose",
+     "thing": {
+      "parts": [
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.55
+        ],
+        "size": [
+         2.6,
+         1.7,
+         1.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -1.25,
+         0,
+         1.95
+        ],
+        "size": [
+         1.1,
+         0.9,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         30,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.95,
+         0,
+         2.6
+        ],
+        "size": [
+         0.62,
+         0.62,
+         2.2
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         8,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.15,
+         0,
+         3.75
+        ],
+        "size": [
+         1.05,
+         0.95,
+         0.95
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cone",
+        "at": [
+         1.85,
+         0,
+         3.65
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.85
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         90,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.1,
+         -0.8,
+         1.65
+        ],
+        "size": [
+         1.5,
+         0.35,
+         1.0
+        ],
+        "color": "#e4e9f2",
+        "rot": [
+         0,
+         10,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.1,
+         0.8,
+         1.65
+        ],
+        "size": [
+         1.5,
+         0.35,
+         1.0
+        ],
+        "color": "#e4e9f2",
+        "rot": [
+         0,
+         10,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.2,
+         -0.35,
+         0.45
+        ],
+        "size": [
+         0.18,
+         0.18,
+         0.9
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.2,
+         0.35,
+         0.45
+        ],
+        "size": [
+         0.18,
+         0.18,
+         0.9
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.42,
+         -0.35,
+         0.07
+        ],
+        "size": [
+         0.75,
+         0.5,
+         0.14
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.42,
+         0.35,
+         0.07
+        ],
+        "size": [
+         0.75,
+         0.5,
+         0.14
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.35,
+         -0.42,
+         3.9
+        ],
+        "size": [
+         0.3,
+         0.2,
+         0.34
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.36,
+         -0.47040000000000004,
+         4.13
+        ],
+        "size": [
+         0.5,
+         0.14,
+         0.1
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         25,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.35,
+         0.42,
+         3.9
+        ],
+        "size": [
+         0.3,
+         0.2,
+         0.34
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.36,
+         0.47040000000000004,
+         4.13
+        ],
+        "size": [
+         0.5,
+         0.14,
+         0.1
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         25,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      -9.0,
+      -0.2
+     ],
+     "size": 3.12,
+     "face": -28,
+     "acts": [
+      {
+       "at": 0,
+       "do": "slide",
+       "to": [
+        -2.6,
+        -0.2
+       ],
+       "by": "8:didn't+.2"
+      },
+      {
+       "at": 0.02,
+       "do": "jump",
+       "times": 5,
+       "high": 0.35,
+       "time": 0.24
+      },
+      {
+       "at": "10:running",
+       "do": "slide",
+       "to": [
+        8.5,
+        0.95
+       ],
+       "by": "11:her+.3"
+      },
+      {
+       "at": "10:running",
+       "do": "jump",
+       "times": 9,
+       "high": 0.35,
+       "time": 0.24
+      }
+     ]
+    },
+    {
+     "name": "big",
+     "thing": {
+      "parts": [
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.55
+        ],
+        "size": [
+         2.6,
+         1.7,
+         1.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -1.25,
+         0,
+         1.95
+        ],
+        "size": [
+         1.1,
+         0.9,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         30,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.95,
+         0,
+         2.6
+        ],
+        "size": [
+         0.62,
+         0.62,
+         2.2
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         8,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.15,
+         0,
+         3.75
+        ],
+        "size": [
+         1.05,
+         0.95,
+         0.95
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cone",
+        "at": [
+         1.85,
+         0,
+         3.65
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.85
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         90,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.1,
+         -0.8,
+         1.65
+        ],
+        "size": [
+         1.5,
+         0.35,
+         1.0
+        ],
+        "color": "#e4e9f2",
+        "rot": [
+         0,
+         10,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.1,
+         0.8,
+         1.65
+        ],
+        "size": [
+         1.5,
+         0.35,
+         1.0
+        ],
+        "color": "#e4e9f2",
+        "rot": [
+         0,
+         10,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.2,
+         -0.35,
+         0.45
+        ],
+        "size": [
+         0.18,
+         0.18,
+         0.9
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.2,
+         0.35,
+         0.45
+        ],
+        "size": [
+         0.18,
+         0.18,
+         0.9
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.42,
+         -0.35,
+         0.07
+        ],
+        "size": [
+         0.75,
+         0.5,
+         0.14
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.42,
+         0.35,
+         0.07
+        ],
+        "size": [
+         0.75,
+         0.5,
+         0.14
+        ],
+        "color": "#ff9a1f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.35,
+         -0.42,
+         3.9
+        ],
+        "size": [
+         0.3,
+         0.2,
+         0.34
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.36,
+         -0.47040000000000004,
+         4.13
+        ],
+        "size": [
+         0.5,
+         0.14,
+         0.1
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         25,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.35,
+         0.42,
+         3.9
+        ],
+        "size": [
+         0.3,
+         0.2,
+         0.34
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.36,
+         0.47040000000000004,
+         4.13
+        ],
+        "size": [
+         0.5,
+         0.14,
+         0.1
+        ],
+        "color": "#1c1a26",
+        "rot": [
+         0,
+         25,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      -19,
+      2.2
+     ],
+     "size": 7.02,
+     "face": -38,
+     "acts": [
+      {
+       "at": "10:running+.1",
+       "do": "slide",
+       "to": [
+        -5.0,
+        2.2
+       ],
+       "by": "11:her+.05"
+      },
+      {
+       "at": "10:running+.1",
+       "do": "jump",
+       "times": 4,
+       "high": 0.5,
+       "time": 0.24
+      },
+      {
+       "at": "11:her+1.0",
+       "face": -58
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "ty",
+     "at": [
+      1.0,
+      -0.6
+     ],
+     "face": -40,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": "8:run-.1",
+       "do": "hips",
+       "mood": "angry"
+      },
+      {
+       "at": "9",
+       "look": -5
+      },
+      {
+       "at": "10:running+.15",
+       "face": 30,
+       "look": 15,
+       "mood": "worry",
+       "do": "shrug"
+      },
+      {
+       "at": "11",
+       "do": "stand",
+       "face": -45,
+       "mood": "calm"
+      },
+      {
+       "at": "11:her-.1",
+       "mood": "shock",
+       "do": "scared"
+      },
+      {
+       "at": "11:her+.75",
+       "do": "run",
+       "to": [
+        9.5,
+        -0.6
+       ],
+       "by": "end+.1",
+       "turn": 42
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fx": "dust",
+     "at": "10:running",
+     "for": 0.7,
+     "on": "goose"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      -1.0,
+      -0.3,
+      2.6
+     ],
+     "dist": 17,
+     "side": 4
+    },
+    {
+     "at": "9",
+     "look": [
+      -0.6,
+      -0.3,
+      2.9
+     ],
+     "dist": 12.5,
+     "side": 2
+    },
+    {
+     "at": "10",
+     "look": [
+      -0.4,
+      -0.3,
+      2.7
+     ],
+     "dist": 15.5,
+     "side": 4
+    },
+    {
+     "at": "11:from",
+     "look": [
+      -2.7,
+      0.5,
+      4.3
+     ],
+     "dist": 21,
+     "side": 5
+    }
+   ]
+  }
+ ]
+}
