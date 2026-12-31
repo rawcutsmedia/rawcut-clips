@@ -81,9 +81,9 @@
    340,
    580
   ],
-  "max_per_run": 2,
+  "max_per_run": 3,
   "look": "motion",
-  "_look_note": "Dec 29, 2026, evening (the user's call): every new block story is made with tools/toon_motion.py (Blender, real movement), two huss a night; short and part are paused because a minute of this look renders for about 2 hours. Fallbacks: tools/toon_film.py, then tools/block_story.py. The voice settings here are used by all three.",
+  "_look_note": "Dec 29, 2026, evening (the user's call): every new block story is made with tools/toon_motion.py (Blender, real movement). Dec 31, 2026 (the user's call): no fallback looks; mostly huss, and one story in three a moving short (40-50 s) when the run has time (CLAUDE.md B0: about 2 hours a short); part stays paused. max_per_run 3; the 5 AM render cutoff sets the real limit. The voice settings here are used by every story tool.",
   "narrator_fixed": true,
   "beat_tail": 0.12,
   "punch_speed": 0.9,

@@ -283,7 +283,7 @@ stories3d/2026-12-29/03.json (short).
 SCENES THAT MOVE (since the evening of Dec 29, 2026, the user's call: every new story is made with tools/toon_motion.py)
 The user on the picture version: "they almost look like slide shows where they jump from just background to background";
 on the first moving one: "definitely better however it is a little glitchy". So: real movement, few cuts, never rushed.
-All the writing rules above stay (huss only for now). "hook_text", shirt colours and moods work as in THE TOON3D LOOK. The
+All the writing rules above stay (mostly huss; since Dec 31, 2026 one story in three a 40-50 s short when the run has time, see CLAUDE.md B0; part stays paused). "hook_text", shirt colours and moods work as in THE TOON3D LOOK. The
 JSON is in the docstring of tools/toon_motion.py; copy stories3d/motion-example.json.
 THINK IN TAKES, NOT PICTURES
 - A take is one unbroken shot over 1-4 lines. A huss has 5-6 takes, never more. Before a cut, ask: can the camera, a door or

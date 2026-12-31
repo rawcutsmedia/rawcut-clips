@@ -16,7 +16,9 @@ Standing instructions for the quality of every blocky TikTok story (added Dec 30
 
 Use `tools/toon_motion.py` for every blocky story. The characters really move: they walk, open doors, go into the next
 room and shove each other, while the camera travels with them. Make `huss` shorts ("Everybody ___. Except me."), 15-20
-seconds. One-minute and two-part stories are paused, because a minute of this renders for about 2 hours.
+seconds, and (since Dec 31, 2026, the user: "typically we mix it up") about one story in three a longer `short`, 40-50
+seconds, with a mystery hook, when there's time for it: a minute of this renders for about 2 hours (CLAUDE.md B0 says
+when). Two-part stories stay paused.
 
 If the motion tool fails, don't fall back to an older look (the user's call, Dec 31, 2026: every new video is the
 high-quality moving one). Make no video, say what failed with the exact error, and fix it or try again.
@@ -99,7 +101,9 @@ From this account's own numbers (`insights.md`, Dec 28, 2026; 22 measured posts,
 | 16-25 seconds | 424 | 34% |
 | 36-60 seconds | 211 | 19% |
 
-- **Make them all `huss` for now, 15-20 seconds, under 65 words.**
+- **Make most of them `huss`, 15-20 seconds, under 65 words.** The one-in-three `short` (Dec 31, 2026) is 40-50 seconds,
+  110-140 words: the numbers above say longer ones lose viewers in the middle, so keep every beat moving and skip the
+  "Part 2?" cliffhanger ending.
 - **First frame:** the first line is the hook, spoken straight away, with a character already doing the thing. No
   intro, name or empty street.
 - **Second line within about 2.5 seconds,** in a new place, and sillier than the first.
@@ -129,5 +133,5 @@ From this account's own numbers (`insights.md`, Dec 28, 2026; 22 measured posts,
 - [ ] Nobody floats, sinks into something or is cut off by accident
 - [ ] Signs and captions can be read, and nothing overlaps the headline
 - [ ] "Huss" beats have the real sound, with the music silent
-- [ ] 15-20 seconds, and the last line lands without dead air after it
+- [ ] 15-20 seconds (a `short`: 40-50), and the last line lands without dead air after it
 - [ ] `video_qa.py` gives no warnings

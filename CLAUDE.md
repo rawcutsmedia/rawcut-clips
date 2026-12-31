@@ -28,10 +28,12 @@ choice, and report what you did in the final message and the email.
 - **Every new block story is a moving one** (the user, Dec 29, evening: the first toon3d stories "almost look like slide
   shows"; then "Yes, switch them"): the same blocky kids and places, but filmed as real movement by
   `tools/toon_motion.py`, with doors, walking, a travelling camera, in-between frames and motion blur (B0). Approved
-  pattern: `stories3d/motion-example.json`. Two `huss` a night; the one-minute formats (`short`, `part`) are paused, because
-  they'd take hours, and huss does better anyway. The voices, hooks, captions and posting rules don't change.
+  pattern: `stories3d/motion-example.json`. Mostly `huss`, and since Dec 31, 2026 **the longer stories are back in the mix**:
+  about one story in three is a moving `short` (40-50 s; the user: "Those are good but typically we mix it up"). A moving
+  short renders for about 2 hours, so a run makes one only when it has the time (B0). Two-part series (`part`) stay paused
+  (two long renders, and the weakest watch rate). The voices, hooks, captions and posting rules don't change.
 - **Only the high-quality looks are made, queued and posted** (the user's call, Dec 31, 2026): block stories are moving
-  `toon_motion.py` huss shorts (sidecar `motion: true`), fact copies are `toon3d` (sidecar `fact_look: toon3d`). The older
+  `toon_motion.py` stories, huss or short (sidecar `motion: true`), fact copies are `toon3d` (sidecar `fact_look: toon3d`). The older
   looks (`toon_film.py` stills stories, `block_story.py` stories, `film3d` and `photo` fact films) are never made again; the
   ones left over were moved to `queue_paused/`. The morning job skips any that turn up in `queue/`.
 - **Promo reels too** (the user's "Yes", Dec 31, 2026): the standalone Instagram reels alternate a `reveal` reel and a
@@ -330,7 +332,8 @@ enough Instagram copies of fact videos for the course queue (F2).
    Before rendering anything, check you can push (`git push --dry-run origin HEAD:main`); if refused, write the
    trace with the exact error and stop.
 1. `git pull --rebase origin main`, then `python scripts/ledger.py summary`. need = target −
-   `queue_clips`, at most `block_story.max_per_run` (2 since Dec 29, 2026: a moving story takes about 45 min)
+   `queue_clips`, at most `block_story.max_per_run` (3 since Dec 31, 2026; the 5:00 AM render cutoff in B0 sets the real limit: a moving
+   huss takes about 45-75 min, a moving short about 2 hours)
    or `factory.max_clips_per_run` for sims. If need is 0, stop and say "Queue is full" (for sims:
    still do S2 and make the game-day videos for the next 2 days first).
    **Always leave a trace:** before finishing, whatever happened (success, "Queue is full", or a
@@ -357,9 +360,13 @@ B0. **Read the skill `.claude/skills/blocky-stories/SKILL.md` first** (the user'
     - Setup: B1, plus `pip install -q --break-system-packages pillow opencv-python-headless` and
       `python tools/toon_film.py setup` (Blender; try twice). `block_story.py doctor` (B1) no longer matters for stories:
       if its OpenGL check fails but Blender works, carry on.
-    - How many: at most `block_story.max_per_run` (2) a run, **both `huss`**, 15-20 s each. `short` and `part` stories are
-      **paused** until the user brings them back (a minute of this look renders for about 2 hours), so skip the format mix in
-      B2 and never start a two-part series.
+    - How many and which: at most `block_story.max_per_run` (3) a run, and no render starts after 5:00 AM. Mostly `huss`
+      (15-20 s), and one TikTok story in three is a longer moving `short` (40-50 s, 110-140 words, a mystery hook, the Chatterbox narrator), the user's call, Dec 31, 2026 ("Those are good but typically we mix it up"). **A short is due** when neither of the last 2 stories in `stories3d/log.jsonl` was a
+      `short`; make it only if the run started before 1:00 AM New York time (it needs about 2 hours: 90 min render, 25 min
+      make), and then as story 1. At a later start (the 3:07 AM schedule) make huss only and say "short due, no time" in the
+      trace. A short follows THE MYSTERY HOOK and THE VOICE in the prompt, the insights rules (a tight middle, the hook in
+      the first second, no "Part 2?" cliffhanger ending), and carries `"mystery"`; the shot rules are the same as huss, with
+      more rooms and scenes. Never start a two-part series (`part` stays paused). Skip the old format mix in B2.
     - Write: B2 and B3 for the story itself, but the JSON is the moving format: read the docstring of `tools/toon_motion.py`
       and "SCENES THAT MOVE" at the end of BLOCK_STORY_PROMPT.txt, and copy the shape of `stories3d/motion-example.json` (the
       approved pattern) and `stories3d/motion-example-2.json`. Then `python tools/toon_motion.py check <file>` until there are
@@ -374,8 +381,8 @@ B0. **Read the skill `.claude/skills/blocky-stories/SKILL.md` first** (the user'
       appears in `queue/` when it's whole).
     - Check: B6 as it is, plus `python tools/video_qa.py`. Log: B7 with `"look": "toon3d"` and `"motion": true`.
     - Commit and push (B8, privacy scan first) after **each** finished story, so a run that stops early loses nothing.
-    - Order of the run: write and preview story 1, render it; while it renders, write story 2 (no preview then); then story 2;
-      then the fact films (F). If `course_fact_clips` is 2 or less, make one fact film before story 2. The morning job starts
+    - Order of the run: write and preview story 1 (the short when one is due), render it; while it renders, write story 2
+      (no preview then); then story 2, then story 3 if there's time; then the fact films (F). If `course_fact_clips` is 2 or less, make one fact film before story 2. The morning job starts
       at 6:07 AM: start no new render after 5:00 AM New York time.
     - **No fallback looks** (the user's call, Dec 31, 2026: "I want all new video generation to be the higher quality videos"):
       if a moving story can't be finished, make no story from it. Never queue a `toon_film.py` stills story or a
