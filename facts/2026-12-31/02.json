@@ -1,0 +1,1147 @@
+{
+ "title": "Stop keeping your bread in the fridge",
+ "topic": "food",
+ "mood": "wholesome",
+ "caption": "Where do you keep your bread?",
+ "caption_style": "question",
+ "hook_text": [
+  "STOP keeping your bread",
+  "in the fridge"
+ ],
+ "beats": [
+  {
+   "say": "Stop keeping your bread in the fridge.",
+   "fact": "Don't store bread in the refrigerator (America's Test Kitchen)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.85
+        ],
+        "size": [
+         3.0,
+         1.5,
+         1.5
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.75,
+         0,
+         1.55
+        ],
+        "size": [
+         1.6,
+         1.55,
+         1.0
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.75,
+         0,
+         1.55
+        ],
+        "size": [
+         1.6,
+         1.55,
+         1.0
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.6
+        ],
+        "size": [
+         1.6,
+         1.55,
+         1.1
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.45,
+       "size": 1.0
+      }
+     },
+     "mood": "shock",
+     "move": "hop",
+     "fx": [
+      "snow"
+     ]
+    },
+    {
+     "set": "kitchen",
+     "on": "floor",
+     "hero": {
+      "model": "fridge_A",
+      "face": {
+       "y": 0.36,
+       "x": 0.08
+      }
+     },
+     "mood": "happy",
+     "move": "shake",
+     "at": "fridge"
+    }
+   ]
+  },
+  {
+   "say": "The cold makes it go stale faster.",
+   "fact": "The cold fridge speeds up retrogradation (America's Test Kitchen)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.05
+        ],
+        "size": [
+         2.0,
+         0.46,
+         1.9
+        ],
+        "color": "#e0a04e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         2.0
+        ],
+        "size": [
+         2.35,
+         0.5,
+         0.9
+        ],
+        "color": "#e0a04e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.2,
+         1.15
+        ],
+        "size": [
+         1.7,
+         0.24,
+         1.75
+        ],
+        "color": "#fff0cc",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.17,
+         1.98
+        ],
+        "size": [
+         2.05,
+         0.24,
+         0.62
+        ],
+        "color": "#fff0cc",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.5,
+       "size": 1.0
+      }
+     },
+     "cam": "close",
+     "mood": "worry",
+     "move": "shake",
+     "fx": [
+      "snow"
+     ]
+    },
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.05
+        ],
+        "size": [
+         2.0,
+         0.46,
+         1.9
+        ],
+        "color": "#a89878",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         2.0
+        ],
+        "size": [
+         2.35,
+         0.5,
+         0.9
+        ],
+        "color": "#a89878",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.2,
+         1.15
+        ],
+        "size": [
+         1.7,
+         0.24,
+         1.75
+        ],
+        "color": "#d9d2bd",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.17,
+         1.98
+        ],
+        "size": [
+         2.05,
+         0.24,
+         0.62
+        ],
+        "color": "#d9d2bd",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.5,
+       "size": 1.0
+      }
+     },
+     "cam": "low",
+     "mood": "sad",
+     "move": "still",
+     "at": "stale"
+    }
+   ]
+  },
+  {
+   "say": "The starch inside turns back into crystals,",
+   "fact": "Staling is starch retrogradation, recrystallization (study in Starch/Staerke, via Futura)",
+   "shots": [
+    {
+     "set": "studio",
+     "colour": "blue",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.05
+        ],
+        "size": [
+         2.0,
+         0.46,
+         1.9
+        ],
+        "color": "#e0a04e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         2.0
+        ],
+        "size": [
+         2.35,
+         0.5,
+         0.9
+        ],
+        "color": "#e0a04e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.2,
+         1.15
+        ],
+        "size": [
+         1.7,
+         0.24,
+         1.75
+        ],
+        "color": "#fff0cc",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.17,
+         1.98
+        ],
+        "size": [
+         2.05,
+         0.24,
+         0.62
+        ],
+        "color": "#fff0cc",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.5,
+       "size": 1.0
+      }
+     },
+     "mood": "shock",
+     "move": "grow",
+     "items": [
+      {
+       "parts": [
+        {
+         "shape": "cone",
+         "at": [
+          0,
+          0,
+          1.0
+         ],
+         "size": [
+          0.8,
+          0.8,
+          1.6
+         ],
+         "color": "#8fe3ff",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "cone",
+         "at": [
+          -0.55,
+          0,
+          0.7
+         ],
+         "size": [
+          0.6,
+          0.6,
+          1.1
+         ],
+         "color": "#8fe3ff",
+         "rot": [
+          0,
+          -22,
+          0
+         ]
+        },
+        {
+         "shape": "cone",
+         "at": [
+          0.55,
+          0,
+          0.7
+         ],
+         "size": [
+          0.6,
+          0.6,
+          1.1
+         ],
+         "color": "#8fe3ff",
+         "rot": [
+          0,
+          22,
+          0
+         ]
+        }
+       ],
+       "at": [
+        -1.5,
+        0.1
+       ],
+       "size": 0.9,
+       "word": "turns"
+      },
+      {
+       "parts": [
+        {
+         "shape": "cone",
+         "at": [
+          0,
+          0,
+          1.0
+         ],
+         "size": [
+          0.8,
+          0.8,
+          1.6
+         ],
+         "color": "#c3a6ff",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "cone",
+         "at": [
+          -0.55,
+          0,
+          0.7
+         ],
+         "size": [
+          0.6,
+          0.6,
+          1.1
+         ],
+         "color": "#c3a6ff",
+         "rot": [
+          0,
+          -22,
+          0
+         ]
+        },
+        {
+         "shape": "cone",
+         "at": [
+          0.55,
+          0,
+          0.7
+         ],
+         "size": [
+          0.6,
+          0.6,
+          1.1
+         ],
+         "color": "#c3a6ff",
+         "rot": [
+          0,
+          22,
+          0
+         ]
+        }
+       ],
+       "at": [
+        1.5,
+        0.1
+       ],
+       "size": 0.9,
+       "word": "crystals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "and fridge temperature is where that happens fastest.",
+   "fact": "Bread stales most quickly at about fridge temperature (Federation of Bakers and a 2011 study, via Futura)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "on": "floor",
+     "hero": {
+      "model": "fridge_A",
+      "face": {
+       "y": 0.36,
+       "x": 0.08
+      }
+     },
+     "cam": "close",
+     "mood": "worry",
+     "fx": [
+      "snow"
+     ],
+     "badge": {
+      "text": "STALES FASTEST",
+      "color": "red",
+      "at": "happens"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Eating it in a few days? Leave it on the counter.",
+   "fact": "Room temperature for bread eaten within a few days (Federation of Bakers, via Futura)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.85
+        ],
+        "size": [
+         3.0,
+         1.5,
+         1.5
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.75,
+         0,
+         1.55
+        ],
+        "size": [
+         1.6,
+         1.55,
+         1.0
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.75,
+         0,
+         1.55
+        ],
+        "size": [
+         1.6,
+         1.55,
+         1.0
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.6
+        ],
+        "size": [
+         1.6,
+         1.55,
+         1.1
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.45,
+       "size": 1.0
+      }
+     },
+     "cam": "hero",
+     "mood": "calm",
+     "move": "bounce"
+    },
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.85
+        ],
+        "size": [
+         3.0,
+         1.5,
+         1.5
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.75,
+         0,
+         1.55
+        ],
+        "size": [
+         1.6,
+         1.55,
+         1.0
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.75,
+         0,
+         1.55
+        ],
+        "size": [
+         1.6,
+         1.55,
+         1.0
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.6
+        ],
+        "size": [
+         1.6,
+         1.55,
+         1.1
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.45,
+       "size": 1.0
+      }
+     },
+     "cam": "high",
+     "mood": "happy",
+     "move": "hop",
+     "fx": [
+      "sparkles"
+     ],
+     "at": "leave"
+    }
+   ]
+  },
+  {
+   "say": "Can't finish it? Wrap it up and freeze it.",
+   "fact": "Wrap in foil, bag it and freeze for up to a month (America's Test Kitchen)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.75
+        ],
+        "size": [
+         2.8,
+         1.4,
+         1.4
+        ],
+        "color": "#c9d3e2",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.55,
+         0,
+         0.75
+        ],
+        "size": [
+         0.5,
+         1.0,
+         0.8
+        ],
+        "color": "#aab6c9",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.55,
+         0,
+         0.75
+        ],
+        "size": [
+         0.5,
+         1.0,
+         0.8
+        ],
+        "color": "#aab6c9",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.5,
+       "size": 1.0
+      }
+     },
+     "mood": "worry",
+     "move": "drop"
+    },
+    {
+     "set": "studio",
+     "colour": "blue",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.75
+        ],
+        "size": [
+         2.8,
+         1.4,
+         1.4
+        ],
+        "color": "#c9d3e2",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.55,
+         0,
+         0.75
+        ],
+        "size": [
+         0.5,
+         1.0,
+         0.8
+        ],
+        "color": "#aab6c9",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.55,
+         0,
+         0.75
+        ],
+        "size": [
+         0.5,
+         1.0,
+         0.8
+        ],
+        "color": "#aab6c9",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.5,
+       "size": 1.0
+      }
+     },
+     "cam": "close",
+     "mood": "sleepy",
+     "move": "still",
+     "fx": [
+      "snow",
+      "zzz"
+     ],
+     "at": "freeze",
+     "badge": {
+      "text": "UP TO 1 MONTH",
+      "color": "blue",
+      "at": "freeze"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Already stale? Toast brings some of it back.",
+   "fact": "Toasting temporarily reverses part of the staling (Futura)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.05
+        ],
+        "size": [
+         2.0,
+         0.46,
+         1.9
+        ],
+        "color": "#a89878",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         2.0
+        ],
+        "size": [
+         2.35,
+         0.5,
+         0.9
+        ],
+        "color": "#a89878",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.2,
+         1.15
+        ],
+        "size": [
+         1.7,
+         0.24,
+         1.75
+        ],
+        "color": "#d9d2bd",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.17,
+         1.98
+        ],
+        "size": [
+         2.05,
+         0.24,
+         0.62
+        ],
+        "color": "#d9d2bd",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.5,
+       "size": 1.0
+      }
+     },
+     "mood": "sad",
+     "cam": "hero"
+    },
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.0
+        ],
+        "size": [
+         2.9,
+         1.6,
+         1.8
+        ],
+        "color": "#ff5a4d",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.1
+        ],
+        "size": [
+         2.6,
+         1.4,
+         0.2
+        ],
+        "color": "#23315f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.6,
+         0.2,
+         2.1
+        ],
+        "size": [
+         1.0,
+         0.3,
+         1.1
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.6,
+         0.2,
+         2.1
+        ],
+        "size": [
+         1.0,
+         0.3,
+         1.1
+        ],
+        "color": "#d98d3f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.55,
+         0,
+         1.3
+        ],
+        "size": [
+         0.3,
+         0.4,
+         0.2
+        ],
+        "color": "#23315f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.4,
+       "size": 1.0
+      }
+     },
+     "cam": "low",
+     "mood": "happy",
+     "move": "hop",
+     "fx": [
+      "steam",
+      "confetti"
+     ],
+     "at": "toast"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Bread goes stale faster in the fridge, because starch recrystallizes fastest near fridge temperature",
+   "sources": [
+    "https://www.americastestkitchen.com/articles/7254-how-to-store-bread",
+    "https://www.futura-sciences.com/en/say-goodbye-to-stale-bread-the-one-place-in-your-kitchen-where-it-goes-stale-c1_901969/"
+   ]
+  },
+  {
+   "claim": "Keep it at room temperature for a few days, freeze it for longer, and toasting reverses part of the staling",
+   "sources": [
+    "https://www.americastestkitchen.com/articles/7254-how-to-store-bread",
+    "https://www.futura-sciences.com/en/say-goodbye-to-stale-bread-the-one-place-in-your-kitchen-where-it-goes-stale-c1_901969/"
+   ]
+  }
+ ]
+}

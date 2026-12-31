@@ -1,0 +1,1494 @@
+{
+ "title": "Stop rinsing after you brush your teeth",
+ "topic": "everyday",
+ "mood": "wholesome",
+ "caption": "Do you rinse after brushing your teeth?",
+ "caption_style": "question",
+ "hook_text": [
+  "STOP rinsing your mouth",
+  "after you brush"
+ ],
+ "show_as": {
+  "two": "2"
+ },
+ "beats": [
+  {
+   "say": "Stop rinsing your mouth after you brush.",
+   "fact": "Don't rinse your mouth immediately after brushing (NHS)",
+   "shots": [
+    {
+     "set": "bathroom",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.7
+        ],
+        "size": [
+         2.2,
+         1.4,
+         1.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.55,
+         0,
+         2.5
+        ],
+        "size": [
+         1.0,
+         1.3,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.55,
+         0,
+         2.5
+        ],
+        "size": [
+         1.0,
+         1.3,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.6,
+         0,
+         0.55
+        ],
+        "size": [
+         0.8,
+         1.1,
+         1.3
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         8,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.6,
+         0,
+         0.55
+        ],
+        "size": [
+         0.8,
+         1.1,
+         1.3
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         -8,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.6,
+       "size": 1.0
+      }
+     },
+     "mood": "shock",
+     "move": "hop",
+     "props": [
+      {
+       "parts": [
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          1.1
+         ],
+         "size": [
+          1.5,
+          1.5,
+          2.2
+         ],
+         "color": "#bfeaff",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          0.9
+         ],
+         "size": [
+          1.56,
+          1.56,
+          1.6
+         ],
+         "color": "#4db8ff",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          2.2
+         ],
+         "size": [
+          1.35,
+          1.35,
+          0.06
+         ],
+         "color": "#e8f8ff",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        }
+       ],
+       "at": [
+        1.8,
+        0.2
+       ],
+       "size": 0.8
+      }
+     ]
+    },
+    {
+     "set": "bathroom",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.1
+        ],
+        "size": [
+         1.5,
+         1.5,
+         2.2
+        ],
+        "color": "#bfeaff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.9
+        ],
+        "size": [
+         1.56,
+         1.56,
+         1.6
+        ],
+        "color": "#4db8ff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.2
+        ],
+        "size": [
+         1.35,
+         1.35,
+         0.06
+        ],
+        "color": "#e8f8ff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.45,
+       "size": 1.0
+      }
+     },
+     "cam": "low",
+     "mood": "happy",
+     "move": "bounce",
+     "at": "after"
+    }
+   ]
+  },
+  {
+   "say": "You wash away the fluoride left in your toothpaste.",
+   "fact": "Rinsing washes away the concentrated fluoride in the remaining toothpaste (NHS)",
+   "shots": [
+    {
+     "set": "bathroom",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.3
+        ],
+        "size": [
+         0.8,
+         0.8,
+         0.6
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.75
+        ],
+        "size": [
+         1.7,
+         0.9,
+         2.5
+        ],
+        "color": "#23b6e8",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         3.05
+        ],
+        "size": [
+         1.95,
+         0.35,
+         0.35
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.44,
+         2.45
+        ],
+        "size": [
+         1.72,
+         0.06,
+         0.35
+        ],
+        "color": "#ff4d5e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.45,
+       "size": 1.0
+      }
+     },
+     "mood": "worry",
+     "move": "shake",
+     "fx": [
+      "rain"
+     ]
+    },
+    {
+     "set": "bathroom",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.7
+        ],
+        "size": [
+         2.2,
+         1.4,
+         1.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.55,
+         0,
+         2.5
+        ],
+        "size": [
+         1.0,
+         1.3,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.55,
+         0,
+         2.5
+        ],
+        "size": [
+         1.0,
+         1.3,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.6,
+         0,
+         0.55
+        ],
+        "size": [
+         0.8,
+         1.1,
+         1.3
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         8,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.6,
+         0,
+         0.55
+        ],
+        "size": [
+         0.8,
+         1.1,
+         1.3
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         -8,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.6,
+       "size": 1.0
+      }
+     },
+     "cam": "low",
+     "mood": "sad",
+     "fx": [
+      "rain"
+     ],
+     "at": "fluoride"
+    }
+   ]
+  },
+  {
+   "say": "So it can't work as well.",
+   "fact": "Rinsing dilutes the toothpaste and stops it working as well (Derbyshire County Council)",
+   "shots": [
+    {
+     "set": "studio",
+     "colour": "purple",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.0
+        ],
+        "size": [
+         1.7,
+         0.8,
+         2.0
+        ],
+        "color": "#ff4d5e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         2.15
+        ],
+        "size": [
+         0.6,
+         0.5,
+         0.6
+        ],
+        "color": "#ff4d5e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         2.95
+        ],
+        "size": [
+         1.4,
+         0.5,
+         1.2
+        ],
+        "color": "#ff4d5e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.4,
+         2.95
+        ],
+        "size": [
+         1.2,
+         0.5,
+         1.0
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         -0.7,
+         2.95
+        ],
+        "size": [
+         1.0,
+         0.4,
+         0.8
+        ],
+        "color": "#5fe0c8",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.32,
+       "size": 1.1
+      }
+     },
+     "mood": "angry",
+     "move": "shake"
+    }
+   ]
+  },
+  {
+   "say": "Mouthwash right after? Same problem.",
+   "fact": "Don't use mouthwash, even a fluoride one, straight after brushing (NHS)",
+   "shots": [
+    {
+     "set": "bathroom",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.4
+        ],
+        "size": [
+         1.9,
+         1.1,
+         2.8
+        ],
+        "color": "#2fc48d",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         3.05
+        ],
+        "size": [
+         0.7,
+         0.7,
+         0.7
+        ],
+        "color": "#23315f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.5,
+         0.6
+        ],
+        "size": [
+         1.6,
+         0.16,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.5,
+       "size": 1.0
+      }
+     },
+     "mood": "shock",
+     "cam": "hero",
+     "move": "drop"
+    },
+    {
+     "set": "bathroom",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.7
+        ],
+        "size": [
+         2.2,
+         1.4,
+         1.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.55,
+         0,
+         2.5
+        ],
+        "size": [
+         1.0,
+         1.3,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.55,
+         0,
+         2.5
+        ],
+        "size": [
+         1.0,
+         1.3,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.6,
+         0,
+         0.55
+        ],
+        "size": [
+         0.8,
+         1.1,
+         1.3
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         8,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.6,
+         0,
+         0.55
+        ],
+        "size": [
+         0.8,
+         1.1,
+         1.3
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         -8,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.6,
+       "size": 1.0
+      }
+     },
+     "cam": "close",
+     "mood": "angry",
+     "at": "same"
+    }
+   ]
+  },
+  {
+   "say": "Save it for later, like after lunch.",
+   "fact": "Use mouthwash at a different time, such as after lunch (NHS)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.4
+        ],
+        "size": [
+         1.9,
+         1.1,
+         2.8
+        ],
+        "color": "#2fc48d",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         3.05
+        ],
+        "size": [
+         0.7,
+         0.7,
+         0.7
+        ],
+        "color": "#23315f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.5,
+         0.6
+        ],
+        "size": [
+         1.6,
+         0.16,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.5,
+       "size": 1.0
+      }
+     },
+     "mood": "happy",
+     "move": "hop",
+     "props": [
+      {
+       "parts": [
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          0,
+          0.4
+         ],
+         "size": [
+          2.4,
+          1.5,
+          0.8
+         ],
+         "color": "#ff8a1f",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          0,
+          0.95
+         ],
+         "size": [
+          2.4,
+          1.5,
+          0.3
+         ],
+         "color": "#ffcf2e",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          0,
+          1.35
+         ],
+         "size": [
+          1.0,
+          0.2,
+          0.25
+         ],
+         "color": "#ffffff",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        }
+       ],
+       "at": [
+        1.7,
+        0.1
+       ],
+       "size": 1.1
+      }
+     ],
+     "badge": {
+      "text": "AFTER LUNCH",
+      "color": "green",
+      "at": "after"
+     }
+    }
+   ]
+  },
+  {
+   "say": "So brush for about two minutes,",
+   "fact": "Brush for about 2 minutes, twice a day (NHS)",
+   "shots": [
+    {
+     "set": "bathroom",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.3
+        ],
+        "size": [
+         2.4,
+         2.4,
+         0.5
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#ef3f3a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.2,
+         1.3
+        ],
+        "size": [
+         2.0,
+         2.0,
+         0.3
+        ],
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.4,
+         1.85
+        ],
+        "size": [
+         0.12,
+         0.1,
+         0.7
+        ],
+        "color": "#1b1d2a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.24,
+         -0.4,
+         1.62
+        ],
+        "size": [
+         0.13,
+         0.1,
+         0.5
+        ],
+        "rot": [
+         0,
+         60,
+         0
+        ],
+        "color": "#ef3f3a"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.75,
+         0,
+         2.45
+        ],
+        "size": [
+         0.7,
+         0.6,
+         0.6
+        ],
+        "color": "#ffcf3f"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.75,
+         0,
+         2.45
+        ],
+        "size": [
+         0.7,
+         0.6,
+         0.6
+        ],
+        "color": "#ffcf3f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.7,
+         0,
+         0.18
+        ],
+        "size": [
+         0.25,
+         0.4,
+         0.5
+        ],
+        "rot": [
+         0,
+         20,
+         0
+        ],
+        "color": "#ffcf3f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.7,
+         0,
+         0.18
+        ],
+        "size": [
+         0.25,
+         0.4,
+         0.5
+        ],
+        "rot": [
+         0,
+         -20,
+         0
+        ],
+        "color": "#ffcf3f"
+       }
+      ],
+      "face": {
+       "y": 0.37,
+       "size": 0.9
+      }
+     },
+     "mood": "happy",
+     "move": "shake",
+     "cam": "hero",
+     "badge": {
+      "text": "2 MINUTES",
+      "color": "blue",
+      "at": "two"
+     }
+    }
+   ]
+  },
+  {
+   "say": "spit, and leave it.",
+   "fact": "Do not rinse, just spit out the toothpaste (Derbyshire County Council)",
+   "shots": [
+    {
+     "set": "bathroom",
+     "hero": {
+      "parts": [
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         0.35
+        ],
+        "size": [
+         1.7,
+         1.3,
+         0.7
+        ],
+        "color": "#5fe0c8",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.1,
+         0,
+         0.75
+        ],
+        "size": [
+         1.1,
+         0.9,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.1,
+         0,
+         1.15
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "color": "#5fe0c8",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.35,
+       "size": 0.8
+      }
+     },
+     "cam": "high",
+     "mood": "calm",
+     "move": "drop"
+    }
+   ]
+  },
+  {
+   "say": "Your teeth will thank you.",
+   "shots": [
+    {
+     "set": "bathroom",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.7
+        ],
+        "size": [
+         2.2,
+         1.4,
+         1.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.55,
+         0,
+         2.5
+        ],
+        "size": [
+         1.0,
+         1.3,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.55,
+         0,
+         2.5
+        ],
+        "size": [
+         1.0,
+         1.3,
+         0.7
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.6,
+         0,
+         0.55
+        ],
+        "size": [
+         0.8,
+         1.1,
+         1.3
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         8,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.6,
+         0,
+         0.55
+        ],
+        "size": [
+         0.8,
+         1.1,
+         1.3
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         -8,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.6,
+       "size": 1.0
+      }
+     },
+     "mood": "happy",
+     "move": "hop",
+     "cam": "hero",
+     "fx": [
+      "sparkles",
+      "confetti"
+     ],
+     "props": [
+      {
+       "parts": [
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          0,
+          1.0
+         ],
+         "size": [
+          1.7,
+          0.8,
+          2.0
+         ],
+         "color": "#ff4d5e",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          0,
+          2.15
+         ],
+         "size": [
+          0.6,
+          0.5,
+          0.6
+         ],
+         "color": "#ff4d5e",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          0,
+          2.95
+         ],
+         "size": [
+          1.4,
+          0.5,
+          1.2
+         ],
+         "color": "#ff4d5e",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          -0.4,
+          2.95
+         ],
+         "size": [
+          1.2,
+          0.5,
+          1.0
+         ],
+         "color": "#ffffff",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "ball",
+         "at": [
+          0,
+          -0.7,
+          2.95
+         ],
+         "size": [
+          1.0,
+          0.4,
+          0.8
+         ],
+         "color": "#5fe0c8",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        }
+       ],
+       "at": [
+        -1.7,
+        0.2
+       ],
+       "size": 1.0
+      },
+      {
+       "parts": [
+        {
+         "shape": "cyl",
+         "at": [
+          0,
+          0,
+          0.3
+         ],
+         "size": [
+          0.8,
+          0.8,
+          0.6
+         ],
+         "color": "#ffffff",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          0,
+          1.75
+         ],
+         "size": [
+          1.7,
+          0.9,
+          2.5
+         ],
+         "color": "#23b6e8",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          0,
+          3.05
+         ],
+         "size": [
+          1.95,
+          0.35,
+          0.35
+         ],
+         "color": "#ffffff",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          -0.44,
+          2.45
+         ],
+         "size": [
+          1.72,
+          0.06,
+          0.35
+         ],
+         "color": "#ff4d5e",
+         "rot": [
+          0,
+          0,
+          0
+         ]
+        }
+       ],
+       "at": [
+        1.7,
+        0.2
+       ],
+       "size": 1.0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Don't rinse with water or mouthwash straight after brushing: it washes away the concentrated fluoride left by the toothpaste",
+   "sources": [
+    "https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/",
+    "http://www.derbyshire.gov.uk/social-health/health-and-wellbeing/your-health/oral-health/teenagers-teeth/care-for-your-teeth/"
+   ]
+  },
+  {
+   "claim": "Brush for about two minutes; use mouthwash at another time, such as after lunch",
+   "sources": [
+    "https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/",
+    "http://www.derbyshire.gov.uk/social-health/health-and-wellbeing/your-health/oral-health/teenagers-teeth/care-for-your-teeth/"
+   ]
+  }
+ ]
+}
