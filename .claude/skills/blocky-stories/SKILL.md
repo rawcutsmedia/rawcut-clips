@@ -18,8 +18,8 @@ Use `tools/toon_motion.py` for every blocky story. The characters really move: t
 room and shove each other, while the camera travels with them. Make `huss` shorts ("Everybody ___. Except me."), 15-20
 seconds. One-minute and two-part stories are paused, because a minute of this renders for about 2 hours.
 
-If the motion tool fails, use `tools/toon_film.py` (still pictures with cut-outs), then `tools/block_story.py` (the
-oldest look), and say which one you used.
+If the motion tool fails, don't fall back to an older look (the user's call, Dec 31, 2026: every new video is the
+high-quality moving one). Make no video, say what failed with the exact error, and fix it or try again.
 
 Places it has: kitchen, living, bedroom, bathroom, street, nature, classroom, hallway and more (the full list is in
 `tools/toon_film.py`). Anything else a story needs (a bank counter, a sign, a slide) is built from simple `parts`.
@@ -119,7 +119,7 @@ From this account's own numbers (`insights.md`, Dec 28, 2026; 22 measured posts,
 - Don't change the `huss` narrator or its "Huss. Huss. Huss." sound; the tool adds both.
 - The repo is public: no names, emails, keys or computer paths in any file. Run `python scripts/privacy_scan.py`
   before any commit.
-- If the setup fails, say so and use the next tool in section 1. Don't deliver a rough preview as a finished video.
+- If the setup fails, say so with the exact error; never switch to an older look. Don't deliver a rough preview as a finished video.
 
 ## 7. Check before showing the video
 

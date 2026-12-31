@@ -20,8 +20,9 @@ choice, and report what you did in the final message and the email.
   needed) and the CC0 KayKit models in `assets/kaykit/` (never delete them): a hero with a big glossy face in a
   proper place, the claim on screen from frame 1, a new shot every 1-2 s, 15-25 s, and a 2.4 s end card on the
   Instagram copy. Approved patterns: `facts/2026-12-29/03.json` (leftovers) and `04.json` (thermostat).
-- `film3d` and `photo` no longer alternate. `film3d` (`tools/fact_film.py`) is only the **fallback** when
-  `toon_film.py setup` or its render fails in a run: make the film3d version, and put the exact error in the trace.
+- `film3d` and `photo` no longer alternate, and since Dec 31, 2026 there is **no fallback look** (the user: "all new video
+  generation to be the higher quality videos"): if `toon_film.py setup` or its render fails, make no fact video that run
+  and put the exact error in the trace.
 - The rules for the look are in "TOON3D" (section 9) of `tools/FACT_VIDEO_PROMPT.txt`; the JSON format is in the
   docstring of `tools/toon_film.py`; steps F1-F9 below use it.
 - **Every new block story is a moving one** (the user, Dec 29, evening: the first toon3d stories "almost look like slide
@@ -29,8 +30,10 @@ choice, and report what you did in the final message and the email.
   `tools/toon_motion.py`, with doors, walking, a travelling camera, in-between frames and motion blur (B0). Approved
   pattern: `stories3d/motion-example.json`. Two `huss` a night; the one-minute formats (`short`, `part`) are paused, because
   they'd take hours, and huss does better anyway. The voices, hooks, captions and posting rules don't change.
-- Fallbacks for block stories (B0): `tools/toon_film.py` (pictures; "THE TOON3D LOOK" in `tools/BLOCK_STORY_PROMPT.txt`,
-  `stories3d/toon3d-example.json`), then `tools/block_story.py`.
+- **Only the high-quality looks are made, queued and posted** (the user's call, Dec 31, 2026): block stories are moving
+  `toon_motion.py` huss shorts (sidecar `motion: true`), fact copies are `toon3d` (sidecar `fact_look: toon3d`). The older
+  looks (`toon_film.py` stills stories, `block_story.py` stories, `film3d` and `photo` fact films) are never made again; the
+  ones left over were moved to `queue_paused/`. The morning job skips any that turn up in `queue/`.
 - The in-between frames come from `assets/models/rife-4.25.onnx` (RIFE, MIT; only data, audited Dec 29, 2026). Never delete
   it, and never swap it for a tool or model from another repo without the user's OK: they want every repo audited first.
 - Fact videos stay pictures (`toon_film.py`) for now; their heroes are objects, which `toon_motion.py` can't animate yet.
@@ -317,7 +320,7 @@ enough Instagram copies of fact videos for the course queue (F2).
 0. Since Dec 25, 2026 the clip factory runs in **Clipping** again (the only factory task that can push; the
    Default copies had no repository and lost their videos). Clipping has no Cloudflare pictures
    (`CLOUDFLARE_ACCOUNT_ID` unset), so in that case make nothing that needs AI pictures: fact videos are
-   `toon3d` anyway (F2, `film3d` as the fallback), standalone course reels are never `info` (C2), and say "no Cloudflare: picture videos
+   `toon3d` anyway (F2), standalone course reels are never `info` (C2), and say "no Cloudflare: picture videos
    skipped" in the trace. Block stories, `toon3d` and `film3d` films and the other course reels need no pictures.
    Before rendering anything, check you can push (`git push --dry-run origin HEAD:main`); if refused, write the
    trace with the exact error and stop.
@@ -345,9 +348,9 @@ B0. **Read the skill `.claude/skills/blocky-stories/SKILL.md` first** (the user'
     **The look (since the evening of Dec 29, 2026, the user's call): every story really moves**, made with
     `tools/toon_motion.py`: people walk, open doors, shove and climb in real 3D rooms and the camera travels with them (the
     user on the stills version: "they almost look like slide shows"). Follow B1-B8 with these changes; the steps'
-    `block_story.py` commands are only for the last fallback.
+    `block_story.py` commands are no longer used for stories (no fallback since Dec 31, 2026).
     - Setup: B1, plus `pip install -q --break-system-packages pillow opencv-python-headless` and
-      `python tools/toon_film.py setup` (Blender; try twice). `block_story.py doctor` (B1) only matters for the last fallback:
+      `python tools/toon_film.py setup` (Blender; try twice). `block_story.py doctor` (B1) no longer matters for stories:
       if its OpenGL check fails but Blender works, carry on.
     - How many: at most `block_story.max_per_run` (2) a run, **both `huss`**, 15-20 s each. `short` and `part` stories are
       **paused** until the user brings them back (a minute of this look renders for about 2 hours), so skip the format mix in
@@ -369,9 +372,10 @@ B0. **Read the skill `.claude/skills/blocky-stories/SKILL.md` first** (the user'
     - Order of the run: write and preview story 1, render it; while it renders, write story 2 (no preview then); then story 2;
       then the fact films (F). If `course_fact_clips` is 2 or less, make one fact film before story 2. The morning job starts
       at 6:07 AM: start no new render after 5:00 AM New York time.
-    - Fallback, in this order, and say so in the trace with the exact error: a moving story that can't be finished is made with
-      `tools/toon_film.py` (the same story as pictures, about 20 minutes); if Blender can't be set up, or `queue/` would still
-      hold fewer than 2 block stories at 5:00 AM, with `tools/block_story.py` (B3-B6 as written, minutes each).
+    - **No fallback looks** (the user's call, Dec 31, 2026: "I want all new video generation to be the higher quality videos"):
+      if a moving story can't be finished, make no story from it. Never queue a `toon_film.py` stills story or a
+      `block_story.py` story; put the exact error in the trace (`step_failed: "B0"`). The queue holds a buffer, and the
+      evening email shows the error so it gets fixed.
 B1. Set up: `pip install -q --break-system-packages moderngl glcontext pygame-ce numpy scipy
     imageio-ffmpeg soundfile sherpa-onnx kokoro-onnx==0.6.1 onnxruntime "tokenizers<1" huggingface_hub`, then (the renderer needs Mesa's EGL, which a
     fresh workspace lacks) `ldconfig -p | grep -q libEGL.so.1 || (apt-get update -qq && apt-get install -y -qq
@@ -437,12 +441,12 @@ B8. `git add queue stories3d && git commit -m "Factory: <n> block stories" && gi
 The how-to lives in the skill `.claude/skills/rawcut-video/SKILL.md` (read it first); these are the steps.
 F1. Set up: the B1 pip line plus `pillow opencv-python-headless`, `export CLIPKIT_WORK=$HOME/rawcut-work`, then
     `python tools/toon_film.py setup` (gets Blender from PyPI, about a minute, and tests it). If it fails, try
-    once more; if it still fails, make `film3d` films this run (the film3d parts of F5-F8b) and put the exact
-    error in the trace.
+    once more; if it still fails, make no fact video this run (no `film3d` fallback since Dec 31, 2026) and put
+    the exact error in the trace (`step_failed: "F1"`).
 F2. need (Instagram only since Dec 17: 3 of 4 course posts) = ceil(0.75 × `min_queue_days` × `posts_per_day` of
     `course-autopost`) − `course_fact_clips` (from `ledger.py summary`; today 5 − copies), at most
     `fact_video.max_per_run` (2: a `toon3d` film renders for about 20 minutes). If need is 0, skip to F9.
-    **Look:** always `toon3d` (since Dec 29, 2026; no pictures needed), `film3d` only as the fallback from F1.
+    **Look:** always `toon3d` (since Dec 29, 2026; no pictures needed). No other look (Dec 31, 2026).
 F3. Learn first: read `campaigns.json` → `facts` in full, `## Fact videos` in insights.md (if there is one),
     `tools/FACT_VIDEO_PROMPT.txt` and the last 60 lines of `facts/log.jsonl` (topics, facts, hooks, accents
     already used: never repeat a fact or a hook; rotate topics and accents).
@@ -666,6 +670,9 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
      earlier slot the same day (a sequel to an older post names it in the sidecar's `part1_posted`).
      YouTube only gets a Part 2 if its Part 1 went to YouTube; otherwise its YouTube slot goes to the
      next story.
+   - **Only the high-quality looks** (the user's call, Dec 31, 2026): post a block story only if its sidecar has
+     `"motion": true`, and a fact copy only if its sidecar `fact_look` is `toon3d`. Move any other block story or fact
+     copy found in `queue/` to `queue_paused/` with its `.json` and say so in the summary.
    - **TikTok since Dec 17 (evening):** block stories only (campaign `facts` has no platforms; any fact video
      with campaign `facts` left in `queue/` is moved to `queue_paused/`, never posted).
    - **Course reels** (`kind: "course"`, campaign `course-autopost`, only while it is active): on top of

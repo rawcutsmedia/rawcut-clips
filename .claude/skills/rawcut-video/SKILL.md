@@ -14,7 +14,7 @@ posted; if anything here disagrees with it, CLAUDE.md wins.
   videos go to Instagram only and alternate two looks: `film3d` (`tools/fact_film.py`, smooth toy-3D animated
   film; FACT_VIDEO_PROMPT.txt section 8) and `photo` (`tools/fact_video.py`). See CLAUDE.md "The plan since Dec 17".
 - **Since Dec 29, 2026 every new fact video is `toon3d`**: `tools/toon_film.py` (Blender scenes, a hero with a face, the
-  claim on screen first, 15-25 s). The two looks above no longer alternate; `film3d` is the fallback. Writing rules:
+  claim on screen first, 15-25 s). The two looks above are no longer made (no fallback since Dec 31, 2026: every new video is the high-quality look). Writing rules:
   FACT_VIDEO_PROMPT.txt section 9; format: the tool's docstring; steps: "Making a fact video (toon3d)" below.
 - Since Dec 19, 2026: short/part block stories need a mystery hook ("THE MYSTERY HOOK", a `mystery` key), use the
   vivid colour grade (config `block_story.vivid`) and the am_fenrir storyteller narrator. See CLAUDE.md.
@@ -71,7 +71,8 @@ nohup python tools/toon_motion.py render <story.json> > render.log 2>&1 &   # 30
 nohup python tools/toon_motion.py make <story.json> --out <dir> > make.log 2>&1 &   # about 10 minutes; rerun = continue
 python tools/video_qa.py <video> --out <dir>
 ```
-Fallbacks: `tools/toon_film.py` (pictures), then `tools/block_story.py`; or when the user asks for an older look.
+No fallback looks (the user's call, Dec 31, 2026): if the moving tool fails, make no story and report the exact error.
+The older looks are only for when the user asks for one by name.
 
 ## Making a fact video with the older looks
 1. **Read first:** `campaigns.json` → `facts`, `## Fact videos` in insights.md, `tools/FACT_VIDEO_PROMPT.txt`,
