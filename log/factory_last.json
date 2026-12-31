@@ -1,12 +1,12 @@
 {
- "run_at": "2026-12-30T09:13:56+00:00",
+ "run_at": "2026-12-31T10:26:55+00:00",
  "need": 2,
  "made": 2,
- "fact_need": 0,
- "fact_made": 0,
- "course_need": 1,
- "course_made": 1,
+ "fact_need": 2,
+ "fact_made": 1,
+ "course_need": 0,
+ "course_made": 0,
  "step_failed": null,
  "error": null,
- "note": "no Cloudflare: picture videos skipped (none were due). Stories are moving toon3d huss (tools/toon_motion.py)."
+ "note": "no Cloudflare: picture videos skipped (none were due). Second fact film (facts/2026-12-31/02.json, bread in the fridge) is written, checked and its stills approved, but not rendered: story 2 finished rendering after the 5:00 AM cutoff. Next run: open its two source pages again, then render it first."
 }
