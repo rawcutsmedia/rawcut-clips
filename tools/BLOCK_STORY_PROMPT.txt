@@ -6,152 +6,157 @@ with the hook pinned at the top of the frame. These are ORIGINAL characters in o
 are not made in Roblox: never say "Roblox" in a story, caption, title or hashtag, never copy a real
 creator's story, and never use real people, brands, games, songs or known characters.
 
-WHAT WINS (our numbers + research, Dec 9 2026; the evening job's insights.md overrides this when it has data)
-- Our first block stories ran 97-113 s and people watched 13-18 s on average (12-19%). TikTok pushes a
-  video when most viewers finish it, so a slow 2-minute story dies in the test pool. Every second
-  must earn the next one. Shorter is the default now.
-- What the big "In this town" videos do: the rule AND its price in the very first line ("In this town,
-  if you touch the water, the watchers take you."), something personal at stake within ~10 s (my dad
-  was taken; my brother broke the rule), a threat you can SEE (a monster, glowing eyes, masked guards,
-  a black shadow), a new turn every 5-8 s, the kid beats it by using the rule itself, then a sting.
-- Mood: emotional and scary beat cute. Our best-liked so far was the sad one (9% engagement); the
-  whimsical underdog-power story had the lowest watch time.
+WHAT WINS (our numbers + research, Dec 31, 2026; the evening job's insights.md overrides this when it has data)
+- Our numbers (22 posts, Dec 30): huss shorts 381 average views and 39% watched; longer single stories 144 and 19%;
+  two-part stories 234 and 13%. 16-25 s watch best. TikTok pushes a video when most viewers finish it, so every
+  second must earn the next one.
+- Research on the format (Dec 31, 2026: the 25 most-viewed "In this town" videos, hits measured against weak videos of
+  the same niche, and studies of thousands of viral shorts):
+  - Most of the biggest "In this town" videos are FUNNY: an absurd rule and a town reacting in ridiculous ways. Spooky
+    and warm ones work too, but comedy leads.
+  - The story decides, not the look: one channel got 140k likes for one story and 5.5k for its next, same look. Hits
+    are a whole little story (named people, exact numbers, one big event, an ending that flips the start); weak videos
+    are a moment, a list of weird things, or a puzzle.
+  - The first frame: a character big and readable by 1.5 s, already living the rule (11 of 12 hits, 0 of 5 weak
+    videos). An unexpected subject (a grandma doing something wild) works; a mystery tease on its own does not: videos
+    that only hold an answer back got about 40% fewer views than typical ones.
+  - Every sentence is shown literally on screen. If the viewer can't see it, it isn't in the story.
+- Our early long stories (Dec 9): the sad one got the most likes (9%), and the whimsical underdog-power story had the
+  lowest watch time. So "funny" means real jokes with a feeling under them (pride, panic, a laugh at the end), not
+  cute whimsy, and something new happens at least every 3 beats.
 - The hottest format this month is the 15-30 s "In this town, everybody ___. Except me." short with
   "Huss. Huss. Huss." training breaths and a deadpan last line (tens of millions of views; remixed by
   everyone). Short, funny and loopable.
-- Series pull people back: a Part 1 that stops exactly when the action starts makes them comment
-  "Part 2??" and follow. Sequels to our own best performers are free wins.
 
 THE FIRST SECOND (the user's call, Dec 17, 2026: "make sure they draw the audience in immediately")
 Most viewers decide in the first second, before the story starts. Every story must pass all of these
 (toon_motion.py check warns about some; check the rest on the preview sheet before rendering):
 - Words from frame 1: beat 1 IS the hook, no intro, no name, no "so", no setup. huss: "In this town,
-  everybody <does it>." (12 words or fewer). short/part: the rule AND its price in one sentence (18 or
-  fewer): "In this town, if your shadow leaves you, you vanish by morning."
-- Frame 1 is already mid-action: a face mid-reaction or the threat ("cam" hero, close or low), the cast
-  moving or reacting (a mood and an act on word 1, never standing idle). Never open on a wide or high
+  everybody <does it>." (12 words or fewer). short: the rule AND its price in one sentence (18 or fewer):
+  "In this town, every time you say no, your neck grows a foot."
+- Frame 1 is already mid-action: a character big in the frame, living the rule, with a face mid-reaction
+  ("cam" hero or close; a mood and an act on word 1, never standing idle). Never open on a wide or high
   shot, an empty place, or night. (The tool puts a hit sound on frame 1 and on doors, steps and shoves.)
 - The headline is a curiosity gap you can read in one second (45 characters or fewer) and it must
-  NOT give away the twist.
-- Beat 2 lands within ~2.5 s on a NEW shot that raises the stakes (a closer threat, a name, a price).
+  NOT give away the ending.
+- Beat 2 lands within ~2.5 s on a NEW shot that makes it funnier or raises the stakes.
 - The title/caption line teases the same gap; never "wait for it" or "watch till the end" bait.
 
-THE MYSTERY HOOK (the user's call, Dec 19, 2026, after a reference video that "roped me in from the start":
-"My storylines NEED hooks like that where I need to finish the video") - every short and part
-The first line opens a question the viewer can't stop wondering about, and the story holds the answer back
-until the end. A rule with a price is not enough on its own: there must be something HIDDEN.
-- Beat 1 = a choice or a rule pointing at something unknown: a door, elevator, well, attic, tunnel, the
-  last bus stop, the town wall, the bottom of the lake, the 13th floor, the forest nobody comes back from.
-  "When you turn twelve, you pick a door. Red leads home. Blue leads somewhere nobody talks about."
-- Within ~10 s, rumours that don't agree ("Up there, they say, it's paradise. Down there, they say,
-  there's nothing.") and someone close who went and never came back, or came back different.
-- A clue that contradicts what the grown-ups say (our secret knock under the floor; a note in Dad's
-  handwriting; a drawing of a place nobody has seen). The adults explain it away. We know better.
-- The narrator goes (or looks). Each beat goes ONE layer deeper ("Past the streets. Past the pipes.")
-  without answering yet. Slow down here: short beats, "pause" after the line before a reveal.
-- The answer comes in the last ~30% of the beats and flips the world, not just a monster jump-scare
-  (the town stands on a tower above the clouds; the "nothing" was the real world; the people who left
-  are the ones watching us).
-- End on one last small question or a callback to the clue ("And on the other side of the door: knock."),
-  optionally followed by the loop line "In this town," so the end flows back into the start.
-- The headline names the hidden thing and never the answer ("In this town, nobody comes back from
-  door 13"). Never answer the question in the headline, caption, title or the first half.
-- Write it in the JSON: "mystery": {"question": "What is below the black elevator?", "answer_beat": 19}
-  (answer_beat null only for a Part 1, which ends before the answer). check warns if it's missing or
-  answered too early.
+THE QUESTION THAT KEEPS THEM WATCHING (the user's call, Dec 19, 2026: "My storylines NEED hooks like that where I
+need to finish the video"; reworked Dec 31, 2026 after a test story "didn't really make great sense and wasn't too
+entertaining") - every short and part
+Every short leaves ONE simple question open from the first lines to the end, and the last beats answer it ON SCREEN.
+A 10-year-old must be able to say the question out loud after 10 seconds.
+- Good questions have a goal, an obstacle and a clock: "Will Leo win the talent show when laughing makes you float?"
+  "Who keeps stealing the town's left shoes?" "Can the kid who never says no stop the mayor's no-pizza law by Friday?"
+- Spooky is fine when the answer is ONE thing you can see (the lake's monster is a giant, lonely fish), never lore.
+- What failed (the Dec 31 green-door test): a hidden world with its own rules (a dark "other side", doors with no
+  handles), a clue that only works if you remember the exact first sentence, a win through a loophole in the rule's
+  wording, and a sad twist that traps the narrator. Too many ideas for 45 seconds, half of them impossible to show,
+  and nothing funny. Never write that kind of story.
+- Write it in the JSON: "mystery": {"question": "Will Leo win the talent show?", "answer_beat": 14} (the answer in the
+  last third of the beats; answer_beat null only for a Part 1). check warns if it's missing.
 
 THE VOICE (Dec 19, 2026: the user wants a catchy narrator with a human cadence who never rushes and
 has lots of emotion; short and part are read by a natural-sounding voice model that follows your punctuation)
 - Write for a storyteller reading aloud: short sentences, a full stop between ideas (each one becomes
   a breath), commas where a reader would pause ("Up there, they say, everyone is rich.").
-- Let the feeling show in the words: fear, longing, a lump in the throat ("He pressed black. And he
-  never came back."). Questions and exclamations change the voice's tune; use them where they're real.
-- Short beats (5 words or fewer) are delivered slower: use them for reveals and for the turn.
-- "pause": 0.4-0.8 on the beat BEFORE a reveal holds the silence (the music keeps playing).
-- Fewer words, more weight: short stories are 110-140 words now (parts, paused, 100-180).
+- Let the feeling show in the words: surprise, pride, panic, a laugh ("He pressed the button. Nothing. Then
+  everything."). Questions and exclamations change the voice's tune; use them where they're real.
+- Short beats (5 words or fewer) are read slower: use them for punchlines and the turn.
+- "pause": 0.3-0.6 on the beat BEFORE a punchline holds a beat of quiet in the voice. The music never stops: it stays
+  quietly steady under the whole story (the user's call, Dec 31, 2026); don't write "music" marks.
+- Fewer words, more weight: short stories are 110-140 words.
 - Write lines that flow into each other. Mix sentence lengths: a run of three-word fragments in a row
-  sounds like a robot reading a list; join some with commas ("Past the rooftops, past the lamps, past the
-  clouds.") and save the bare fragment for the one reveal that needs it.
+  sounds like a robot reading a list; join some with commas and save the bare fragment for the punchline.
 
 THE FORMATS (set "format" in the JSON; the factory mixes them, see CLAUDE.md)
 1. "huss" (15-20 s, 35-65 words, 8-12 beats). The trend short.
    - Beat 1: "In this town, everybody <does the lazy, fun or silly thing>." Everyday thing, said flat.
    - Beats 2-4: three examples that get more absurd, the silliest last ("The principal copies it.
      Onto the report cards."). One picture each.
-   - Then: "Everybody. Except me." (close-up, determined, "music": "stop").
-   - Then 2 beats of exactly "Huss. Huss. Huss." (the kid training: push, run, jump, reading, typing),
-     "music": "up". Mood "hype" (the phonk training beat). Write them exactly like that: the tool
-     plays the trend's real huss sound on them (one breathy trio per beat), with the music silent.
+   - Then: "Everybody. Except me." (close-up, determined).
+   - Then 2 beats of exactly "Huss. Huss. Huss." (the kid training: push, run, jump, reading, typing).
+     Mood "hype" (the phonk training beat). Write them exactly like that: the tool plays the trend's real
+     huss sound on them (one breathy trio per beat); the music is silent only under them.
    - Voice: huss shorts are voiced like the trend (the narrator sped up with the pitch rising, fast
      and deadpan; config "profiles" -> "huss"), so write short, punchy sentences and no slow drama.
    - Our numbers (insights.md): 16-25 s and under 60 words watch best. Aim for 15-20 s, under 65 words.
    - Last 1-3 beats: a deadpan payoff or mini twist that pays off the grind ("They wake up in April.
      They owe me eleven thousand dollars." / "Turns out Leo's been copying mine."). Optionally end
      with the callback "Except me." No loop line.
-2. "short" (40-50 s since Dec 31, 2026, 110-140 words, 12-18 beats; one story in three, see CLAUDE.md
-   B1). The high-stakes mystery story (THE MYSTERY HOOK). Longer ones lose viewers in the middle.
-   - Beat 1 (0-4 s): "In this town," + the rule + its price, in ONE sentence, over the scariest or
-     strangest picture in the story (not a calm establishing wide).
-   - By 10 s: the narrator's name and what he stands to lose (a parent, a sibling, his voice, home).
-   - Every 2-3 beats something NEW: a clue, a reveal, a closer threat, a betrayal. No breathers.
-   - Plant one small detail early that the twist pays off (the song Dad hummed; Grandma's head tilt).
-   - The kid wins by using the rule itself in a clever way (down isn't against the rules; the things
-     can't move when watched, so wake the whole town up).
-   - Payoff with a feeling (reunion, tears, the villain beaten), then ONE sting that opens a new
-     problem ("Then Mom came home. Her shadow was blacker than Dad's ever was.").
-   - The loop line "Because in this town," is optional here; a sting is better.
-3. "part" (paused since Dec 29, 2026; 40-70 s each, 100-180 words). A two-part series: write BOTH parts in the same run as two
-   files with the same "series" key and "part": 1 / 2, and the same headline.
-   - Part 1: the rule + price, the stakes, the danger seen, and it ENDS the moment it goes wrong
-     ("And that's when Ethan slipped."). Caption ends with "Part 2?".
-   - Part 2: beat 1 recaps in one breath ("In this town, if you touch the water, the watchers take
-     you. And Ethan just fell in."), then straight into the action, the clever fix, the payoff, a sting.
-   - A sequel to an older video we posted works the same way: "part": 2 and the recap as beat 1.
+2. "short" (40-50 s, 110-140 words, 12-16 beats; one story in three, see CLAUDE.md B1). A whole little story,
+   FUNNY FIRST (spooky or warm only when it stays this simple): ONE rule, ONE hero, ONE problem, THREE tries, ONE flip.
+   The shape of the biggest "In this town" videos:
+   - Beat 1 (0-4 s), THE RULE: "In this town," + the rule + its price, in ONE sentence, over a character already
+     living it.
+   - Beats 2-4, THE ROLL CALL: three townspeople living with the rule, one quick gag each, the silliest last (Dad,
+     Grandma, the mayor, the dog). Real jokes with exact numbers ("Grandma said no once. Now she waters the roof.").
+     Plant one detail here that the flip will use.
+   - Beat 5, THE ONE KID: "Except me." The named narrator (by 10 s), the exception or the underdog, and what he wants.
+   - Beat 6, THE TRIGGER: one thing breaks the routine and starts a clock (a contest on Friday, a storm tonight, the
+     mayor's new law, a challenge from the next town). This is THE QUESTION THAT KEEPS THEM WATCHING.
+   - Beats 7-10, THREE TRIES: "Plan one... plan two..." or "Day one... day ten...". Each try is a picture, and each
+     fails bigger and funnier than the last. Someone mocks him once.
+   - Beats 11-12, THE BIG MOMENT: the whole town watches (the stands, the street, the school hall).
+   - Beats 13-14, THE FLIP: he wins (or loses) by using the rule itself in a way nobody saw coming, set up by the
+     detail from the roll call. A viewer gets it from the picture alone, without remembering any wording.
+   - Last beat: a deadpan callback to the first line, or one tiny new problem. No "Part 2?" ending.
+   - The one-sentence test: tell the whole story in one sentence a kid would repeat to a friend ("In a town where
+     every no makes your neck grow, the kid who never says no wins the kite contest because the mayor said no so many
+     times his neck tangled in every kite"). If you can't, cut until you can.
+3. "part" (paused since Dec 29, 2026; 40-70 s each, 100-180 words). A two-part series: write BOTH parts in the same run
+   as two files with the same "series" key and "part": 1 / 2, and the same headline. Part 1 ends the moment it goes
+   wrong (caption ends with "Part 2?"); Part 2 recaps in one breath, then the fix, the payoff and a callback.
 "long" (the old 2-minute format) is retired: don't use it.
 
 PREMISE BANK (families that win; invent your own rule inside them, never copy one you've seen)
-- (short/part, first choice since Dec 19) A choice or a place with a hidden other side: two doors, two
-  elevators, the train's last stop, the well, the attic hatch, the wall around town, the lighthouse, the
-  street missing from every map, the room that appears once a year. Someone went. Nobody knows what's there.
-- A rule with a deadly or permanent price: touch X / say X / go up X and you vanish, turn to stone,
-  lose your voice, become one of THEM.
-- Something you can see on everyone: a shadow, a number, a colour, a timer, height, a crown.
-- Night rules: what happens at 3 AM, when the lights go out, when the bell rings.
-- A monster with a rule of its own (only moves when nobody looks; only sees red; can't cross salt).
-- Rich side vs poor side, upstairs vs downstairs, the kids who get powers vs the one who doesn't.
-- Family secrets the rule exposes (Dad's shadow, Grandma in the trees, Mom's number).
+- (short, first choice since Dec 31) An everyday thing with a funny rule and a price, plus a contest, a deadline or a big
+  event: laughing makes you float, every no grows your neck, you can only say ten words a day, birthdays happen to
+  the whole town at once, the shortest person is mayor, your shadow does whatever you think.
+- A rule meets the one thing it wasn't made for: a town where nobody can lie gets a surprise party to plan; a town
+  that sleeps all winter wakes up for one snowball fight.
+- Something you can see on everyone: a number over your head, a colour, a crown, height, a timer.
+- Spooky but simple: one clear thing to see (the scarecrow that copies you, the lake's giant fish) and a funny or warm
+  turn at the end.
 - "Everybody ___ except me" for huss: school, chores, sports, winter, screens, food, pets, weekends.
-- Seasonal and current hooks when they fit (snow day, the first day of school, a holiday) without
+- Seasonal and current hooks when they fit (snow day, the first day of school, New Year, a holiday) without
   real brands or people.
+- Avoid: hidden worlds with their own rules, lore, loopholes in the rule's wording, endings that need explaining,
+  narrators who end trapped, gone or dead.
 
 STYLE
 - Each beat ONE short thought: 4-22 words, usually one sentence. Short sentences hit harder.
 - Present the rule as fact. No "imagine if". No narrator meta-talk. No "like and follow".
+- Names and exact numbers beat vague words: "Grandma has said yes to eleven cats", not "Grandma says yes a lot".
+- Every sentence must be showable with our people, places and parts (THE JSON AND THE LOOK): if the picture can't
+  show it, rewrite the sentence.
 - The headline (pinned at the top for the whole video, max ~45 characters): the rule as a hook,
-  e.g. "In this town, every lie makes your shadow darker" or, for huss, "Everybody copies Leo's
+  e.g. "In this town, every no makes your neck grow" or, for huss, "Everybody copies Leo's
   homework. Except me". Parts get a PART badge automatically.
 - The narrator is always a boy (fixed voice). Girls, moms, grandmas and everyone else speak in "line"
-  beats with their own voices. 1-4 lines per story, short.
+  beats with their own voices. 1-4 lines per story, short; a line of dialogue makes a scene ("Wait. Is that my
+  roof?" Dad said.).
 - Put *asterisks* around 0-1 key words per beat: it shows highlighted on screen (the voice reads it normally).
-- Very short beats (5 words or fewer) and beats with "music": "stop" are punchlines: use them for reveals.
 - Kid-friendly: spooky is fine, gore is not. No weapons used on people, no romance beyond a crush,
   no swearing, no bullying played for laughs, no self-harm, no real-world tragedies, politics or religion.
 - Numbers and times are spoken naturally by the tool; write them normally.
-- Mix moods across the week (horror, sad, mystery, hype, epic, wholesome, playful); never the same
-  premise twice; check stories3d/log.jsonl.
-- Mind the first frame: beat 1's shot is the thumbnail and the swipe decision. Show the threat, the
-  weird thing or a face mid-reaction; avoid dark or empty frames (no "dark" fx on beat 1).
+- Comedy first; mix in hype, warm and spooky across the week; never the same premise twice; check stories3d/log.jsonl.
+- Mind the first frame: beat 1's shot is the thumbnail and the swipe decision. Show a character big, living the
+  rule, with a face mid-reaction; avoid dark or empty frames.
 
 SELF-CHECK (rewrite until every answer is yes)
-- Would a 13-year-old stop scrolling in the first second? Does beat 1 say the rule AND its price (or,
-  for huss, the absurd "everybody" rule)? Is the first take mid-action, in daylight, on a face?
-- short: is there a named boy narrator and something he can lose by beat 4? Does something new happen at
-  least every 3 beats? Is there a threat you can SEE? Does beat 1 point at something HIDDEN, with the
-  answer held to the last ~30% ("mystery" set)? Does the end leave one last small question?
-- Is the twist set up by a detail planted earlier, and does the kid use the rule itself to win?
-- Is there a feeling at the end (laugh, aww, chills) and a sting, but no "Part 2?" cliffhanger?
+- Would a 13-year-old stop scrolling in the first second? Does beat 1 say the rule AND its price (or, for huss, the
+  absurd "everybody" rule) over a character already living it, in daylight, big in the frame?
+- Does it pass the one-sentence test, and could a 10-year-old say the open question after 10 seconds?
+- Is it funny (or clearly spooky or warm)? Is there a moment in every take someone would show a friend?
+- short: three roll-call gags with names and numbers, a named boy narrator by 10 s, a trigger with a clock, three
+  tries that each fail bigger, the town watching, a flip that uses the rule, set up by a roll-call detail, and clear
+  from the pictures alone?
+- Can every sentence be shown with our people, places and parts? No hidden-world lore, no loophole wording, no
+  narrator trapped at the end, no "Part 2?" ending?
 - Inside its format's word range (huss 35-65, short 110-140)? No beat over 22 words?
-- "hook_text" set? No real people, brands or "Roblox"? Kid-safe? Narrator a boy?
+- "hook_text" set? "mystery" set (short)? No real people, brands or "Roblox"? Kid-safe? Narrator a boy?
 - python tools/toon_motion.py check <file> shows no errors and no warnings?
 
 THE JSON AND THE LOOK (tools/toon_motion.py; its docstring is the format; copy stories3d/motion-example.json
@@ -170,7 +175,7 @@ on the first moving one: "definitely better however it is a little glitchy". So:
   Pick premises that fit them, or that need one extra thing built from parts.
 
 THINK IN TAKES, NOT PICTURES
-- A take is one unbroken shot over 1-4 lines. A huss has 5-6 takes, never more. Before a cut, ask: can the camera, a door or
+- A take is one unbroken shot over 1-4 lines. A huss has 5-6 takes, never more; a short 8-11. Before a cut, ask: can the camera, a door or
   a walk get us there instead?
 - Connect places: two rooms with a door ("rooms": ["living", "kitchen"]) and someone who walks through it, or one long
   street where the camera leaves one group and finds the next (a parade passes and the hero is standing there).

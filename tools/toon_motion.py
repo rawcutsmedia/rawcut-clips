@@ -6,7 +6,7 @@
     python tools/toon_motion.py make    film.json --out dir     # in-between frames, voice, captions, music -> video + sidecar; about 10 minutes, continues if stopped
 
 Same look, voices, captions and sidecars as tools/toon_film.py (use its `setup` and `endcard`). The film has "beats" with
-only what is said ("say", or "line" + "who", "music", "hold", "pause") and "scenes" with what happens. A scene is ONE take
+only what is said ("say", or "line" + "who", "hold", "pause"; the music stays steady) and "scenes" with what happens. A scene is ONE take
 without a cut, usually over 1-3 beats, so a 17-second story has 5-7 scenes, not 12 pictures.
 
 {"kind": "blockstory", "format": "huss", "title", "theme", "premise", "mood", "topic_tag", "caption", "hook_text": [2 lines],

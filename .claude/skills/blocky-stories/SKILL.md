@@ -104,15 +104,25 @@ From this account's own numbers (`insights.md`, Dec 28, 2026; 22 measured posts,
 - **Make most of them `huss`, 15-20 seconds, under 65 words.** The one-in-three `short` (Dec 31, 2026) is 40-50 seconds,
   110-140 words: the numbers above say longer ones lose viewers in the middle, so keep every beat moving and skip the
   "Part 2?" cliffhanger ending.
+- **A `short` is a whole little story, funny first** (the user, Dec 31, 2026, on a test story: "didn't really make great
+  sense and wasn't too entertaining"). One rule, one hero, one problem, three tries, one flip: the rule with its price;
+  a roll call of three townspeople living it, one gag each, with names and numbers; "Except me" and what the kid wants;
+  a trigger with a clock; three tries, each failing bigger; the whole town watching; a flip that uses the rule, set up
+  in the roll call, clear from the picture alone; a deadpan last line. It must pass the one-sentence test
+  (BLOCK_STORY_PROMPT.txt "short"). Research on the 25 biggest "In this town" videos: most are comedy.
+- **Never a puzzle:** no hidden worlds with their own rules, no loophole in the rule's wording, no clue that needs
+  you to remember the exact first line, no narrator trapped at the end. If the picture can't show a sentence, cut it.
 - **First frame:** the first line is the hook, spoken straight away, with a character already doing the thing. No
   intro, name or empty street.
 - **Second line within about 2.5 seconds,** in a new place, and sillier than the first.
-- **Three examples, each more absurd,** the silliest last. Then "Everybody. Except me." with the music stopped.
+- **Three examples, each more absurd,** the silliest last. Then "Everybody. Except me." on a close-up.
 - **The ending must be a surprise that was fair:** a deadpan last line that turns the hero's effort against him.
   Write five endings and keep the one you didn't see coming.
 - **Captions as a question** did better than teasers (351 against 230 views). Cliffhanger endings did worse (184
   against 330).
 - Something new happens on every line, even when the shot doesn't cut.
+- **The music stays quietly steady** under the whole video (the user's call, Dec 31, 2026). Never write "music" marks:
+  the tool ignores them, and the only gap is under the real "Huss. Huss. Huss." sound.
 
 ## 6. Rules that never bend
 
@@ -128,10 +138,11 @@ From this account's own numbers (`insights.md`, Dec 28, 2026; 22 measured posts,
 ## 7. Check before showing the video
 
 - [ ] Muted, the first second tells a stranger what the joke is
+- [ ] The whole story fits in one sentence a kid would repeat, and it's funny (or clearly spooky or warm)
 - [ ] Every face is visible, big enough on a phone, and in the right mood
 - [ ] It moves like one film: no slide-show cuts, no jerky camera, nobody passing through anyone
 - [ ] Nobody floats, sinks into something or is cut off by accident
 - [ ] Signs and captions can be read, and nothing overlaps the headline
-- [ ] "Huss" beats have the real sound, with the music silent
+- [ ] The music is steady and quiet all the way through ("Huss" beats: the real sound, music silent under it)
 - [ ] 15-20 seconds (a `short`: 40-50), and the last line lands without dead air after it
 - [ ] `video_qa.py` gives no warnings

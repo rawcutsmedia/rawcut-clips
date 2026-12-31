@@ -52,10 +52,12 @@ standing behind the hero: {"parts": [...], "at": [2.5, 6], "size": 4}.
 
 Block stories in this look (kids as heroes): add "kind": "blockstory", "format": "huss" or "short", "mood": "hype", and
 "theme", "premise", "topic_tag". Then hook_text is the pinned headline (on screen the whole time), the lines are read by the
-block-story narrator of that format, "Huss. Huss. Huss." beats play the real huss sound with the music silent, "music":
-"stop"/"up", "hold": 0.7 and "pause": 0.5 work on a beat as in tools/block_story.py, a character speaks with {"line": "...",
-"who": "dad"} and "cast": {"dad": {"voice": "am_michael"}} in the film (voices: BLOCK_STORY_PROMPT.txt), "short" and "part" also
-carry "mystery" (and "series", "part"), no facts are needed, and the sidecar is a block story's.
+block-story narrator of that format, "Huss. Huss. Huss." beats play the real huss sound with the music silent, the music
+otherwise stays quietly steady (a beat's "music" mark is ignored since Dec 31, 2026), "hold": 0.7 and "pause": 0.5 work on a
+beat as in tools/block_story.py, a character speaks with {"line": "...", "who": "dad"} and "cast": {"dad": {"voice":
+"am_michael"}} in the film (voices: BLOCK_STORY_PROMPT.txt), "short" and "part" also carry "mystery" ({"question",
+"answer_beat"}: the one simple question the viewer stays for; "part" also "series" and "part"), no facts are needed, and the
+sidecar is a block story's.
 """
 import argparse
 import hashlib
@@ -232,7 +234,7 @@ def check(film):
         if re.search(r"roblox", json.dumps(film), re.I):
             errs.append("never name Roblox: these are our own blocky characters")
         if fmt in ("short", "part") and not (film.get("mystery") or {}).get("question"):
-            warns.append("mystery: {\"question\", \"answer_beat\"} is missing (THE MYSTERY HOOK in BLOCK_STORY_PROMPT.txt)")
+            warns.append("mystery: {\"question\", \"answer_beat\"} is missing (THE QUESTION THAT KEEPS THEM WATCHING in BLOCK_STORY_PROMPT.txt)")
         if fmt == "part" and (film.get("part") not in (1, 2) or not film.get("series")):
             errs.append("a part needs \"part\": 1 or 2 and \"series\"")
     elif not film.get("facts") or any(len(f.get("sources", [])) < 2 for f in film.get("facts", [])):
@@ -770,7 +772,11 @@ class Edit:
 # ----------------------------------------------------------------------------- sound
 
 def stereo(film, ed, voice_audio, end, path):
-    """Voice in the middle, music spread wide and ducked under it, every effect placed left or right where it happens."""
+    """Voice in the middle, music spread wide and kept quietly steady under it, every effect placed left or right where it happens.
+
+    The music never stops or jumps on a beat (the user's call, Dec 31, 2026: "keep it quietly consistent"): a beat's "music"
+    mark is ignored, the only gap is under the real huss sound (the user's call, Dec 9, 2026), and the dip under the voice is
+    small and slow (about 1 dB between lines), about 11 dB under the voice."""
     import block_story as bs
     import sfx_kit as kit
     from scipy.signal import butter, resample_poly, sosfilt
@@ -781,18 +787,15 @@ def stereo(film, ed, voice_audio, end, path):
     v = bs.voice_chain(v)
     energy = np.full(int((end + 3) * bs.INTEN_RES), .95, np.float32)
     for tb, b in zip(ed.beats, film["beats"]):
-        a, z = int(tb[0] * bs.INTEN_RES), int(math.ceil(tb[1] * bs.INTEN_RES))
-        if b.get("music") == "stop" or re.match(r"\s*huss\b", b["say"], re.I):
-            energy[a:z] = 0
-        elif b.get("music") == "up":
-            energy[a:z] = 1.25
+        if re.match(r"\s*huss\b", b["say"], re.I):
+            energy[int(tb[0] * bs.INTEN_RES):int(math.ceil(tb[1] * bs.INTEN_RES))] = 0
     m = bs.music(film.get("mood", "wholesome"), end + 1, bs.seed_of(film["title"]), energy)[:n].astype(np.float32)
     m = np.pad(m, (0, n - len(m)))
     m /= np.abs(m).max() or 1
     win = int(.05 * SR)
     env = np.sqrt(np.convolve(v ** 2, np.ones(win) / win, "same"))
-    env = np.convolve(env / (env.max() or 1), np.ones(int(.22 * SR)) / int(.22 * SR), "same")
-    m = m * (1 - .62 * np.clip(env * 2.2, 0, 1)) * .30
+    env = np.convolve(env / (env.max() or 1), np.ones(int(.8 * SR)) / int(.8 * SR), "same")
+    m = m * (1 - .22 * np.clip(env * 2.2, 0, 1)) * .16
     hp = sosfilt(butter(2, 260, "highpass", fs=SR, output="sos"), m).astype(np.float32)
     lag = int(.013 * SR)
     side = np.concatenate([np.zeros(lag, np.float32), hp[:-lag]]) * .55

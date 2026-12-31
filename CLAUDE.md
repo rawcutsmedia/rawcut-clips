@@ -3,7 +3,8 @@
 This repo makes and posts videos for two accounts, every day, with no one at the keyboard:
 - **TikTok `@mediarawcut`: blocky 3D "In this town..." stories** (campaign `block-stories`, `kind: "blockstory"`):
   original stories with toy-like blocky kids that really move, a narrator, pop captions and a pinned hook headline.
-  Mostly `huss` ("Everybody ___. Except me.", 15-20 s), and about one in three a longer `short` (40-50 s mystery story).
+  Mostly `huss` ("Everybody ___. Except me.", 15-20 s), and about one in three a longer `short` (40-50 s, a funny
+  little story with one rule, three tries and a flip).
 - **Instagram `@factaday.ai`: fact films with the promo at the end, plus standalone promo reels** (campaign
   `course-autopost`, `kind: "course"`) for the user's product "Auto-Post Machine" (step-by-step instructions).
 
@@ -155,11 +156,12 @@ B2. Learn first: the skill `.claude/skills/blocky-stories/SKILL.md` (the user's 
     quick web search for this week's "in this town" / "everybody ___ except me" trends is welcome; never copy one.
 B3. Write each story as `stories3d/<YYYY-MM-DD>/<NN>.json` (NN continues the day's numbering), copying the shape of
     `stories3d/motion-example.json` and `motion-example-2.json`. Every story a different premise and mood than the last
-    few; the rule (and price) in the first line; a `short` has a named boy narrator and a `"mystery"`. The voices are
-    fixed in config (huss: the trend voice and the real "Huss. Huss. Huss." sound; short: the Chatterbox narrator in the
-    timbre of `am_fenrir`, which downloads about 3 GB from Hugging Face on first use; if it can't load, the tool falls
-    back to Kokoro: note it). Run the prompt's SELF-CHECK and `python tools/toon_motion.py check <file>` until there are
-    no errors and no warnings (it makes the voice first, about a minute).
+    few; the rule (and price) in the first line; a `short` has a named boy narrator, a `"mystery"` (the one simple
+    question the viewer stays for) and passes the prompt's one-sentence test. The music stays quietly steady: no "music"
+    marks. The voices are fixed in config (huss: the trend voice and the real "Huss. Huss. Huss." sound; short: the
+    Chatterbox narrator in the timbre of `am_fenrir`, which downloads about 3 GB from Hugging Face on first use; if it
+    can't load, the tool falls back to Kokoro: note it). Run the prompt's SELF-CHECK and `python tools/toon_motion.py
+    check <file>` until there are no errors and no warnings (it makes the voice first, about a minute).
 B4. Look: `python tools/toon_motion.py preview <file> --out $CLIPKIT_WORK/pv/<NN>` (about 3 minutes) and look at
     sheet.png (two pictures a second, in order). Fix the JSON and preview again until every item of "LOOK AT THE SHEET"
     in the prompt is right (unchanged scenes are kept, so a second preview is quick). At most 4 rounds.

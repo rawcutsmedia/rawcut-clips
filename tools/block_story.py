@@ -2155,12 +2155,12 @@ def check_story(story):
             warns.append("first second: someone must already be moving or reacting in beat 1 (an act, not idle)")
         if len(story.get("headline", "")) > 48:
             warns.append("first second: headline over ~45 characters; it must read in one second")
-    if fmt in ("short", "part") and beats:  # THE MYSTERY HOOK (the user's call, Dec 19, 2026)
+    if fmt in ("short", "part") and beats:  # THE QUESTION THAT KEEPS THEM WATCHING (the user's call, Dec 19, 2026)
         my = story.get("mystery") or {}
         part1 = fmt == "part" and story.get("part") == 1
         if not my.get("question"):
             warns.append('mystery: add "mystery": {"question": "<what the viewer must stay to find out>", "answer_beat": <n>}'
-                         " (THE MYSTERY HOOK in the prompt)")
+                         " (THE QUESTION THAT KEEPS THEM WATCHING in the prompt)")
         elif my.get("answer_beat") is None and not part1:
             warns.append("mystery: no answer_beat; only a Part 1 may leave its question open")
         elif my.get("answer_beat") is not None and int(my["answer_beat"]) < max(3, round(0.7 * len(beats))):
