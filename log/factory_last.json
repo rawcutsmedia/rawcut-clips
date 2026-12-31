@@ -4,9 +4,9 @@
  "made": 2,
  "fact_need": 2,
  "fact_made": 1,
- "course_need": 0,
- "course_made": 0,
+ "course_need": 2,
+ "course_made": 2,
  "step_failed": null,
  "error": null,
- "note": "no Cloudflare: picture videos skipped (none were due). Second fact film (facts/2026-12-31/02.json, bread in the fridge) is written, checked and its stills approved, but not rendered: story 2 finished rendering after the 5:00 AM cutoff. Next run: open its two source pages again, then render it first."
+ "note": "no Cloudflare: picture videos skipped (none were due). Second fact film (facts/2026-12-31/02.json, bread in the fridge) is written, checked and its stills approved, but not rendered: story 2 finished rendering after the 5:00 AM cutoff. Next run: open its two source pages again, then render it first. The two standalone reels became due mid-run, when the older-look reels were moved to queue_paused; a reveal and a sleep reel were made."
 }

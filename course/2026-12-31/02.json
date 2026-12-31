@@ -1,0 +1,59 @@
+{
+ "title": "Goodnight. My account isn't sleeping",
+ "style": "sleep",
+ "theme": "goodnight",
+ "mood": "hype",
+ "caption": "Goodnight. My account isn't sleeping.",
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "Goodnight. My account *isn't* sleeping.",
+   "sub": "AI makes the videos. AI posts them.",
+   "bg": "queue/20261231-102626-everybody-waves-at-the-wrong-person-except-me.mp4",
+   "start": 0.2,
+   "dur": 2.8
+  },
+  {
+   "type": "queue",
+   "text": "While I sleep, it *makes* videos",
+   "dur": 3.4
+  },
+  {
+   "type": "example",
+   "label": "STORY ANIMATIONS",
+   "bg": "queue/20261231-092135-everybody-carries-groceries-in-one-trip-except-m.mp4",
+   "start": 5.5,
+   "dur": 1.9
+  },
+  {
+   "type": "example",
+   "label": "FACT VIDEOS",
+   "bg": "queue/20261231-093502-factpromo-stop-rinsing-after-you-brush-your-teeth.mp4",
+   "start": 2.2,
+   "dur": 1.9
+  },
+  {
+   "type": "schedule",
+   "text": "The posts *schedule* themselves",
+   "dur": 3.4
+  },
+  {
+   "type": "report",
+   "text": "Then it *reports* back",
+   "lesson": "evenings win, earlier slot better",
+   "dur": 3.4
+  },
+  {
+   "type": "text",
+   "text": "I include the entire *skill files*.",
+   "sub": "Copy, paste into Claude.",
+   "bg": "queue/20261230-084430-everybody-pushes-the-pull-door-except-me.mp4",
+   "start": 5,
+   "dur": 2.6
+  },
+  {
+   "type": "end",
+   "dur": 2.8
+  }
+ ]
+}

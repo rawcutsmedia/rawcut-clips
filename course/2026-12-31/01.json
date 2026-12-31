@@ -1,0 +1,49 @@
+{
+ "title": "Nobody made this goose story by hand",
+ "style": "reveal",
+ "theme": "story-reveal",
+ "mood": "hype",
+ "caption": "Would you run from the goose? Nobody made this story by hand.",
+ "scenes": [
+  {
+   "type": "story",
+   "bg": "queue/20261230-091343-everybody-runs-from-the-goose-except-me.mp4",
+   "start": 0,
+   "dur": 13.62
+  },
+  {
+   "type": "reveal",
+   "text": "Hold on. *Nobody* made this.",
+   "sub": "AI wrote, animated, voiced and posted it.",
+   "bg": "queue/20261230-091343-everybody-runs-from-the-goose-except-me.mp4",
+   "start": 13.62,
+   "say": "Hold on. Nobody sat down and made this. AI wrote the joke, animated the goose, voiced it, and posted it for me.",
+   "dur": 3.4
+  },
+  {
+   "type": "queue",
+   "text": "The next ones are *ready*",
+   "say": "The next ones are already waiting.",
+   "dur": 3.0
+  },
+  {
+   "type": "schedule",
+   "text": "They *post* on their own",
+   "say": "And they go out on their own, every day.",
+   "dur": 3.0
+  },
+  {
+   "type": "text",
+   "text": "I include the entire *skill files*.",
+   "sub": "Copy, paste into Claude.",
+   "bg": "queue/20261231-092135-everybody-carries-groceries-in-one-trip-except-m.mp4",
+   "start": 5.6,
+   "say": "I include the entire skill files, ready to copy and paste into Claude.",
+   "dur": 3.0
+  },
+  {
+   "type": "end",
+   "dur": 2.6
+  }
+ ]
+}
