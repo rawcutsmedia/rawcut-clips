@@ -118,7 +118,8 @@ and schema), `tools/ai_image.py` (free AI pictures), `tools/video_qa.py` (review
 ## Setup outside this repo (decided with the user in chat, Dec 2026; written down Dec 16)
 Claude Code is now the only place this system is managed. These live in the user's accounts, not in the
 repo; change them only when the user asks.
-- **Scheduled tasks** (New York time): clip factory 3:07 AM, morning job 6:07 AM, evening job 10:47 PM (it
+- **Scheduled tasks** (New York time): clip factory 11:07 PM (3:07 AM until Dec 31, 2026; moved by the user so the
+  slow moving stories fit, about 6 hours a run), morning job 6:07 AM, evening job 10:47 PM (it
   emails the reports to the address in its run prompt). The morning and evening jobs run in the cloud
   environment **Clipping** (it holds the Gemini key, not the Cloudflare settings). The clip factory ran in
   **Default** from Dec 17 to Dec 24, 2026, but those tasks had no repository and couldn't push, so since Dec 25
@@ -363,7 +364,7 @@ B0. **Read the skill `.claude/skills/blocky-stories/SKILL.md` first** (the user'
     - How many and which: at most `block_story.max_per_run` (3) a run, and no render starts after 5:00 AM. Mostly `huss`
       (15-20 s), and one TikTok story in three is a longer moving `short` (40-50 s, 110-140 words, a mystery hook, the Chatterbox narrator), the user's call, Dec 31, 2026 ("Those are good but typically we mix it up"). **A short is due** when neither of the last 2 stories in `stories3d/log.jsonl` was a
       `short`; make it only if the run started before 1:00 AM New York time (it needs about 2 hours: 90 min render, 25 min
-      make), and then as story 1. At a later start (the 3:07 AM schedule) make huss only and say "short due, no time" in the
+      make), and then as story 1. At a later start (a delayed or re-run factory) make huss only and say "short due, no time" in the
       trace. A short follows THE MYSTERY HOOK and THE VOICE in the prompt, the insights rules (a tight middle, the hook in
       the first second, no "Part 2?" cliffhanger ending), and carries `"mystery"`; the shot rules are the same as huss, with
       more rooms and scenes. Never start a two-part series (`part` stays paused). Skip the old format mix in B2.
