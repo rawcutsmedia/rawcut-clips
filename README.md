@@ -1,35 +1,30 @@
-# Rawcut Media: automated scary-story videos
+# Rawcut Media: automated videos
 
-Original scary stories, narrated by a deep AI voice over Minecraft parkour, with big word-by-word
-captions. Everything below runs on its own every day:
+Original animated videos, made and posted every day with no one at the keyboard:
+- **TikTok:** blocky 3D "In this town..." stories, where the characters really move.
+- **Instagram:** short 3D fact films, plus promo reels.
 
 | When (New York time) | Job | What it does |
 |---|---|---|
-| ~3:07 AM daily | Clip factory | Writes new original stories (rules in `tools/STORY_PROMPT.txt`) and renders them with `tools/story_maker.py` until 4 days of videos are queued |
-| ~6:07 AM daily | Morning job | Takes the next **5** videos from `queue/`, writes a different caption per platform, and schedules them in Buffer |
-| ~10:47 PM daily | Evening job | Checks what went live, emails you views and problems, and deletes posted videos from the repo |
+| ~11:07 PM daily | Clip factory | Writes new stories and fact films, renders them, checks every frame and queues them |
+| ~6:07 AM daily | Morning job | Takes the next videos from `queue/`, writes the captions and schedules them |
+| ~10:47 PM daily | Evening job | Checks what went live, emails the views and problems, learns what works, cleans up |
 
-**Posting times (New York):** TikTok 7:00 AM, 1:00 PM, 6:00 PM, 8:30 PM, 10:00 PM · YouTube 7:30 AM, 12:30 PM, 4:30 PM, 7:30 PM, 9:30 PM.
-
-## Your part
-Nothing day to day. Read the nightly email. Ask Claude if you want to change the style, the voice,
-the number of posts, or the niche.
+`CLAUDE.md` holds the exact steps every job follows.
 
 ## How a video is made
-1. A story JSON (`stories/<date>/<NN>.json`: title + story) is written by the factory.
-2. `python tools/story_maker.py make <story.json>` narrates it offline (Kokoro voice from `config.json`,
-   no effects), times every word, picks a random stretch of gameplay from
-   `assets/gameplay/`, darkens it, shows the title on a card, then captions.
-3. The `.mp4` and its `.json` land in `queue/`; the morning job posts them.
-
-Gameplay footage is free-to-use with credit (`assets/gameplay/credits.json`); every caption ends
-with the credit.
+- Stories: a story JSON in `stories3d/<date>/` → `tools/toon_motion.py` (check, preview, render, make) → `queue/`.
+- Fact films: a fact JSON in `facts/<date>/` with two sources per claim → `tools/toon_film.py` → `queue/`.
+- Promo reels: `tools/course_reel.py` over our own finished videos → `queue/`.
+- Every video is reviewed with `tools/video_qa.py` before it's queued.
 
 ## Settings
-- `config.json`: `test_mode`, `clips_per_day`, posting `slots`, `factory.min_queue_days`.
-- `campaigns.json` → `scary-stories`: caption rules and the hashtag bank (refreshed monthly).
-- `insights.md`: what's getting views, updated every Sunday and used by every job.
+- `config.json`: `test_mode`, posts per day, posting `slots`, voices, queue size.
+- `campaigns.json`: what each account posts, caption rules and hashtag banks.
+- `insights.md`: what's getting views, rewritten by the evening job and read by every job.
 
 ## Housekeeping
-- This repo is **public** so Buffer can download the videos. Don't put anything private in it.
-- The evening job deletes videos 2 days after they post and compresses history every Sunday.
+- This repo is **public** so the scheduler can download the videos. Nothing private goes in it
+  (`scripts/privacy_scan.py` runs before every commit).
+- Videos are deleted 2 days after they post, and the history is compressed every Sunday.
+- Models and sounds in `assets/` are free to use (CC0 or MIT; credits next to each).

@@ -1,5 +1,5 @@
 {
- "_how_to_use": "Each clip in queue/ must name a campaign key from this file (in its .json sidecar, field 'campaign'). Clips with no valid, active campaign are NOT posted. Add one entry per Whop/Vyro campaign you join. 'organic' is only for content you own or have explicit permission to post.",
+ "_how_to_use": "Each video in queue/ names a campaign key from this file (its .json sidecar's 'campaign'). Videos with no valid, active campaign are NOT posted. Only the user turns a campaign on or off.",
  "campaigns": {
   "block-stories": {
    "active": true,
@@ -77,40 +77,7 @@
     ],
     "researched": "2026-12-09"
    },
-   "notes": "Dec 29, 2026, evening (the user's call): new stories really move (tools/toon_motion.py, CLAUDE.md B0), two huss a night; short and part are paused. Fallbacks: tools/toon_film.py, then tools/block_story.py. Dec 17, 2026 (the user's call): block stories are TikTok's only content again and the factory keeps making them; every story must draw viewers in within the first second (BLOCK_STORY_PROMPT.txt 'THE FIRST SECOND'). Being replaced by 'facts' on TikTok and YouTube (Dec 16, 2026); keeps posting until the fact videos are ready. Since Dec 6, 2026. tools/block_story.py renders original blocky 3D animations (code-drawn characters and sets, Kokoro narrator voice, one-word pop captions, a pinned headline, generated music) from story JSON written by the clip factory following tools/BLOCK_STORY_PROMPT.txt. Reworked Dec 9 after the first 2-minute stories held viewers 13-18 s (12-19%): three formats, 'huss' (15-30 s 'everybody... except me' trend shorts), 'short' (45-75 s high-stakes rule stories) and 'part' (two-part series, 40-70 s each)."
-  },
-  "organic": {
-   "active": true,
-   "name": "Organic (no paid campaign)",
-   "paid": false,
-   "platforms": [
-    "tiktok",
-    "youtube",
-    "instagram"
-   ],
-   "required_text": [],
-   "voiceover_allowed": true,
-   "notes": "Only for content you own or have explicit permission to post. No #ad."
-  },
-  "example-whop-campaign": {
-   "active": false,
-   "name": "Example: Whop campaign name",
-   "paid": true,
-   "submit_where": "Whop Content Rewards dashboard",
-   "rate_per_1k": 1.0,
-   "platforms": [
-    "tiktok",
-    "youtube",
-    "instagram"
-   ],
-   "required_text": [
-    "#ad"
-   ],
-   "required_mentions": [],
-   "min_seconds": 8,
-   "max_seconds": 59,
-   "voiceover_allowed": false,
-   "notes": "Copy the campaign's rules here (required sound, tags, banned edits). Set active to true once you've joined."
+   "notes": "Original blocky 3D stories for TikTok, made with tools/toon_motion.py (Blender, real movement; the user's call, Dec 29, 2026) following tools/BLOCK_STORY_PROMPT.txt and the skill .claude/skills/blocky-stories. Mostly 'huss' (15-20 s 'everybody... except me' trend shorts); since Dec 31, 2026 about one in three a 'short' (40-50 s mystery story) when the run has time (CLAUDE.md B1); two-part series ('part') stay paused. No fallback looks (Dec 31, 2026). Every story must draw viewers in within the first second ('THE FIRST SECOND')."
   },
   "scary-stories": {
    "active": false,
@@ -273,7 +240,6 @@
     "price_link": "The complete instructions are $19. Link in bio.",
     "rule": "While the offer applies, alternate 'offer' and 'link_in_bio' post by post (the opposite of the last course post's cta in the ledger; vary the wording a little, keeping every fact). After the offer ends (dueAt date after offer.ends, or offer.active false): always 'price_link', never the discount or the code. The CTA is the caption's last line. Record which one in the ledger features as cta."
    },
-   "course_doc": "https://claude.ai/artifact/G7pxayLnvcTMiQaf2NfDQW",
    "platforms": [
     "instagram_course"
    ],
@@ -286,11 +252,8 @@
    "styles": {
     "hooks": "Fast text-on-screen hooks over our own example videos of different content types, then the course card (tools/course_reel.py, 15-30 s).",
     "sleep": "'Here's what runs while I sleep' walkthrough: the queue filling up, posts scheduling themselves, the daily report, all from this repo's real data (tools/course_reel.py, 15-30 s).",
-    "info": "Informational reel: a smooth AI voiceover over AI-generated pictures (no blocky characters), with titles and captions in the cover style (tools/course_reel.py, 30-50 s). Gemini voice and images in the cloud.",
-    "blocky_explainer": "Animated blocky-character explainer from tools/block_story.py (format 'explainer', 30-60 s, our narrator voice). Spec: course/<date>/<NN>.json.",
-    "howitruns": "'How it really runs' 3D explainer (tools/explainer.py, format 'explainer'): one continuous camera journey through clean, toy-like blue/white 3D stations following one video, opening title, monospace labels with leader lines, fact badges, captions with the key word in a blue box, calm narrator. 40-55 s plus the end card. The main standalone course format (Dec 14, 2026: 'make that the highest used theme'): every other standalone course post.",
     "reveal": "Story first, reveal last (tools/course_reel.py, 25-45 s; the user's call, Dec 15, 2026): one of our real block stories plays 10-25 s with its own sound and no overlay, then the turn ('Wait. Nobody made this. AI wrote it, animated it, voiced it and posted it while I slept.'), the real queue/schedule panels as proof, the skill-files line, the end card. About a third of standalone course posts.",
-    "fact": "Since Dec 29, 2026 new fact videos are toon3d and their copy is made by tools/toon_film.py endcard (a 2.4 s end card, no spoken line). Before that: Instagram copy of one of our fact videos (the user's call, Dec 17, 2026): the full fact video, then the end card with one spoken promo line that says AI made and posted it and the instructions include the entire skill files (python tools/course_reel.py factpromo queue/<fact video>.mp4; about 6-7 s added). Made by the fact factory for every fact video it queues. Three of every four course posts."
+    "fact": "Instagram copy of one of our toon3d fact films: the film, then the 2.4 s course end card (tools/toon_film.py endcard; no spoken line)."
    },
    "true_claims": [
     "The machine has three daily jobs: overnight it makes videos, each morning it schedules the day's posts through Buffer, each evening it collects views and emails a report.",
@@ -317,20 +280,14 @@
     "isAiGenerated true on every post (Instagram's AI label: every reel has AI voice or AI-made visuals)."
    ],
    "clip_rules": [
-    "Only our own videos as examples: block stories, course explainers, and sims whose matchup is in example_sources.sim_matchups_ok. Never streamer clips, third-party gameplay, or sims with real teams, brands, games, people or politics (tools/course_reel.py enforces this).",
+    "Only our own high-quality videos as examples: moving block stories (motion true) and toon3d fact films, the ones `python tools/course_reel.py examples` lists. Never streamer clips, third-party gameplay, sims, or older looks (tools/course_reel.py enforces this).",
     "Show a variety of content types; no reel is about a single format (no huss-trend focus).",
     "Panels with numbers (queue, schedule, report) use the real data course_reel.py reads at render time; never type numbers into a spec.",
     "No real people, no logos of other companies, no fake app screenshots. Platform names as text are fine.",
     "No price, code, offer or link on screen (queued reels would go stale); the end card shows the cover headline, 'AUTO-POST MACHINE', 'The Complete Instructions', @factaday.ai and 'Link in bio'.",
-    "Never the user's real name, personal email or face anywhere in a reel. Explainers get the course end card (course_reel.py endcard).",
+    "Never the user's real name, personal email or face anywhere in a reel.",
     "Every reel says the instructions include the entire skill files, ready to copy and paste into Claude (spoken where there is a voice, on screen otherwise)."
    ],
-   "example_sources": {
-    "sim_matchups_ok": [
-     "pc-vs-console"
-    ],
-    "note": "Sims allowed as examples in the ad: only matchups with no real teams, brands, games, people or politics. Add more only when they qualify."
-   },
    "hashtags": {
     "always": [
      "#aiautomation"
@@ -380,33 +337,26 @@
    "notes": "Added 2026-12-14; course live Dec 14, 2026 ('Auto-Post Machine: The Complete Course', $19 on Payhip). Promotes the user's own course on the Instagram account factaday.ai (config.json buffer.channels.instagram_course). Only this campaign may post to instagram_course; Rawcut videos never go there. The clip factory makes the reels (CLAUDE.md, course factory) and the morning job posts them (posts_per_day, on top of clips_per_day). DMs are answered by the user by hand.",
    "looks": {
     "blocky": [
-     "blocky_explainer",
      "hooks",
      "sleep"
     ],
-    "info": [
-     "info",
-     "howitruns"
-    ],
-    "rule": "Since Dec 31, 2026 only 'story' (reveal), 'blocky' hooks/sleep over our high-quality videos, and 'fact' are made; blocky_explainer, info and howitruns are retired.",
     "story": [
      "reveal"
     ],
     "fact": [
      "fact"
-    ]
+    ],
+    "rule": "Since Dec 31, 2026 only reveal (story), hooks/sleep (blocky, over our high-quality videos) and fact copies are made. Older posts in the ledger also carry the retired looks info (info, howitruns) and blocky_explainer."
    },
    "approved": "2026-12-14: the user approved the blocky explainer and hooks samples and started posting.",
    "howitruns_approved": false,
    "formats": {
     "explainer": [
-     "howitruns"
+     "howitruns (retired Dec 31, 2026; old posts only)"
     ],
     "promo": [
-     "blocky_explainer",
      "hooks",
      "sleep",
-     "info",
      "reveal",
      "fact"
     ],
@@ -505,11 +455,11 @@
     ],
     "researched": "2026-12-16"
    },
-   "notes": "Dec 29, 2026 (the user's call): every new fact video uses the toon3d look (tools/toon_film.py); its Instagram copy is made by toon_film.py endcard. The two older looks below no longer alternate; film3d is the fallback. Dec 17, 2026 (the user's call): fact videos are Instagram-only. TikTok @mediarawcut stays block stories (\"keep sticking with the storylines on TikTok\"). The factory renders each fact video to the work folder and only its Instagram copy (course_reel.py factpromo, campaign course-autopost, style fact) goes into queue/. Two looks alternate, one video each: film3d (tools/fact_film.py, the smooth toy-3D animated film the user approved on Dec 17) and photo (tools/fact_video.py, AI pictures, like the chicken video). Earlier: Rebrand planned Dec 16, 2026 (the user's call): TikTok switches from blocky stories to fact videos, 2 a day at 17:30 and 20:30; YouTube stays paused; Instagram @factaday.ai stays the course promo page. The tool has arrived: tools/fact_video.py with tools/FACT_VIDEO_PROMPT.txt, free AI pictures from tools/ai_image.py (Cloudflare), the skill .claude/skills/rawcut-video and CLAUDE.md 'Fact factory'. Turn this on (active true) only when the user says it's ready.",
+   "notes": "Fact videos are Instagram-only (the user's call, Dec 17, 2026); TikTok @mediarawcut is block stories. Every fact video is a toon3d film (tools/toon_film.py, since Dec 29, 2026; no other look since Dec 31). The factory renders it to the work folder and only its Instagram copy (toon_film.py endcard: campaign course-autopost, style fact, fact_look toon3d) goes into queue/.",
    "visual_rules": [
-    "Every picture is AI-generated by tools/ai_image.py (free Cloudflare FLUX) from our own prompt; no photos, clips or images from others.",
-    "Pictures must show the right subject (species, place, era); no text, letters, logos or real people in any picture.",
-    "A new picture every 2-3 seconds with a slow camera move; numbers and key words go in callouts, never in the picture."
+    "Every picture is drawn by our own tool (tools/toon_film.py: Blender and the CC0 KayKit models); no photos, clips or images from others.",
+    "The hero is the object the fact is about, big, with a face; no logos, brands or real people in any picture.",
+    "A new shot every 1-2 seconds; the one number that matters goes in a badge."
    ]
   }
  }

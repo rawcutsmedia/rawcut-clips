@@ -1,25 +1,21 @@
 #!/usr/bin/env python3
 """Promo reels for the course-autopost campaign (Instagram @factaday.ai only).
 
-A reel is a JSON spec (course/<YYYY-MM-DD>/<NN>.json). Two looks, which the factory alternates:
-- blocky: "hooks" (fast on-screen text over our own example videos) and "sleep" ("here's what runs while I
-  sleep": the queue filling, posts scheduling themselves, the daily report) are lists of scenes; the
-  panels are drawn from this repo's real queue/, log/posts.jsonl and views at render time, never made-up
-  numbers; music and sound effects, no voice. Blocky explainers ("style": "blocky_explainer") are rendered by
-  tools/block_story.py, then get this tool's end card.
-- info: an informational reel, a smooth AI voiceover (Gemini TTS; Kokoro af_heart if Gemini can't be
-  reached) over AI-generated pictures (free Cloudflare FLUX via tools/ai_image.py, then the Gemini image
-  models in config course_reel as a fallback), one per beat, with
-  slow camera moves, the beat's title on top and captions below, in the course cover style.
-Every reel must say the course includes the entire skill files to copy and paste into Claude (check
-refuses one that doesn't) and must not promise results (check refuses "guaranteed", "passive income"...).
+A reel is a JSON spec (course/<YYYY-MM-DD>/<NN>.json). Since Dec 31, 2026 the standalone reels alternate a "reveal"
+reel and a "hooks" or "sleep" reel, and they show only our high-quality videos (moving stories and toon3d fact films:
+`examples` lists them, `check` refuses anything else):
+- "hooks" (fast on-screen text over our example videos) and "sleep" ("here's what runs while I sleep": the queue filling,
+  posts scheduling themselves, the daily report) are lists of scenes; the panels are drawn from this repo's real queue/,
+  log/posts.jsonl and views at render time, never made-up numbers; music and sound effects.
+- "reveal": story first, reveal last (below).
+Every reel must say the instructions include the entire skill files to copy and paste into Claude (check refuses one that
+doesn't), must say "instructions", never "course", and must not promise results ("guaranteed", "passive income"...).
+The Instagram copy of a fact video (fact film + end card) is made by `tools/toon_film.py endcard`, not here.
 
     python tools/course_reel.py examples                       # our own videos a reel may show
     python tools/course_reel.py check course/2026-12-14/02.json
     python tools/course_reel.py stills course/2026-12-14/02.json --out <dir>
     python tools/course_reel.py make course/2026-12-14/02.json --out queue
-    python tools/course_reel.py endcard queue/<explainer>.mp4  # add the course end card to an explainer
-  python tools/course_reel.py factpromo queue/<fact video>.mp4  # Instagram copy: fact video + spoken promo end card
 
 Scenes (each has "dur" in seconds; *starred* words show in yellow):
   {"type": "hook", "text": "...", "sub": "...", "bg": "<example video>", "start": 3.0}   the first scene
@@ -38,8 +34,6 @@ spoken line in the smooth course voice; the scene stretches to fit it):
   {"type": "reveal", "text": "Wait. *Nobody* made this.", "sub": "...", "bg": "<the same story>", "start": 18,
    "say": "Wait. Nobody made this. AI wrote it, animated it, voiced it, and posted it while I slept."}
 
-Info reels have "beats" instead of scenes (the end card is added automatically):
-  {"say": "one or two spoken sentences", "title": "3-7 words on screen", "image": "what the AI picture shows"}
 """
 import argparse
 import json
@@ -473,7 +467,7 @@ def spoken_and_shown(spec):
 
 
 def check_spec(spec):
-    """Errors and warnings for a course reel spec: hooks/sleep/info here, explainers' text too."""
+    """Errors and warnings for a course reel spec (hooks, sleep, reveal)."""
     errs, warns = [], []
     words = spoken_and_shown(spec)
     if BANNED.search(words):
@@ -486,10 +480,6 @@ def check_spec(spec):
         errs.append('says "course": say "instructions" instead (the user\'s call, Dec 25, 2026)')
     if not SKILL_FILES.search(words):
         errs.append('never says the instructions include the entire skill files (copy and paste into Claude); every reel must')
-    if spec.get("style") in ("explainer", "blocky_explainer"):  # text-only checks (explainer.py episodes too)
-        return errs, warns, 0.0
-    if spec.get("style") == "info":
-        return check_info(spec, errs, warns)
     scenes = spec.get("scenes") or []
     allowed = {e["path"] for e in list_examples()}
     if not spec.get("title"):
@@ -533,100 +523,12 @@ def check_spec(spec):
     return errs, warns, total
 
 
-# ----------------------------------------------------------------------------- info reels (AI voice + AI graphics)
+# ----------------------------------------------------------------------------- spoken lines (Gemini voice, Kokoro fallback)
 
-GEMINI_IMG = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-BEAT_GAP, LEAD, END_DUR = 0.22, 0.12, 2.6
 
 
 def info_cfg():
     return json.loads((ROOT / "config.json").read_text(encoding="utf-8")).get("course_reel", {})
-
-
-def check_info(spec, errs, warns):
-    beats = spec.get("beats") or []
-    if not spec.get("title"):
-        errs.append("missing title")
-    if not 5 <= len(beats) <= 10:
-        warns.append(f"{len(beats)} beats; aim for 6-9")
-    n = 0
-    for i, b in enumerate(beats):
-        if not b.get("say"):
-            errs.append(f"beat {i + 1}: no say")
-        if not b.get("image"):
-            errs.append(f"beat {i + 1}: no image prompt")
-        k = len(str(b.get("say", "")).split())
-        n += k
-        if k > 24:
-            warns.append(f"beat {i + 1}: {k} words; keep a beat under 24")
-        if len(str(b.get("title", "")).split()) > 7:
-            warns.append(f"beat {i + 1}: on-screen title over 7 words")
-    if not 70 <= n <= 150:
-        warns.append(f"{n} words; aim for 80-140 (30-50 s)")
-    return errs, warns, n / 2.6 + BEAT_GAP * len(beats) + END_DUR
-
-
-def find_inline(node):
-    """The first base64 image payload anywhere in a Gemini response."""
-    if isinstance(node, dict):
-        inl = node.get("inlineData") or node.get("inline_data")
-        if isinstance(inl, dict) and inl.get("data") and str(inl.get("mimeType") or inl.get("mime_type") or "image").startswith("image"):
-            return inl["data"]
-        node = list(node.values())
-    if isinstance(node, list):
-        for v in node:
-            f = find_inline(v)
-            if f:
-                return f
-    return None
-
-
-def gemini_image(prompt, cfg):
-    """One 9:16 picture. First the free Cloudflare FLUX models (tools/ai_image.py, the shared free daily
-    allowance), then the Gemini image models in config course_reel.image_models (paid on the Gemini API; the
-    cloud proxy adds the key). Cached by prompt, so a re-render costs nothing. Returns (png path, model)."""
-    import base64
-    import hashlib
-    import urllib.error
-    import urllib.request
-    errors = []
-    if cfg.get("cloudflare_first", True):
-        import ai_image
-        try:
-            return ai_image.generate(prompt, tool="course", style=cfg.get("image_style", ""))
-        except ai_image.ImageError as e:  # includes QuotaError: fall through to Gemini, then the blocky reel
-            errors.append(f"cloudflare: {e}")
-    full = f"{prompt.rstrip(' .')}. {cfg.get('image_style', '')}".strip()
-    cache = work_dir() / "img"
-    cache.mkdir(exist_ok=True)
-    key = hashlib.sha1(full.encode()).hexdigest()[:16]
-    hit = sorted(cache.glob(key + "__*.png"))
-    if hit:
-        return hit[0], hit[0].stem.split("__", 1)[1]
-    headers = {"Content-Type": "application/json"}
-    if os.environ.get("GEMINI_API_KEY"):
-        headers["x-goog-api-key"] = os.environ["GEMINI_API_KEY"]
-    body = {"contents": [{"parts": [{"text": full}]}],
-            "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "9:16"}}}
-    for model in cfg.get("image_models", []):
-        req = urllib.request.Request(GEMINI_IMG.format(model=model), data=json.dumps(body).encode(), headers=headers,
-                                     method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=150) as r:
-                data = json.loads(r.read().decode("utf-8"))
-        except urllib.error.HTTPError as e:
-            errors.append(f"{model}: HTTP {e.code} {e.read().decode('utf-8', 'replace')[:200]}")
-            continue
-        except Exception as e:
-            errors.append(f"{model}: {e}")
-            continue
-        b64 = find_inline(data)
-        if b64:
-            out = cache / f"{key}__{model}.png"
-            out.write_bytes(base64.b64decode(b64))
-            return out, model
-        errors.append(f"{model}: no image in the response")
-    raise RuntimeError("no AI image (" + " | ".join(errors) + ")")
 
 
 def to_sr(x, sr):
@@ -662,132 +564,6 @@ def info_voice(beats, cfg):
     import story_maker as sm
     narr = sm.KokoroNarrator(cfg.get("fallback_voice", "af_heart"), float(cfg.get("fallback_speed", 1.0)))
     return [to_sr(narr.say(bs.spoken_text(b["say"])), narr.rate) for b in beats], f"kokoro:{narr.name}"
-
-
-def caption_chunks(text, length):
-    """Words of a beat in groups of up to 3 (breaking at punctuation), timed across its spoken length."""
-    words = text.split()
-    wt = np.array([len(w.strip("*.,!?:;")) + 2 for w in words], float)
-    starts = np.concatenate([[0], np.cumsum(wt)[:-1]]) / wt.sum() * length
-    chunks, cur = [], []
-    for k, w in enumerate(words):
-        cur.append(k)
-        if len(cur) == 3 or w[-1] in ".,!?:;" or k == len(words) - 1:
-            chunks.append((" ".join(words[j] for j in cur), float(starts[cur[0]])))
-            cur = []
-    return chunks
-
-
-class InfoBeat:
-    def __init__(self, beat, png, start, dur, voiced, idx):
-        import pygame
-        img = pygame.image.load(str(png))
-        s = max(W * 1.12 / img.get_width(), H * 1.12 / img.get_height())
-        self.big = pygame.transform.smoothscale(img, (int(img.get_width() * s), int(img.get_height() * s)))
-        self.start, self.dur, self.idx = start, dur, idx
-        self.title = text_block(beat["title"], HEAD, 80, stroke=5) if beat.get("title") else None
-        self.chunks = [(text_block(c, HEAD, 92, stroke=6), t) for c, t in caption_chunks(beat["say"], voiced)]
-        self.drift = (-1, 1)[idx % 2] * 0.035
-
-    def picture(self, t):
-        import pygame
-        u = min(1.0, max(0.0, t / self.dur))
-        u = u * u * (3 - 2 * u)
-        z = 1.0 + 0.11 * (u if self.idx % 2 == 0 else 1 - u)  # alternate slow push-in and pull-out
-        bw, bh = self.big.get_size()
-        ww, wh = bw / (z * 1.12), bh / (z * 1.12)  # z = 1 shows the whole cover crop, more zooms in
-        cx = bw / 2 + self.drift * bw * (u - 0.5)
-        r = pygame.Rect(int(cx - ww / 2), int((bh - wh) / 2), int(ww), int(wh)).clamp(self.big.get_rect())
-        return pygame.transform.smoothscale(self.big.subsurface(r), (W, H))
-
-    def overlay(self, surf, t, shade):
-        surf.blit(shade, (0, 0))
-        if self.title:
-            blit_center(surf, self.title, 300, pop(t))
-        cur = [c for c in self.chunks if c[1] <= t]
-        if cur and t < self.dur - BEAT_GAP * 0.5:
-            img, at = cur[-1]
-            blit_center(surf, img, 1330, pop(t - at, 0.09))
-
-
-def shade_layer():
-    """Navy gradients at the top and bottom so the title and captions read on any picture."""
-    import pygame
-    s = pygame.Surface((W, H), pygame.SRCALPHA)
-    for y in range(0, H, 4):
-        a = max(0.0, (520 - y) / 520) * 170 + max(0.0, (y - 1050) / (H - 1050)) * 215
-        s.fill((*NAVY, int(min(225, a))), (0, y, W, 4))
-    return s
-
-
-def make_info(spec, out, preset, stills_dir=None):
-    """Render an info reel (or, with stills_dir, one picture per beat without voicing it)."""
-    import pygame
-    pygame.init()
-    cfg = info_cfg()
-    beats = spec["beats"]
-    pics = [gemini_image(b["image"], cfg) for b in beats]
-    if stills_dir:
-        voiced = [np.zeros(int(bs.SR * len(b["say"].split()) / 2.6), np.float32) for b in beats]
-        engine = "none"
-    else:
-        voiced, engine = info_voice(beats, cfg)
-    starts, t = [], LEAD
-    for v in voiced:
-        starts.append(t)
-        t += len(v) / bs.SR + BEAT_GAP
-    body = t
-    total = round((body + END_DUR) * FPS) / FPS
-    ib = [InfoBeat(b, p, s, len(v) / bs.SR + BEAT_GAP + (LEAD if i == 0 else 0), len(v) / bs.SR, i)
-          for i, (b, (p, _), s, v) in enumerate(zip(beats, pics, starts, voiced))]
-    ib[0].start = 0.0
-    end = Scene({"type": "end", "dur": END_DUR}, stamp_text())
-    shade = shade_layer()
-    surf = pygame.Surface((W, H))
-
-    def frame_at(tt):
-        if tt >= body:
-            end.draw(surf, tt - body)
-            return surf
-        i = max(k for k, b in enumerate(ib) if b.start <= tt + 1e-9)
-        b, lt = ib[i], tt - ib[i].start
-        surf.blit(b.picture(lt), (0, 0))
-        if i and lt < 0.3:  # crossfade from the previous picture
-            prev = ib[i - 1].picture(ib[i - 1].dur)
-            prev.set_alpha(int(255 * (1 - lt / 0.3)))
-            surf.blit(prev, (0, 0))
-        b.overlay(surf, lt - (LEAD if i == 0 else 0), shade)
-        return surf
-
-    if stills_dir:
-        Path(stills_dir).mkdir(parents=True, exist_ok=True)
-        paths = []
-        for k, b in enumerate(ib):
-            p = Path(stills_dir) / f"b{k + 1:02d}.png"
-            pygame.image.save(pygame.transform.smoothscale(frame_at(b.start + b.dur * 0.6), (W // 3, H // 3)), str(p))
-            paths.append(str(p))
-        p = Path(stills_dir) / f"b{len(ib) + 1:02d}_end.png"
-        pygame.image.save(pygame.transform.smoothscale(frame_at(body + 2.0), (W // 3, H // 3)), str(p))
-        return {"stills": paths + [str(p)], "image_models": sorted({m for _, m in pics})}
-    # voice, a quiet music bed that comes up for the end card, a soft whoosh on each new picture
-    n = int(total * bs.SR) + bs.SR
-    voice = np.zeros(n, np.float32)
-    for s, v in zip(starts, voiced):
-        a = int(s * bs.SR)
-        voice[a:a + len(v)] += v[:n - a]
-    inten = np.full(int(total * bs.INTEN_RES) + bs.INTEN_RES, float(cfg.get("music_gain", 0.16)), np.float32)
-    inten[int(body * bs.INTEN_RES):] = 0.6
-    mus = bs.music(spec.get("mood", "wholesome"), total, bs.seed_of(spec["title"]), inten)[:n]
-    fx = np.zeros(n, np.float32)
-    rng = np.random.default_rng(bs.seed_of(spec["title"]))
-    for at, name, g in [(s, "whoosh", 0.18) for s in starts[1:]] + [(body + 0.35, "pop", 0.4), (body + 0.75, "ding", 0.4)]:
-        x = bs.sfx(name, rng) * g
-        a = int(at * bs.SR)
-        fx[a:a + len(x)] += x[:max(0, n - a)]
-    mix = voice / (np.abs(voice).max() or 1) * 0.8
-    mix[:len(mus)] += mus
-    encode_raw((frame_at(k / FPS) for k in range(int(total * FPS))), mix + fx, out, preset, spec["title"])
-    return {"duration": total, "voice": engine, "image_models": sorted({m for _, m in pics})}
 
 
 def stamp_text():
@@ -897,9 +673,6 @@ def cmd_stills(a):
         sys.exit("spec has errors:\n" + "\n".join(errs))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    if spec.get("style") == "info":  # makes the AI pictures (cached for the render), no voice
-        print(json.dumps({**make_info(spec, None, None, stills_dir=out), "warnings": warns}, indent=1))
-        return
     paths, scenes = [], build(spec, voice=False)
     for i, s in enumerate(scenes):
         want = min(s.dur - 0.05, max(0.5, s.dur * 0.8))
@@ -944,86 +717,12 @@ def encode(spec, scenes, out, preset):
     return total
 
 
-def cmd_endcard(a):
-    """Append the course end card (cover style) to a rendered video, e.g. a block_story explainer, in place."""
-    video = Path(a.video)
-    spec = {"title": video.stem + " end card", "mood": "hype", "scenes": [{"type": "end", "dur": a.dur}]}
-    card_mp4 = work_dir() / f"{bs.slug(spec['title'])}.mp4"
-    encode(spec, build(spec), card_mp4, "veryfast")
-    joined = work_dir() / f"{video.stem}-joined.mp4"
-    fc = ("[0:a]aformat=sample_rates=44100:channel_layouts=mono[a0];[1:a]aformat=sample_rates=44100:channel_layouts=mono[a1];"
-          "[0:v][a0][1:v][a1]concat=n=2:v=1:a=1[v][a]")
-    r = subprocess.run([ffmpeg(), "-y", "-v", "error", "-i", str(video), "-i", str(card_mp4), "-filter_complex", fc,
-                        "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
-                        "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", str(joined)])
-    if r.returncode != 0:
-        sys.exit("ffmpeg concat failed")
-    os.replace(joined, video)
-    side_p = video.with_suffix(".json")
-    if side_p.exists():
-        side = json.loads(side_p.read_text(encoding="utf-8"))
-        side.update({"duration": round(float(side.get("duration", 0)) + a.dur, 2), "endcard": True})
-        if "style" not in side and side.get("format") == "explainer":  # a block_story blocky explainer
-            side.update({"style": "blocky_explainer", "look": "blocky", "format": "promo"})
-        side_p.write_text(json.dumps(side, indent=1), encoding="utf-8")
-    print(json.dumps({"video": str(video), "added_seconds": a.dur}, indent=1))
-
-
-FACT_PROMO_LINES = (
-    "AI made and posted this video. My step-by-step instructions show you how, skill files included. Link in bio.",
-    "No one filmed or edited this. AI did. The instructions include the entire skill files. Link in bio.",
-    "This video was made and posted by AI. Get the full instructions, with the entire skill files. Link in bio.",
-    "AI found these facts, made this video and posted it. The skill files are in my instructions. Link in bio.",
-)
-
-
-def cmd_factpromo(a):
-    """Instagram copy of a fact video: the video, then the course end card with one spoken promo line. Writes a new
-    course-autopost reel (style "fact") next to the original; the original stays the TikTok copy, untouched."""
-    import hashlib
-    import shutil
-    src = Path(a.video)
-    fside = json.loads(src.with_suffix(".json").read_text(encoding="utf-8"))
-    if fside.get("kind") != "fact":
-        sys.exit("factpromo takes a rendered fact video (sidecar kind 'fact')")
-    line = a.say or FACT_PROMO_LINES[int(hashlib.sha1(src.stem.encode()).hexdigest(), 16) % len(FACT_PROMO_LINES)]
-    spec = {"title": src.stem + " promo card", "mood": "calm", "scenes": [{"type": "end", "dur": END_DUR, "say": line}]}
-    scenes = build(spec)
-    card = work_dir() / f"{bs.slug(spec['title'])}.mp4"
-    card_dur = encode(spec, scenes, card, "veryfast")
-    stem = src.stem.replace('-fact-', '-factpromo-', 1) if '-fact-' in src.stem else re.sub(r"^(\d{8}-\d{6})-", r"\1-factpromo-", src.stem)
-    out = Path(a.out) / f"{stem}.mp4"
-    if out == src:
-        out = Path(a.out) / f"{src.stem}-promo.mp4"
-    tmp = work_dir() / f"{out.stem}-joined.mp4"
-    fc = ("[0:a]aformat=sample_rates=44100:channel_layouts=mono[a0];[1:a]aformat=sample_rates=44100:channel_layouts=mono[a1];"
-          "[0:v][a0][1:v][a1]concat=n=2:v=1:a=1[v][a]")
-    r = subprocess.run([ffmpeg(), "-y", "-v", "error", "-i", str(src), "-i", str(card), "-filter_complex", fc,
-                        "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
-                        "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", str(tmp)])
-    if r.returncode != 0:
-        sys.exit("ffmpeg concat failed")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    shutil.move(str(tmp), out)
-    dur = round(float(fside.get("duration", 0)) + card_dur, 2)
-    side = {"title": fside["title"], "campaign": "course-autopost", "kind": "course", "style": "fact", "look": "fact",
-            "format": "promo", "hook": fside.get("hook"), "topic": fside.get("topic"), "fact_video": src.name,
-            "fact_look": "film3d" if fside.get("look") == "film3d" else "photo", "spec": fside.get("spec"),
-            "promo_line": line, "duration": dur, "sources": fside.get("sources", []),
-            "transcript": (fside.get("transcript", "") + " " + line).strip(),
-            "voice": fside.get("voice"), "promo_voice": spec.get("_voice_engine"), "ai_generated": True}
-    out.with_suffix(".json").write_text(json.dumps(side, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps({"video": str(out), "duration": dur, "promo_line": line, "promo_voice": side["promo_voice"]}, indent=1))
-
-
 def cmd_make(a):
     t_start = time.time()
     spec = load_spec(a.spec)
     errs, warns, total = check_spec(spec)
     if errs:
         sys.exit("spec has errors:\n" + "\n".join(errs))
-    if spec.get("style") in ("explainer", "blocky_explainer", "howitruns"):
-        sys.exit("blocky explainers render with tools/block_story.py (then course_reel.py endcard); howitruns with tools/explainer.py")
     out_dir = Path(a.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-{bs.slug(spec['title'])}.mp4"
@@ -1032,26 +731,19 @@ def cmd_make(a):
     except ValueError:
         spec_rel = str(a.spec)
     side = {"title": spec["title"], "campaign": CAMPAIGN, "kind": "course", "style": spec["style"], "format": "promo",
-            "look": {"info": "info", "reveal": "story"}.get(spec["style"], "blocky"), "spec": spec_rel, "theme": spec.get("theme", ""),
+            "look": "story" if spec["style"] == "reveal" else "blocky", "spec": spec_rel, "theme": spec.get("theme", ""),
             "caption_hint": spec.get("caption", ""), "ai_generated": True}
-    if spec["style"] == "info":
-        made = make_info(spec, out, a.preset)
-        total = made["duration"]
-        side.update({"hook": bs.spoken_text(spec["beats"][0]["say"]), "voice": made["voice"],
-                     "image_models": made["image_models"],
-                     "transcript": " ".join(bs.spoken_text(b["say"]) for b in spec["beats"])})
-    else:
-        scenes = build(spec)
-        total = encode(spec, scenes, out, a.preset)
-        on_screen = [s.get("text") or s.get("label") or "" for s in spec["scenes"]] + [s.get("sub", "") for s in spec["scenes"]]
-        first = spec["scenes"][0]
-        story_title = next((e["title"] for e in list_examples() if e["path"] == first.get("bg")), "") if first["type"] == "story" else ""
-        if spec.get("_voice_engine"):
-            side["voice"] = spec["_voice_engine"]
-        on_screen += [s.get("say", "") for s in spec["scenes"]]
-        side.update({"hook": story_title or re.sub(r"\*", "", first.get("text", "")), "scenes": [s["type"] for s in spec["scenes"]],
-                     "examples": [s["bg"] for s in spec["scenes"] if s.get("bg")],
-                     "transcript": re.sub(r"\*", "", " / ".join(x for x in on_screen if x)), "data_stamp": scenes[0].stamp})
+    scenes = build(spec)
+    total = encode(spec, scenes, out, a.preset)
+    on_screen = [s.get("text") or s.get("label") or "" for s in spec["scenes"]] + [s.get("sub", "") for s in spec["scenes"]]
+    first = spec["scenes"][0]
+    story_title = next((e["title"] for e in list_examples() if e["path"] == first.get("bg")), "") if first["type"] == "story" else ""
+    if spec.get("_voice_engine"):
+        side["voice"] = spec["_voice_engine"]
+    on_screen += [s.get("say", "") for s in spec["scenes"]]
+    side.update({"hook": story_title or re.sub(r"\*", "", first.get("text", "")), "scenes": [s["type"] for s in spec["scenes"]],
+                 "examples": [s["bg"] for s in spec["scenes"] if s.get("bg")],
+                 "transcript": re.sub(r"\*", "", " / ".join(x for x in on_screen if x)), "data_stamp": scenes[0].stamp})
     side.update({"duration": round(total, 2), "render_minutes": round((time.time() - t_start) / 60, 1)})
     out.with_suffix(".json").write_text(json.dumps(side, indent=1), encoding="utf-8")
     print(json.dumps({"video": str(out), "duration": round(total, 1), "warnings": warns,
@@ -1074,15 +766,6 @@ def main():
     m.add_argument("--out", default=str(ROOT / "queue"))
     m.add_argument("--preset", default="veryfast")
     m.set_defaults(fn=cmd_make)
-    e = sub.add_parser("endcard", help="append the course end card to a rendered explainer, in place")
-    e.add_argument("video")
-    e.add_argument("--dur", type=float, default=2.6)
-    e.set_defaults(fn=cmd_endcard)
-    f = sub.add_parser("factpromo", help="Instagram copy of a fact video with the course end card and a spoken promo line")
-    f.add_argument("video")
-    f.add_argument("--out", default=str(ROOT / "queue"))
-    f.add_argument("--say", help="the promo line (default: one of FACT_PROMO_LINES, picked by the file name)")
-    f.set_defaults(fn=cmd_factpromo)
     a = ap.parse_args()
     a.fn(a)
 

@@ -176,7 +176,7 @@ def pictures(film, rough=False, log=say):
     if not todo and not germs:
         return out
     if not setup(log):
-        sys.exit("no Blender: make this fact as a film3d film instead (tools/fact_film.py)")
+        sys.exit("no Blender: run `python tools/toon_film.py setup` (twice if needed); there is no fallback look (Dec 31, 2026)")
     job = out / f"job-{os.getpid()}.json"
     job.write_text(json.dumps({"out": str(out), "germs": germs, "shots": todo,
                                "quality": {"pct": 25, "samples": 10} if rough else {"pct": 80, "samples": 28}}), encoding="utf-8")
@@ -980,7 +980,7 @@ def cmd_endcard(a):
     src = Path(a.video)
     fs = load(src.with_suffix(".json"))
     if fs.get("look") != "toon3d":
-        sys.exit("endcard is for toon3d films; other fact videos use course_reel.py factpromo")
+        sys.exit("endcard is for toon3d films (the only fact look since Dec 31, 2026)")
     last = subprocess.run([ffmpeg(), "-v", "error", "-sseof", "-0.12", "-i", str(src), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                           capture_output=True).stdout[:W * H * 3]
     bg = np.frombuffer(last, np.uint8).reshape(H, W, 3).astype(np.float32)

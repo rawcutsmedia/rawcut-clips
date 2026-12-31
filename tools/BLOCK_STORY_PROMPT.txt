@@ -1,4 +1,4 @@
-BLOCK STORY WRITING RULES (campaign "block-stories", rendered by tools/block_story.py)
+BLOCK STORY WRITING RULES (campaign "block-stories", made with tools/toon_motion.py)
 
 WHAT THESE VIDEOS ARE
 Blocky 3D toy-figure animations told by a first-person storyteller narrator, one big word on screen at a time,
@@ -24,14 +24,13 @@ WHAT WINS (our numbers + research, Dec 9 2026; the evening job's insights.md ove
 
 THE FIRST SECOND (the user's call, Dec 17, 2026: "make sure they draw the audience in immediately")
 Most viewers decide in the first second, before the story starts. Every story must pass all of these
-(block_story.py check warns about each one; fix every "first second" warning before rendering):
+(toon_motion.py check warns about some; check the rest on the preview sheet before rendering):
 - Words from frame 1: beat 1 IS the hook, no intro, no name, no "so", no setup. huss: "In this town,
   everybody <does it>." (12 words or fewer). short/part: the rule AND its price in one sentence (18 or
   fewer): "In this town, if your shadow leaves you, you vanish by morning."
-- Frame 1 is already mid-action: a face mid-reaction or the threat, in close/medium/low/two/track; the
-  cast moving or reacting (scared, shocked, run, point, cheer, not idle). Never open on wide, up, top,
-  high or crowd shots, an empty set, or "dark".
-- A sound hits on frame 1 ("sfx": "boom@0", whoosh, zap, heartbeat or alarm) together with the music.
+- Frame 1 is already mid-action: a face mid-reaction or the threat ("cam" hero, close or low), the cast
+  moving or reacting (a mood and an act on word 1, never standing idle). Never open on a wide or high
+  shot, an empty place, or night. (The tool puts a hit sound on frame 1 and on doors, steps and shoves.)
 - The headline is a curiosity gap you can read in one second (45 characters or fewer) and it must
   NOT give away the twist.
 - Beat 2 lands within ~2.5 s on a NEW shot that raises the stakes (a closer threat, a name, a price).
@@ -69,26 +68,28 @@ has lots of emotion; short and part are read by a natural-sounding voice model t
   never came back."). Questions and exclamations change the voice's tune; use them where they're real.
 - Short beats (5 words or fewer) are delivered slower: use them for reveals and for the turn.
 - "pause": 0.4-0.8 on the beat BEFORE a reveal holds the silence (the music keeps playing).
-- Fewer words, more weight: short stories are 110-190 words now, parts 100-180.
+- Fewer words, more weight: short stories are 110-140 words now (parts, paused, 100-180).
 - Write lines that flow into each other. Mix sentence lengths: a run of three-word fragments in a row
   sounds like a robot reading a list; join some with commas ("Past the rooftops, past the lamps, past the
   clouds.") and save the bare fragment for the one reveal that needs it.
 
 THE FORMATS (set "format" in the JSON; the factory mixes them, see CLAUDE.md)
-1. "huss" (15-30 s, 35-90 words, 8-12 beats). The trend short.
+1. "huss" (15-20 s, 35-65 words, 8-12 beats). The trend short.
    - Beat 1: "In this town, everybody <does the lazy, fun or silly thing>." Everyday thing, said flat.
    - Beats 2-4: three examples that get more absurd, the silliest last ("The principal copies it.
      Onto the report cards."). One picture each.
    - Then: "Everybody. Except me." (close-up, determined, "music": "stop").
    - Then 2 beats of exactly "Huss. Huss. Huss." (the kid training: push, run, jump, reading, typing),
-     "music": "up". Mood "hype" (the phonk training beat). Write them exactly like that: the renderer
-     plays the trend's real huss sound on them (one breathy trio per beat, on the music's beat).
+     "music": "up". Mood "hype" (the phonk training beat). Write them exactly like that: the tool
+     plays the trend's real huss sound on them (one breathy trio per beat), with the music silent.
    - Voice: huss shorts are voiced like the trend (the narrator sped up with the pitch rising, fast
      and deadpan; config "profiles" -> "huss"), so write short, punchy sentences and no slow drama.
+   - Our numbers (insights.md): 16-25 s and under 60 words watch best. Aim for 15-20 s, under 65 words.
    - Last 1-3 beats: a deadpan payoff or mini twist that pays off the grind ("They wake up in April.
      They owe me eleven thousand dollars." / "Turns out Leo's been copying mine."). Optionally end
      with the callback "Except me." No loop line.
-2. "short" (45-75 s, 110-190 words, 14-22 beats). The high-stakes mystery story (THE MYSTERY HOOK).
+2. "short" (40-50 s since Dec 31, 2026, 110-140 words, 12-18 beats; one story in three, see CLAUDE.md
+   B1). The high-stakes mystery story (THE MYSTERY HOOK). Longer ones lose viewers in the middle.
    - Beat 1 (0-4 s): "In this town," + the rule + its price, in ONE sentence, over the scariest or
      strangest picture in the story (not a calm establishing wide).
    - By 10 s: the narrator's name and what he stands to lose (a parent, a sibling, his voice, home).
@@ -99,7 +100,7 @@ THE FORMATS (set "format" in the JSON; the factory mixes them, see CLAUDE.md)
    - Payoff with a feeling (reunion, tears, the villain beaten), then ONE sting that opens a new
      problem ("Then Mom came home. Her shadow was blacker than Dad's ever was.").
    - The loop line "Because in this town," is optional here; a sting is better.
-3. "part" (40-70 s each, 100-180 words). A two-part series: write BOTH parts in the same run as two
+3. "part" (paused since Dec 29, 2026; 40-70 s each, 100-180 words). A two-part series: write BOTH parts in the same run as two
    files with the same "series" key and "part": 1 / 2, and the same headline.
    - Part 1: the rule + price, the stakes, the danger seen, and it ENDS the moment it goes wrong
      ("And that's when Ethan slipped."). Caption ends with "Part 2?".
@@ -131,7 +132,7 @@ STYLE
   homework. Except me". Parts get a PART badge automatically.
 - The narrator is always a boy (fixed voice). Girls, moms, grandmas and everyone else speak in "line"
   beats with their own voices. 1-4 lines per story, short.
-- Put *asterisks* around 0-1 key words per beat: it shows in white on screen (the voice reads it normally).
+- Put *asterisks* around 0-1 key words per beat: it shows highlighted on screen (the voice reads it normally).
 - Very short beats (5 words or fewer) and beats with "music": "stop" are punchlines: use them for reveals.
 - Kid-friendly: spooky is fine, gore is not. No weapons used on people, no romance beyond a crush,
   no swearing, no bullying played for laughs, no self-harm, no real-world tragedies, politics or religion.
@@ -141,150 +142,33 @@ STYLE
 - Mind the first frame: beat 1's shot is the thumbnail and the swipe decision. Show the threat, the
   weird thing or a face mid-reaction; avoid dark or empty frames (no "dark" fx on beat 1).
 
-THE JSON (stories3d/<YYYY-MM-DD>/<NN>.json)
-{
- "title": "Every lie makes your shadow darker",           <- punchy, 4-9 words, used for YouTube
- "format": "short",                                     <- huss | short | part
- "headline": "In this town, every lie makes your shadow darker",   <- pinned hook at the top
- "series": "shadow", "part": 1,                         <- only for two-part series
- "premise": "one line, for the log",
- "theme": "shadow-lies", "mood": "sad",                 <- mystery|playful|epic|sad|horror|wholesome|hype
- "mystery": {"question": "Where do the shadows go?", "answer_beat": 17},   <- short/part: THE MYSTERY HOOK
- "topic_tag": "#funny",                                  <- one niche tag that fits the story
- "caption": "40 years of hide and seek 🗿",              <- TikTok hook line idea, under 60 chars
- "cast": {
-   "rory": {"skin": "#c68642", "shirt": "#e84393", "pants": "#1f3a60", "hair": "spiky",
-            "hair_color": "#2b1b10", "size": 0.85},          <- the narrator: no voice key (uses the narrator's)
-   ...
- },
- "sets": {"square": {"prefab": "town_square", "time": "golden", "props": [...]}, ...},
- "beats": [
-   {"say": "In this town, every lie you tell makes your shadow a little darker.", "set": "street", "cast": ["neighbor@-1,2 talk smile", "neighbor_sh@2,-1 idle blank"], "shot": "two:neighbor,neighbor_sh"},
-   {"line": "How long have you known?", "who": "gus", "cast": ["gus@0,-10 point worried y:6"], "shot": "close:gus"},
-   ...
-   {"say": "Her shadow was blacker than Dad's *ever* was.", "cast": ["mom@-1,1 smile", "mom_sh@2,-2 idle blank"], "shot": "two:mom,mom_sh", "music": "stop", "hold": 0.6}
- ]
-}
-
-CAST STYLE KEYS
-skin, shirt, pants, shoes, hair (short long spiky bun curly afro buzz ponytail swoop mohawk none),
-hair_color, hat (cap beanie top_hat crown helmet astronaut hood chef wizard police headband party),
-hat_color, extra: [glasses sunglasses tie belt cape backpack wings badge beard horns halo antenna
-headphones mask], sleeves (true = long sleeves), size (kids 0.65-0.85, adults 1.0, giants 1.5-2.2),
-shirt_text (a number or 1-4 letters printed on the shirt), outfit (hoodie tee jacket shirt sweater
-suit uniform plain; picked for you if left out), accent (second outfit colour: zip, tie, badge),
-pants_style (jeans sweats plain), voice (Kokoro voice for their lines:
-am_echo am_eric am_liam am_adam am_michael am_onyx(deep) am_puck bm_george(British) bm_fable
-af_heart af_bella af_nicole af_sarah af_sky bf_emma), speed (voice speed, e.g. 0.85 for creepy). Never am_fenrir for a character: it is the narrator's voice.
-A character who changes look (turns to stone, gets a crown) = a second cast entry ("nova0", "rosie_mayor").
-A shadow/ghost/double = an all-black (or gray) copy of the character with face "blank", placed beside
-and a step behind them (x+2, z-1.5), filmed with "two:a,a_shadow" so both are in frame.
-A voice-only speaker (a talking door) = a cast entry with only "voice", never placed in a scene.
-"mask" = full gray helmet with a red light. A monster = dark colours + size 1.8 + face "glow".
-
-SETS (prefab names; each set entry may add "time", "props", and prefab options)
-street town_square city wall_town room living_room classroom hallway stairwell lobby tower
-control_room forest beach park castle lab void stage store hospital cell cave snow desert space
-sky_island underwater cafeteria office farm graveyard
-time: day golden sunset night overcast storm horror alarm magic void white underwater space indoor indoor_dark
-options: room/living_room "wall", "floor", "bed", "poster", "tv"; classroom "board" (text);
-stairwell "sign"; lobby "number" (text over the doors); town_square "shops" (6 names), "statue": false;
-city "billboard"; stage "banner"; store "sign"; lab "screen", "tube" (colour); control_room "screens"
-(list of texts), "hooks": true; wall_town "wall_height"; any set: "lava": true (glowing lava floor).
-props: {"type": sign|screen|door|portal|orb|chest|cage|money|cake|trophy|statue|tree|house|car|rock|
-crate|table|bed|chair|bench|lamp|fire|boat|wall|phone_big|light|text3d, "at": spot or "x,z",
-"y": height, "yaw": radians, "size": 1, "text": "...", "color": "#hex", "pose"/"face" (statue)}
-Spots every set has: center left right back front. Extra spots: street (road door far car[roof]),
-town_square (fountain), room (bed bed_l bed_r bedside desk door window), living_room (sofa tv door),
-classroom (teacher board door desk1..desk9), hallway (near mid far door), stairwell (bottom guard top),
-lobby (doors doors2), tower (base), control_room (console), forest (deep), beach (shore dock),
-park (swings slide slide_top swing_l swing_r bench), castle (throne guard_l guard_r), lab (tube machine),
-stage (stage_left stage_right audience; stage spots are raised), store (counter cashier aisle),
-hospital (bed bed2), cell (bunk bars outside), cave (deep), snow (snowman cabin), farm (barn field).
-Coordinates: x left/right, z toward the camera is +; characters face +z (the camera) by default.
-
-BEAT KEYS
-say (narrator) | line + who (a character speaks in their voice; their mouth moves)
-set (omit = same set as before)
-cast: list of "who@spot act face extras", e.g. "dad@left walk>door scared look:me hold:phone y:2 yaw:3.14"
-   omit cast = the same people stay where they ended up (sitting/lying people keep sitting/lying)
-   acts: idle walk run sneak talk point wave cheer dance scared shocked sad cry angry stomp think shrug
-         look_around sit lie sleep dead fall jump float fly push grab hold spin kneel facepalm laugh type
-         eat salute tpose      ("walk>spot" moves there during the beat)
-   faces: neutral smile happy grin sad cry scared shocked angry smirk evil worried determined sleepy
-          blank glow dead love nervous surprised talk laugh confused suspicious
-   hold: phone sword money torch flashlight orb key book cup flower letter candy
-   crowds: "crowd:14@center cheer happy" (random townspeople), "crowd:20@back as:guard" (copies of a
-           cast member), "yaw:3.14" (facing away), "shirts:numbers" (random numbers on shirts). Max ~36.
-shot: wide full:x medium:x close:x extreme:x two:a,b over:a,b (over a's shoulder at b) low:x (looking
-      up, powerful/scary) high:x (looking down, small/sad) pov:x back:x (behind x, looking where x looks)
-      track:x (side, follows movement) orbit:x up (sky) top crowd at:spot[,height] at:x,z[,height]
-      Use a list for two shots in one beat. Long beats are split automatically. Vary shots: never the
-      same shot three beats in a row; close-ups on feelings and lines; wide or crowd to set a place.
-      Camera lessons: a giant (size 2+) reads best in full:x, low:x or wide, never track or back while
-      walking; a seated character at a desk is filmed from the front only if they face the camera (use
-      a standing spot for close-ups); keep a crowd behind the person you film, not between them and the
-      camera; back:x shows what x faces (a door at the end of a hallway); a flying character = wide.
-fx: shake flash fade_in fade_out red dark zoom rain snow confetti sparkle money hearts smoke dust glow stuff
-sfx: whoosh ding thud crunch boom door alarm magic pop cash heartbeat footsteps glitch splash riser bell
-     knock zap slam cheer_crowd tick    ("boom@1.2" = 1.2 s into the beat)
-music: stop (silence for a punchline/shock) | up (energy) | down (quiet, sad or tense)
-hold: extra seconds to linger after the words (e.g. 0.6 after a shock)
-
-PHYSICAL SENSE (the renderer enforces it; write with it, not against it)
-- Feet go on real surfaces. To put someone on a crate, table, car roof, bed or stage, place them at that
-  thing's x,z (a y: hint is fine); the renderer lifts or lowers them onto its top. Never write a y: where
-  nothing is: they'll drop to the ground.
-- Sitting needs a seat (sofa, chair, bed, bench, swing, desk chair). Sitting on the ground is fine;
-  "sit" up high with nothing there gets a chair added.
-- Lava or flood scenes: nobody stands on the ground. Put people on props (add crates/tables in "props")
-  and keep crowds off the floor; a crowd with nothing to stand on is left out.
-- Personal space: side by side people need about 4.5 units between centres, facing each other about 3.
-  Two people on one small spot get spread apart, and a big crowd in a small room gets trimmed: pick an
-  open spot (center, back, audience) and a sensible number.
-
 SELF-CHECK (rewrite until every answer is yes)
-- Would a 13-year-old stop scrolling in the first 2 seconds? Does beat 1 say the rule AND its price (or,
-  for huss, the absurd "everybody" rule)? Is beat 1's picture striking, not dark or empty?
-- short/part: is there a named boy narrator and something he can lose by beat 4? Does something new
-  happen at least every 3 beats? Is there a threat you can SEE on screen?
+- Would a 13-year-old stop scrolling in the first second? Does beat 1 say the rule AND its price (or,
+  for huss, the absurd "everybody" rule)? Is the first take mid-action, in daylight, on a face?
+- short: is there a named boy narrator and something he can lose by beat 4? Does something new happen at
+  least every 3 beats? Is there a threat you can SEE? Does beat 1 point at something HIDDEN, with the
+  answer held to the last ~30% ("mystery" set)? Does the end leave one last small question?
 - Is the twist set up by a detail planted earlier, and does the kid use the rule itself to win?
-- Is there a feeling at the end (laugh, aww, chills) and a sting (or, for Part 1, a cliffhanger)?
-- Is it inside its format's word range (huss 35-90, short 110-190, part 100-180)? No beat over 22 words?
-- short/part: does beat 1 point at something HIDDEN, and is the answer held to the last ~30% ("mystery" set)?
-  Would a viewer HAVE to stay to find out? Does the end leave one last small question?
-- Headline set and under ~45 characters? No real people/brands/"Roblox"? Kid-safe? Narrator a boy?
-- python tools/block_story.py check <file> shows no errors and no warnings?
-- python tools/block_story.py physics <file> says "ok": true (nobody in lava, on nothing, or overlapping)?
+- Is there a feeling at the end (laugh, aww, chills) and a sting, but no "Part 2?" cliffhanger?
+- Inside its format's word range (huss 35-65, short 110-140)? No beat over 22 words?
+- "hook_text" set? No real people, brands or "Roblox"? Kid-safe? Narrator a boy?
+- python tools/toon_motion.py check <file> shows no errors and no warnings?
 
-THE TOON3D LOOK (pictures, tools/toon_film.py; since the evening of Dec 29, 2026 the fallback, see SCENES THAT MOVE)
-All the writing rules above stay: THE FIRST SECOND, THE MYSTERY HOOK, THE VOICE, THE FORMATS, STYLE. Only the JSON and the
-pictures change. "THE JSON", "CAST STYLE KEYS", "SETS" and the two block_story.py checks above are for the old renderer
-(the fallback). The new format is in the docstring of tools/toon_film.py; copy stories3d/toon3d-example.json (huss) or
-stories3d/2026-12-29/03.json (short).
-- "hook_text" is the pinned headline: 2 lines, 26 characters each at most, the punch in line 2 (it's drawn in yellow):
-  ["Everybody cuts in line.", "EXCEPT ME"], ["Nobody comes down", "FROM THE LIGHTHOUSE"].
-- One shot per short line, two for a line of 12+ words (9+ in a huss). The second shot starts on the word in its "at".
-- BIG FACES: "cam": "close" for "Except me", for every reveal and for the last line. The face is what people watch.
-- Every character keeps one bright shirt colour and one hair style for the whole story, and the shirt must stand out from
-  the place: no green in nature or forest, no orange in living, no purple in cave, no blue in clouds at night.
-- One hero in the middle; the others are "props" at x -2 and 2 (then -3.6 and 3.6), y 0.5-1.5, "size" 2.6 (children 2.1),
-  each with its own "mood" and pose. A crowd that feels something else than the hero is funnier.
-- Change the place, the camera or the hero on every cut. Move: walk + walk2, wave + wave2, carry + cheer with "loop" 4-6.
-- Build what the story is about from "parts" (lighthouse, well, bus stop, sign, lamp) and show it alone, big, once. Put it
-  behind the hero in the shots before ("at": [2.6, 4.5], "size": 4.6).
-- "time": "night" for the scary or tender middle; the first shot in daylight (it's the thumbnail). Don't put "snow" or
-  "rain" on a night shot: it gets too dark.
-- Nothing readable is behind the headline (top 27% of the picture). Signs stand lower, beside or instead of the hero.
-- Places it has: kitchen living bedroom bathroom street nature forest classroom hallway clouds cave tower space studio.
-  Pick premises that fit them, or that need one extra object.
-- python tools/toon_film.py check <file> shows no errors and no warnings; then look at the stills before rendering.
-
-SCENES THAT MOVE (since the evening of Dec 29, 2026, the user's call: every new story is made with tools/toon_motion.py)
+THE JSON AND THE LOOK (tools/toon_motion.py; its docstring is the format; copy stories3d/motion-example.json
+and stories3d/motion-example-2.json)
 The user on the picture version: "they almost look like slide shows where they jump from just background to background";
 on the first moving one: "definitely better however it is a little glitchy". So: real movement, few cuts, never rushed.
-All the writing rules above stay (mostly huss; since Dec 31, 2026 one story in three a 40-50 s short when the run has time, see CLAUDE.md B0; part stays paused). "hook_text", shirt colours and moods work as in THE TOON3D LOOK. The
-JSON is in the docstring of tools/toon_motion.py; copy stories3d/motion-example.json.
+- "hook_text" is the pinned headline: 2 lines, 26 characters each at most, the punch in line 2 (it's drawn in yellow):
+  ["Everybody cuts in line.", "EXCEPT ME"], ["Nobody comes down", "FROM THE LIGHTHOUSE"]. Nothing readable behind it
+  (the top 27% of the picture).
+- BIG FACES: a "close" camera key for "Except me", for every reveal and for the last line. The face is what people watch.
+- Every character keeps one bright shirt colour and one hair style for the whole story, and the shirt must stand out from
+  the place: no green in nature or forest, no orange in living, no purple in cave, no blue in clouds at night.
+- Build what the story is about from "parts" (a lighthouse, a well, a bus stop, a sign) and show it big once.
+- "time": "night" for the scary or tender middle; the first take in daylight (it's the thumbnail).
+- Places (rooms): kitchen living bedroom bathroom street nature forest classroom hallway clouds cave tower space studio.
+  Pick premises that fit them, or that need one extra thing built from parts.
+
 THINK IN TAKES, NOT PICTURES
 - A take is one unbroken shot over 1-4 lines. A huss has 5-6 takes, never more. Before a cut, ask: can the camera, a door or
   a walk get us there instead?

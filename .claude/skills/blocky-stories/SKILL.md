@@ -8,7 +8,7 @@ description: Quality guide for the blocky "In this town..." / "Everybody ___. Ex
 Standing instructions for the quality of every blocky TikTok story (added Dec 30, 2026, from the user). The repo's
 `CLAUDE.md` is the rulebook for what gets made, queued and posted; if this guide disagrees with it, `CLAUDE.md` wins.
 
-- **Scheduled factory runs:** follow CLAUDE.md B0-B8 (they queue, commit and push each finished story) and use this
+- **Scheduled factory runs:** follow CLAUDE.md B1-B7 (they queue, commit and push each finished story) and use this
   guide for how to make each story good.
 - **In a chat:** show the user the finished video. Don't queue, post or push unless they ask.
 
@@ -17,7 +17,7 @@ Standing instructions for the quality of every blocky TikTok story (added Dec 30
 Use `tools/toon_motion.py` for every blocky story. The characters really move: they walk, open doors, go into the next
 room and shove each other, while the camera travels with them. Make `huss` shorts ("Everybody ___. Except me."), 15-20
 seconds, and (since Dec 31, 2026, the user: "typically we mix it up") about one story in three a longer `short`, 40-50
-seconds, with a mystery hook, when there's time for it: a minute of this renders for about 2 hours (CLAUDE.md B0 says
+seconds, with a mystery hook, when there's time for it: a minute of this renders for about 2 hours (CLAUDE.md B1 says
 when). Two-part stories stay paused.
 
 If the motion tool fails, don't fall back to an older look (the user's call, Dec 31, 2026: every new video is the

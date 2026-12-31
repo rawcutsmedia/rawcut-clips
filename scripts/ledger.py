@@ -131,7 +131,7 @@ def main():
             elif side.get("kind") == "course":
                 course.append(p.name)
                 if side.get("style") == "fact":
-                    course_fact.append(p.name)  # Instagram copy of a fact video (course_reel.py factpromo)
+                    course_fact.append(p.name)  # Instagram copy of a fact video (toon_film.py endcard)
             else:
                 queue.append(p.name)
                 if side.get("kind") == "fact":

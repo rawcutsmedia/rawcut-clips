@@ -274,7 +274,7 @@ def frames(js, rough=False, log=tf.say):
     if not left and (rough or all((out / j["id"] / "dense.json").exists() for j in js)):
         return out
     if not tf.setup(log):
-        sys.exit("no Blender: use tools/block_story.py for this story")
+        sys.exit("no Blender: run `python tools/toon_film.py setup` (twice if needed); there is no fallback look (Dec 31, 2026)")
     job = out / f"job-{os.getpid()}.json"
     job.write_text(json.dumps({"out": str(out), "fps": fps, "step": step, "dense": 0 if rough else DENSE, "scenes": js, "quality": {"pct": 30, "samples": 3} if rough else {"pct": 67, "samples": 4}}), encoding="utf-8")
     log(f"rendering {left} frames ({'rough' if rough else 'good'})")
