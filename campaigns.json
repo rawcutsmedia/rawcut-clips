@@ -300,7 +300,8 @@
     "Our own account: posts have gone out through the machine since Oct 19, 2026 (log/posts.jsonl); none uploaded by hand. Quote counts and views only from the ledger.",
     "The course is a 19-page PDF, 'Auto-Post Machine: The Complete Course', $19 on Payhip (launch offer: see offer).",
     "Buyers need a paid Claude plan (Pro or higher), plus free Buffer and GitHub accounts.",
-    "The instructions include the entire skill files, ready to copy and paste into Claude. Every reel says so.", "Never say 'course' in a video, caption or on screen (the user's call, Dec 25, 2026: people have a stigma against it). Say 'instructions' ('step-by-step instructions', 'the full instructions'); the product is 'Auto-Post Machine'. tools/course_reel.py check refuses 'course'."
+    "The instructions include the entire skill files, ready to copy and paste into Claude. Every reel says so.",
+    "Never say 'course' in a video, caption or on screen (the user's call, Dec 25, 2026: people have a stigma against it). Say 'instructions' ('step-by-step instructions', 'the full instructions'); the product is 'Auto-Post Machine'. tools/course_reel.py check refuses 'course'."
    ],
    "caption_rules": [
     "Line 1: the hook, under 80 characters (the reel's hook or a close variant).",
@@ -387,7 +388,7 @@
      "info",
      "howitruns"
     ],
-    "rule": "See mix: 3 of 4 posts are fact videos with the promo ending; the standalone posts in between follow the old mix (How it really runs every other, then reveal, then blocky/info).",
+    "rule": "Since Dec 31, 2026 only 'story' (reveal), 'blocky' hooks/sleep over our high-quality videos, and 'fact' are made; blocky_explainer, info and howitruns are retired.",
     "story": [
      "reveal"
     ],
@@ -396,7 +397,7 @@
     ]
    },
    "approved": "2026-12-14: the user approved the blocky explainer and hooks samples and started posting.",
-   "howitruns_approved": true,
+   "howitruns_approved": false,
    "formats": {
     "explainer": [
      "howitruns"
@@ -414,7 +415,7 @@
    "mix": {
     "fact": 0.75,
     "standalone": 0.25,
-    "rule": "Since Dec 17, 2026 (the user's call): Instagram posts our fact videos with the promo ending (style 'fact') three times out of four; every fourth course post is a standalone course reel. Among standalone reels: every other one is a How it really runs episode (format explainer); the rest are about two thirds reveal reels and one third alternating blocky and info."
+    "rule": "Since Dec 17, 2026 (the user's call): Instagram posts our fact videos with the promo ending (style 'fact') three times out of four; every fourth course post is a standalone course reel. Since Dec 31, 2026 (the user's call: promo reels in the high-quality look too) the standalone reels alternate a reveal reel (one of our moving stories first, the reveal last) and a hooks or sleep reel cut only from those videos. No How it really runs, blocky_explainer or info reels any more."
    }
   },
   "facts": {

@@ -34,6 +34,11 @@ choice, and report what you did in the final message and the email.
   `toon_motion.py` huss shorts (sidecar `motion: true`), fact copies are `toon3d` (sidecar `fact_look: toon3d`). The older
   looks (`toon_film.py` stills stories, `block_story.py` stories, `film3d` and `photo` fact films) are never made again; the
   ones left over were moved to `queue_paused/`. The morning job skips any that turn up in `queue/`.
+- **Promo reels too** (the user's "Yes", Dec 31, 2026): the standalone Instagram reels alternate a `reveal` reel and a
+  `hooks` or `sleep` reel, and they may show only our high-quality videos (`course_reel.py examples` lists just the moving
+  stories and toon3d fact films; `check` refuses anything else). How it really runs (`howitruns_approved` false),
+  `blocky_explainer` and `info` reels are no longer made; the ones queued were moved to `queue_paused/`. This overrides the
+  older standalone mix in "Auto-Post Machine promo", C2, C4 and the morning job.
 - The in-between frames come from `assets/models/rife-4.25.onnx` (RIFE, MIT; only data, audited Dec 29, 2026). Never delete
   it, and never swap it for a tool or model from another repo without the user's OK: they want every repo audited first.
 - Fact videos stay pictures (`toon_film.py`) for now; their heroes are objects, which `toon_motion.py` can't animate yet.
@@ -517,6 +522,10 @@ C2. Learn first: read the `course-autopost` entry in `campaigns.json` in full (`
     (`blocky_explainer`, `hooks`, `sleep`: our blocky characters and videos; rotate the least recently
     used) and `info` promo reels (a smooth AI voiceover over AI-generated pictures, no blocky characters).
     Without Cloudflare pictures (step 0) make no `info` reel; take the next kind instead.
+    **Since Dec 31, 2026 this mix is replaced** (see "The look of every video"): alternate `reveal` and `hooks`/`sleep`
+    (the opposite of the last standalone reel in `course/log.jsonl`), always over videos from `course_reel.py examples`. A
+    `hooks` reel shows 2+ content types (story animations and fact films are the two we have); a `reveal` reel cuts its
+    story before the twist (a huss short: at the last "Except me" beat, 10-14 s in).
     When need is 1, make whichever kind the queue is short of. Write a new first-person hook every time, as short and bold as the user's: "I haven't uploaded a
     video by hand in weeks", "Pick any AI niche. This posts it for you every day.", "Here's what runs while
     I sleep." Never reuse a hook from the log.
@@ -679,7 +688,8 @@ S5. `git add queue sims && git commit -m "Factory: <n> sims" && git push origin 
      `clips_per_day`, up to the campaign's `posts_per_day` (2) a day. **Since Dec 17 (the user's call), three
      of every four course posts are fact copies** (sidecar `style` `fact`): if fewer than 3 of the last 3 course
      posts in the ledger (feature `style`) were `fact`, post the oldest fact copy (since Dec 29, 2026 the looks no longer alternate); otherwise
-     post a standalone reel. Among standalone reels every other one is a How it really runs episode: if the
+     post a standalone reel (since Dec 31, 2026: the oldest queued `reveal`, `hooks` or `sleep` reel; move any
+     `howitruns`/`explainer`, `blocky_explainer` or `info` reel to `queue_paused/`; the factory alternates the kinds). Before Dec 31: among standalone reels every other one is a How it really runs episode: if the
      last standalone course post in the ledger wasn't one (feature `format` not `explainer`), post the oldest
      queued reel whose sidecar `format` is `explainer`; if it was, post the oldest other standalone reel: a
      `reveal` (sidecar `style`), unless the last two non-explainer standalone posts were both reveals, then a

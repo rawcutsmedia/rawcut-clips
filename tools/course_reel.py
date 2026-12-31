@@ -92,10 +92,20 @@ def example_ok(side):
     (no real teams, brands, games, people or politics in an ad). Never third-party footage (credit, streams)."""
     if side.get("credit") or side.get("kind") == "stream":
         return False
-    if side.get("kind") in ("blockstory", "course", "fact"):  # fact videos: our own, after the Dec 16 rebrand
-        return True
-    if side.get("kind") == "sim":
-        return side.get("matchup") in campaign().get("example_sources", {}).get("sim_matchups_ok", [])
+    return high_quality(side)
+
+
+def high_quality(side):
+    """Only the high-quality looks may be shown (the user's call, Dec 31, 2026: "all new video generation to be the
+    higher quality videos"): moving block stories (toon_motion.py, sidecar motion true) and toon3d fact films
+    (the fact video itself, or its Instagram copy with fact_look toon3d). Older looks, sims and explainers are out."""
+    kind = side.get("kind")
+    if kind == "blockstory":
+        return side.get("motion") is True
+    if kind == "fact":
+        return side.get("look") == "toon3d"
+    if kind == "course":
+        return side.get("style") == "fact" and side.get("fact_look") == "toon3d"
     return False
 
 
@@ -485,7 +495,7 @@ def check_spec(spec):
     if not spec.get("title"):
         errs.append("missing title")
     if spec.get("style") not in ("hooks", "sleep", "reveal"):
-        errs.append('style must be "hooks", "sleep", "reveal" or "info" (blocky_explainer renders with block_story.py, howitruns with explainer.py)')
+        errs.append('style must be "hooks", "sleep" or "reveal" (since Dec 31, 2026 only these, over our high-quality videos)')
     if spec.get("style") == "reveal":
         kinds = {e["path"]: e.get("kind") for e in list_examples()}
         types = [s.get("type") for s in scenes]
