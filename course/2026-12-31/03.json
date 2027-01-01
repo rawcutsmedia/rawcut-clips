@@ -1,0 +1,49 @@
+{
+ "title": "Nobody made this pull-door story by hand",
+ "style": "reveal",
+ "theme": "story-reveal",
+ "mood": "hype",
+ "caption": "Push or pull? Nobody made this story by hand.",
+ "scenes": [
+  {
+   "type": "story",
+   "bg": "media/2026-12-31/everybody-pushes-the-pull-door-except-me.mp4",
+   "start": 0,
+   "dur": 14.7
+  },
+  {
+   "type": "reveal",
+   "text": "Pause. *No person* made this.",
+   "sub": "AI wrote, animated, voiced and posted it.",
+   "bg": "media/2026-12-31/everybody-pushes-the-pull-door-except-me.mp4",
+   "start": 14.7,
+   "say": "Okay, pause. No person made this. AI came up with the door, animated the whole town, did the voice, and posted it.",
+   "dur": 3.4
+  },
+  {
+   "type": "queue",
+   "text": "More are already *waiting*",
+   "say": "There are more lined up behind it.",
+   "dur": 3.0
+  },
+  {
+   "type": "schedule",
+   "text": "Nobody presses *post*",
+   "say": "And nobody has to press post.",
+   "dur": 3.0
+  },
+  {
+   "type": "text",
+   "text": "You get the entire *skill files*.",
+   "sub": "Copy, paste into Claude.",
+   "bg": "queue/20261231-102626-everybody-waves-at-the-wrong-person-except-me.mp4",
+   "start": 5.6,
+   "say": "The instructions come with the entire skill files, ready to copy and paste into Claude.",
+   "dur": 3.0
+  },
+  {
+   "type": "end",
+   "dur": 2.6
+  }
+ ]
+}

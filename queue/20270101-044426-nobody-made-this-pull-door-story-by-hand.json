@@ -1,0 +1,31 @@
+{
+ "title": "Nobody made this pull-door story by hand",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "reveal",
+ "format": "promo",
+ "look": "story",
+ "spec": "course/2026-12-31/03.json",
+ "theme": "story-reveal",
+ "caption_hint": "Push or pull? Nobody made this story by hand.",
+ "ai_generated": true,
+ "voice": "gemini:Algieba",
+ "hook": "Everybody pushes the pull door. Except me",
+ "scenes": [
+  "story",
+  "reveal",
+  "queue",
+  "schedule",
+  "text",
+  "end"
+ ],
+ "examples": [
+  "media/2026-12-31/everybody-pushes-the-pull-door-except-me.mp4",
+  "media/2026-12-31/everybody-pushes-the-pull-door-except-me.mp4",
+  "queue/20261231-102626-everybody-waves-at-the-wrong-person-except-me.mp4"
+ ],
+ "transcript": "Pause. No person made this. / More are already waiting / Nobody presses post / You get the entire skill files. / AI wrote, animated, voiced and posted it. / Copy, paste into Claude. / Okay, pause. No person made this. AI came up with the door, animated the whole town, did the voice, and posted it. / There are more lined up behind it. / And nobody has to press post. / The instructions come with the entire skill files, ready to copy and paste into Claude.",
+ "data_stamp": "Real numbers from our own account, Dec 31",
+ "duration": 36.57,
+ "render_minutes": 0.9
+}
