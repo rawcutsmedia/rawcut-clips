@@ -1,0 +1,1552 @@
+{
+ "kind": "blockstory",
+ "format": "huss",
+ "title": "Everybody forgets why they walked in. Except me",
+ "theme": "forgot-why-room",
+ "premise": "The whole town forgets why they walked into the room: Dad has been in the kitchen since Sunday, Grandma came in for the glasses on her own face, the mayor walks on stage and right off the edge. One kid trains his brain all month, walks in and remembers he wanted a sandwich, but it isn't his house.",
+ "mood": "hype",
+ "topic_tag": "#huss",
+ "caption": "Ever walk into a room and forget why? 🚪",
+ "hook_text": [
+  "Everybody forgets why",
+  "THEY WALKED IN"
+ ],
+ "beats": [
+  {
+   "say": "In this town, everybody forgets why they walked into the *room*.",
+   "pause": 0.1
+  },
+  {
+   "say": "Dad's been in the kitchen since *Sunday*.",
+   "pause": 0.2
+  },
+  {
+   "say": "Grandma came in for her *glasses*.",
+   "pause": 0.35
+  },
+  {
+   "say": "The mayor walked on stage, and walked right *off*.",
+   "pause": 0.35
+  },
+  {
+   "say": "Everybody. Except me."
+  },
+  {
+   "say": "Huss. Huss. Huss."
+  },
+  {
+   "say": "Huss. Huss. Huss."
+  },
+  {
+   "say": "I trained my brain all *month*."
+  },
+  {
+   "say": "Today, I walked in, and I *remembered*.",
+   "pause": 0.15
+  },
+  {
+   "say": "I wanted a *sandwich*.",
+   "pause": 0.35
+  },
+  {
+   "say": "This isn't my *house*.",
+   "hold": 1.1
+  }
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "rooms": [
+    "living",
+    "kitchen"
+   ],
+   "timelapse": {
+    "at": "2:been",
+    "until": "end",
+    "days": 3
+   },
+   "doors": [
+    {
+     "color": "#3d7bff",
+     "wall": "#ffe0b5",
+     "open": "1:this"
+    }
+   ],
+   "cast": [
+    {
+     "who": "dad",
+     "at": [
+      -0.4,
+      -0.3
+     ],
+     "face": 45,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        3.2,
+        0
+       ],
+       "by": "1:everybody+.2",
+       "turn": 50
+      },
+      {
+       "at": "1:everybody+.2",
+       "do": "walk",
+       "to": [
+        7.6,
+        -0.5
+       ],
+       "by": "1:walked+.2",
+       "turn": 50
+      },
+      {
+       "at": "1:walked+.2",
+       "do": "stand",
+       "face": 10,
+       "mood": "worry"
+      },
+      {
+       "at": "1:room-.1",
+       "do": "think",
+       "mood": "shock"
+      },
+      {
+       "at": "2:been",
+       "do": "think",
+       "mood": "sleepy",
+       "face": 5,
+       "look": -15
+      },
+      {
+       "at": "2:sunday",
+       "do": "shrug",
+       "nod": 8
+      }
+     ]
+    },
+    {
+     "who": "mia",
+     "at": [
+      -2.6,
+      0.5
+     ],
+     "face": 10,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "think"
+      },
+      {
+       "at": "1:town",
+       "do": "shrug",
+       "look": 20
+      }
+     ]
+    },
+    {
+     "who": "bo",
+     "at": [
+      11.2,
+      0.6
+     ],
+     "face": -25,
+     "mood": "sleepy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "think"
+      },
+      {
+       "at": "2",
+       "do": "shrug",
+       "mood": "worry"
+      },
+      {
+       "at": "2:sunday",
+       "do": "think",
+       "mood": "sleepy"
+      }
+     ]
+    },
+    {
+     "who": "zed",
+     "at": [
+      9.5,
+      1.4
+     ],
+     "face": 0,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "think"
+      },
+      {
+       "at": "2:kitchen",
+       "do": "shrug",
+       "mood": "sleepy"
+      }
+     ]
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      -0.5,
+      -0.2,
+      2.6
+     ],
+     "dist": 17,
+     "side": 5
+    },
+    {
+     "at": "1:everybody",
+     "look": "dad",
+     "dist": 16.5,
+     "side": -3,
+     "dx": 0.7
+    },
+    {
+     "at": "1:room",
+     "look": [
+      8.7,
+      0,
+      2.6
+     ],
+     "dist": 17,
+     "side": 2
+    },
+    {
+     "at": "2:sunday-.2",
+     "look": "dad",
+     "dist": 14,
+     "side": 4,
+     "dx": 0.6
+    }
+   ]
+  },
+  {
+   "from": 3,
+   "rooms": [
+    "bedroom"
+   ],
+   "cast": [
+    {
+     "who": "gran",
+     "at": [
+      -0.6,
+      -0.7
+     ],
+     "face": -30,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": [
+        "squat",
+        "reach"
+       ],
+       "loop": 2
+      },
+      {
+       "at": "3:her-.1",
+       "do": "shrug",
+       "face": 0,
+       "mood": "sad"
+      },
+      {
+       "at": "3:glasses+.1",
+       "do": "think",
+       "face": 0,
+       "mood": "calm"
+      }
+     ]
+    },
+    {
+     "who": "kay",
+     "at": [
+      2.4,
+      0.6
+     ],
+     "face": -35,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "hips"
+      },
+      {
+       "at": "3:her",
+       "do": "point",
+       "mood": "worry"
+      },
+      {
+       "at": "3:glasses",
+       "do": [
+        "cheer",
+        "point"
+       ],
+       "loop": 1.8
+      }
+     ]
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      0.6,
+      -0.3,
+      2.5
+     ],
+     "dist": 16,
+     "side": 4
+    },
+    {
+     "at": "3:her",
+     "look": "gran",
+     "dist": 12.5,
+     "side": -2,
+     "dx": 0.7
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "rooms": [
+    "street"
+   ],
+   "things": [
+    {
+     "name": "stage",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.45
+        ],
+        "size": [
+         10,
+         4.2,
+         0.9
+        ],
+        "color": "#b5732e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -2.05,
+         0.45
+        ],
+        "size": [
+         10.1,
+         0.14,
+         0.8
+        ],
+        "color": "#e2322f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.93
+        ],
+        "size": [
+         10.1,
+         4.3,
+         0.1
+        ],
+        "color": "#e8bd84",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         1.9,
+         3.6
+        ],
+        "size": [
+         10,
+         0.2,
+         5.4
+        ],
+        "color": "#e2322f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -4.6,
+         1.7,
+         3.6
+        ],
+        "size": [
+         0.5,
+         0.35,
+         5.4
+        ],
+        "color": "#c41f2a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -3.4,
+         1.7,
+         3.6
+        ],
+        "size": [
+         0.5,
+         0.35,
+         5.4
+        ],
+        "color": "#c41f2a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -2.2,
+         1.7,
+         3.6
+        ],
+        "size": [
+         0.5,
+         0.35,
+         5.4
+        ],
+        "color": "#c41f2a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -1,
+         1.7,
+         3.6
+        ],
+        "size": [
+         0.5,
+         0.35,
+         5.4
+        ],
+        "color": "#c41f2a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.2,
+         1.7,
+         3.6
+        ],
+        "size": [
+         0.5,
+         0.35,
+         5.4
+        ],
+        "color": "#c41f2a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.4,
+         1.7,
+         3.6
+        ],
+        "size": [
+         0.5,
+         0.35,
+         5.4
+        ],
+        "color": "#c41f2a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         2.6,
+         1.7,
+         3.6
+        ],
+        "size": [
+         0.5,
+         0.35,
+         5.4
+        ],
+        "color": "#c41f2a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         3.8,
+         1.7,
+         3.6
+        ],
+        "size": [
+         0.5,
+         0.35,
+         5.4
+        ],
+        "color": "#c41f2a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         4.7,
+         1.7,
+         3.6
+        ],
+        "size": [
+         0.5,
+         0.35,
+         5.4
+        ],
+        "color": "#c41f2a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         1.5,
+         6.3
+        ],
+        "size": [
+         10.2,
+         0.3,
+         0.9
+        ],
+        "color": "#ffcf2e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      -1,
+      0.9
+     ],
+     "size": 10.1,
+     "acts": []
+    },
+    {
+     "name": "pod",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.8
+        ],
+        "size": [
+         1.3,
+         0.8,
+         1.6
+        ],
+        "color": "#8a5a2e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.1,
+         1.65
+        ],
+        "size": [
+         1.6,
+         1.0,
+         0.18
+        ],
+        "color": "#b5732e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.3,
+         -0.1,
+         2.0
+        ],
+        "size": [
+         0.1,
+         0.1,
+         0.6
+        ],
+        "color": "#23232f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.3,
+         -0.1,
+         2.4
+        ],
+        "size": [
+         0.26,
+         0.26,
+         0.3
+        ],
+        "color": "#23232f",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      -0.1,
+      -0.1,
+      0.98
+     ],
+     "size": 1.5,
+     "acts": []
+    }
+   ],
+   "cast": [
+    {
+     "who": "mayor",
+     "at": [
+      -5.2,
+      -0.6,
+      0.98
+     ],
+     "face": 60,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -1.6,
+        -0.6,
+        0.98
+       ],
+       "by": "4:stage",
+       "arms": "wave",
+       "turn": 45
+      },
+      {
+       "at": "4:stage+.05",
+       "do": "think",
+       "face": 0,
+       "mood": "shock"
+      },
+      {
+       "at": "4:walked#2-.1",
+       "do": "walk",
+       "to": [
+        3.7,
+        -0.9,
+        0.98
+       ],
+       "by": "4:right+.05",
+       "turn": 55,
+       "mood": "calm"
+      },
+      {
+       "at": "4:right+.05",
+       "do": "shoved",
+       "to": [
+        5.3,
+        -0.9,
+        0
+       ],
+       "by": "4:off+.25",
+       "mood": "shock"
+      },
+      {
+       "at": "4:off+.3",
+       "do": "sit",
+       "face": 10,
+       "mood": "worry"
+      }
+     ]
+    },
+    {
+     "who": "zed",
+     "at": [
+      7.4,
+      0.6
+     ],
+     "face": -50,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": [
+        "cheer",
+        "wave"
+       ],
+       "loop": 1.8
+      },
+      {
+       "at": "4:right+.1",
+       "do": "scared",
+       "mood": "shock"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fx": "dust",
+     "at": "4:off+.2",
+     "for": 0.8,
+     "on": "mayor"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      -2.2,
+      -0.4,
+      3.2
+     ],
+     "dist": 18.5,
+     "side": 4
+    },
+    {
+     "at": "4:walked#2",
+     "look": [
+      3.6,
+      -0.6,
+      2.9
+     ],
+     "dist": 18.5,
+     "side": -2
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "rooms": [
+    "hallway",
+    "living"
+   ],
+   "doors_back": [
+    "#ffc52e"
+   ],
+   "doors": [
+    {
+     "color": "#e2503f",
+     "wall": "#ffe0b5",
+     "open": "7-.25"
+    }
+   ],
+   "timelapse": {
+    "at": "8:trained",
+    "until": "end",
+    "days": 2
+   },
+   "cast": [
+    {
+     "who": "ty",
+     "at": [
+      0.3,
+      -0.7
+     ],
+     "face": 0,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": 0,
+       "look": -25
+      },
+      {
+       "at": "5+.5",
+       "look": 25
+      },
+      {
+       "at": "5:except-.1",
+       "look": 0
+      },
+      {
+       "at": "6",
+       "do": [
+        "squat",
+        "flex"
+       ],
+       "loop": 1.7,
+       "mood": "angry"
+      },
+      {
+       "at": "7",
+       "do": "run",
+       "to": [
+        3.4,
+        0
+       ],
+       "by": "7+.4",
+       "turn": 50
+      },
+      {
+       "at": "7+.4",
+       "do": "run",
+       "to": [
+        7.3,
+        -0.5
+       ],
+       "by": "8",
+       "turn": 50
+      },
+      {
+       "at": "8",
+       "do": "think",
+       "face": 10,
+       "mood": "worry"
+      },
+      {
+       "at": "8:brain+.1",
+       "do": "think",
+       "mood": "angry",
+       "nod": 6
+      },
+      {
+       "at": "8:month",
+       "do": "cheer",
+       "face": 0,
+       "mood": "happy",
+       "nod": 0
+      }
+     ]
+    },
+    {
+     "who": "dad",
+     "at": [
+      -7.6,
+      1.0
+     ],
+     "face": 40,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -2.9,
+        1.0
+       ],
+       "by": "5:except-.2",
+       "turn": 35
+      },
+      {
+       "at": "5:except-.2",
+       "do": "think"
+      },
+      {
+       "at": "6",
+       "do": "shrug"
+      },
+      {
+       "at": "7",
+       "do": "think",
+       "face": 40
+      }
+     ]
+    },
+    {
+     "who": "mia",
+     "at": [
+      11.0,
+      0.8
+     ],
+     "face": -20,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "think"
+      },
+      {
+       "at": "8",
+       "do": "shrug"
+      },
+      {
+       "at": "8:month",
+       "do": "think"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fx": "dust",
+     "at": "7",
+     "for": 0.8,
+     "on": "ty"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": "ty",
+     "dist": 14,
+     "side": 5,
+     "dx": -0.4
+    },
+    {
+     "at": "5:except-.15",
+     "look": "ty",
+     "shot": "close",
+     "side": -4,
+     "orbit": 1
+    },
+    {
+     "at": "6",
+     "look": "ty",
+     "shot": "low",
+     "dist": 12.5,
+     "side": -7,
+     "orbit": 6
+    },
+    {
+     "at": "7",
+     "look": "ty",
+     "dist": 15.5,
+     "side": 4,
+     "dx": 0.6
+    },
+    {
+     "at": "8",
+     "look": "ty",
+     "dist": 14.5,
+     "side": 4,
+     "dx": 0.4
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "rooms": [
+    "hallway",
+    "kitchen"
+   ],
+   "doors_back": [
+    "#38c26b"
+   ],
+   "doors": [
+    {
+     "color": "#ffc52e",
+     "wall": "#bfe3ff",
+     "open": "9+.05"
+    }
+   ],
+   "things": [
+    {
+     "name": "tab",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.45
+        ],
+        "size": [
+         4.4,
+         2.0,
+         0.2
+        ],
+        "color": "#e8bd84",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.9,
+         -0.7,
+         0.7
+        ],
+        "size": [
+         0.24,
+         0.24,
+         1.4
+        ],
+        "color": "#b5732e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.9,
+         0.7,
+         0.7
+        ],
+        "size": [
+         0.24,
+         0.24,
+         1.4
+        ],
+        "color": "#b5732e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.9,
+         -0.7,
+         0.7
+        ],
+        "size": [
+         0.24,
+         0.24,
+         1.4
+        ],
+        "color": "#b5732e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.9,
+         0.7,
+         0.7
+        ],
+        "size": [
+         0.24,
+         0.24,
+         1.4
+        ],
+        "color": "#b5732e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.1,
+         -0.1,
+         1.6
+        ],
+        "size": [
+         1.0,
+         1.0,
+         0.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         1.1,
+         -0.1,
+         1.75
+        ],
+        "size": [
+         0.6,
+         0.6,
+         0.35
+        ],
+        "color": "#7be35a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.2,
+         0.5,
+         1.85
+        ],
+        "size": [
+         0.35,
+         0.35,
+         0.6
+        ],
+        "color": "#4fd1ff",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      10.3,
+      -0.5
+     ],
+     "size": 4.4,
+     "acts": []
+    },
+    {
+     "name": "sand",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.15
+        ],
+        "size": [
+         1.6,
+         1.3,
+         0.3
+        ],
+        "color": "#e0a04e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.36
+        ],
+        "size": [
+         1.75,
+         1.45,
+         0.14
+        ],
+        "color": "#7be35a",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.5
+        ],
+        "size": [
+         1.6,
+         1.35,
+         0.14
+        ],
+        "color": "#ff5a4d",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.64
+        ],
+        "size": [
+         1.7,
+         1.4,
+         0.12
+        ],
+        "color": "#ffcf2e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.85
+        ],
+        "size": [
+         1.6,
+         1.3,
+         0.32
+        ],
+        "color": "#e0a04e",
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      9.2,
+      -0.7,
+      1.58
+     ],
+     "size": 1.35,
+     "acts": [
+      {
+       "at": "10:sandwich-.1",
+       "do": "jump",
+       "times": 2,
+       "high": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "ty",
+     "at": [
+      1.6,
+      0
+     ],
+     "face": 62,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        6.9,
+        -0.4
+       ],
+       "by": "9:and+.1",
+       "turn": 50
+      },
+      {
+       "at": "9:and+.1",
+       "do": "think",
+       "face": 15
+      },
+      {
+       "at": "9:remembered-.05",
+       "do": "jump",
+       "times": 2,
+       "high": 0.6,
+       "mood": "happy"
+      },
+      {
+       "at": "9:remembered",
+       "do": "cheer"
+      },
+      {
+       "at": "10",
+       "do": "stand",
+       "face": 40
+      },
+      {
+       "at": "10:sandwich-.15",
+       "do": "point",
+       "face": 50
+      },
+      {
+       "at": "11",
+       "look": 25,
+       "mood": "worry"
+      },
+      {
+       "at": "11:my-.1",
+       "do": "scared",
+       "face": 0,
+       "look": 0,
+       "mood": "shock"
+      },
+      {
+       "at": "11:house+.35",
+       "do": "sneak",
+       "to": [
+        5.0,
+        0
+       ],
+       "by": "end",
+       "turn": 20,
+       "mood": "worry"
+      }
+     ]
+    },
+    {
+     "who": "zed",
+     "at": [
+      11.0,
+      1.5
+     ],
+     "face": -15,
+     "mood": "shock",
+     "acts": [
+      {
+       "at": 0,
+       "do": "stand",
+       "look": -40
+      },
+      {
+       "at": "11",
+       "do": "hips",
+       "mood": "angry"
+      }
+     ]
+    },
+    {
+     "who": "kay",
+     "at": [
+      13.2,
+      0.9
+     ],
+     "face": -30,
+     "mood": "shock",
+     "acts": [
+      {
+       "at": 0,
+       "do": "scared"
+      },
+      {
+       "at": "11:house",
+       "do": "point",
+       "mood": "angry",
+       "face": -60
+      }
+     ]
+    },
+    {
+     "who": "bo",
+     "at": [
+      8.9,
+      1.6
+     ],
+     "face": -10,
+     "mood": "shock",
+     "acts": [
+      {
+       "at": 0,
+       "do": "stand",
+       "look": -30
+      },
+      {
+       "at": "11",
+       "do": "shrug",
+       "mood": "worry"
+      }
+     ],
+     "size": 0.8
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": "ty",
+     "dist": 15,
+     "side": -4,
+     "dx": 0.5
+    },
+    {
+     "at": "9:remembered-.2",
+     "look": "ty",
+     "dist": 12.5,
+     "side": 3,
+     "dx": 0.3
+    },
+    {
+     "at": "10:sandwich-.3",
+     "look": [
+      7.8,
+      -0.5,
+      2.5
+     ],
+     "dist": 13.5,
+     "side": 3
+    },
+    {
+     "at": "11-.05",
+     "look": [
+      9.9,
+      0,
+      2.6
+     ],
+     "dist": 18.5,
+     "side": 2
+    },
+    {
+     "at": "11:house+.3",
+     "look": [
+      8.6,
+      0,
+      2.6
+     ],
+     "dist": 18,
+     "side": 2
+    }
+   ]
+  }
+ ],
+ "people": {
+  "ty": {
+   "shirt": "#ffcf2e",
+   "pants": "#2f66c9",
+   "skin": "brown",
+   "hair": "curly",
+   "hair_color": "#2c1a12"
+  },
+  "dad": {
+   "shirt": "#ff4d43",
+   "pants": "#33405f",
+   "skin": "brown",
+   "hair": "short",
+   "hair_color": "#2c1a12"
+  },
+  "gran": {
+   "shirt": "#b06bf5",
+   "pants": "#4a4f8a",
+   "skin": "brown",
+   "hair": "bun",
+   "hair_color": "#eceaf0",
+   "glasses": true
+  },
+  "mayor": {
+   "shirt": "#2b6cd0",
+   "pants": "#22304f",
+   "skin": "light",
+   "hair": "tophat",
+   "hair_color": "#23232f",
+   "badge": "#ffcf2e"
+  },
+  "mia": {
+   "shirt": "#18c0a8",
+   "pants": "#4a4f8a",
+   "skin": "light",
+   "hair": "long",
+   "hair_color": "#b5532a"
+  },
+  "bo": {
+   "shirt": "#ff8a1f",
+   "pants": "#2b2f45",
+   "skin": "dark",
+   "hair": "curly",
+   "hair_color": "#1c1210"
+  },
+  "kay": {
+   "shirt": "#f0509a",
+   "pants": "#3a66c0",
+   "skin": "tan",
+   "hair": "long",
+   "hair_color": "#5a3520"
+  },
+  "zed": {
+   "shirt": "#38c26b",
+   "pants": "#33405f",
+   "skin": "tan",
+   "hair": "cap",
+   "hair_color": "#3b6fe0"
+  }
+ }
+}
