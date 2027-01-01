@@ -1331,7 +1331,7 @@
        "at": "9:remembered-.05",
        "do": "jump",
        "times": 2,
-       "high": 0.6,
+       "high": 0.3,
        "mood": "happy"
       },
       {
@@ -1447,11 +1447,14 @@
      "dx": 0.5
     },
     {
-     "at": "9:remembered-.2",
-     "look": "ty",
-     "dist": 12.5,
-     "side": 3,
-     "dx": 0.3
+     "at": "9:remembered-.3",
+     "look": [
+      7.3,
+      -0.4,
+      3.0
+     ],
+     "dist": 14.5,
+     "side": 3
     },
     {
      "at": "10:sandwich-.3",

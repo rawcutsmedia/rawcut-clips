@@ -1,12 +1,12 @@
 {
- "run_at": "2026-12-31T10:26:55+00:00",
+ "run_at": "2027-01-01T06:44:34+00:00",
  "need": 2,
  "made": 2,
  "fact_need": 2,
- "fact_made": 1,
- "course_need": 2,
- "course_made": 2,
+ "fact_made": 2,
+ "course_need": 1,
+ "course_made": 1,
  "step_failed": null,
  "error": null,
- "note": "no Cloudflare: picture videos skipped (none were due). Second fact film (facts/2026-12-31/02.json, bread in the fridge) is written, checked and its stills approved, but not rendered: story 2 finished rendering after the 5:00 AM cutoff. Next run: open its two source pages again, then render it first. The two standalone reels became due mid-run, when the older-look reels were moved to queue_paused; a reveal and a sleep reel were made."
+ "note": "Both stories are huss (a short was made on Dec 31, so none was due). Fact copies were 4 short of the target of 5; the run cap is 2, so 3 are queued now. Story 2's last scene was rendered twice (hair behind the headline in the first version)."
 }

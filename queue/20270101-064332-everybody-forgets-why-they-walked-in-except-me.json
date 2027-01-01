@@ -1,0 +1,32 @@
+{
+ "title": "Everybody forgets why they walked in. Except me",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "look": "toon3d",
+ "story": "stories3d/2026-12-31/05.json",
+ "hook": "In this town, everybody forgets why they walked into the room.",
+ "theme": "forgot-why-room",
+ "mood": "hype",
+ "premise": "The whole town forgets why they walked into the room: Dad has been in the kitchen since Sunday, Grandma came in for the glasses on her own face, the mayor walks on stage and right off the edge. One kid trains his brain all month, walks in and remembers he wanted a sandwich, but it isn't his house.",
+ "duration": 20.04,
+ "words": 63,
+ "beats": 11,
+ "sets": [
+  "bedroom",
+  "hallway",
+  "kitchen",
+  "living",
+  "street"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Ever walk into a room and forget why? 🚪",
+ "topic_tag": "#huss",
+ "format": "huss",
+ "headline": "Everybody forgets why THEY WALKED IN",
+ "transcript": "In this town, everybody forgets why they walked into the room. Dad's been in the kitchen since Sunday. Grandma came in for her glasses. The mayor walked on stage, and walked right off. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. I trained my brain all month. Today, I walked in, and I remembered. I wanted a sandwich. This isn't my house.",
+ "ai_generated": true,
+ "render_minutes": 5.1,
+ "motion": true
+}
