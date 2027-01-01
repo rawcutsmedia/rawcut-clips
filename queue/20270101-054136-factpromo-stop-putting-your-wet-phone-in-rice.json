@@ -1,0 +1,25 @@
+{
+ "title": "Stop putting your wet phone in rice",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "Stop putting your wet phone in rice.",
+ "headline": "STOP putting your wet phone in rice",
+ "topic": "everyday",
+ "fact_video": "20270101-054136-stop-putting-your-wet-phone-in-rice.mp4",
+ "fact_look": "toon3d",
+ "spec": "facts/2026-12-31/03.json",
+ "promo_line": "AI made this video. Auto-Post Machine: step-by-step instructions and the entire skill files. Link in bio.",
+ "promo_voice": null,
+ "duration": 18.59,
+ "sources": [
+  "https://support.apple.com/en-us/102643",
+  "https://www.ifixit.com/News/30047/rice-is-for-dinner-not-repair",
+  "https://www.popsci.com/technology/apple-iphone-rice-disproven/"
+ ],
+ "transcript": "Stop putting your wet phone in rice. Tiny bits of rice can get inside and damage it. And it isn't even good at soaking up water. Do this instead. Tap it gently, charging port down. Leave it somewhere dry with moving air. But no hair dryer. Then wait at least thirty minutes before you charge it.",
+ "voice": "kokoro:af_heart",
+ "ai_generated": true
+}
