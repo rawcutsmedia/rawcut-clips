@@ -1,0 +1,31 @@
+{
+ "title": "Everybody loses the remote. Except me",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "look": "toon3d",
+ "story": "stories3d/2026-12-31/04.json",
+ "hook": "In this town, everybody loses the remote.",
+ "theme": "lost-remote",
+ "mood": "hype",
+ "premise": "The whole town loses the TV remote: Dad looks in the fridge, Grandma points a banana at the TV, the mayor digs up the park. One kid never lets go of his for a year, finally sits down to watch and presses the button, but now nobody can find the TV.",
+ "duration": 18.28,
+ "words": 58,
+ "beats": 11,
+ "sets": [
+  "hallway",
+  "kitchen",
+  "living",
+  "nature"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Where is your remote right now? 📺",
+ "topic_tag": "#huss",
+ "format": "huss",
+ "headline": "Everybody loses THE REMOTE",
+ "transcript": "In this town, everybody loses the remote. Dad checked the fridge. Grandma points a banana at the TV. The mayor is digging up the park. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. I held mine for a whole year. Today, I finally sat down to watch. I pressed the button. Now nobody can find the TV.",
+ "ai_generated": true,
+ "render_minutes": 7.4,
+ "motion": true
+}
