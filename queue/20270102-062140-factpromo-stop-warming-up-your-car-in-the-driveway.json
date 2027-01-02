@@ -1,0 +1,27 @@
+{
+ "title": "Stop warming up your car in the driveway",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "Stop warming up your car in the driveway.",
+ "headline": "STOP warming up your car in the driveway",
+ "topic": "everyday",
+ "fact_video": "20270102-062140-stop-warming-up-your-car-in-the-driveway.mp4",
+ "fact_look": "toon3d",
+ "spec": "facts/2027-01-01/01.json",
+ "promo_line": "AI made this video. Auto-Post Machine: step-by-step instructions and the entire skill files. Link in bio.",
+ "promo_voice": null,
+ "duration": 18.92,
+ "sources": [
+  "https://www.acg.aaa.com/connect/blogs/6c/auto/winter-driving-safety-tips",
+  "https://www.energy.gov/sites/default/files/2021-12/ES-ConsumerGuide-Vehicle-Idling-508.pdf",
+  "https://www.fueleconomy.gov/feg/coldweather.shtml",
+  "https://www.fueleconomy.gov/feg/driveHabits.jsp",
+  "https://www.mwg.aaa.com/via/car/winter-driving-tips-safety"
+ ],
+ "transcript": "Stop warming up your car in the driveway. A modern engine warms up faster while you drive. It only needs about thirty seconds. Idling gets you zero miles per gallon, and can burn up to half a gallon an hour. So clear your windows first, then drive off gently. Your heater kicks in sooner, too.",
+ "voice": "kokoro:af_heart",
+ "ai_generated": true
+}
