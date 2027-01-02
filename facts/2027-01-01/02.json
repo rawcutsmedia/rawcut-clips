@@ -1,0 +1,1242 @@
+{
+ "title": "Stop thawing meat on the counter",
+ "topic": "food",
+ "mood": "wholesome",
+ "caption": "Where do you thaw your frozen meat?",
+ "caption_style": "question",
+ "hook_text": [
+  "STOP thawing meat",
+  "on the counter"
+ ],
+ "show_as": {
+  "thirty": "30",
+  "forty": "40",
+  "one-forty": "140°F"
+ },
+ "beats": [
+  {
+   "say": "Stop thawing meat on the counter.",
+   "fact": "Never thaw on the counter (USDA FSIS; Illinois Extension)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.45
+        ],
+        "size": [
+         3.0,
+         0.7,
+         2.3
+        ],
+        "color": "#fff0dc"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.1,
+         1.45
+        ],
+        "size": [
+         2.7,
+         0.66,
+         2.0
+        ],
+        "color": "#e8485a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.95,
+         -0.3,
+         2.1
+        ],
+        "size": [
+         0.5,
+         0.36,
+         0.24
+        ],
+        "color": "#fff0dc",
+        "rot": [
+         0,
+         30,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.95,
+         -0.3,
+         0.75
+        ],
+        "size": [
+         0.55,
+         0.36,
+         0.2
+        ],
+        "color": "#fff0dc",
+        "rot": [
+         0,
+         -25,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.35,
+         -0.35,
+         0.55
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#aee6ff",
+        "rot": [
+         10,
+         20,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.35,
+         -0.35,
+         2.3
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#aee6ff",
+        "rot": [
+         10,
+         20,
+         25
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.3,
+         -0.35,
+         0.5
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#aee6ff",
+        "rot": [
+         10,
+         20,
+         50
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.3,
+         -0.35,
+         2.4
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#aee6ff",
+        "rot": [
+         10,
+         20,
+         75
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         2.6
+        ],
+        "size": [
+         2.6,
+         0.7,
+         0.24
+        ],
+        "color": "#e9f9ff"
+       }
+      ],
+      "face": {
+       "y": 0.44,
+       "size": 1.15
+      }
+     },
+     "mood": "shock"
+    },
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.45
+        ],
+        "size": [
+         3.0,
+         0.7,
+         2.3
+        ],
+        "color": "#fff0dc"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.1,
+         1.45
+        ],
+        "size": [
+         2.7,
+         0.66,
+         2.0
+        ],
+        "color": "#e8485a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.95,
+         -0.3,
+         2.1
+        ],
+        "size": [
+         0.5,
+         0.36,
+         0.24
+        ],
+        "color": "#fff0dc",
+        "rot": [
+         0,
+         30,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.95,
+         -0.3,
+         0.75
+        ],
+        "size": [
+         0.55,
+         0.36,
+         0.2
+        ],
+        "color": "#fff0dc",
+        "rot": [
+         0,
+         -25,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.35,
+         -0.35,
+         0.55
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#aee6ff",
+        "rot": [
+         10,
+         20,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.35,
+         -0.35,
+         2.3
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#aee6ff",
+        "rot": [
+         10,
+         20,
+         25
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.3,
+         -0.35,
+         0.5
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#aee6ff",
+        "rot": [
+         10,
+         20,
+         50
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.3,
+         -0.35,
+         2.4
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "color": "#aee6ff",
+        "rot": [
+         10,
+         20,
+         75
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.05,
+         2.6
+        ],
+        "size": [
+         2.6,
+         0.7,
+         0.24
+        ],
+        "color": "#e9f9ff"
+       }
+      ],
+      "face": {
+       "y": 0.44,
+       "size": 1.15
+      }
+     },
+     "mood": "worry",
+     "cam": "close",
+     "move": "shake"
+    }
+   ]
+  },
+  {
+   "say": "The middle can still be frozen,",
+   "fact": "The center can still be frozen while the outside warms (USDA FSIS)",
+   "shots": [
+    {
+     "set": "studio",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.45
+        ],
+        "size": [
+         3.4,
+         1.0,
+         2.7
+        ],
+        "color": "#e8485a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.42,
+         1.45
+        ],
+        "size": [
+         2.3,
+         0.3,
+         1.75
+        ],
+        "color": "#bdeaff"
+       }
+      ],
+      "face": {
+       "y": 0.44,
+       "size": 1.0
+      }
+     },
+     "mood": "worry",
+     "colour": "purple",
+     "move": "shake",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "while the outside gets warm enough for germs to grow.",
+   "fact": "The outer layer could be in the danger zone, 40-140 F (USDA FSIS; Illinois and Clemson Extension)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.45
+        ],
+        "size": [
+         3.0,
+         0.7,
+         2.3
+        ],
+        "color": "#fff0dc"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.1,
+         1.45
+        ],
+        "size": [
+         2.7,
+         0.66,
+         2.0
+        ],
+        "color": "#e8485a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.95,
+         -0.3,
+         2.1
+        ],
+        "size": [
+         0.5,
+         0.36,
+         0.24
+        ],
+        "color": "#fff0dc",
+        "rot": [
+         0,
+         30,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.95,
+         -0.3,
+         0.75
+        ],
+        "size": [
+         0.55,
+         0.36,
+         0.2
+        ],
+        "color": "#fff0dc",
+        "rot": [
+         0,
+         -25,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.44,
+       "size": 1.15
+      }
+     },
+     "mood": "shock",
+     "cam": "low",
+     "fx": [
+      "germs:3"
+     ],
+     "badge": {
+      "text": "40°F – 140°F",
+      "color": "orange",
+      "at": "warm"
+     }
+    },
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.45
+        ],
+        "size": [
+         3.0,
+         0.7,
+         2.3
+        ],
+        "color": "#fff0dc"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.1,
+         1.45
+        ],
+        "size": [
+         2.7,
+         0.66,
+         2.0
+        ],
+        "color": "#e8485a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.95,
+         -0.3,
+         2.1
+        ],
+        "size": [
+         0.5,
+         0.36,
+         0.24
+        ],
+        "color": "#fff0dc",
+        "rot": [
+         0,
+         30,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.95,
+         -0.3,
+         0.75
+        ],
+        "size": [
+         0.55,
+         0.36,
+         0.2
+        ],
+        "color": "#fff0dc",
+        "rot": [
+         0,
+         -25,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.44,
+       "size": 1.15
+      }
+     },
+     "mood": "sad",
+     "cam": "close",
+     "fx": [
+      "germs:grow"
+     ],
+     "move": "still",
+     "at": "germs"
+    }
+   ]
+  },
+  {
+   "say": "Thaw it in the fridge instead.",
+   "fact": "Refrigerator thawing is safe (USDA FSIS; Illinois Extension)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "model": "fridge_A",
+      "face": {
+       "y": 0.36,
+       "x": 0.08
+      }
+     },
+     "mood": "happy",
+     "on": "floor",
+     "move": "hop",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "In a hurry? Seal it in a bag, in cold water.",
+   "fact": "Leak-proof bag in cold tap water (USDA FSIS; Utah State Extension)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.5
+        ],
+        "size": [
+         3,
+         3,
+         0.5
+        ],
+        "color": "#2f9bff",
+        "rot": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.26,
+         1.5
+        ],
+        "size": [
+         2.5,
+         2.5,
+         0.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.34,
+         2.5
+        ],
+        "size": [
+         0.14,
+         0.08,
+         0.3
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.34,
+         0.5
+        ],
+        "size": [
+         0.14,
+         0.08,
+         0.3
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         3.15
+        ],
+        "size": [
+         0.5,
+         0.4,
+         0.4
+        ],
+        "color": "#23232f"
+       }
+      ],
+      "face": {
+       "y": 0.46,
+       "size": 1.1
+      }
+     },
+     "mood": "worry",
+     "move": "shake"
+    },
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.9
+        ],
+        "size": [
+         3.6,
+         3.6,
+         1.8
+        ],
+        "color": "#3d7bff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.78
+        ],
+        "size": [
+         3.35,
+         3.35,
+         0.1
+        ],
+        "color": "#8fe3ff"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         2.3
+        ],
+        "size": [
+         2.3,
+         0.5,
+         1.6
+        ],
+        "color": "#e8485a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         3.2
+        ],
+        "size": [
+         2.5,
+         0.3,
+         0.26
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.9,
+         0.5,
+         1.95
+        ],
+        "size": [
+         0.6,
+         0.6,
+         0.5
+        ],
+        "color": "#dff6ff",
+        "rot": [
+         10,
+         15,
+         20
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.1,
+         0.45,
+         1.95
+        ],
+        "size": [
+         0.55,
+         0.55,
+         0.45
+        ],
+        "color": "#dff6ff",
+        "rot": [
+         5,
+         -15,
+         50
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.27,
+       "size": 1.15
+      }
+     },
+     "mood": "happy",
+     "cam": "high",
+     "move": "drop",
+     "fx": [
+      "bubbles"
+     ],
+     "at": "seal"
+    }
+   ]
+  },
+  {
+   "say": "Change the water every thirty minutes.",
+   "fact": "Change the water every 30 minutes (USDA FSIS; Clemson, Utah State)",
+   "shots": [
+    {
+     "set": "studio",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.9
+        ],
+        "size": [
+         3.6,
+         3.6,
+         1.8
+        ],
+        "color": "#3d7bff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.78
+        ],
+        "size": [
+         3.35,
+         3.35,
+         0.1
+        ],
+        "color": "#8fe3ff"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         2.3
+        ],
+        "size": [
+         2.3,
+         0.5,
+         1.6
+        ],
+        "color": "#e8485a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         3.2
+        ],
+        "size": [
+         2.5,
+         0.3,
+         0.26
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.9,
+         0.5,
+         1.95
+        ],
+        "size": [
+         0.6,
+         0.6,
+         0.5
+        ],
+        "color": "#dff6ff",
+        "rot": [
+         10,
+         15,
+         20
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.1,
+         0.45,
+         1.95
+        ],
+        "size": [
+         0.55,
+         0.55,
+         0.45
+        ],
+        "color": "#dff6ff",
+        "rot": [
+         5,
+         -15,
+         50
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.27,
+       "size": 1.15
+      }
+     },
+     "mood": "calm",
+     "colour": "yellow",
+     "move": "bounce",
+     "fx": [
+      "bubbles"
+     ],
+     "badge": {
+      "text": "EVERY 30 MIN",
+      "color": "blue",
+      "at": "thirty"
+     }
+    }
+   ]
+  },
+  {
+   "say": "One pound can thaw in about an hour.",
+   "fact": "About a pound may thaw in an hour or less (USDA FSIS; Illinois Extension)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.45
+        ],
+        "size": [
+         3.0,
+         0.7,
+         2.3
+        ],
+        "color": "#fff0dc"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.1,
+         1.45
+        ],
+        "size": [
+         2.7,
+         0.66,
+         2.0
+        ],
+        "color": "#e8485a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.95,
+         -0.3,
+         2.1
+        ],
+        "size": [
+         0.5,
+         0.36,
+         0.24
+        ],
+        "color": "#fff0dc",
+        "rot": [
+         0,
+         30,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.95,
+         -0.3,
+         0.75
+        ],
+        "size": [
+         0.55,
+         0.36,
+         0.2
+        ],
+        "color": "#fff0dc",
+        "rot": [
+         0,
+         -25,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.44,
+       "size": 1.15
+      }
+     },
+     "mood": "happy",
+     "move": "bounce",
+     "badge": {
+      "text": "1 LB ≈ 1 HOUR",
+      "color": "green",
+      "at": "pound"
+     }
+    },
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.5
+        ],
+        "size": [
+         3,
+         3,
+         0.5
+        ],
+        "color": "#2f9bff",
+        "rot": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.26,
+         1.5
+        ],
+        "size": [
+         2.5,
+         2.5,
+         0.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.34,
+         2.5
+        ],
+        "size": [
+         0.14,
+         0.08,
+         0.3
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.34,
+         0.5
+        ],
+        "size": [
+         0.14,
+         0.08,
+         0.3
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         3.15
+        ],
+        "size": [
+         0.5,
+         0.4,
+         0.4
+        ],
+        "color": "#23232f"
+       }
+      ],
+      "face": {
+       "y": 0.46,
+       "size": 1.1
+      }
+     },
+     "mood": "happy",
+     "cam": "close",
+     "move": "hop",
+     "at": "about"
+    }
+   ]
+  },
+  {
+   "say": "Then cook it right away.",
+   "fact": "Cook right after cold-water thawing (Utah State; USDA FSIS)",
+   "shots": [
+    {
+     "set": "kitchen",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.3
+        ],
+        "size": [
+         3.4,
+         3.4,
+         0.5
+        ],
+        "color": "#33384a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.5
+        ],
+        "size": [
+         3.0,
+         3.0,
+         0.16
+        ],
+        "color": "#565d75"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         2.4,
+         0,
+         0.4
+        ],
+        "size": [
+         1.9,
+         0.4,
+         0.26
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.5
+        ],
+        "size": [
+         2.5,
+         0.6,
+         1.9
+        ],
+        "color": "#a4532e"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.24,
+         1.5
+        ],
+        "size": [
+         2.2,
+         0.3,
+         1.6
+        ],
+        "color": "#bf6a3a"
+       }
+      ],
+      "face": {
+       "y": 0.58,
+       "x": -0.12,
+       "size": 1.1
+      }
+     },
+     "mood": "happy",
+     "cam": "hero",
+     "move": "hop",
+     "fx": [
+      "steam",
+      "sparkles"
+     ]
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Don't thaw meat on the counter: the outside can be in the 40-140 F danger zone while the center is still frozen",
+   "sources": [
+    "https://www.cdss.ca.gov/agedblinddisabled/res/VPTC2/9%20Food%20Nutrition%20and%20Preparation/Safe_Defrosting_Methods.pdf",
+    "https://extension.illinois.edu/food-safety/thawing-food"
+   ]
+  },
+  {
+   "claim": "Thaw in the fridge, or in a leak-proof bag in cold water changed every 30 minutes; about a pound can thaw in an hour; cook right after",
+   "sources": [
+    "https://www.cdss.ca.gov/agedblinddisabled/res/VPTC2/9%20Food%20Nutrition%20and%20Preparation/Safe_Defrosting_Methods.pdf",
+    "https://extension.usu.edu/answers/articles/what-is-the-fastest-way-to-thaw-frozen-meat-safely",
+    "https://hgic.clemson.edu/factsheet/how-to-thaw-food-safely/"
+   ]
+  }
+ ]
+}

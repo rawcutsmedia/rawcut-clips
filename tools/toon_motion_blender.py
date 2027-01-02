@@ -345,6 +345,17 @@ class Person:
             root.parent = self.rig["top"]
             root.matrix_parent_inverse = self.rig["top"].matrix_world.inverted()
             root.matrix_world = w
+        if spec.get("wear"):                # on top of the head, and it nods and turns with it
+            h = spec["wear"]
+            on = tb.build(h, (0, float(h.get("y", 0)) * self.size, float(h.get("z", 3.5)) * self.size), float(h.get("size", 2)))
+            root = on[0]
+            while root.parent:
+                root = root.parent
+            w = root.matrix_world.copy()
+            root.parent = self.rig["head"]
+            root.matrix_parent_inverse = self.rig["head"].matrix_world.inverted()
+            root.matrix_world = w
+            self.held = self.held + on
         self.all = self.objs + self.held
 
     def pose(self, t):

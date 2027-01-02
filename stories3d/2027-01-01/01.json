@@ -1,0 +1,4352 @@
+{
+ "kind": "blockstory",
+ "format": "short",
+ "mood": "playful",
+ "topic_tag": "#funny",
+ "title": "In this town, the tallest hat is the mayor",
+ "theme": "tallest-hat-mayor",
+ "premise": "Whoever wears the tallest hat is the mayor and everybody obeys: Dad wears three hats to breakfast, Grandma wears the lamp, and the mayor's hat is so tall he hasn't fit through a door since May. Max owns no hat. When the mayor bans weekends from Friday, Max tries books, a ladder and twenty pizza boxes. On Friday the law is waiting inside, so Max politely holds the door: bonk, the hat flies off and lands on Max. Now every day is Saturday, but Max can't get into his house.",
+ "caption": "Would you wear a lamp to be mayor? 🎩",
+ "mystery": {
+  "question": "Can Max, who doesn't own a hat, stop the mayor from banning weekends by Friday?",
+  "answer_beat": 14
+ },
+ "hook_text": [
+  "The tallest hat",
+  "IS THE MAYOR"
+ ],
+ "cast": {
+  "mayor": {
+   "voice": "bm_george"
+  }
+ },
+ "people": {
+  "max": {
+   "shirt": "#ffcf2e",
+   "pants": "#2f66c9",
+   "skin": "tan",
+   "hair": "curly",
+   "hair_color": "#5a2f18"
+  },
+  "mayor": {
+   "shirt": "#2b6cd0",
+   "pants": "#22304f",
+   "skin": "light",
+   "hair": "none",
+   "beard": true,
+   "hair_color": "#8a8f9e",
+   "badge": "#ffcf2e"
+  },
+  "dad": {
+   "shirt": "#ff4d43",
+   "pants": "#33405f",
+   "skin": "tan",
+   "hair": "none",
+   "hair_color": "#2c1a12"
+  },
+  "gran": {
+   "shirt": "#f0509a",
+   "pants": "#4a4f8a",
+   "skin": "light",
+   "hair": "short",
+   "hair_color": "#eceaf0",
+   "glasses": true
+  },
+  "mia": {
+   "shirt": "#18c0a8",
+   "pants": "#4a4f8a",
+   "skin": "brown",
+   "hair": "long",
+   "hair_color": "#2c1a12"
+  },
+  "bo": {
+   "shirt": "#ff8a1f",
+   "pants": "#2b2f45",
+   "skin": "dark",
+   "hair": "none"
+  },
+  "zed": {
+   "shirt": "#eef1fa",
+   "pants": "#33405f",
+   "skin": "brown",
+   "hair": "cap",
+   "hair_color": "#e2503f"
+  }
+ },
+ "beats": [
+  {
+   "say": "In this town, whoever wears the *tallest* hat is the mayor, and everybody has to obey."
+  },
+  {
+   "say": "Dad wears three hats. To *breakfast*."
+  },
+  {
+   "say": "Grandma wears the living room *lamp*."
+  },
+  {
+   "say": "And the mayor's hat is so tall, he hasn't fit through a door since *May*.",
+   "pause": 0.2
+  },
+  {
+   "say": "Except me. I'm Max, and I don't even own a *hat*."
+  },
+  {
+   "line": "Starting Friday, no more *weekends*!",
+   "who": "mayor",
+   "pause": 0.2
+  },
+  {
+   "say": "So I needed a taller hat. Plan one: every book I *own*."
+  },
+  {
+   "say": "Both of *them*.",
+   "pause": 0.2
+  },
+  {
+   "say": "Plan two: a *ladder*. A bird moved in.",
+   "pause": 0.2
+  },
+  {
+   "say": "Plan three: twenty pizza boxes. Then came the *wind*."
+  },
+  {
+   "say": "The mayor laughed for an *hour*."
+  },
+  {
+   "say": "Friday came, and the whole town *watched*. He just had to sign the law, and it was inside."
+  },
+  {
+   "say": "So I was very polite. I held the *door*.",
+   "pause": 0.5
+  },
+  {
+   "say": "*Bonk*.",
+   "hold": 1.5
+  },
+  {
+   "say": "Now I'm the mayor, and every day is *Saturday*.",
+   "pause": 0.2
+  },
+  {
+   "say": "I just can't get into my *house*.",
+   "hold": 1.0
+  }
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "rooms": [
+    "street"
+   ],
+   "cast": [
+    {
+     "who": "mayor",
+     "at": [
+      -1.6,
+      -0.9
+     ],
+     "face": 30,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        1.2,
+        -0.9
+       ],
+       "by": "1:mayor",
+       "arms": "wave",
+       "turn": 35
+      },
+      {
+       "at": "1:mayor",
+       "do": "hips",
+       "face": 0
+      },
+      {
+       "at": "1:obey",
+       "do": "point",
+       "face": -20
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.07
+        ],
+        "size": [
+         2.1,
+         2.1,
+         0.14
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.44
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.04
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#ffd23a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.6400000000000001
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.24
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#ffd23a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.84
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       }
+      ],
+      "size": 2.261,
+      "z": 3.52
+     }
+    },
+    {
+     "who": "bo",
+     "at": [
+      -3.3,
+      0.9
+     ],
+     "face": 40,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "stand"
+      },
+      {
+       "at": "1:mayor",
+       "do": [
+        "squat",
+        "stand"
+       ],
+       "loop": 1.1
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.05
+        ],
+        "size": [
+         1.8,
+         1.8,
+         0.1
+        ],
+        "color": "#22b573"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.4
+        ],
+        "size": [
+         1.15,
+         1.15,
+         0.62
+        ],
+        "color": "#22b573"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.2,
+         1.2,
+         0.16
+        ],
+        "color": "#ffffff"
+       }
+      ],
+      "size": 1.8,
+      "z": 3.5
+     }
+    },
+    {
+     "who": "mia",
+     "at": [
+      3.6,
+      0.8
+     ],
+     "face": -40,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "scared"
+      },
+      {
+       "at": "1:everybody",
+       "do": [
+        "squat",
+        "stand"
+       ],
+       "loop": 1.1
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.05
+        ],
+        "size": [
+         1.8,
+         1.8,
+         0.1
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.4
+        ],
+        "size": [
+         1.15,
+         1.15,
+         0.62
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.2,
+         1.2,
+         0.16
+        ],
+        "color": "#e2322f"
+       }
+      ],
+      "size": 1.8,
+      "z": 3.5
+     }
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": "mayor",
+     "dist": 17,
+     "dz": 1.5,
+     "side": 5,
+     "dx": 0.3
+    },
+    {
+     "at": "1:everybody-.1",
+     "look": [
+      0.6,
+      0,
+      3.1
+     ],
+     "dist": 19,
+     "side": -3
+    }
+   ]
+  },
+  {
+   "from": 2,
+   "rooms": [
+    "kitchen"
+   ],
+   "cast": [
+    {
+     "who": "dad",
+     "at": [
+      -2.4,
+      -1
+     ],
+     "face": 40,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        0.3,
+        -1.2
+       ],
+       "by": "2:hats+.1",
+       "arms": "carry",
+       "turn": 35
+      },
+      {
+       "at": "2:hats+.1",
+       "do": "carry",
+       "face": 5
+      },
+      {
+       "at": "2:breakfast",
+       "nod": 12,
+       "mood": "calm"
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.05
+        ],
+        "size": [
+         1.8,
+         1.8,
+         0.1
+        ],
+        "color": "#2f7bff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.4
+        ],
+        "size": [
+         1.15,
+         1.15,
+         0.62
+        ],
+        "color": "#2f7bff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.2,
+         1.2,
+         0.16
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.77
+        ],
+        "size": [
+         1.71,
+         1.71,
+         0.1
+        ],
+        "color": "#ffcf2e"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.12
+        ],
+        "size": [
+         1.0924999999999998,
+         1.0924999999999998,
+         0.62
+        ],
+        "color": "#ffcf2e"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.9199999999999999
+        ],
+        "size": [
+         1.14,
+         1.14,
+         0.16
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.49
+        ],
+        "size": [
+         1.62,
+         1.62,
+         0.1
+        ],
+        "color": "#22b573"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.8399999999999999
+        ],
+        "size": [
+         1.035,
+         1.035,
+         0.62
+        ],
+        "color": "#22b573"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.64
+        ],
+        "size": [
+         1.08,
+         1.08,
+         0.16
+        ],
+        "color": "#ffffff"
+       }
+      ],
+      "size": 1.8,
+      "z": 3.52
+     },
+     "hold": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.1,
+         1.1,
+         0.4
+        ],
+        "color": "#4fd1ff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.42
+        ],
+        "size": [
+         0.95,
+         0.95,
+         0.05
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.15,
+         -0.1,
+         0.47
+        ],
+        "size": [
+         0.2,
+         0.2,
+         0.12
+        ],
+        "color": "#e0a04e"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.2,
+         0.1,
+         0.47
+        ],
+        "size": [
+         0.2,
+         0.2,
+         0.12
+        ],
+        "color": "#e0a04e"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         -0.05,
+         -0.25,
+         0.47
+        ],
+        "size": [
+         0.2,
+         0.2,
+         0.12
+        ],
+        "color": "#e0a04e"
+       }
+      ],
+      "size": 1.1,
+      "z": 1.2
+     }
+    },
+    {
+     "who": "max",
+     "at": [
+      2.6,
+      -0.4
+     ],
+     "face": -45,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "stand"
+      },
+      {
+       "at": "2:breakfast",
+       "do": "shrug",
+       "face": -15
+      }
+     ],
+     "size": 0.85
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      0,
+      -1,
+      3.0
+     ],
+     "dist": 17,
+     "side": 4
+    },
+    {
+     "at": "2:breakfast-.3",
+     "look": [
+      0.7,
+      -1,
+      3.0
+     ],
+     "dist": 15.5,
+     "side": -3
+    }
+   ]
+  },
+  {
+   "from": 3,
+   "rooms": [
+    "living"
+   ],
+   "cast": [
+    {
+     "who": "gran",
+     "at": [
+      1.9,
+      -1
+     ],
+     "face": -35,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -0.1,
+        -1.1
+       ],
+       "by": "3:living",
+       "turn": 35
+      },
+      {
+       "at": "3:living",
+       "do": "hips",
+       "face": 0
+      },
+      {
+       "at": "3:lamp",
+       "do": "cheer2",
+       "mood": "happy"
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.1
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.2
+        ],
+        "color": "#ffcf4a"
+       },
+       {
+        "shape": "cone",
+        "at": [
+         0,
+         0,
+         0.95
+        ],
+        "size": [
+         2.5,
+         2.5,
+         1.5
+        ],
+        "color": "#fff0b8",
+        "glow": 1.2
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.22
+        ],
+        "size": [
+         2.5,
+         2.5,
+         0.1
+        ],
+        "color": "#e8a02e"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.75
+        ],
+        "size": [
+         0.26,
+         0.26,
+         0.26
+        ],
+        "color": "#e8a02e"
+       }
+      ],
+      "size": 2.5,
+      "z": 3.6
+     }
+    },
+    {
+     "who": "zed",
+     "at": [
+      -2.9,
+      0.2
+     ],
+     "face": 35,
+     "mood": "shock",
+     "acts": [
+      {
+       "at": 0,
+       "do": "stand"
+      },
+      {
+       "at": "3:lamp",
+       "do": "scared"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fx": "sparkles",
+     "at": "3:lamp",
+     "for": 1.2,
+     "on": "gran"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      0.2,
+      -1,
+      2.9
+     ],
+     "dist": 16.5,
+     "side": -4
+    },
+    {
+     "at": "3:lamp-.2",
+     "look": "gran",
+     "dist": 14,
+     "dz": 1.2,
+     "side": 3
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "rooms": [
+    "street",
+    "living"
+   ],
+   "doors": [
+    {
+     "color": "#22b573",
+     "wall": "#ffe0b5",
+     "open": 0.05
+    }
+   ],
+   "cast": [
+    {
+     "who": "mayor",
+     "at": [
+      -0.6,
+      0
+     ],
+     "face": 50,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        3.3,
+        0
+       ],
+       "by": "4:tall",
+       "turn": 50
+      },
+      {
+       "at": "4:tall",
+       "do": "shoved",
+       "to": [
+        1.6,
+        0
+       ],
+       "by": "4:tall+.45",
+       "mood": "shock"
+      },
+      {
+       "at": "4:fit-.25",
+       "do": "walk",
+       "to": [
+        3.3,
+        0
+       ],
+       "by": "4:door",
+       "turn": 50,
+       "mood": "angry"
+      },
+      {
+       "at": "4:door",
+       "do": "shoved",
+       "to": [
+        1.4,
+        0
+       ],
+       "by": "4:door+.45",
+       "mood": "shock"
+      },
+      {
+       "at": "4:may+.1",
+       "do": "sad",
+       "face": 10,
+       "mood": "sad"
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.07
+        ],
+        "size": [
+         2.1,
+         2.1,
+         0.14
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.44
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.04
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#ffd23a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.6400000000000001
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.24
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#ffd23a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.84
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       }
+      ],
+      "size": 2.261,
+      "z": 3.52
+     }
+    },
+    {
+     "who": "bo",
+     "at": [
+      7.2,
+      0.5
+     ],
+     "face": -60,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "wave"
+      },
+      {
+       "at": "4:tall",
+       "do": "scared",
+       "mood": "shock"
+      },
+      {
+       "at": "4:fit",
+       "do": [
+        "wave",
+        "wave2"
+       ],
+       "loop": 1.6,
+       "mood": "happy"
+      },
+      {
+       "at": "4:door",
+       "do": "shrug",
+       "mood": "worry"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fx": "dust",
+     "at": "4:tall",
+     "for": 0.7,
+     "on": "mayor"
+    },
+    {
+     "fx": "dust",
+     "at": "4:door",
+     "for": 0.7,
+     "on": "mayor"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      2.7,
+      0,
+      3.1
+     ],
+     "dist": 19,
+     "side": 3
+    },
+    {
+     "at": "4:may-.3",
+     "look": "mayor",
+     "dist": 16.5,
+     "dz": 1.5,
+     "side": -2,
+     "dx": 0.4
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "rooms": [
+    "street"
+   ],
+   "things": [
+    {
+     "name": "box",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.4
+        ],
+        "size": [
+         2.6,
+         1.8,
+         0.8
+        ],
+        "color": "#b5732e"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.84
+        ],
+        "size": [
+         2.8,
+         2.0,
+         0.12
+        ],
+        "color": "#e8bd84"
+       }
+      ]
+     },
+     "at": [
+      8.6,
+      0.2
+     ],
+     "size": 2.8,
+     "acts": []
+    },
+    {
+     "name": "post",
+     "thing": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.5
+        ],
+        "size": [
+         0.2,
+         0.2,
+         3.0
+        ],
+        "color": "#a4683a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         3.2
+        ],
+        "size": [
+         3.4,
+         0.16,
+         1.9
+        ],
+        "color": "#fff6e0"
+       },
+       {
+        "shape": "text",
+        "at": [
+         0,
+         -0.12,
+         3.62
+        ],
+        "size": [
+         1.2,
+         0,
+         0
+        ],
+        "color": "#e2322f",
+        "text": "NO"
+       },
+       {
+        "shape": "text",
+        "at": [
+         0,
+         -0.12,
+         2.8
+        ],
+        "size": [
+         2.9,
+         0,
+         0
+        ],
+        "color": "#23232f",
+        "text": "WEEKENDS"
+       }
+      ]
+     },
+     "at": [
+      11.8,
+      0.9
+     ],
+     "size": 3.4,
+     "acts": []
+    }
+   ],
+   "cast": [
+    {
+     "who": "max",
+     "at": [
+      -0.6,
+      -0.9
+     ],
+     "face": 0,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": 0,
+       "do": "stand"
+      },
+      {
+       "at": "5:max",
+       "do": "point",
+       "face": 10,
+       "mood": "happy"
+      },
+      {
+       "at": "5:own",
+       "do": "shrug",
+       "mood": "worry"
+      },
+      {
+       "at": "6",
+       "do": "stand",
+       "face": 70,
+       "mood": "shock"
+      }
+     ],
+     "size": 0.85
+    },
+    {
+     "who": "zed",
+     "at": [
+      -4.5,
+      1.2
+     ],
+     "face": 70,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        2.6,
+        1.2
+       ],
+       "by": "5:hat",
+       "turn": 55
+      }
+     ]
+    },
+    {
+     "who": "bo",
+     "at": [
+      3.4,
+      1.5
+     ],
+     "face": -70,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -3.6,
+        2.1
+       ],
+       "by": "5:hat",
+       "turn": 55
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.05
+        ],
+        "size": [
+         1.8,
+         1.8,
+         0.1
+        ],
+        "color": "#22b573"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.4
+        ],
+        "size": [
+         1.15,
+         1.15,
+         0.62
+        ],
+        "color": "#22b573"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.2,
+         1.2,
+         0.16
+        ],
+        "color": "#ffffff"
+       }
+      ],
+      "size": 1.8,
+      "z": 3.5
+     }
+    },
+    {
+     "who": "mayor",
+     "at": [
+      8.6,
+      0,
+      0.9
+     ],
+     "face": -15,
+     "mood": "angry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "hips"
+      },
+      {
+       "at": "6",
+       "do": "point",
+       "talk": 2.4
+      },
+      {
+       "at": "6:weekends",
+       "do": "cheer",
+       "mood": "happy"
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.07
+        ],
+        "size": [
+         2.1,
+         2.1,
+         0.14
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.44
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.04
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#ffd23a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.6400000000000001
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.24
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#ffd23a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.84
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       }
+      ],
+      "size": 2.261,
+      "z": 3.52
+     }
+    },
+    {
+     "who": "mia",
+     "at": [
+      5.9,
+      0.3
+     ],
+     "face": 60,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "stand"
+      },
+      {
+       "at": "6:weekends",
+       "do": "flail",
+       "mood": "shock"
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.05
+        ],
+        "size": [
+         1.8,
+         1.8,
+         0.1
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.4
+        ],
+        "size": [
+         1.15,
+         1.15,
+         0.62
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.2,
+         1.2,
+         0.16
+        ],
+        "color": "#e2322f"
+       }
+      ],
+      "size": 1.8,
+      "z": 3.5
+     }
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": "max",
+     "dist": 12,
+     "side": 4,
+     "dz": 0.3
+    },
+    {
+     "at": "5:max-.1",
+     "look": "max",
+     "dist": 11,
+     "side": -3,
+     "dz": 0.3
+    },
+    {
+     "at": "6-.1",
+     "look": [
+      9.9,
+      0,
+      3.5
+     ],
+     "dist": 21,
+     "side": 3,
+     "speed": "fast"
+    }
+   ]
+  },
+  {
+   "from": 7,
+   "rooms": [
+    "bedroom"
+   ],
+   "things": [
+    {
+     "name": "b1",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.9,
+         1.4,
+         0.4
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.06,
+         -0.05,
+         0.2
+        ],
+        "size": [
+         1.86,
+         1.38,
+         0.26
+        ],
+        "color": "#fffaf0"
+       }
+      ]
+     },
+     "at": [
+      0,
+      -1,
+      16
+     ],
+     "size": 1.94,
+     "acts": [
+      {
+       "at": "7:every-.15",
+       "do": "slide",
+       "to": [
+        0,
+        -1,
+        3.42
+       ],
+       "by": "7:every+.2"
+      },
+      {
+       "at": "8:them+.25",
+       "do": "slide",
+       "to": [
+        1.9,
+        -1.3,
+        0
+       ],
+       "by": "8:them+.65"
+      }
+     ]
+    },
+    {
+     "name": "b2",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.9,
+         1.4,
+         0.4
+        ],
+        "color": "#18a0e8"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.06,
+         -0.05,
+         0.2
+        ],
+        "size": [
+         1.86,
+         1.38,
+         0.26
+        ],
+        "color": "#fffaf0"
+       }
+      ]
+     },
+     "at": [
+      0.1,
+      -1,
+      17
+     ],
+     "size": 1.94,
+     "acts": [
+      {
+       "at": "7:own-.25",
+       "do": "slide",
+       "to": [
+        0.1,
+        -1,
+        3.82
+       ],
+       "by": "7:own+.1"
+      },
+      {
+       "at": "8:them+.15",
+       "do": "slide",
+       "to": [
+        -1.9,
+        -1.3,
+        0
+       ],
+       "by": "8:them+.55"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "max",
+     "at": [
+      -2.2,
+      -1
+     ],
+     "face": 40,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        0,
+        -1
+       ],
+       "by": "7:hat",
+       "turn": 35
+      },
+      {
+       "at": "7:hat",
+       "do": "think",
+       "face": 0
+      },
+      {
+       "at": "7:every",
+       "do": "stand",
+       "mood": "shock"
+      },
+      {
+       "at": "7:book",
+       "do": "hips",
+       "mood": "happy"
+      },
+      {
+       "at": "7:own",
+       "do": "flex",
+       "mood": "happy"
+      },
+      {
+       "at": "8",
+       "do": "stand",
+       "mood": "calm"
+      },
+      {
+       "at": "8:them+.3",
+       "do": "shrug",
+       "mood": "sad"
+      }
+     ],
+     "size": 0.85
+    },
+    {
+     "who": "dad",
+     "at": [
+      2.6,
+      0.5
+     ],
+     "face": -35,
+     "mood": "calm",
+     "acts": [
+      {
+       "at": 0,
+       "do": "hips"
+      },
+      {
+       "at": "7:own",
+       "do": "think",
+       "mood": "worry"
+      },
+      {
+       "at": "8:them+.2",
+       "do": "scared",
+       "mood": "shock"
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.05
+        ],
+        "size": [
+         1.8,
+         1.8,
+         0.1
+        ],
+        "color": "#2f7bff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.4
+        ],
+        "size": [
+         1.15,
+         1.15,
+         0.62
+        ],
+        "color": "#2f7bff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.2,
+         1.2,
+         0.16
+        ],
+        "color": "#ffffff"
+       }
+      ],
+      "size": 1.8,
+      "z": 3.5
+     }
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      0.3,
+      -1,
+      2.9
+     ],
+     "dist": 16,
+     "side": 4
+    },
+    {
+     "at": "8-.1",
+     "look": [
+      0.2,
+      -1,
+      2.8
+     ],
+     "dist": 13.5,
+     "side": -3
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "rooms": [
+    "nature"
+   ],
+   "things": [
+    {
+     "name": "bird",
+     "thing": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.15
+        ],
+        "size": [
+         1.15,
+         0.9,
+         0.3
+        ],
+        "color": "#8b5a2b"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         -0.02,
+         0.6
+        ],
+        "size": [
+         0.72,
+         0.7,
+         0.72
+        ],
+        "color": "#3db4ff"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.1,
+         -0.06,
+         1.05
+        ],
+        "size": [
+         0.56,
+         0.54,
+         0.54
+        ],
+        "color": "#3db4ff"
+       },
+       {
+        "shape": "cone",
+        "at": [
+         0.15,
+         -0.4,
+         1.02
+        ],
+        "size": [
+         0.2,
+         0.2,
+         0.3
+        ],
+        "color": "#ffb02e",
+        "rot": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.0,
+         -0.31,
+         1.14
+        ],
+        "size": [
+         0.13,
+         0.08,
+         0.15
+        ],
+        "color": "#15151f"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0.27,
+         -0.29,
+         1.14
+        ],
+        "size": [
+         0.13,
+         0.08,
+         0.15
+        ],
+        "color": "#15151f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.45,
+         0,
+         0.62
+        ],
+        "size": [
+         0.4,
+         0.14,
+         0.24
+        ],
+        "color": "#1f8fe0",
+        "rot": [
+         0,
+         25,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      7.5,
+      -1,
+      8
+     ],
+     "size": 1.225,
+     "acts": [
+      {
+       "at": "9:a#2-.1",
+       "do": "slide",
+       "to": [
+        0,
+        -1.1,
+        4.62
+       ],
+       "by": "9:moved"
+      },
+      {
+       "at": "9:in",
+       "do": "jump",
+       "times": 3,
+       "high": 0.22,
+       "time": 0.3
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "max",
+     "at": [
+      -2.6,
+      -1
+     ],
+     "face": 40,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        0,
+        -1
+       ],
+       "by": "9:ladder",
+       "turn": 30
+      },
+      {
+       "at": "9:ladder",
+       "do": "cheer2",
+       "face": 0
+      },
+      {
+       "at": "9:moved",
+       "do": "stand",
+       "mood": "shock"
+      },
+      {
+       "at": "9:in+.2",
+       "do": "hips",
+       "mood": "sad"
+      }
+     ],
+     "size": 0.85,
+     "wear": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         -0.6,
+         0,
+         1.35
+        ],
+        "size": [
+         0.16,
+         0.16,
+         2.7
+        ],
+        "color": "#e8a02e"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.6,
+         0,
+         1.35
+        ],
+        "size": [
+         0.16,
+         0.16,
+         2.7
+        ],
+        "color": "#e8a02e"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.25
+        ],
+        "size": [
+         1.2,
+         0.14,
+         0.14
+        ],
+        "color": "#c97f1c"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.8
+        ],
+        "size": [
+         1.2,
+         0.14,
+         0.14
+        ],
+        "color": "#c97f1c"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.35
+        ],
+        "size": [
+         1.2,
+         0.14,
+         0.14
+        ],
+        "color": "#c97f1c"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.9
+        ],
+        "size": [
+         1.2,
+         0.14,
+         0.14
+        ],
+        "color": "#c97f1c"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         2.45
+        ],
+        "size": [
+         1.2,
+         0.14,
+         0.14
+        ],
+        "color": "#c97f1c"
+       }
+      ],
+      "size": 1.944,
+      "z": 3.75
+     }
+    },
+    {
+     "who": "mia",
+     "at": [
+      3.5,
+      0.9
+     ],
+     "face": -35,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "stand"
+      },
+      {
+       "at": "9:bird",
+       "do": "point"
+      },
+      {
+       "at": "9:in",
+       "do": "cheer"
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.05
+        ],
+        "size": [
+         1.8,
+         1.8,
+         0.1
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.4
+        ],
+        "size": [
+         1.15,
+         1.15,
+         0.62
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.2,
+         1.2,
+         0.16
+        ],
+        "color": "#e2322f"
+       }
+      ],
+      "size": 1.8,
+      "z": 3.5
+     }
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      0.1,
+      -1,
+      3.3
+     ],
+     "dist": 17.5,
+     "side": -4
+    },
+    {
+     "at": "9:a#2",
+     "look": [
+      0.5,
+      -1,
+      3.4
+     ],
+     "dist": 16,
+     "side": 3
+    }
+   ]
+  },
+  {
+   "from": 10,
+   "rooms": [
+    "street"
+   ],
+   "things": [
+    {
+     "name": "p0",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         0,
+         0.085
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#d9b07a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         -0.81,
+         0.085
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.0,
+         0,
+         0.255
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#f4ead6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.0,
+         -0.81,
+         0.255
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.05,
+         0,
+         0.42500000000000004
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#d9b07a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.05,
+         -0.81,
+         0.42500000000000004
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         0,
+         0.595
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#f4ead6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         -0.81,
+         0.595
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       }
+      ]
+     },
+     "at": [
+      -1.2,
+      -1,
+      3.42
+     ],
+     "size": 1.9,
+     "acts": [
+      {
+       "at": "10:wind+0.35",
+       "do": "slide",
+       "to": [
+        1.7,
+        -1.2,
+        0.1
+       ],
+       "by": "10:wind+1.00"
+      }
+     ]
+    },
+    {
+     "name": "p1",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         0,
+         0.085
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#d9b07a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         -0.81,
+         0.085
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.0,
+         0,
+         0.255
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#f4ead6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.0,
+         -0.81,
+         0.255
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.05,
+         0,
+         0.42500000000000004
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#d9b07a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.05,
+         -0.81,
+         0.42500000000000004
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         0,
+         0.595
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#f4ead6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         -0.81,
+         0.595
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       }
+      ]
+     },
+     "at": [
+      -1.2,
+      -1,
+      4.1
+     ],
+     "size": 1.9,
+     "acts": [
+      {
+       "at": "10:wind+0.25",
+       "do": "slide",
+       "to": [
+        3.7,
+        -0.85,
+        0.1
+       ],
+       "by": "10:wind+1.00"
+      }
+     ]
+    },
+    {
+     "name": "p2",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         0,
+         0.085
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#d9b07a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         -0.81,
+         0.085
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.0,
+         0,
+         0.255
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#f4ead6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.0,
+         -0.81,
+         0.255
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.05,
+         0,
+         0.42500000000000004
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#d9b07a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.05,
+         -0.81,
+         0.42500000000000004
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         0,
+         0.595
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#f4ead6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         -0.81,
+         0.595
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       }
+      ]
+     },
+     "at": [
+      -1.2,
+      -1,
+      4.78
+     ],
+     "size": 1.9,
+     "acts": [
+      {
+       "at": "10:wind+0.15",
+       "do": "slide",
+       "to": [
+        5.7,
+        -0.5,
+        0.1
+       ],
+       "by": "10:wind+1.00"
+      }
+     ]
+    },
+    {
+     "name": "p3",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         0,
+         0.085
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#d9b07a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         -0.81,
+         0.085
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.0,
+         0,
+         0.255
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#f4ead6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.0,
+         -0.81,
+         0.255
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.05,
+         0,
+         0.42500000000000004
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#d9b07a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.05,
+         -0.81,
+         0.42500000000000004
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         0,
+         0.595
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#f4ead6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         -0.81,
+         0.595
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       }
+      ]
+     },
+     "at": [
+      -1.2,
+      -1,
+      5.46
+     ],
+     "size": 1.9,
+     "acts": [
+      {
+       "at": "10:wind+0.05",
+       "do": "slide",
+       "to": [
+        7.7,
+        -1.2,
+        0.1
+       ],
+       "by": "10:wind+1.00"
+      }
+     ]
+    },
+    {
+     "name": "p4",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         0,
+         0.085
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#d9b07a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         -0.81,
+         0.085
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.0,
+         0,
+         0.255
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#f4ead6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.0,
+         -0.81,
+         0.255
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.05,
+         0,
+         0.42500000000000004
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#d9b07a"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0.05,
+         -0.81,
+         0.42500000000000004
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         0,
+         0.595
+        ],
+        "size": [
+         1.8,
+         1.6,
+         0.155
+        ],
+        "color": "#f4ead6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -0.05,
+         -0.81,
+         0.595
+        ],
+        "size": [
+         0.7,
+         0.02,
+         0.09
+        ],
+        "color": "#e2322f"
+       }
+      ]
+     },
+     "at": [
+      -1.2,
+      -1,
+      6.140000000000001
+     ],
+     "size": 1.9,
+     "acts": [
+      {
+       "at": "10:wind-.05",
+       "do": "slide",
+       "to": [
+        9.7,
+        -0.85,
+        0.7999999999999999
+       ],
+       "by": "10:wind+1.00"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "max",
+     "at": [
+      -1.2,
+      -1
+     ],
+     "face": 0,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": [
+        "cheer2",
+        "hips"
+       ],
+       "loop": 0.8
+      },
+      {
+       "at": "10:boxes",
+       "mood": "happy"
+      },
+      {
+       "at": "10:wind",
+       "do": "shoved",
+       "to": [
+        -0.5,
+        -1.2
+       ],
+       "by": "10:wind+.5",
+       "mood": "shock"
+      },
+      {
+       "at": "10:wind+.6",
+       "do": "sad",
+       "mood": "sad",
+       "face": 30
+      }
+     ],
+     "size": 0.85
+    },
+    {
+     "who": "bo",
+     "at": [
+      -4.1,
+      0.8
+     ],
+     "face": 35,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "scared"
+      },
+      {
+       "at": "10:wind",
+       "do": "flail",
+       "mood": "shock"
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.05
+        ],
+        "size": [
+         1.8,
+         1.8,
+         0.1
+        ],
+        "color": "#22b573"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.4
+        ],
+        "size": [
+         1.15,
+         1.15,
+         0.62
+        ],
+        "color": "#22b573"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.2,
+         1.2,
+         0.16
+        ],
+        "color": "#ffffff"
+       }
+      ],
+      "size": 1.8,
+      "z": 3.5
+     }
+    },
+    {
+     "who": "mayor",
+     "at": [
+      11.5,
+      0.9
+     ],
+     "face": -60,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": "11-.5",
+       "do": "walk",
+       "to": [
+        8.0,
+        0.9
+       ],
+       "by": "11:laughed-.05",
+       "turn": 45
+      },
+      {
+       "at": "11:laughed-.05",
+       "do": [
+        "flail",
+        "squat"
+       ],
+       "loop": 1.7,
+       "face": -15,
+       "talk": 3
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.07
+        ],
+        "size": [
+         2.1,
+         2.1,
+         0.14
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.44
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.04
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#ffd23a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.6400000000000001
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.24
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#ffd23a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.84
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       }
+      ],
+      "size": 2.261,
+      "z": 3.52
+     }
+    }
+   ],
+   "fx": [
+    {
+     "fx": "dust",
+     "at": "10:wind",
+     "for": 1,
+     "on": "max"
+    }
+   ],
+   "timelapse": {
+    "at": "11:laughed",
+    "until": "11:hour+.3",
+    "days": 2
+   },
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      -1.3,
+      -1,
+      3.3
+     ],
+     "dist": 18,
+     "side": 3
+    },
+    {
+     "at": "10:wind",
+     "look": [
+      0.4,
+      -1,
+      3.1
+     ],
+     "dist": 19,
+     "side": 1
+    },
+    {
+     "at": "11-.15",
+     "look": [
+      7.8,
+      0.9,
+      3.3
+     ],
+     "dist": 17.5,
+     "side": -3
+    }
+   ]
+  },
+  {
+   "from": 12,
+   "rooms": [
+    "street",
+    "hallway"
+   ],
+   "doors": [
+    {
+     "color": "#e2322f",
+     "wall": "#dfe6f5",
+     "open": "13:held"
+    }
+   ],
+   "things": [
+    {
+     "name": "desk",
+     "thing": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.5
+        ],
+        "size": [
+         3.0,
+         1.5,
+         0.2
+        ],
+        "color": "#b5732e"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.2,
+         0,
+         0.7
+        ],
+        "size": [
+         0.3,
+         1.2,
+         1.4
+        ],
+        "color": "#8a5a2e"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.2,
+         0,
+         0.7
+        ],
+        "size": [
+         0.3,
+         1.2,
+         1.4
+        ],
+        "color": "#8a5a2e"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0.1,
+         2.3
+        ],
+        "size": [
+         1.5,
+         0.1,
+         1.5
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "text",
+        "at": [
+         0,
+         0.02,
+         2.5
+        ],
+        "size": [
+         1.05,
+         0,
+         0
+        ],
+        "color": "#e2322f",
+        "text": "THE LAW"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0.03,
+         2.05
+        ],
+        "size": [
+         1.0,
+         0.03,
+         0.07
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0.03,
+         1.85
+        ],
+        "size": [
+         1.0,
+         0.03,
+         0.07
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.1,
+         -0.2,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.3,
+         0.3
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.15,
+         -0.2,
+         2.15
+        ],
+        "size": [
+         0.08,
+         0.08,
+         0.7
+        ],
+        "color": "#ffcf2e",
+        "rot": [
+         0,
+         15,
+         0
+        ]
+       }
+      ]
+     },
+     "at": [
+      8.6,
+      -0.4
+     ],
+     "size": 3.0,
+     "acts": []
+    },
+    {
+     "name": "hat",
+     "thing": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.07
+        ],
+        "size": [
+         2.1,
+         2.1,
+         0.14
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.44
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.04
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#ffd23a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.6400000000000001
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.24
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#ffd23a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.84
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       }
+      ]
+     },
+     "at": [
+      -5.0,
+      0,
+      3.58
+     ],
+     "size": 2.261,
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -1.4,
+        0,
+        3.58
+       ],
+       "by": "12:watched",
+       "turn": 45
+      },
+      {
+       "at": "13:door+.15",
+       "do": "walk",
+       "to": [
+        3.3,
+        0,
+        3.58
+       ],
+       "by": "14",
+       "turn": 50
+      },
+      {
+       "at": "14",
+       "do": "shoved",
+       "to": [
+        1.3,
+        -1.5,
+        3.3
+       ],
+       "by": "14+.75"
+      },
+      {
+       "at": "14",
+       "do": "jump",
+       "times": 1,
+       "time": 0.75,
+       "high": 1.3
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "mayor",
+     "at": [
+      -5,
+      0
+     ],
+     "face": 45,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "walk",
+       "to": [
+        -1.4,
+        0
+       ],
+       "by": "12:watched",
+       "turn": 45,
+       "arms": "wave"
+      },
+      {
+       "at": "12:watched",
+       "do": "hips",
+       "face": 10
+      },
+      {
+       "at": "12:sign",
+       "do": "point",
+       "face": 45
+      },
+      {
+       "at": "13:door+.15",
+       "do": "walk",
+       "to": [
+        3.3,
+        0
+       ],
+       "by": "14",
+       "turn": 50,
+       "arms": "wave"
+      },
+      {
+       "at": "14",
+       "do": "shoved",
+       "to": [
+        2.6,
+        0.1
+       ],
+       "by": "14+.4",
+       "mood": "shock"
+      },
+      {
+       "at": "14+.5",
+       "do": "scared",
+       "face": -10,
+       "mood": "shock"
+      }
+     ]
+    },
+    {
+     "who": "max",
+     "at": [
+      1.6,
+      -1.5
+     ],
+     "face": -40,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "stand"
+      },
+      {
+       "at": "12:inside",
+       "do": "think",
+       "face": 30
+      },
+      {
+       "at": "13",
+       "mood": "calm"
+      },
+      {
+       "at": "13:so",
+       "do": "walk",
+       "to": [
+        3.0,
+        -0.35
+       ],
+       "by": "13:polite",
+       "turn": 50
+      },
+      {
+       "at": "13:polite",
+       "do": "push",
+       "face": 70
+      },
+      {
+       "at": "13:held+.3",
+       "do": "walk",
+       "to": [
+        1.3,
+        -1.5
+       ],
+       "by": "13:door+.35",
+       "turn": 40
+      },
+      {
+       "at": "13:door+.35",
+       "do": "hips",
+       "face": 10,
+       "mood": "happy"
+      },
+      {
+       "at": "14+.75",
+       "do": "stand",
+       "mood": "shock",
+       "face": 0
+      },
+      {
+       "at": "14+1.4",
+       "do": "cheer",
+       "mood": "happy"
+      }
+     ],
+     "size": 0.85
+    },
+    {
+     "who": "dad",
+     "at": [
+      -4.4,
+      1.6
+     ],
+     "face": 40,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "stand"
+      },
+      {
+       "at": "14+.8",
+       "do": "cheer",
+       "mood": "shock"
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.05
+        ],
+        "size": [
+         1.8,
+         1.8,
+         0.1
+        ],
+        "color": "#2f7bff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.4
+        ],
+        "size": [
+         1.15,
+         1.15,
+         0.62
+        ],
+        "color": "#2f7bff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.2,
+         1.2,
+         0.16
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.77
+        ],
+        "size": [
+         1.71,
+         1.71,
+         0.1
+        ],
+        "color": "#ffcf2e"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.12
+        ],
+        "size": [
+         1.0924999999999998,
+         1.0924999999999998,
+         0.62
+        ],
+        "color": "#ffcf2e"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.9199999999999999
+        ],
+        "size": [
+         1.14,
+         1.14,
+         0.16
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.49
+        ],
+        "size": [
+         1.62,
+         1.62,
+         0.1
+        ],
+        "color": "#22b573"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.8399999999999999
+        ],
+        "size": [
+         1.035,
+         1.035,
+         0.62
+        ],
+        "color": "#22b573"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.64
+        ],
+        "size": [
+         1.08,
+         1.08,
+         0.16
+        ],
+        "color": "#ffffff"
+       }
+      ],
+      "size": 1.8,
+      "z": 3.52
+     }
+    },
+    {
+     "who": "gran",
+     "at": [
+      -2.2,
+      1.7
+     ],
+     "face": 30,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "stand"
+      },
+      {
+       "at": "14+.8",
+       "do": "cheer",
+       "mood": "happy"
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.1
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.2
+        ],
+        "color": "#ffcf4a"
+       },
+       {
+        "shape": "cone",
+        "at": [
+         0,
+         0,
+         0.95
+        ],
+        "size": [
+         2.5,
+         2.5,
+         1.5
+        ],
+        "color": "#fff0b8",
+        "glow": 1.2
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.22
+        ],
+        "size": [
+         2.5,
+         2.5,
+         0.1
+        ],
+        "color": "#e8a02e"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.75
+        ],
+        "size": [
+         0.26,
+         0.26,
+         0.26
+        ],
+        "color": "#e8a02e"
+       }
+      ],
+      "size": 2.5,
+      "z": 3.6
+     }
+    },
+    {
+     "who": "mia",
+     "at": [
+      0,
+      1.8
+     ],
+     "face": 25,
+     "mood": "worry",
+     "acts": [
+      {
+       "at": 0,
+       "do": "stand"
+      },
+      {
+       "at": "14+.8",
+       "do": "cheer",
+       "mood": "happy"
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.05
+        ],
+        "size": [
+         1.8,
+         1.8,
+         0.1
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.4
+        ],
+        "size": [
+         1.15,
+         1.15,
+         0.62
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.2,
+         1.2,
+         0.16
+        ],
+        "color": "#e2322f"
+       }
+      ],
+      "size": 1.8,
+      "z": 3.5
+     }
+    }
+   ],
+   "fx": [
+    {
+     "fx": "dust",
+     "at": "14",
+     "for": 0.7,
+     "on": "mayor"
+    },
+    {
+     "fx": "sparkles",
+     "at": "14+.8",
+     "for": 1,
+     "on": "max"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      -1.9,
+      0,
+      3.2
+     ],
+     "dist": 21.5,
+     "side": 4
+    },
+    {
+     "at": "12:law-.2",
+     "look": [
+      7.6,
+      0,
+      3.0
+     ],
+     "dist": 17,
+     "side": -3
+    },
+    {
+     "at": "13-.15",
+     "look": [
+      2.0,
+      -0.5,
+      3.0
+     ],
+     "dist": 17.5,
+     "side": 3
+    },
+    {
+     "at": "14-.2",
+     "look": [
+      2.0,
+      -0.5,
+      3.3
+     ],
+     "dist": 18,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "from": 15,
+   "rooms": [
+    "street",
+    "bedroom"
+   ],
+   "doors": [
+    {
+     "color": "#2f7bff",
+     "wall": "#ffe0b5",
+     "open": "16-.1"
+    }
+   ],
+   "cast": [
+    {
+     "who": "max",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "face": 0,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": "hips"
+      },
+      {
+       "at": "15:every",
+       "do": "cheer"
+      },
+      {
+       "at": "16-.3",
+       "do": "walk",
+       "to": [
+        3.15,
+        0
+       ],
+       "by": "16:get",
+       "turn": 50
+      },
+      {
+       "at": "16:get",
+       "do": "shoved",
+       "to": [
+        1.7,
+        -0.3
+       ],
+       "by": "16:get+.4",
+       "mood": "shock"
+      },
+      {
+       "at": "16:house-.1",
+       "do": "stand",
+       "face": 0,
+       "mood": "calm"
+      },
+      {
+       "at": "16:house+.6",
+       "do": "shrug",
+       "mood": "sad"
+      }
+     ],
+     "size": 0.85,
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.07
+        ],
+        "size": [
+         2.1,
+         2.1,
+         0.14
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.44
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.04
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#ffd23a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.6400000000000001
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.24
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#ffd23a"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.84
+        ],
+        "size": [
+         1.3,
+         1.3,
+         0.6
+        ],
+        "color": "#8a3ffc"
+       }
+      ],
+      "size": 2.261,
+      "z": 3.85
+     }
+    },
+    {
+     "who": "mayor",
+     "at": [
+      -3.4,
+      0.9
+     ],
+     "face": 35,
+     "mood": "sad",
+     "acts": [
+      {
+       "at": 0,
+       "do": "sad"
+      },
+      {
+       "at": "15:every",
+       "do": "shrug",
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "dad",
+     "at": [
+      1.5,
+      1.7
+     ],
+     "face": -20,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": [
+        "cheer",
+        "cheer2"
+       ],
+       "loop": 1.7
+      },
+      {
+       "at": "16:get",
+       "do": "scared",
+       "mood": "shock"
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.05
+        ],
+        "size": [
+         1.8,
+         1.8,
+         0.1
+        ],
+        "color": "#2f7bff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.4
+        ],
+        "size": [
+         1.15,
+         1.15,
+         0.62
+        ],
+        "color": "#2f7bff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         1.2,
+         1.2,
+         0.16
+        ],
+        "color": "#ffffff"
+       }
+      ],
+      "size": 1.8,
+      "z": 3.5
+     }
+    },
+    {
+     "who": "gran",
+     "at": [
+      -1.0,
+      1.9
+     ],
+     "face": 0,
+     "mood": "happy",
+     "acts": [
+      {
+       "at": 0,
+       "do": [
+        "cheer2",
+        "cheer"
+       ],
+       "loop": 1.6
+      }
+     ],
+     "wear": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.1
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.2
+        ],
+        "color": "#ffcf4a"
+       },
+       {
+        "shape": "cone",
+        "at": [
+         0,
+         0,
+         0.95
+        ],
+        "size": [
+         2.5,
+         2.5,
+         1.5
+        ],
+        "color": "#fff0b8",
+        "glow": 1.2
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         0.22
+        ],
+        "size": [
+         2.5,
+         2.5,
+         0.1
+        ],
+        "color": "#e8a02e"
+       },
+       {
+        "shape": "ball",
+        "at": [
+         0,
+         0,
+         1.75
+        ],
+        "size": [
+         0.26,
+         0.26,
+         0.26
+        ],
+        "color": "#e8a02e"
+       }
+      ],
+      "size": 2.5,
+      "z": 3.6
+     }
+    }
+   ],
+   "fx": [
+    {
+     "fx": "confetti",
+     "at": "15:mayor",
+     "for": 2,
+     "on": "max"
+    },
+    {
+     "fx": "dust",
+     "at": "16:get",
+     "for": 0.7,
+     "on": "max"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "look": [
+      -0.8,
+      -0.3,
+      3.1
+     ],
+     "dist": 18,
+     "side": -4
+    },
+    {
+     "at": "16-.2",
+     "look": [
+      2.2,
+      0,
+      3.0
+     ],
+     "dist": 17.5,
+     "side": 3
+    },
+    {
+     "at": "16:house-.3",
+     "look": "max",
+     "dist": 14,
+     "dz": 1.2,
+     "side": -2
+    }
+   ]
+  }
+ ]
+}

@@ -35,6 +35,7 @@ Any act can also change "mood", "face" (degrees: 90 looks right, -90 left), "loo
 "talk": seconds makes the mouth move. "to" with another "do" ("slide") moves without walking.
 Moods: shock worry sad angry calm sleepy happy. "hold": {"parts" or "model", "size", "z": 1.45} puts a thing in front of someone's
 chest (a sign with words: "z" .95, "arms": "carry", and "turn": 30 on the walk so it stays readable).
+"wear": {"parts" or "model", "size", "z": 3.5} puts a thing on someone's head (a giant hat, a lamp); it moves with the head.
 Camera: "shot" hero, close, wide, low, high (or "dist"), "look" a name, several names or [x, y, z]; it follows whoever it looks
 at by itself and glides to the next key ("speed": "slow" / "fast", "cut": true jumps), "orbit" degrees a second, "side", "up".
 """

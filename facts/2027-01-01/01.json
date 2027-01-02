@@ -1,0 +1,2109 @@
+{
+ "title": "Stop warming up your car in the driveway",
+ "topic": "everyday",
+ "mood": "playful",
+ "caption": "How long do you warm up your car in winter?",
+ "caption_style": "question",
+ "hook_text": [
+  "STOP warming up your",
+  "car in the driveway"
+ ],
+ "show_as": {
+  "thirty": "30",
+  "zero": "0"
+ },
+ "beats": [
+  {
+   "say": "Stop warming up your car in the driveway.",
+   "fact": "Minimize idling your car to warm it up (fueleconomy.gov, US DOE/EPA)",
+   "shots": [
+    {
+     "set": "street",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.95
+        ],
+        "size": [
+         3.4,
+         2.0,
+         1.1
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0.1,
+         2.0
+        ],
+        "size": [
+         2.75,
+         1.6,
+         1.5
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.72,
+         2.02
+        ],
+        "size": [
+         2.4,
+         0.16,
+         1.15
+        ],
+        "color": "#f4fbff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.02,
+         0.98
+        ],
+        "size": [
+         1.3,
+         0.12,
+         0.36
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.06,
+         0.5
+        ],
+        "size": [
+         3.5,
+         0.24,
+         0.3
+        ],
+        "color": "#c9d3e6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0.1,
+         2.82
+        ],
+        "size": [
+         2.8,
+         1.65,
+         0.24
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.9,
+         1.56
+        ],
+        "size": [
+         3.2,
+         0.5,
+         0.16
+        ],
+        "color": "#ffffff"
+       }
+      ],
+      "face": {
+       "y": 0.58,
+       "size": 1.15
+      }
+     },
+     "mood": "shock",
+     "on": "floor",
+     "fx": [
+      "snow",
+      "steam"
+     ]
+    },
+    {
+     "set": "street",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.95
+        ],
+        "size": [
+         3.4,
+         2.0,
+         1.1
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0.1,
+         2.0
+        ],
+        "size": [
+         2.75,
+         1.6,
+         1.5
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.72,
+         2.02
+        ],
+        "size": [
+         2.4,
+         0.16,
+         1.15
+        ],
+        "color": "#f4fbff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.02,
+         0.98
+        ],
+        "size": [
+         1.3,
+         0.12,
+         0.36
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.06,
+         0.5
+        ],
+        "size": [
+         3.5,
+         0.24,
+         0.3
+        ],
+        "color": "#c9d3e6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0.1,
+         2.82
+        ],
+        "size": [
+         2.8,
+         1.65,
+         0.24
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.9,
+         1.56
+        ],
+        "size": [
+         3.2,
+         0.5,
+         0.16
+        ],
+        "color": "#ffffff"
+       }
+      ],
+      "face": {
+       "y": 0.58,
+       "size": 1.15
+      }
+     },
+     "mood": "worry",
+     "on": "floor",
+     "cam": "close",
+     "move": "shake",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "A modern engine warms up faster while you drive.",
+   "fact": "The engine warms up faster being driven (fueleconomy.gov; AAA)",
+   "shots": [
+    {
+     "set": "studio",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.1
+        ],
+        "size": [
+         2.4,
+         1.6,
+         1.6
+        ],
+        "color": "#8a93a8"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         2.05
+        ],
+        "size": [
+         2.0,
+         1.3,
+         0.4
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -0.65,
+         0,
+         2.4
+        ],
+        "size": [
+         0.3,
+         0.3,
+         0.4
+        ],
+        "color": "#ffcf2e"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         2.4
+        ],
+        "size": [
+         0.3,
+         0.3,
+         0.4
+        ],
+        "color": "#ffcf2e"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0.65,
+         0,
+         2.4
+        ],
+        "size": [
+         0.3,
+         0.3,
+         0.4
+        ],
+        "color": "#ffcf2e"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.2
+        ],
+        "size": [
+         2.0,
+         1.4,
+         0.3
+        ],
+        "color": "#3c4357"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.4,
+         -0.2,
+         1.1
+        ],
+        "size": [
+         0.9,
+         0.9,
+         0.3
+        ],
+        "color": "#3c4357",
+        "rot": [
+         0,
+         90,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -1.4,
+         -0.2,
+         1.3
+        ],
+        "size": [
+         0.5,
+         0.5,
+         0.4
+        ],
+        "color": "#c9d3e6",
+        "rot": [
+         0,
+         90,
+         0
+        ]
+       }
+      ],
+      "face": {
+       "y": 0.42,
+       "size": 1.2
+      }
+     },
+     "mood": "worry",
+     "colour": "blue",
+     "fx": [
+      "snow"
+     ],
+     "move": "shake"
+    },
+    {
+     "set": "street",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.95
+        ],
+        "size": [
+         3.4,
+         2.0,
+         1.1
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0.1,
+         2.0
+        ],
+        "size": [
+         2.75,
+         1.6,
+         1.5
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.72,
+         2.02
+        ],
+        "size": [
+         2.4,
+         0.16,
+         1.15
+        ],
+        "color": "#dff3ff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.02,
+         0.98
+        ],
+        "size": [
+         1.3,
+         0.12,
+         0.36
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.06,
+         0.5
+        ],
+        "size": [
+         3.5,
+         0.24,
+         0.3
+        ],
+        "color": "#c9d3e6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       }
+      ],
+      "face": {
+       "y": 0.58,
+       "size": 1.15
+      }
+     },
+     "mood": "happy",
+     "on": "floor",
+     "cam": "low",
+     "move": "bounce",
+     "fx": [
+      "dust"
+     ],
+     "at": "while"
+    }
+   ]
+  },
+  {
+   "say": "It only needs about thirty seconds.",
+   "fact": "Drive off gently after about 30 seconds (fueleconomy.gov; AAA)",
+   "shots": [
+    {
+     "set": "studio",
+     "hero": {
+      "parts": [
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         0,
+         1.5
+        ],
+        "size": [
+         3,
+         3,
+         0.5
+        ],
+        "color": "#2f9bff",
+        "rot": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         0,
+         -0.26,
+         1.5
+        ],
+        "size": [
+         2.5,
+         2.5,
+         0.1
+        ],
+        "color": "#ffffff",
+        "rot": [
+         90,
+         0,
+         0
+        ]
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.34,
+         2.5
+        ],
+        "size": [
+         0.14,
+         0.08,
+         0.3
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.34,
+         0.5
+        ],
+        "size": [
+         0.14,
+         0.08,
+         0.3
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         3.15
+        ],
+        "size": [
+         0.5,
+         0.4,
+         0.4
+        ],
+        "color": "#23232f"
+       }
+      ],
+      "face": {
+       "y": 0.46,
+       "size": 1.1
+      }
+     },
+     "mood": "happy",
+     "colour": "yellow",
+     "move": "bounce",
+     "badge": {
+      "text": "30 SECONDS",
+      "color": "blue",
+      "at": "thirty"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Idling gets you zero miles per gallon,",
+   "fact": "Idling gets 0 miles per gallon (fueleconomy.gov)",
+   "shots": [
+    {
+     "set": "street",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.95
+        ],
+        "size": [
+         3.4,
+         2.0,
+         1.1
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0.1,
+         2.0
+        ],
+        "size": [
+         2.75,
+         1.6,
+         1.5
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.72,
+         2.02
+        ],
+        "size": [
+         2.4,
+         0.16,
+         1.15
+        ],
+        "color": "#dff3ff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.02,
+         0.98
+        ],
+        "size": [
+         1.3,
+         0.12,
+         0.36
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.06,
+         0.5
+        ],
+        "size": [
+         3.5,
+         0.24,
+         0.3
+        ],
+        "color": "#c9d3e6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       }
+      ],
+      "face": {
+       "y": 0.58,
+       "size": 1.15
+      }
+     },
+     "mood": "sleepy",
+     "on": "floor",
+     "cam": "hero",
+     "move": "still",
+     "fx": [
+      "zzz",
+      "steam"
+     ],
+     "badge": {
+      "text": "0 MPG",
+      "color": "red",
+      "at": "zero"
+     }
+    }
+   ]
+  },
+  {
+   "say": "and can burn up to half a gallon an hour.",
+   "fact": "A quarter to a half gallon of fuel per hour (fueleconomy.gov)",
+   "shots": [
+    {
+     "set": "studio",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.6
+        ],
+        "size": [
+         1.7,
+         1.1,
+         3.0
+        ],
+        "color": "#22b573"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.5,
+         2.5
+        ],
+        "size": [
+         1.3,
+         0.2,
+         0.7
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.1
+        ],
+        "size": [
+         2.1,
+         1.4,
+         0.25
+        ],
+        "color": "#3c4357"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.05,
+         -0.1,
+         1.9
+        ],
+        "size": [
+         0.18,
+         0.18,
+         1.5
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.05,
+         -0.25,
+         2.65
+        ],
+        "size": [
+         0.34,
+         0.7,
+         0.3
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         3.2
+        ],
+        "size": [
+         1.9,
+         1.2,
+         0.25
+        ],
+        "color": "#fffaf0"
+       }
+      ],
+      "face": {
+       "y": 0.4,
+       "size": 1.45
+      }
+     },
+     "mood": "shock",
+     "colour": "orange",
+     "move": "shake",
+     "items": [
+      {
+       "parts": [
+        {
+         "shape": "ball",
+         "at": [
+          0,
+          0,
+          0.5
+         ],
+         "size": [
+          1,
+          1,
+          1
+         ],
+         "color": "#ffb02e"
+        },
+        {
+         "shape": "cone",
+         "at": [
+          0,
+          0,
+          1.1
+         ],
+         "size": [
+          0.72,
+          0.72,
+          0.8
+         ],
+         "color": "#ffb02e"
+        }
+       ],
+       "at": [
+        -1.5,
+        -0.4
+       ],
+       "size": 0.8,
+       "word": "half"
+      },
+      {
+       "parts": [
+        {
+         "shape": "ball",
+         "at": [
+          0,
+          0,
+          0.5
+         ],
+         "size": [
+          1,
+          1,
+          1
+         ],
+         "color": "#ffb02e"
+        },
+        {
+         "shape": "cone",
+         "at": [
+          0,
+          0,
+          1.1
+         ],
+         "size": [
+          0.72,
+          0.72,
+          0.8
+         ],
+         "color": "#ffb02e"
+        }
+       ],
+       "at": [
+        1.6,
+        -0.5
+       ],
+       "size": 0.8,
+       "word": "gallon"
+      }
+     ]
+    },
+    {
+     "set": "studio",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.6
+        ],
+        "size": [
+         1.7,
+         1.1,
+         3.0
+        ],
+        "color": "#22b573"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.5,
+         2.5
+        ],
+        "size": [
+         1.3,
+         0.2,
+         0.7
+        ],
+        "color": "#fffaf0"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.1
+        ],
+        "size": [
+         2.1,
+         1.4,
+         0.25
+        ],
+        "color": "#3c4357"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.05,
+         -0.1,
+         1.9
+        ],
+        "size": [
+         0.18,
+         0.18,
+         1.5
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.05,
+         -0.25,
+         2.65
+        ],
+        "size": [
+         0.34,
+         0.7,
+         0.3
+        ],
+        "color": "#e2322f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         3.2
+        ],
+        "size": [
+         1.9,
+         1.2,
+         0.25
+        ],
+        "color": "#fffaf0"
+       }
+      ],
+      "face": {
+       "y": 0.4,
+       "size": 1.45
+      }
+     },
+     "mood": "sad",
+     "colour": "orange",
+     "cam": "close",
+     "move": "still",
+     "at": "hour"
+    }
+   ]
+  },
+  {
+   "say": "So clear your windows first,",
+   "fact": "Remove ice and snow from windows before driving (AAA)",
+   "shots": [
+    {
+     "set": "street",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.95
+        ],
+        "size": [
+         3.4,
+         2.0,
+         1.1
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0.1,
+         2.0
+        ],
+        "size": [
+         2.75,
+         1.6,
+         1.5
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.72,
+         2.02
+        ],
+        "size": [
+         2.4,
+         0.16,
+         1.15
+        ],
+        "color": "#f4fbff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.02,
+         0.98
+        ],
+        "size": [
+         1.3,
+         0.12,
+         0.36
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.06,
+         0.5
+        ],
+        "size": [
+         3.5,
+         0.24,
+         0.3
+        ],
+        "color": "#c9d3e6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0.1,
+         2.82
+        ],
+        "size": [
+         2.8,
+         1.65,
+         0.24
+        ],
+        "color": "#ffffff"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.9,
+         1.56
+        ],
+        "size": [
+         3.2,
+         0.5,
+         0.16
+        ],
+        "color": "#ffffff"
+       }
+      ],
+      "face": {
+       "y": 0.58,
+       "size": 1.15
+      }
+     },
+     "mood": "worry",
+     "on": "floor",
+     "cam": "high",
+     "fx": [
+      "snow"
+     ],
+     "items": [
+      {
+       "parts": [
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          0,
+          0.25
+         ],
+         "size": [
+          1.5,
+          0.2,
+          0.5
+         ],
+         "color": "#3d7bff"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          0,
+          1.2
+         ],
+         "size": [
+          0.3,
+          0.25,
+          1.6
+         ],
+         "color": "#ffcf2e"
+        },
+        {
+         "shape": "rbox",
+         "at": [
+          0,
+          0,
+          2.0
+         ],
+         "size": [
+          0.5,
+          0.35,
+          0.3
+         ],
+         "color": "#23232f"
+        }
+       ],
+       "at": [
+        2.1,
+        -0.9
+       ],
+       "size": 0.8,
+       "word": "clear"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "then drive off gently.",
+   "fact": "Drive off gently (fueleconomy.gov; AAA)",
+   "shots": [
+    {
+     "set": "street",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.95
+        ],
+        "size": [
+         3.4,
+         2.0,
+         1.1
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0.1,
+         2.0
+        ],
+        "size": [
+         2.75,
+         1.6,
+         1.5
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.72,
+         2.02
+        ],
+        "size": [
+         2.4,
+         0.16,
+         1.15
+        ],
+        "color": "#dff3ff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.02,
+         0.98
+        ],
+        "size": [
+         1.3,
+         0.12,
+         0.36
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.06,
+         0.5
+        ],
+        "size": [
+         3.5,
+         0.24,
+         0.3
+        ],
+        "color": "#c9d3e6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       }
+      ],
+      "face": {
+       "y": 0.58,
+       "size": 1.15
+      }
+     },
+     "mood": "happy",
+     "on": "floor",
+     "cam": "hero",
+     "move": "hop",
+     "fx": [
+      "dust"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Your heater kicks in sooner, too.",
+   "fact": "Driving warms the engine faster, which lets the heat turn on sooner (fueleconomy.gov)",
+   "shots": [
+    {
+     "set": "studio",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         1.1
+        ],
+        "size": [
+         3.0,
+         0.7,
+         2.0
+        ],
+        "color": "#33405f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.38,
+         0.4
+        ],
+        "size": [
+         2.5,
+         0.12,
+         0.16
+        ],
+        "color": "#c9d3e6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.38,
+         1.95
+        ],
+        "size": [
+         2.5,
+         0.12,
+         0.16
+        ],
+        "color": "#c9d3e6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.34,
+         1.15
+        ],
+        "size": [
+         2.5,
+         0.1,
+         1.2
+        ],
+        "color": "#ff8a3d",
+        "glow": 0.5
+       }
+      ],
+      "face": {
+       "y": 0.44,
+       "size": 1.1
+      }
+     },
+     "mood": "happy",
+     "colour": "green",
+     "move": "bounce",
+     "fx": [
+      "steam"
+     ]
+    },
+    {
+     "set": "street",
+     "hero": {
+      "parts": [
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0,
+         0.95
+        ],
+        "size": [
+         3.4,
+         2.0,
+         1.1
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         0.1,
+         2.0
+        ],
+        "size": [
+         2.75,
+         1.6,
+         1.5
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -0.72,
+         2.02
+        ],
+        "size": [
+         2.4,
+         0.16,
+         1.15
+        ],
+        "color": "#dff3ff"
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         -1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "cyl",
+        "at": [
+         1.25,
+         -1.0,
+         1.05
+        ],
+        "size": [
+         0.62,
+         0.62,
+         0.16
+        ],
+        "color": "#fff3b0",
+        "rot": [
+         90,
+         0,
+         0
+        ],
+        "glow": 0.6
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.02,
+         0.98
+        ],
+        "size": [
+         1.3,
+         0.12,
+         0.36
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         0,
+         -1.06,
+         0.5
+        ],
+        "size": [
+         3.5,
+         0.24,
+         0.3
+        ],
+        "color": "#c9d3e6"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.25,
+         0,
+         0.35
+        ],
+        "size": [
+         0.6,
+         1.9,
+         0.8
+        ],
+        "color": "#23232f"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         -1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       },
+       {
+        "shape": "rbox",
+        "at": [
+         1.8,
+         -0.5,
+         1.75
+        ],
+        "size": [
+         0.3,
+         0.24,
+         0.34
+        ],
+        "color": "#ff4d43"
+       }
+      ],
+      "face": {
+       "y": 0.58,
+       "size": 1.15
+      }
+     },
+     "mood": "happy",
+     "on": "floor",
+     "cam": "close",
+     "move": "bounce",
+     "fx": [
+      "hearts"
+     ],
+     "at": "sooner"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "A modern car needs only about 30 seconds before driving off gently, and the engine warms up faster while driving",
+   "sources": [
+    "https://www.fueleconomy.gov/feg/coldweather.shtml",
+    "https://www.acg.aaa.com/connect/blogs/6c/auto/winter-driving-safety-tips"
+   ]
+  },
+  {
+   "claim": "Idling gets 0 miles per gallon and can use a quarter to half a gallon of fuel an hour",
+   "sources": [
+    "https://www.fueleconomy.gov/feg/coldweather.shtml",
+    "https://www.fueleconomy.gov/feg/driveHabits.jsp",
+    "https://www.energy.gov/sites/default/files/2021-12/ES-ConsumerGuide-Vehicle-Idling-508.pdf"
+   ]
+  },
+  {
+   "claim": "Clear ice and snow off the windows before driving",
+   "sources": [
+    "https://www.mwg.aaa.com/via/car/winter-driving-tips-safety",
+    "https://www.energy.gov/sites/default/files/2021-12/ES-ConsumerGuide-Vehicle-Idling-508.pdf"
+   ]
+  }
+ ]
+}
