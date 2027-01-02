@@ -1,0 +1,26 @@
+{
+ "title": "Stop thawing meat on the counter",
+ "campaign": "course-autopost",
+ "kind": "course",
+ "style": "fact",
+ "look": "fact",
+ "format": "promo",
+ "hook": "Stop thawing meat on the counter.",
+ "headline": "STOP thawing meat on the counter",
+ "topic": "food",
+ "fact_video": "20270102-071338-stop-thawing-meat-on-the-counter.mp4",
+ "fact_look": "toon3d",
+ "spec": "facts/2027-01-01/02.json",
+ "promo_line": "AI made this video. Auto-Post Machine: step-by-step instructions and the entire skill files. Link in bio.",
+ "promo_voice": null,
+ "duration": 18.75,
+ "sources": [
+  "https://extension.illinois.edu/food-safety/thawing-food",
+  "https://extension.usu.edu/answers/articles/what-is-the-fastest-way-to-thaw-frozen-meat-safely",
+  "https://hgic.clemson.edu/factsheet/how-to-thaw-food-safely/",
+  "https://www.cdss.ca.gov/agedblinddisabled/res/VPTC2/9%20Food%20Nutrition%20and%20Preparation/Safe_Defrosting_Methods.pdf"
+ ],
+ "transcript": "Stop thawing meat on the counter. The middle can still be frozen, while the outside gets warm enough for germs to grow. Thaw it in the fridge instead. In a hurry? Seal it in a bag, in cold water. Change the water every thirty minutes. One pound can thaw in about an hour. Then cook it right away.",
+ "voice": "kokoro:af_heart",
+ "ai_generated": true
+}

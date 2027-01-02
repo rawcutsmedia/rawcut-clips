@@ -159,7 +159,7 @@
         "shape": "rbox",
         "at": [
          1.02,
-         -0.36,
+         -0.4,
          1.88
         ],
         "size": [
@@ -400,7 +400,7 @@
         "shape": "rbox",
         "at": [
          1.02,
-         -0.36,
+         -0.4,
          1.88
         ],
         "size": [
@@ -801,7 +801,7 @@
         "shape": "rbox",
         "at": [
          1.02,
-         -0.36,
+         -0.4,
          1.88
         ],
         "size": [
@@ -975,7 +975,7 @@
         "shape": "rbox",
         "at": [
          1.02,
-         -0.36,
+         -0.4,
          1.88
         ],
         "size": [
@@ -1346,7 +1346,7 @@
      },
      "mood": "happy",
      "cam": "high",
-     "move": "drop",
+     "move": "bounce",
      "fx": [
       "bubbles"
      ],
@@ -1735,7 +1735,7 @@
         "shape": "rbox",
         "at": [
          1.02,
-         -0.36,
+         -0.4,
          1.88
         ],
         "size": [
@@ -2035,7 +2035,7 @@
      },
      "mood": "happy",
      "cam": "hero",
-     "move": "hop",
+     "move": "bounce",
      "fx": [
       "steam",
       "sparkles"

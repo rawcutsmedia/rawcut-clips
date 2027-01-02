@@ -1,12 +1,12 @@
 {
- "run_at": "2027-01-01T06:44:34+00:00",
+ "run_at": "2027-01-02T07:14:12+00:00",
  "need": 2,
  "made": 2,
- "fact_need": 2,
+ "fact_need": 4,
  "fact_made": 2,
- "course_need": 1,
- "course_made": 1,
+ "course_need": 0,
+ "course_made": 0,
  "step_failed": null,
  "error": null,
- "note": "Both stories are huss (a short was made on Dec 31, so none was due). Fact copies were 4 short of the target of 5; the run cap is 2, so 3 are queued now. Story 2's last scene was rendered twice (hair behind the headline in the first version)."
+ "note": "Story 1 is a short (one was due; 51 s), story 2 a huss. Fact copies were 4 short of the target of 5; the run cap is 2, so 3 are queued now. toon_motion.py can now put things on heads (\"wear\"), made for the hat story."
 }
