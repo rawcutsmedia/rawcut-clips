@@ -1,0 +1,30 @@
+{
+ "title": "Everybody puts the empty box back. Except me",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "look": "toon3d",
+ "story": "stories3d/2027-01-01/02.json",
+ "hook": "In this town, everybody puts the empty box back.",
+ "theme": "empty-box-back",
+ "mood": "hype",
+ "premise": "The whole town puts the empty box back: Dad the empty milk, Grandma the empty cookie jar, the mayor a whole empty fridge. One kid trains all month to throw things away, finds a box and throws it out, and it wasn't empty: it was his own birthday present.",
+ "duration": 20.16,
+ "words": 64,
+ "beats": 11,
+ "sets": [
+  "kitchen",
+  "living",
+  "street"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Who puts the empty box back at your house? 📦",
+ "topic_tag": "#huss",
+ "format": "huss",
+ "headline": "Everybody puts back THE EMPTY BOX",
+ "transcript": "In this town, everybody puts the empty box back. Dad puts back the empty milk. Grandma puts back the empty cookie jar. The mayor put back an empty fridge. Everybody. Except me. Huss. Huss. Huss. Huss. Huss. Huss. I trained all month to throw things away. Today, I found a box, and I threw it out. It wasn't empty. It was my birthday present.",
+ "ai_generated": true,
+ "render_minutes": 12.2,
+ "motion": true
+}
