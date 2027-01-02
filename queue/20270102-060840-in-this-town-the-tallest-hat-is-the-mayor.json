@@ -1,0 +1,33 @@
+{
+ "title": "In this town, the tallest hat is the mayor",
+ "campaign": "block-stories",
+ "kind": "blockstory",
+ "look": "toon3d",
+ "story": "stories3d/2027-01-01/01.json",
+ "hook": "In this town, whoever wears the tallest hat is the mayor, and everybody has to obey.",
+ "theme": "tallest-hat-mayor",
+ "mood": "playful",
+ "premise": "Whoever wears the tallest hat is the mayor and everybody obeys: Dad wears three hats to breakfast, Grandma wears the lamp, and the mayor's hat is so tall he hasn't fit through a door since May. Max owns no hat. When the mayor bans weekends from Friday, Max tries books, a ladder and twenty pizza boxes. On Friday the law is waiting inside, so Max politely holds the door: bonk, the hat flies off and lands on Max. Now every day is Saturday, but Max can't get into his house.",
+ "duration": 51.18,
+ "words": 141,
+ "beats": 16,
+ "sets": [
+  "bedroom",
+  "hallway",
+  "kitchen",
+  "living",
+  "nature",
+  "street"
+ ],
+ "series": null,
+ "part": null,
+ "part1_posted": null,
+ "caption_hint": "Would you wear a lamp to be mayor? 🎩",
+ "topic_tag": "#funny",
+ "format": "short",
+ "headline": "The tallest hat IS THE MAYOR",
+ "transcript": "In this town, whoever wears the tallest hat is the mayor, and everybody has to obey. Dad wears three hats. To breakfast. Grandma wears the living room lamp. And the mayor's hat is so tall, he hasn't fit through a door since May. Except me. I'm Max, and I don't even own a hat. Starting Friday, no more weekends! So I needed a taller hat. Plan one: every book I own. Both of them. Plan two: a ladder. A bird moved in. Plan three: twenty pizza boxes. Then came the wind. The mayor laughed for an hour. Friday came, and the whole town watched. He just had to sign the law, and it was inside. So I was very polite. I held the door. Bonk. Now I'm the mayor, and every day is Saturday. I just can't get into my house.",
+ "ai_generated": true,
+ "render_minutes": 23.0,
+ "motion": true
+}
